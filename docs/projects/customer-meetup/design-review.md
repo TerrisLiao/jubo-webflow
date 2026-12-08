@@ -1,0 +1,73 @@
+# 見面會照片、滑動與動態改版
+
+狀態：**已套用 Webflow `/meetup` 草稿，未 Publish**。2026-12-09（改版 12-08；原生視覺複查 12-09）。[現況](current-state.md)｜[原生 IX3 讀回](ix3-interactions.json)｜[動態審稿](preview/index.html)。
+
+## 本輪範圍與保留
+
+使用者否決前版「非常無聊」，要求參考官網其他頁面、Mobbin SaaS、更寬 margin、swipe、更多動畫，呈現「好玩的派對」活動感。主要目標仍是讓 Welcome Pack 新客戶用手機了解見面會。保留置中照片 Hero、開頭無 CTA、北中南、實體活動、五項活動內容、真實照片、底部原 LINE CTA 與所有目的網址。不增加固定場次、報名表或獎品承諾。
+
+## 實際參考與採用
+
+| 來源 | 實際看見／讀到的內容 | 本頁採用與界線 |
+|---|---|---|
+| Jubo 公司頁 `/company`，`69f3f3b4a6b6d4165031a4e7` | 置中 Hero、照片背景與白色覆蓋；正式元件與 CF 包層 | 延續 Hero 語彙，不修改來源頁 |
+| Jubo 實習頁 `/internship`，`6a82e38551992bc24c8eefc0` | `hero-intern_images`／slot 與交錯照片結構、cascading slider | 照片構圖的本地來源；不複製 Slater 專用 class 或整頁 |
+| 使用者所指通用組展示草稿 `/ltc-system-demo`，`6b175d6e6a9881cbf650f486` | `ltc-demo_story-track`、吸附 story-card、可滑動內容 | 採原生水平吸附模式，保留本頁圖文、建立可存取 wrapper；不沿用草稿色票或修改該頁 |
+| [Mobbin：Stripe Sessions](https://mobbin.com/sites/sections/a258f377-b240-4343-a509-2f8244634404) | 現場人群大圖、外側留白與活動資訊 | Hero 改人群照；仍採 Jubo 的淺色覆蓋、字體與 Variables |
+| [Mobbin：Eventbrite](https://mobbin.com/sites/sections/d2ac77c3-af65-4cfb-9f59-227d98a51578) | 人群照片背景、置中活動標題 | 活動照片與標題關係；不複製深色遮罩、大型窄字、日期 |
+| [Mobbin：Figma](https://mobbin.com/sites/sections/09bac752-13b5-4d35-9f6b-7c99c8959ec8) | 橫向卡片、下一張露出、圖片下方文字 | 五排內容改為水平活動卡片；不複製配色、產品 UI 或額外連結 |
+| [Mobbin：Calendly](https://mobbin.com/sites/sections/c4e62478-feca-4e26-b52d-ae0a6d56f212) | 置中介紹、橫向圖片卡片與下一張露出 | 與 Figma 同方向的內容分組；保持 Jubo 真實照片與文案 |
+
+上述 Mobbin 圖片均已實際檢視。另看過 Zendesk、Tines、Sana、Ethiack，未把它們當成採用方向。靜態參考圖不證明動態行為；動畫時序與照片錯落角度是依 Jubo 原生互動規範、官網來源與使用者要求設計。天下雜誌前輪回傳 403，本輪沒有宣稱看過其視覺。
+
+## 具體改動
+
+| 問題 | 採用的做法 | 保留／新增 |
+|---|---|---|
+| 照片與長文逐排呈現、兩側太窄 | 增加本頁 section 留白，Hero 留外側圓角並換有人群的現場照 | 原品牌、標題、三項資訊保留；不改共用 utility |
+| 活動內容沒有可探索的節奏 | 五項內容改原生水平卡片、露出下一張，加入清楚滑動提示 | 原五項名稱、照片與描述保留；新增可存取 scroll region |
+| 使用者要現場派對感與更多動畫 | 關於區加入 IoT／扭蛋／午茶三張錯落照片，10 組頁面 IX3 控制開場、展開與捲動進場 | 真實素材重用；新標題與短文已記於 current-state；不新增假活動資料 |
+
+實際左右留白：360／390／767px 為 24px，991px 為 32px，1440px 為 128px；前版為 12／16／64px。大區上下總留白為桌機 10rem、平板 6.25rem、手機 4rem。所有增量取用既有 spacing Variables，套在本頁 section class，CF 核心包層與共用值保持原樣。
+
+## 原生落地
+
+- 231 個元素、六區 CF 包層、一個 H1；13 張圖片中，10 張內容圖有 alt、3 張重複拼貼圖為裝飾且整組 `aria-hidden`。
+- 前輪新增 8 個本頁 class，本次複查另加活動標題 class；全部在使用。原生讀回的使用中 style 沒有未解析的 `@raw` 值。
+- 已讀取的共用 utility styles 改版前後完全一致。只修改本頁 meetup class；沒有修改共用 Component Definition、Variables、Slater、GA4 hooks 或來源頁。
+- `meetup_experience-list` 是原生 overflow／scroll-snap，有 tabindex、region／aria-label 與 Lenis 排除 hook。沒有自動換頁、額外 production 函式庫、假箭頭按鈕或排版 Embed。
+- 保留 Global Style、Cookies、Page Gradient BG、原 CTA Button 實例與 LINE props。原第三版 13 個互動仍已移除；本輪新建 10 組，全部只限 meetup。
+- 關於標題以整塊進場，避免拆行插件改變中文換行；H1 使用單行遮罩進場。每張照片的 scroll trigger 以 `wf:trigger-only` 回應該張照片。
+
+## 驗證結果
+
+MCP 建立後讀回元素、圖片、四斷點 style、全部 10 個 IX3、metadata 與 sitemap。Draft true、includeInSitemap false，未執行 Publish。
+
+本機 Chromium 使用最終原生資料與同版本 GSAP 3.15 對照播放器：
+
+- 360／390／767／991／1440px 全部無頁面水平溢出，一個 H1、Hero 無 CTA、五張活動卡片、圖片全部解碼，沒有 JS error。
+- 各寬度的 deck 方向鍵可移動，且可捲到第五張，末卡完整進入容器。
+- 390px 以 Chromium 原生 touchStart／touchMove／touchEnd 驗證 swipe，確實改變水平捲動位置。
+- 五張照片分別觸發後都到 opacity 1；桌機 14 個實際播放綁定、手機 13 個（停用照片牆 scrub）。
+- reduced-motion 的 390／1440px：10 組全部略過動態、0 個播放綁定，所有內容仍可閱讀，方向鍵仍可滑卡。
+- 390／1440px 完整畫面已目視；測試後清除焦點才截圖，但保留真實鍵盤 focus outline。前後圖、比較版與短錄影為本機審稿產物，不提交大型二進位。
+- `python tools/check_docs.py`、JSON 解析與 `git diff --check` 通過；提交／PR 狀態見 deployment。
+
+## 驗證界線
+
+`preview/motion-preview.js` 是針對本頁 IX3 子集的對照播放器，不是 Webflow 原生 runtime，也不會部署到網站。它不模擬共用 Cookie、CTA 或 Page Gradient BG 行為。前輪 Designer 工具無法連線；本輪已恢復連線並取得下列原生 snapshot，仍不以本機錄影冒充正式播放。頁面仍維持 Draft、排除 sitemap，沒有新增正式 noindex。
+
+
+## 2026-12-09 原生手機複查
+
+Designer MCP 已連線，先確認頁面為 `/meetup`，再取得桌機原生 snapshot。實際照片牆的 grid 跨欄未按預期呈現，部分圖片過小；改用本頁 flex-wrap，兩張主圖半寬、三張次圖三分之一寬，手機團隊主圖全寬置前，其餘半寬。保留原節點、圖片與 IX3 目標。桌機修正前後及手機修正後皆有原生截圖。活動標題改為「新知、交流，\n還有一點好運。」並加本頁 `meetup_activity-title`，避免拆出單獨「還」字。
+
+使用者切到約 390px 後，原生 section 截圖為 786px 寬（2x，約 393 CSS px），Hero 內容框為 722px。Hero、story、experience、moments、next 五區目視：背景照片、置中標題、24px 主要內容留白、三張拼貼、下一張卡片露出、團隊主圖＋四小圖及底部管道呈現正常。截圖不代表已操作 native swipe。
+
+使用者按 Preview 並捲動後，MCP 讀回 `preview`，再取得 Hero、story、experience、moments 四區快照，內容可見。快照工具沒有播放、重播、捲動或錄影功能；無法由它驗證逐張觸發、時序或播放平順程度，已請使用者回報這些現場觀察。10 個 IX3 重新讀回：頁面 scope 正確、目標無遺失、reduced-motion 全部保留。這些是定義檢查及靜態視覺證據，不能當作動態過程驗收。
+
+快照保存在本次 workspace 的 `/tmp/meetup-native-2026-12-09/`：`hero.png`、`gallery-before.png`、`gallery-after.png`、`phone-{cover,story,experience,moments,next}.png`、`preview-{cover,story,experience,moments}.png`。此暫存目錄不是永久素材庫；不提交大型二進位。
+
+`get_styles` 對本次 `calc(...var(...))` 寬度僅回傳內部 Variable reference，會丟掉 calc 表達式；本機對照因此保留已成功送出的六個 gallery width 表達式，並以原生快照對照，未把有損讀回宣稱為完整原始 CSS。沒有改寫共用 utility 或 Variables；未 Publish。
+
+修正後本機對照再次檢查 360／390／767／991／1440px 及 390／1440px reduced-motion：無頁面水平溢出，圖片解碼、方向鍵、第五卡、390px 觸控與各圖終態通過；文件與 JS 語法檢查通過。這些仍是本機對照結果。四斷點 style 比對也確認本輪僅修改四個 meetup 照片牆 class，另新增活動標題 class。

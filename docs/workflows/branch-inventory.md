@@ -87,3 +87,9 @@
 - 刪除方式：agent 環境的 Git 代理拒絕刪除遠端分支（HTTP 403），由使用者在 Mac 以暫存空 repo 執行 `git push <repo URL> --delete …`，三個分支均回傳 deleted。
 - GitHub 讀回：三個分支均不存在，遠端共 23 個分支。
 - `claude/gallant-einstein-3tvafg` 之後若因平台指定再出現，為新的短期工作分支，與上表刪除的版本無關。
+
+## 進行中工作分支
+
+| 分支 | 基底 | 用途 | 狀態 |
+|---|---|---|---|
+| `claude/elegant-hypatia-15nrwe` | `origin/master` @ `6b84235` | [客戶見面會 Welcome Pack 頁](../projects/customer-meetup/README.md) 照片拼貼、滑動與 IX3 草稿（平台指定分支名） | 2026-12-08；Draft PR #30；Designer 已套用，未 Publish |

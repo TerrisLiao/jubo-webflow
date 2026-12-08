@@ -1,0 +1,64 @@
+# 決策
+
+## 現行決策（2026-12-09）
+
+使用者否決前輪純靜態版本，要求參考其他官網頁面、Mobbin SaaS、更寬 margin、swipe、更多動畫及派對感，並再指示「繼續完成工作」。已依此套用草稿。[設計紀錄](design-review.md) 與 [現況](current-state.md) 為目前權威。
+
+- 維持置中照片 Hero、開頭無 CTA、北中南、實體活動及底部原 LINE CTA。
+- Hero 換有人群的現場照；加寬本頁 section 留白，不改共用 utility／container。
+- 五項常見內容保留，改為可滑動的原生 scroll-snap 卡片，露出下一張；不自動換頁。
+- 參考使用者指出的通用組展示草稿 story-track；公司頁提供 Hero 語彙，實習頁提供交錯照片參考。這些是材料，不複製整頁或改來源頁。
+- 新增三張錯落照片與 10 組頁面限定 IX3；取代前輪「完全靜態」決定。移除的舊 13 組動畫不恢復。
+- 原圖、通用議程與事實約束不變；不列固定講者、時段、積分或獎品。
+- 原生定義保存於 ix3-interactions.json；本機 motion-preview.js 僅作對照播放器，不寫入網站 custom code，也不冒充 Designer Preview。
+- 原生 snapshot 發現 grid 跨欄未依預期呈現，照片牆改本頁 flex-wrap；保留圖片、元素 ID、IX3 目標與手機團隊主圖。活動標題用本頁 class 明確換行。
+- 依使用者指示只以 MCP／snapshot 檢查，不要求雲端登入。已讀回 Preview mode；快照只作視覺證據，時序播放由使用者現場觀察確認。
+- Draft、排除 sitemap、未 Publish。
+
+以下為歷史紀錄，表中的「採用／待審」只代表當時狀態。
+
+## 歷史決策與提案
+
+| 日期 | 決定／提案 | 狀態 | 依據 | 取代的做法 |
+|---|---|---|---|---|
+| 2026-12-08 | 見面會抽成獨立頁，不進 Navbar／Footer，只由 Welcome Pack QR code 進入 | 待審 | 使用者需求 | `/resources/education` 段落為唯一入口 |
+| 2026-12-08 | **頁面不做報名、不放季別場次，內容常設不需維護**；只在頁尾導向官方 FB／LINE 看下一場消息 | 採用（Terris 指示） | 報名入口已有 Microsoft Forms、FB、系統公告；這頁流量低，不值得每季維護 | 第一版的「報名中／籌備中」雙狀態、場次卡、底部報名列、場次 CMS |
+| 2026-12-08 | 視覺走研討會官網風格（參考 Google Cloud Next、Dreamforce 的熱鬧感），配色取自見面會背板（深藍＋萊姆）與 Welcome Pack 卡片 | 待審 | Terris：「make it look fun」 | 第一版的卡片延伸式淡色版面 |
+| 2026-12-08 | **不使用 Welcome Pack 上的圖片**；改用 Webflow Assets 既有的見面會現場照 | 採用（Terris 指示） | 卡片插圖不宜重複使用 | 第二版原型的卡片插圖拼貼 |
+| 2026-12-08 | 配色改回 Jubo Variables（accent、Ocean、黑、light-teal、purple 光暈），不新增見面會專用色票 | 採用 | Terris：「符合 Jubo 顏色」；不改共用 Variables | 第二版的萊姆＋深藍自訂色 |
+| 2026-12-08 | 版面走大型活動／媒體專題風格：滿版現場照 Hero、編號 section 標頭（01 About…）、大字跑馬燈、bento 照片牆 | 採用 | Terris 指定參考天下雜誌大型活動；天下頁面（`cw.com.tw/feature/topic/45thforum`、`/feature/topic/2026cw2000`、`/feature/event/2026cw2000`、`/feature/event/2026nstc`、`/feature/topic/wowclass`）因 Cloudflare 驗證／403 無法讀取，風格依一般大型論壇專題頁慣例推斷 | 第二版彩色卡片 |
+| 2026-12-08 | 動態以 IX3 建立 13 個 After Effects 式動畫（遮罩逐行、縮放收焦、畫線、視差、跑馬燈），全部限本頁 scope；進場類 reduced-motion 直接到結尾，循環／視差類不播放 | 採用 | Terris：「善用 after effect IX3 animation」 | 第二版只有跑馬燈 |
+| 2026-12-08 | **不放確切議程**：活動內容只寫四類通用內容（產品新知／專業交流／實機體驗／夥伴交流），並註明議程以各場公告為準；hero 第三個事實由「一個下午 13:00–17:00」改為「實體交流・議程依各場公告」 | 採用（Terris 指示） | 每場議程不同 | 「一個下午，六件值得來的事」（主題演講、產品專場、長照積分課程、IoT、午茶、扭蛋） |
+| 2026-12-08 | LINE 按鈕使用共用 CTA Button 元件實例（只設 Text／Link props） | 採用 | 與站上按鈕動畫一致；不複製元件 | 手刻 `.cta-button` 結構 |
+| 2026-12-08 | QR code 指向永久短網址（建議 `/meetup`） | 待審 | 卡片印刷後會用很多年 | — |
+
+## 歷史頁面七項定義（已取代）（依[設計權威分層與頁面選擇矩陣](../../standards/設計權威分層與頁面選擇矩陣.md) §1）
+
+1. **目標受眾**：剛簽約的機構窗口（主管、行政），拿著 Welcome Pack 卡片用手機掃碼。
+2. **單一轉換目標**：讓客戶記得「一年兩次有見面會、值得去」，並追蹤官方 FB 或 LINE 以收到下一場消息。
+3. **核心價值主張**：一年兩季、北中南就近參加的半天活動：搶先看新功能、拿長照積分、IoT 實機、和同業交流。
+4. **疑慮與阻力**：這是什麼活動？值得花半天嗎？離我近嗎？什麼時候辦？
+5. **信任證據**：歷屆現場照片（座無虛席、IoT 諮詢、團隊、背板），具體的活動內容。
+6. **Section Flow**（手機）：
+   1. Hero（深藍）：「客戶見面會」大字＋Jubo Customer Meetup＋傾斜的卡片插圖與現場照片拼貼；三個數字：2 季／3 城市／½ 天
+   2. 萊姆色斜跑馬燈：新功能搶先看・長照積分課程・IoT 實機體驗・午茶交流・歡樂扭蛋
+   3. 「一個下午，六種收穫」：主題演講、產品專場、長照積分課程、IoT 實機體驗、午茶交流、歡樂扭蛋（彩色卡，照片或卡片插圖）
+   4. 「一年兩季，北中南走一圈」：春季場／秋季場票根＋台北・台中・高雄
+   5. 「見面會的現場」：照片牆（9 張）
+   6. 頁尾（青綠）：下一場消息看官方 FB／LINE
+7. **CTA**：只有頁尾的「追蹤官方 FB」「加入官方 LINE」；不放報名表連結。
+
+## Webflow 實作建議（第二版時寫的，部分已被上表取代）
+
+- **Slug**：`/meetup`；`noindex`、排除 sitemap、不放導覽連結。QR 印 `https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medium=qr` 以便 GA4 分辨流量。
+- **全靜態**：不需 CMS；內容不寫年份、日期、場地，只寫常設事實（春秋兩季、北中南、半天）。
+- **Layout**：依 [AI工作守則](../../standards/AI工作守則.md) §4 做獨立頁（刪 Navbar／Footer／Announce Bar，保留 Global Style、Cookies）；新 class 用 `meetup_*` folder。
+- **色彩**：萊姆 `#d6e03a`、深藍 `#0f2a44`、紫 `#6a3fb5`、長春花藍 `#8aa5e3`、青綠 `#5fcfcb` 都不在 Jubo Variables；需 Terris 授權新增（如 `meetup/lime`、`meetup/navy`…），或對應到最接近的既有變數。
+- **動態**：只有跑馬燈一個（可用 Webflow IX 或 CSS keyframes，reduced-motion 時停止）。
+- **素材**：現場照片 `/resources/education` 的 10 張只有 400px 寬，手機 2x 顯示偏糊；建議向活動窗口要原圖。卡片插圖需設計提供原檔（PNG 透明底或 SVG）。
+
+## 參考
+
+研討會風格（Mobbin，2026-12-08）：[Maze Disco Conf 跑馬燈](https://mobbin.com/sites/sections/f1932dd7-d181-45e1-a395-1b42541895d6)、[Eventbrite Reconvene 大字主視覺](https://mobbin.com/sites/sections/d2ac77c3-af65-4cfb-9f59-227d98a51578)、[Stripe Sessions 現場照 Hero](https://mobbin.com/sites/sections/a258f377-b240-4343-a509-2f8244634404)、[Mural 彩色色塊](https://mobbin.com/sites/sections/9a2d0906-73c2-42c0-ac01-f44a4cf3c8ee)。
+
+第一版（已取代）參考：Meetup、Shazam、DICE、Sana 的活動詳情與「開放時通知我」模式。
