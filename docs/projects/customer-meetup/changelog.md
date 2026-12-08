@@ -56,3 +56,13 @@
 - 多 class 直接 set_style 未成功套用 spacing，改用本頁 section 的 longhand padding；移除本輪未使用的兩個過渡 style。
 - 前景 Designer 連線失敗；使用者已表示開啟分頁，仍未取得原生 Preview 播放證據。工具曾因 workspace credits 拒絕連線檢查，使用者要求繼續後其餘讀寫已恢復，未繞過審查。
 - 完成本機動態對照、滑動及 reduced-motion 檢查；更新文件與 PR，未 Publish。
+
+
+## 2026-12-09 — Designer 連線與原生手機視覺複查
+
+- Designer MCP 重新連線成功，從首頁切到 `/meetup`。依使用者要求，只用 MCP／snapshot，不要求雲端登入。
+- 真正桌機 snapshot 發現照片牆跨欄沒有正確呈現；改本頁 flex-wrap，保留原節點、資產及 IX3 目標。重新截圖確認桌機及手機布局。
+- 活動標題加入明確換行與本頁 `meetup_activity-title`，避免「還／有」拆行。
+- 使用者切換約 390px 手機版，五區原生 snapshot 目視通過；進入 Preview 後 mode 讀回為 preview，另取得四區快照。
+- 10 個 IX3 重新核對 scope、targets 及 reduced-motion；播放時序無法用靜態快照驗證，已請使用者回報實際觀察。
+- 更新本機對照讀回；gallery calc 寬度的 API 有損正規化另作註記。頁面仍 Draft、排除 sitemap，未 Publish。

@@ -1,6 +1,6 @@
 # 決策
 
-## 現行決策（2026-12-08）
+## 現行決策（2026-12-09）
 
 使用者否決前輪純靜態版本，要求參考其他官網頁面、Mobbin SaaS、更寬 margin、swipe、更多動畫及派對感，並再指示「繼續完成工作」。已依此套用草稿。[設計紀錄](design-review.md) 與 [現況](current-state.md) 為目前權威。
 
@@ -11,7 +11,9 @@
 - 新增三張錯落照片與 10 組頁面限定 IX3；取代前輪「完全靜態」決定。移除的舊 13 組動畫不恢復。
 - 原圖、通用議程與事實約束不變；不列固定講者、時段、積分或獎品。
 - 原生定義保存於 ix3-interactions.json；本機 motion-preview.js 僅作對照播放器，不寫入網站 custom code，也不冒充 Designer Preview。
-- Draft、排除 sitemap、未 Publish。正式 Preview 播放仍受 Designer 連線限制。
+- 原生 snapshot 發現 grid 跨欄未依預期呈現，照片牆改本頁 flex-wrap；保留圖片、元素 ID、IX3 目標與手機團隊主圖。活動標題用本頁 class 明確換行。
+- 依使用者指示只以 MCP／snapshot 檢查，不要求雲端登入。已讀回 Preview mode；快照只作視覺證據，時序播放由使用者現場觀察確認。
+- Draft、排除 sitemap、未 Publish。
 
 以下為歷史紀錄，表中的「採用／待審」只代表當時狀態。
 

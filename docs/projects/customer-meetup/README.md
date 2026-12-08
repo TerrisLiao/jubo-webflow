@@ -1,6 +1,6 @@
 # 客戶見面會 Welcome Pack 頁
 
-狀態：**照片拼貼、可滑動活動卡片與 10 組 IX3 已套用 `/meetup` 草稿；Draft、排除 sitemap，未 Publish**（2026-12-08）。[設計與驗證](design-review.md)｜[現況](current-state.md)｜[待辦](tasks.md)｜[部署](deployment.md)。
+狀態：**照片拼貼、可滑動活動卡片與 10 組 IX3 已套用 `/meetup` 草稿；Draft、排除 sitemap，未 Publish**（2026-12-09；已取得手機版原生 snapshot，Preview mode 已確認）。[設計與驗證](design-review.md)｜[現況](current-state.md)｜[待辦](tasks.md)｜[部署](deployment.md)。
 
 新客戶從 Welcome Pack「03 STAY CONNECTED／客戶見面會」卡片掃 QR，以手機了解活動與現場氣氛。頁面不進全站導覽、不做報名表、不放固定日期、城市、講者或積分；下一場消息透過既有 LINE、Facebook、系統公告。
 

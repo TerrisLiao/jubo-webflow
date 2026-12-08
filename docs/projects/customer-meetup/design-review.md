@@ -1,6 +1,6 @@
 # 見面會照片、滑動與動態改版
 
-狀態：**已套用 Webflow `/meetup` 草稿，未 Publish**。2026-12-08。[現況](current-state.md)｜[原生 IX3 讀回](ix3-interactions.json)｜[動態審稿](preview/index.html)。
+狀態：**已套用 Webflow `/meetup` 草稿，未 Publish**。2026-12-09（改版 12-08；原生視覺複查 12-09）。[現況](current-state.md)｜[原生 IX3 讀回](ix3-interactions.json)｜[動態審稿](preview/index.html)。
 
 ## 本輪範圍與保留
 
@@ -33,7 +33,7 @@
 ## 原生落地
 
 - 231 個元素、六區 CF 包層、一個 H1；13 張圖片中，10 張內容圖有 alt、3 張重複拼貼圖為裝飾且整組 `aria-hidden`。
-- 新增 8 個本頁 class，全部在使用；最終 72 個使用中 style 沒有未解析的 `@raw` 值。
+- 前輪新增 8 個本頁 class，本次複查另加活動標題 class；全部在使用。原生讀回的使用中 style 沒有未解析的 `@raw` 值。
 - 已讀取的共用 utility styles 改版前後完全一致。只修改本頁 meetup class；沒有修改共用 Component Definition、Variables、Slater、GA4 hooks 或來源頁。
 - `meetup_experience-list` 是原生 overflow／scroll-snap，有 tabindex、region／aria-label 與 Lenis 排除 hook。沒有自動換頁、額外 production 函式庫、假箭頭按鈕或排版 Embed。
 - 保留 Global Style、Cookies、Page Gradient BG、原 CTA Button 實例與 LINE props。原第三版 13 個互動仍已移除；本輪新建 10 組，全部只限 meetup。
@@ -55,4 +55,19 @@ MCP 建立後讀回元素、圖片、四斷點 style、全部 10 個 IX3、metad
 
 ## 驗證界線
 
-`preview/motion-preview.js` 是針對本頁 IX3 子集的對照播放器，不是 Webflow 原生 runtime，也不會部署到網站。它不模擬共用 Cookie、CTA 或 Page Gradient BG 行為。實際 Designer 工具在使用者開啟分頁後仍回報無法連線；因此尚未驗證正式 Preview 播放，不以本機錄影冒充。頁面仍維持 Draft、排除 sitemap，沒有新增正式 noindex。
+`preview/motion-preview.js` 是針對本頁 IX3 子集的對照播放器，不是 Webflow 原生 runtime，也不會部署到網站。它不模擬共用 Cookie、CTA 或 Page Gradient BG 行為。前輪 Designer 工具無法連線；本輪已恢復連線並取得下列原生 snapshot，仍不以本機錄影冒充正式播放。頁面仍維持 Draft、排除 sitemap，沒有新增正式 noindex。
+
+
+## 2026-12-09 原生手機複查
+
+Designer MCP 已連線，先確認頁面為 `/meetup`，再取得桌機原生 snapshot。實際照片牆的 grid 跨欄未按預期呈現，部分圖片過小；改用本頁 flex-wrap，兩張主圖半寬、三張次圖三分之一寬，手機團隊主圖全寬置前，其餘半寬。保留原節點、圖片與 IX3 目標。桌機修正前後及手機修正後皆有原生截圖。活動標題改為「新知、交流，\n還有一點好運。」並加本頁 `meetup_activity-title`，避免拆出單獨「還」字。
+
+使用者切到約 390px 後，原生 section 截圖為 786px 寬（2x，約 393 CSS px），Hero 內容框為 722px。Hero、story、experience、moments、next 五區目視：背景照片、置中標題、24px 主要內容留白、三張拼貼、下一張卡片露出、團隊主圖＋四小圖及底部管道呈現正常。截圖不代表已操作 native swipe。
+
+使用者按 Preview 並捲動後，MCP 讀回 `preview`，再取得 Hero、story、experience、moments 四區快照，內容可見。快照工具沒有播放、重播、捲動或錄影功能；無法由它驗證逐張觸發、時序或播放平順程度，已請使用者回報這些現場觀察。10 個 IX3 重新讀回：頁面 scope 正確、目標無遺失、reduced-motion 全部保留。這些是定義檢查及靜態視覺證據，不能當作動態過程驗收。
+
+快照保存在本次 workspace 的 `/tmp/meetup-native-2026-12-09/`：`hero.png`、`gallery-before.png`、`gallery-after.png`、`phone-{cover,story,experience,moments,next}.png`、`preview-{cover,story,experience,moments}.png`。此暫存目錄不是永久素材庫；不提交大型二進位。
+
+`get_styles` 對本次 `calc(...var(...))` 寬度僅回傳內部 Variable reference，會丟掉 calc 表達式；本機對照因此保留已成功送出的六個 gallery width 表達式，並以原生快照對照，未把有損讀回宣稱為完整原始 CSS。沒有改寫共用 utility 或 Variables；未 Publish。
+
+修正後本機對照再次檢查 360／390／767／991／1440px 及 390／1440px reduced-motion：無頁面水平溢出，圖片解碼、方向鍵、第五卡、390px 觸控與各圖終態通過；文件與 JS 語法檢查通過。這些仍是本機對照結果。四斷點 style 比對也確認本輪僅修改四個 meetup 照片牆 class，另新增活動標題 class。

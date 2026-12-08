@@ -8,7 +8,9 @@
 | 完成 | 新增 10 組 IX3、頁面 scope 與 reduced-motion | 全部建立並讀回，定義已存檔 |
 | 完成 | 保留真實照片、通用議程、北中南、實體活動與開頭無 CTA | 讀回文字、資產及元件 |
 | 完成 | 五寬度與 reduced-motion 本機對照驗證 | 檢查、截圖與限制記於 design-review |
-| P0 | 正式 Designer Preview 播放驗收 | 使用者已開啟 Designer，但 MCP 仍無法連線；不能拿本機對照當原生播放證據 |
+| 完成 | Designer 連線、桌機及約 390px 手機原生 snapshot | 已進入 `/meetup`，修正照片牆分欄與標題換行；五區手機目視通過 |
+| 完成 | 確認使用者已進入手機 Preview | MCP mode 回報 preview，再取得四區 snapshot；可見內容完整 |
+| P0 | 正式 Designer Preview 播放驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
 | P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | 本輪沒有執行發布 |
 | P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap |
