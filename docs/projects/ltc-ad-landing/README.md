@@ -24,7 +24,7 @@
 |---|---|---|---|
 | 1 | 首屏 | Ease `a52a1f9a`：bento 文字卡 + CTA + 三張小卡 | Section Tag、`gradient-headline`、CTA Button、`ltc-demo_hero-grid`／`ltc-demo_entry`（機構照片） |
 | 2 | 機構情境 | Ease `062cf0bb`：分頁清單 + 面板（文字、pills、產品畫面） | Slater `data-tabs` 屬性（wrapper／content-item／visual-item，`.active`）、System-UI-01～03、`ltc-demo_tab`／`ltc-demo_panel` |
-| 3 | 證據 | Function `2a0a617b`：引言欄 + 照片 + 疊放數據卡 | Section Tag、`gradient-headline`、松柏故事圖、`ltc-demo_card is-stat` |
+| 3 | 證據 | Function `2a0a617b`：引言欄 + 照片；互動參考 Spotify Wrapped | Section Tag、`gradient-headline`、`ltc-demo_story`（5 張可滑動故事卡 + 進度條，`is-teal`／`is-purple`／`is-light`／`is-blue`／`is-end`）、松柏故事圖 + 引言 |
 | 4 | 智齡是誰 | Ease `6695790f`：標題段落 → 裝飾卡 + 照片 | Section Tag、`tag-people`／`portrait-icon`、靜態 teal→purple 漸層卡、hero-img |
 | 5 | 預約表單 | — | `form-text_field`、CTA Button 樣式送出鈕、成功訊息「已收到你的預約資料。」 |
 | 6 | 頁尾 | — | 精簡：版權 + 隱私權政策 |
