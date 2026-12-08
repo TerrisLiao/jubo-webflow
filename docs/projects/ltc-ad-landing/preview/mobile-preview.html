@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>通用組 v3 預覽</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>通用組 v2 預覽</title>
 <link href="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/css/jubo-health.webflow.shared.1fd833d27.min.css" rel="stylesheet"><link rel="stylesheet" href="https://slater.app/20018/60294.css"><style id="jubo-font">
 @font-face{font-family:'JuboFont';font-style:normal;font-weight:300;font-display:swap;src:local('Poppins Light'), local('Poppins-Light'),url('https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/fonts/6b16666a60e8539da84e5dc8-Poppins-300-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'JuboFont';font-style:normal;font-weight:400;font-display:swap;src:local('Poppins'), local('Poppins-Regular'),url('https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/fonts/6b16667e3d7daba10678a592-Poppins-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -23,30 +23,30 @@
 .ltc-demo_photo{border-radius:var(--desktop-spacer--regular);overflow:hidden;aspect-ratio:4/3}
 .ltc-demo_photo-img{width:100%;height:100%;object-fit:cover;display:block}
 
-.section_ltc-hero{position:relative}
-.ltc-demo_stage{position:relative;overflow:hidden;border-radius:var(--desktop-spacer--regular);background-color:#eef3f4;isolation:isolate}
-.ltc-demo_stage-bg{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden}
-.ltc-demo_stage-blur{position:absolute;top:-10%;left:-10%;width:120%;height:120%;object-fit:cover;filter:blur(48px) saturate(1.2);opacity:0;transition:opacity 1.2s ease}
-.ltc-demo_stage-blur.is-active{opacity:.9}
-.ltc-demo_stage-tint{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-image:linear-gradient(135deg,rgba(255,226,210,.55),rgba(255,255,255,.15) 45%,rgba(157,248,255,.35));pointer-events:none}
-.ltc-demo_stage-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;grid-column-gap:var(--desktop-spacer--regular);align-items:center;padding:var(--desktop-spacer--small)}
-.ltc-demo_glass{position:relative;border:1px solid rgba(255,255,255,.75);border-radius:var(--desktop-spacer--regular);background-color:rgba(255,255,255,.55);backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 12px 40px 0 rgba(21,23,23,.08)}
-.ltc-demo_glass.is-hero{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:var(--desktop-spacer--small);padding:var(--desktop-spacer--medium)}
-.ltc-demo_seg-wrap{display:flex;flex-direction:column;grid-row-gap:.5rem;width:100%;margin-top:var(--mobile-spacer--small)}
-.ltc-demo_seg-label{font-size:.875rem;color:var(--neutral--black-60);letter-spacing:.04em}
-.ltc-demo_seg{display:flex;padding:.25rem;border:1px solid rgba(255,255,255,.8);border-radius:80rem;background-color:rgba(255,255,255,.45)}
-.ltc-demo_seg-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:.5rem .75rem;border-radius:80rem;color:var(--neutral--black);text-decoration:none;font-size:.875rem;line-height:1.3;cursor:pointer;transition:background-color .4s ease,color .4s ease,box-shadow .4s ease}
-.ltc-demo_seg-item:hover{background-color:rgba(255,255,255,.6)}
-.ltc-demo_seg-item.is-active{background-color:var(--neutral--white);box-shadow:0 4px 14px 0 rgba(21,23,23,.08)}
-.ltc-demo_seg-type{font-size:1rem;font-weight:500;color:var(--primary--accent)}
-.ltc-demo_seg-sub{color:var(--neutral--black-60);font-weight:300}
-.ltc-demo_stage-photo{position:relative;overflow:hidden;aspect-ratio:8/7;border-radius:var(--desktop-spacer--regular);border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 50px 0 rgba(21,23,23,.12)}
-.ltc-demo_stage-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 6s ease}
-.ltc-demo_stage-img.is-active{opacity:1;transform:scale(1)}
-.ltc-demo_stage-chip{position:absolute;left:1rem;bottom:1rem;display:flex;align-items:center;grid-column-gap:.625rem;padding:.5rem 1rem .5rem .75rem;border:1px solid rgba(255,255,255,.6);border-radius:80rem;background-color:rgba(255,255,255,.28);backdrop-filter:blur(14px);color:var(--neutral--white);font-size:.875rem;font-weight:300;letter-spacing:.02em}
-.ltc-demo_glow{flex:none;width:.625rem;height:.625rem;border-radius:50%;background-color:var(--neutral--white);box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 16px 4px rgba(255,255,255,.8)}
+.section_ltc-hero2{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:100vh}
+.ltc-hero_bg{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;background-image:linear-gradient(180deg,#f7f3ff 0%,#fdf0f6 55%,#fff5ee 100%)}
+.ltc-flow{position:absolute;top:-15%;right:-15%;bottom:-15%;left:-15%;z-index:-1;pointer-events:none}
+.ltc-flow.is-flow-light{opacity:.75}
+.ltc-flow.is-flow-night{opacity:.8;mix-blend-mode:screen}
+.ltc-flow.is-flow-glow{opacity:.85;mix-blend-mode:soft-light}
+.ltc-flow_a{position:absolute;top:0%;left:0%;width:62%;height:62%;border-radius:50%;background-image:radial-gradient(closest-side,rgba(111,124,255,.85) 0%,rgba(111,124,255,0) 100%);will-change:transform}
+.ltc-flow_b{position:absolute;top:28%;right:0%;width:60%;height:60%;border-radius:50%;background-image:radial-gradient(closest-side,rgba(255,150,192,.85) 0%,rgba(255,150,192,0) 100%);will-change:transform}
+.ltc-flow_c{position:absolute;bottom:0%;left:18%;width:58%;height:58%;border-radius:50%;background-image:radial-gradient(closest-side,rgba(170,132,255,.8) 0%,rgba(170,132,255,0) 100%);will-change:transform}
+.ltc-flow_d{position:absolute;top:4%;right:22%;width:44%;height:44%;border-radius:50%;background-image:radial-gradient(closest-side,rgba(255,206,180,.9) 0%,rgba(255,206,180,0) 100%);will-change:transform}
+.ltc-demo_grain.is-grain-soft{opacity:.1}
+.ltc-demo_grain.is-grain-night{opacity:.14}
+.ltc-hero_content{display:flex;flex-direction:column;align-items:center;text-align:center;grid-row-gap:1.5rem;max-width:56rem;margin-left:auto;margin-right:auto}
+.ltc-demo_h1.is-h1-center{text-align:center;font-size:4.5rem;line-height:1.12;letter-spacing:-.01em}
+.ltc-hero_belief{margin-top:0;margin-bottom:0;color:#2b2870;font-size:1.375rem;line-height:1.5;font-weight:500;letter-spacing:.02em}
+.ltc-hero_lead{max-width:38rem;margin-top:0;margin-bottom:0;color:var(--neutral--black-60);font-size:1.0625rem;line-height:1.8}
+.ltc-hero_cta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;grid-column-gap:1.75rem;grid-row-gap:1rem;margin-top:.5rem}
+.ltc-hero_next{padding-bottom:2px;border-bottom:1px solid rgba(21,23,23,.35);color:var(--neutral--black);font-size:1rem;text-decoration:none}
+.ltc-hero_services{display:grid;grid-template-columns:1fr 1fr 1fr;grid-column-gap:2.5rem;width:100%;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(43,40,112,.14);text-align:left}
+.ltc-hero_service{display:flex;flex-direction:column;grid-row-gap:.5rem}
+.ltc-hero_service-title{color:var(--neutral--black);font-size:1.0625rem;font-weight:500}
+.ltc-hero_service-text{color:var(--neutral--black-60);font-size:.9375rem;line-height:1.7}
 
-@media screen and (max-width: 991px){.ltc-demo_h1{font-size:3.5rem}}
+@media screen and (max-width: 991px){.ltc-demo_h1.is-h1-center{font-size:3.75rem}}
 @media screen and (max-width: 767px){
 .ltc-demo_card{border-radius:var(--mobile-spacer--medium);padding:var(--mobile-spacer--medium) var(--mobile-spacer--regular)}
 .ltc-demo_header{grid-row-gap:var(--mobile-spacer--regular);margin-bottom:var(--mobile-spacer--medium)}
@@ -56,50 +56,55 @@
 .ltc-demo_link{font-size:.9375rem}
 .ltc-demo_photo{border-radius:var(--mobile-spacer--medium)}
 
-.ltc-demo_stage{border-radius:var(--mobile-spacer--medium);margin-left:-.25rem;margin-right:-.25rem}
-.ltc-demo_stage-grid{grid-template-columns:1fr;padding:var(--mobile-spacer--xsmall)}
-.ltc-demo_stage-photo{order:-1;aspect-ratio:5/4;border-radius:var(--mobile-spacer--regular)}
-.ltc-demo_stage-chip{left:.75rem;bottom:2.5rem;font-size:.75rem;padding:.375rem .75rem .375rem .625rem}
-.ltc-demo_glass{border-radius:var(--mobile-spacer--regular)}
-.ltc-demo_glass.is-hero{grid-row-gap:var(--mobile-spacer--regular);padding:var(--mobile-spacer--medium) var(--mobile-spacer--regular);margin-top:-1.75rem}
-.ltc-demo_cta-row{width:100%}
-.ltc-demo_seg-item{padding:.5rem .25rem;font-size:.75rem}
-.ltc-demo_seg-type{font-size:.9375rem}
-.ltc-demo_h1{font-size:2.5rem;line-height:1.2}}
+.section_ltc-hero2{min-height:auto}
+.ltc-hero_content{grid-row-gap:1.125rem}
+.ltc-demo_h1.is-h1-center{font-size:2.75rem;line-height:1.2}
+.ltc-hero_belief{font-size:1.125rem}
+.ltc-hero_lead{font-size:1rem;line-height:1.75}
+.ltc-hero_cta{flex-direction:column;width:100%}
+.ltc-hero_services{grid-template-columns:1fr;grid-row-gap:1.25rem;margin-top:2rem;padding-top:1.5rem}
+}
 
-.ltc-demo_tabs{display:grid;grid-template-columns:20rem 1fr;grid-column-gap:var(--desktop-spacer--regular);align-items:start}
-.ltc-demo_tab-list{display:flex;flex-direction:column;grid-row-gap:var(--desktop-spacer--xsmall)}
-.ltc-demo_tab{display:flex;flex-direction:column;align-items:flex-start;padding:var(--desktop-spacer--xsmall) var(--desktop-spacer--small);border:1px solid var(--neutral--line);border-radius:var(--desktop-spacer--small);background-color:var(--neutral--white);color:var(--neutral--black);font-size:1rem;line-height:1.3;cursor:pointer;transition:background-color .3s ease,color .3s ease}
-.ltc-demo_tab.active{background-color:var(--primary--accent);border-color:var(--primary--accent);color:var(--neutral--white)}
-.ltc-demo_tab-type{font-size:1.25rem;font-weight:600}
-.ltc-demo_tab-sub{opacity:.65}
-.ltc-demo_panels{display:grid}
-.ltc-demo_panel{grid-row-start:1;grid-column-start:1;display:flex;flex-direction:column;grid-row-gap:var(--desktop-spacer--xsmall);padding:var(--desktop-spacer--medium) var(--desktop-spacer--medium) 0;border:1px solid var(--neutral--white);border-radius:var(--desktop-spacer--regular);background-color:var(--neutral--white);background-image:linear-gradient(160deg,var(--gradient--teal),transparent 70%);overflow:hidden;opacity:0;visibility:hidden}
-.ltc-demo_panel.active{opacity:1;visibility:visible}
+.section_ltc-pick{position:relative}
+.ltc-pick_tabs{display:flex;flex-direction:column;grid-row-gap:var(--desktop-spacer--small)}
+.ltc-pick_menu{display:grid;grid-template-columns:1fr 1fr 1fr;grid-column-gap:var(--desktop-spacer--xsmall)}
+.ltc-pick_tab{display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid var(--neutral--line);border-radius:var(--desktop-spacer--small);background-color:var(--neutral--white);color:var(--neutral--black);text-align:left;text-decoration:none;cursor:pointer;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.ltc-pick_tab:hover{transform:translate(0,-2px)}
+.ltc-pick_tab.w--current{border-color:#6f7cff;background-color:var(--neutral--white);box-shadow:0 0 0 1px #6f7cff,0 14px 32px 0 rgba(43,40,112,.12)}
+.ltc-pick_tab-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.ltc-pick_tab-text{display:flex;flex-direction:column;grid-row-gap:.125rem;padding:.875rem 1.125rem 1rem}
+.ltc-pick_tab-type{font-size:1.25rem;line-height:1.3;font-weight:500}
+.ltc-pick_tab-sub{color:var(--neutral--black-60);font-size:.875rem;line-height:1.4}
+.ltc-pick_content{overflow:visible}
+.ltc-pick_panel{display:grid;grid-template-columns:1fr 1.25fr;grid-column-gap:var(--desktop-spacer--medium);align-items:center;overflow:hidden;padding:var(--desktop-spacer--medium);border:1px solid var(--neutral--white);border-radius:var(--desktop-spacer--regular);background-color:var(--neutral--white);background-image:linear-gradient(160deg,rgba(170,132,255,.16),rgba(255,150,192,.08) 45%,rgba(255,255,255,0) 70%)}
+.ltc-pick_panel-text{display:flex;flex-direction:column;grid-row-gap:var(--desktop-spacer--xsmall)}
+.ltc-pick_ui{margin-right:-4rem}
 .ltc-demo_pills{display:flex;flex-wrap:wrap;grid-column-gap:var(--mobile-spacer--xsmall);grid-row-gap:var(--mobile-spacer--xsmall)}
 .ltc-demo_pill{display:flex;align-items:center;grid-column-gap:.4rem;padding:.25rem .75rem;border:1px solid var(--neutral--line);border-radius:80rem;background-color:var(--neutral--white);font-size:.875rem;line-height:1.5}
-.ltc-demo_pill-dot{width:.375rem;height:.375rem;border-radius:50%;background-color:var(--primary--accent)}
-.ltc-demo_ui{margin-top:var(--desktop-spacer--xsmall);margin-right:-3rem}
-.ltc-demo_ui-img{width:100%;display:block;border-top-left-radius:var(--desktop-spacer--xsmall);box-shadow:0 0 24px 0 var(--neutral--line)}
+.ltc-demo_pill-dot{width:.375rem;height:.375rem;border-radius:50%;background-color:#6f7cff}
+.ltc-demo_ui-img{width:100%;display:block;border-radius:var(--desktop-spacer--xsmall);box-shadow:0 0 24px 0 var(--neutral--line)}
 
 @media screen and (max-width: 991px){
-.ltc-demo_tabs{grid-template-columns:1fr}
-.ltc-demo_tab-list{display:grid;grid-template-columns:1fr 1fr 1fr;grid-column-gap:var(--tablet-spacer--xsmall);margin-bottom:var(--tablet-spacer--small)}
-.ltc-demo_tab{align-items:center}
+.ltc-pick_panel{grid-template-columns:1fr;grid-row-gap:var(--tablet-spacer--small)}
+.ltc-pick_ui{margin-right:-3rem}
 }
 @media screen and (max-width: 767px){
-.ltc-demo_tab-list{grid-column-gap:var(--mobile-spacer--xsmall);margin-bottom:var(--mobile-spacer--small)}
-.ltc-demo_tab{padding:.625rem .5rem;border-radius:var(--mobile-spacer--regular);font-size:.875rem}
-.ltc-demo_tab-type{font-size:1rem}
-.ltc-demo_panel{padding:var(--mobile-spacer--medium) var(--mobile-spacer--regular) 0;border-radius:var(--mobile-spacer--medium);grid-row-gap:var(--mobile-spacer--regular)}
-.ltc-demo_ui{margin-top:var(--mobile-spacer--xsmall);margin-right:-1rem}
+.ltc-pick_tabs{grid-row-gap:var(--mobile-spacer--small)}
+.ltc-pick_menu{grid-column-gap:.5rem}
+.ltc-pick_tab{border-radius:var(--mobile-spacer--regular)}
+.ltc-pick_tab-img{aspect-ratio:1/1}
+.ltc-pick_tab-text{padding:.5rem .625rem .625rem}
+.ltc-pick_tab-type{font-size:1rem}
+.ltc-pick_tab-sub{font-size:.6875rem}
+.ltc-pick_panel{padding:var(--mobile-spacer--medium) var(--mobile-spacer--regular) 0;border-radius:var(--mobile-spacer--medium);grid-row-gap:var(--mobile-spacer--regular)}
+.ltc-pick_ui{margin-right:-1rem}
 }
 
 .section_ltc-proof{position:relative}
 .ltc-demo_story{position:relative}
 .ltc-demo_story-progress{display:flex;grid-column-gap:.375rem;margin-bottom:var(--desktop-spacer--xsmall);max-width:28rem;margin-left:auto;margin-right:auto}
 .ltc-demo_story-bar{flex:1;height:3px;overflow:hidden;border-radius:80rem;background-color:var(--neutral--line)}
-.ltc-demo_story-fill{width:0%;height:100%;border-radius:80rem;background-image:linear-gradient(90deg,var(--primary--accent),var(--gradient--announce-bar-purple))}
+.ltc-demo_story-fill{width:0%;height:100%;border-radius:80rem;background-image:linear-gradient(90deg,#6f7cff,#ff9fc4)}
 .ltc-demo_story-fill.is-done{width:100%}
 .ltc-demo_story-track{position:relative;display:flex;grid-column-gap:var(--desktop-spacer--xsmall);overflow-x:auto;scroll-snap-type:x mandatory;padding-top:.75rem;padding-bottom:1.25rem;padding-left:0%;padding-right:62%;scrollbar-width:none;cursor:pointer}
 .ltc-demo_story-card{position:relative;overflow:hidden;flex:0 0 20rem;height:34rem;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:var(--mobile-spacer--regular);border-radius:var(--desktop-spacer--regular);color:var(--neutral--white);background-color:#cfd8da;isolation:isolate;opacity:.72;transition:opacity .6s ease,transform .6s ease,box-shadow .6s ease}
@@ -124,22 +129,10 @@
 .ltc-demo_story-link{margin-top:.75rem;color:inherit;font-size:.875rem;font-weight:400;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
 .ltc-demo_story-note{font-size:.6875rem;opacity:.75}
 .ltc-demo_story-hint{margin-top:var(--mobile-spacer--xsmall);text-align:center;color:var(--neutral--black-60);font-size:.875rem}
-.ltc-demo_gauge-glass{display:flex;flex-direction:column;align-items:center;grid-row-gap:1.25rem;padding:1.5rem 1rem 1rem;border:1px solid rgba(255,255,255,.45);border-radius:var(--mobile-spacer--medium);background-color:rgba(255,255,255,.12);backdrop-filter:blur(20px) saturate(1.3);color:var(--neutral--white)}
-.ltc-demo_gauge{position:relative;width:13rem;height:13rem}
-.ltc-demo_gauge-ticks{position:absolute;top:0;left:0;width:100%;height:100%;border:6px dotted rgba(255,255,255,.95);border-radius:50%;border-bottom-color:transparent;transform:rotate(45deg)}
-.ltc-demo_gauge-arc{position:absolute;top:14px;right:14px;bottom:14px;left:14px;border:1.5px solid var(--neutral--white);border-radius:50%;border-bottom-color:transparent;transform:rotate(45deg)}
-.ltc-demo_gauge-knob-rot{position:absolute;top:14px;right:14px;bottom:14px;left:14px;transform:rotate(-135deg);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.ltc-demo_gauge-knob{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background-color:var(--neutral--white);box-shadow:0 0 0 5px rgba(255,255,255,.35),0 2px 8px 0 rgba(21,23,23,.2)}
-.ltc-demo_gauge-center{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 1.25rem}
-.ltc-demo_gauge-num{font-size:2.5rem;line-height:1.1;font-weight:300;letter-spacing:-.01em}
-.ltc-demo_gauge-label{margin-top:.25rem;font-size:.8125rem;line-height:1.4;font-weight:300;opacity:.85}
-.ltc-demo_seg.is-glass{width:100%;background-color:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45)}
-.ltc-demo_seg-item.is-small{padding:.4rem .25rem;font-size:.8125rem;color:var(--neutral--white)}
-.ltc-demo_seg-item.is-small.is-active{color:var(--neutral--black)}
-.ltc-demo_story-card.is-ribbon{background-color:#101a4a}
-.ltc-demo_ribbon{position:absolute;top:-25%;right:-25%;bottom:-25%;left:-25%;z-index:-2;filter:blur(10px) saturate(1.15);transform-origin:80% 50%;will-change:transform;background-image:repeating-radial-gradient(circle at 88% 45%,rgba(9,16,58,0.85) 0px,rgba(9,16,58,0) 55px,rgba(255,255,255,0) 85px,rgba(255,255,255,0.38) 115px,rgba(255,255,255,0) 140px,rgba(9,16,58,0.85) 180px),linear-gradient(200deg,#b15dff 0%,#3b58ff 30%,#00b2c0 58%,#9df8ff 78%,#ffc9d9 100%)}
-.ltc-demo_ribbon.is-b{background-image:repeating-radial-gradient(circle at 92% 30%,rgba(9,16,58,0.85) 0px,rgba(9,16,58,0) 55px,rgba(255,255,255,0) 85px,rgba(255,255,255,0.4) 115px,rgba(255,255,255,0) 140px,rgba(9,16,58,0.85) 180px),linear-gradient(160deg,#00b2c0 0%,#3b58ff 40%,#b15dff 72%,#ffc9d9 100%)}
-.ltc-demo_ribbon.is-c{background-image:repeating-radial-gradient(circle at 85% 70%,rgba(9,16,58,0.8) 0px,rgba(9,16,58,0) 55px,rgba(255,255,255,0) 85px,rgba(255,255,255,0.42) 115px,rgba(255,255,255,0) 140px,rgba(9,16,58,0.8) 180px),linear-gradient(220deg,#9df8ff 0%,#00b2c0 30%,#3b58ff 62%,#b15dff 100%)}
+.ltc-demo_story-card.is-ribbon{background-color:#1d1a52}
+.ltc-demo_ribbon{position:absolute;top:-30%;right:-30%;bottom:-30%;left:-30%;z-index:-2;filter:blur(10px) saturate(1.1);transform-origin:70% 50%;will-change:transform;background-image:repeating-radial-gradient(circle at 88% 45%,rgba(29,22,84,0.75) 0px,rgba(29,22,84,0) 55px,rgba(255,255,255,0) 85px,rgba(255,255,255,0.4) 115px,rgba(255,255,255,0) 140px,rgba(29,22,84,0.75) 180px),linear-gradient(200deg,#ffb3cf 0%,#c39bff 28%,#7d86ff 55%,#3d3aa8 78%,#ffc9b8 100%)}
+.ltc-demo_ribbon.is-b{background-image:repeating-radial-gradient(circle at 92% 30%,rgba(29,22,84,0.75) 0px,rgba(29,22,84,0) 55px,rgba(255,255,255,0) 85px,rgba(255,255,255,0.4) 115px,rgba(255,255,255,0) 140px,rgba(29,22,84,0.75) 180px),linear-gradient(160deg,#5a63f0 0%,#9a7bff 40%,#ff9fc4 74%,#ffd6c2 100%)}
+.ltc-demo_ribbon.is-c{background-image:repeating-radial-gradient(circle at 85% 70%,rgba(29,22,84,0.7) 0px,rgba(29,22,84,0) 55px,rgba(255,255,255,0) 85px,rgba(255,255,255,0.4) 115px,rgba(255,255,255,0) 140px,rgba(29,22,84,0.7) 180px),linear-gradient(220deg,#ffd6c2 0%,#ff9fc4 30%,#9a7bff 62%,#4b4fd6 100%)}
 .ltc-demo_grain{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;background-image:url(https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b17713affafed0bf40378d9_ltc-grain.png);background-size:160px 160px;mix-blend-mode:overlay;opacity:.18;pointer-events:none}
 .ltc-demo_intro{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:1rem}
 .ltc-demo_intro-title{font-size:2.75rem;line-height:1.15;font-weight:300;letter-spacing:.01em}
@@ -148,6 +141,11 @@
 .ltc-demo_story-glass.is-end{padding:1.5rem 1.25rem;background-color:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
 .ltc-demo_story-end-title{font-size:2rem;line-height:1.2;font-weight:300;margin-bottom:.5rem}
 .ltc-demo_story-end-text{margin-bottom:1.25rem;color:inherit;font-size:1rem;line-height:1.5;font-weight:300;opacity:.9}
+.ltc-demo_glow{flex:none;width:.625rem;height:.625rem;border-radius:50%;background-color:var(--neutral--white);box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 16px 4px rgba(255,255,255,.8)}
+.ltc-demo_stat-list{display:flex;flex-direction:column}
+.ltc-demo_stat{padding-top:.875rem;padding-bottom:1.125rem;border-top:1px solid rgba(255,255,255,.45)}
+.ltc-demo_stat-num{font-size:2.75rem;line-height:1.1;font-weight:300;letter-spacing:-.01em}
+.ltc-demo_stat-label{margin-top:.25rem;font-size:.875rem;line-height:1.4;font-weight:300;opacity:.85}
 
 @media screen and (max-width: 991px){.ltc-demo_story-track{padding-right:50%}}
 @media screen and (max-width: 767px){
@@ -156,13 +154,36 @@
 .ltc-demo_story-card{flex-basis:82%;height:31rem;border-radius:var(--mobile-spacer--medium);scroll-snap-align:center;opacity:.55;transform:scale(.95)}
 .ltc-demo_story-card.is-ltc-on{transform:scale(1)}
 .ltc-demo_story-quote{font-size:1.0625rem}
-.ltc-demo_gauge{width:11.5rem;height:11.5rem}
-.ltc-demo_gauge-num{font-size:2.125rem}
+.ltc-demo_stat-num{font-size:2.25rem}
 .ltc-demo_intro-title{font-size:2.375rem}
 }
 
+.section_ltc-origin{position:relative;background-color:#16133d;color:var(--neutral--white)}
+.ltc-origin_track{position:absolute;top:0;right:0;bottom:0;left:0}
+.ltc-origin_stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
+.ltc-origin_bg{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;background-image:radial-gradient(circle at 50% 110%,#3a2f92 0%,#1c1750 45%,#14113a 100%)}
+.ltc-origin_content{position:relative;z-index:1}
+.ltc-origin_scene{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:6rem 1.5rem;text-align:center}
+.ltc-origin_scene.is-scene-word{min-height:80vh}
+.ltc-origin_eyebrow{margin-bottom:1.75rem;padding:.375rem 1rem;border:1px solid rgba(255,255,255,.35);border-radius:80rem;font-size:.875rem;letter-spacing:.16em}
+.ltc-origin_text{max-width:42rem;margin-top:0;margin-bottom:0;color:rgba(255,255,255,.92);font-size:1.75rem;line-height:1.9;font-weight:300}
+.ltc-origin_index{margin-bottom:1.25rem;font-size:.875rem;letter-spacing:.24em;opacity:.6}
+.ltc-origin_word{font-size:8rem;line-height:1.1;font-weight:300;letter-spacing:.08em;text-shadow:0 0 60px rgba(255,150,192,.35)}
+.ltc-origin_quote{color:var(--neutral--white);margin-top:0;margin-bottom:2.5rem;font-size:3rem;line-height:1.5;font-weight:300}
+.ltc-origin_sign{display:flex;align-items:center;grid-column-gap:1rem;text-align:left}
+.ltc-origin_line{width:3rem;height:1px;background-color:rgba(255,255,255,.6)}
+.ltc-origin_name{font-size:1.125rem;font-weight:500}
+.ltc-origin_role{font-size:.875rem;opacity:.7}
+
+@media screen and (max-width: 767px){
+.ltc-origin_text{font-size:1.1875rem;line-height:1.9}
+.ltc-origin_word{font-size:3.75rem;letter-spacing:.06em}
+.ltc-origin_quote{font-size:1.75rem}
+.ltc-origin_role{font-size:.8125rem}
+}
+
 .ltc-demo_about-grid{display:grid;grid-template-columns:1fr 2fr;grid-column-gap:var(--desktop-spacer--xsmall);grid-row-gap:var(--desktop-spacer--xsmall)}
-.ltc-demo_gradient-card{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:14rem;padding:var(--desktop-spacer--small);border-radius:var(--desktop-spacer--regular);background-image:linear-gradient(135deg,var(--primary--accent),var(--gradient--announce-bar-purple))}
+.ltc-demo_gradient-card{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:14rem;padding:var(--desktop-spacer--small);border-radius:var(--desktop-spacer--regular);background-image:linear-gradient(135deg,#6f7cff 0%,#b48cff 50%,#ffa9c8 100%)}
 .ltc-demo_people{position:relative;display:flex;flex-wrap:wrap;grid-column-gap:var(--mobile-spacer--xsmall);grid-row-gap:var(--mobile-spacer--xsmall)}
 .ltc-demo_photo.is-wide{aspect-ratio:16/9}
 
@@ -202,40 +223,37 @@
 .ltc-demo_sticky-text{flex:1;font-size:.875rem;line-height:1.3}
 }
 .ltc-demo_form-preview{display:flex;flex-direction:column;gap:1rem;width:100%}.ltc-p-label{display:flex;flex-direction:column;font-size:.875rem;color:var(--neutral--black-60)}.form-text_field.is-compact{font-size:1.125rem;min-height:3rem;border-color:var(--neutral--line);width:100%;font-family:inherit}.ltc-p-consent{font-size:.875rem;color:var(--neutral--black-60);display:flex;gap:.5rem}.ltc-demo_cta-row .cta-button{flex-grow:1}</style></head>
-<body><div class="page-wrapper"><main class="main-wrapper"><div class="all-sections-wrapper"><section id="top" class="section_ltc-hero"><div class="padding-global padding-section-small"><div class="container-large">
-<div class="ltc-demo_stage" data-ltc-hero="">
-<div class="ltc-demo_stage-bg"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="" loading="eager" data-ltc-slide="0" class="ltc-demo_stage-blur is-active"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="" loading="eager" data-ltc-slide="1" class="ltc-demo_stage-blur"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="" loading="eager" data-ltc-slide="2" class="ltc-demo_stage-blur"></div>
-<div class="ltc-demo_stage-tint"></div>
-<div class="ltc-demo_stage-grid">
-<div class="ltc-demo_glass is-hero" data-ix-hero="card">
+<body><div class="page-wrapper"><main class="main-wrapper"><div class="all-sections-wrapper"><section id="top" class="section_ltc-hero2"><div class="ltc-hero_bg"></div><div class="ltc-flow is-flow-light" data-ltc-flow=""><div class="ltc-flow_a"></div><div class="ltc-flow_b"></div><div class="ltc-flow_c"></div><div class="ltc-flow_d"></div></div><div class="ltc-demo_grain is-grain-soft"></div><div class="padding-global padding-section-large"><div class="container-large">
+<div class="ltc-hero_content">
 <div class="section_tag"><div class="text-size-tiny">智齡科技 Jubo｜長照管理系統</div></div>
-<h1 class="ltc-demo_h1" data-ix-hero="title">找到適合機構的<br><span class="gradient-headline">長照系統</span></h1>
-<p class="ltc-demo_lead" data-ix-hero="lead">智齡科技 Jubo 提供長照機構使用的照護管理系統，依機構類型設計日常工作流程。</p>
-<div class="ltc-demo_cta-row" data-ix-hero="cta"><a data-button-animate="" href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars="" class="btn-animate-chars__text">預約展示</span></a></div>
-<div class="ltc-demo_seg-wrap" data-ix-hero="entry"><div class="ltc-demo_seg-label">我是…</div><div class="ltc-demo_seg"><a href="#scenarios" data-ltc-entry="0" data-ltc-slide="0" class="ltc-demo_seg-item is-active"><span class="ltc-demo_seg-type">住宿</span><span class="ltc-demo_seg-sub">交班紀錄</span></a><a href="#scenarios" data-ltc-entry="1" data-ltc-slide="1" class="ltc-demo_seg-item"><span class="ltc-demo_seg-type">日照</span><span class="ltc-demo_seg-sub">每月核銷</span></a><a href="#scenarios" data-ltc-entry="2" data-ltc-slide="2" class="ltc-demo_seg-item"><span class="ltc-demo_seg-type">居服</span><span class="ltc-demo_seg-sub">排班派案</span></a></div></div>
-</div>
-<div class="ltc-demo_stage-photo" data-ix-hero="photo"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="住宿機構照護情境" loading="eager" data-ltc-slide="0" class="ltc-demo_stage-img is-active"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="日照中心照護情境" loading="eager" data-ltc-slide="1" class="ltc-demo_stage-img"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="居服單位照護情境" loading="eager" data-ltc-slide="2" class="ltc-demo_stage-img"><div class="ltc-demo_stage-chip"><div class="ltc-demo_glow"></div><div>點選機構類型，看每天會做的事</div></div></div>
-</div></div></div></div></section><section id="scenarios" data-tabs-trigger="" class="section_ltc-scenarios"><div class="padding-global padding-section-small"><div class="container-large">
-<div class="ltc-demo_header" data-ix-rise=""><div class="section_tag"><div class="text-size-tiny">機構情境</div></div><h2 class="ltc-demo_h2">選你的機構，<br>看一件<span class="gradient-headline">每天會做的事</span></h2></div>
-<div data-tabs="wrapper" data-tabs-autoplay="false" class="ltc-demo_tabs" data-ix-rise="">
-<div role="tablist" class="ltc-demo_tab-list"><div role="tab" data-tabs="content-item" class="ltc-demo_tab active"><div class="ltc-demo_tab-type">住宿</div><div class="ltc-demo_tab-sub">交班紀錄</div></div><div role="tab" data-tabs="content-item" class="ltc-demo_tab"><div class="ltc-demo_tab-type">日照</div><div class="ltc-demo_tab-sub">每月核銷</div></div><div role="tab" data-tabs="content-item" class="ltc-demo_tab"><div class="ltc-demo_tab-type">居服</div><div class="ltc-demo_tab-sub">排班派案</div></div></div>
-<div class="ltc-demo_panels">
-<div data-tabs="visual-item" role="tabpanel" class="ltc-demo_panel active"><h3 class="ltc-demo_h3">交班時，待追蹤的事一眼看清</h3><p class="ltc-demo_body">整合提醒、紀錄與評鑑管理，讓照護流程更標準、資訊更即時。</p><div class="ltc-demo_pills"><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>交班紀錄</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>個人化提醒</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>評鑑管理</div></div></div><div class="ltc-demo_ui"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbcda8cdfb73e5136ad_System-UI-01.png" alt="個人化提示功能介面，顯示彈性天數設定、個人化配置、合約監控和風險指標追蹤。" loading="lazy" class="ltc-demo_ui-img"></div></div>
-<div data-tabs="visual-item" role="tabpanel" class="ltc-demo_panel"><h3 class="ltc-demo_h3">每月核銷，少一次重複登打</h3><p class="ltc-demo_body">串接日常服務、交通、核銷與評鑑作業，減少重複登打與行政負擔。</p><div class="ltc-demo_pills"><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>日常服務</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>交通接送</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>核銷申報</div></div></div><div class="ltc-demo_ui"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbc83e3f7b26e1acb3d_System-UI-02.webp" alt="長者照護系統介面，顯示日常紀錄、生命徵象、接送記錄和異常紀錄等統計數據" loading="lazy" class="ltc-demo_ui-img"></div></div>
-<div data-tabs="visual-item" role="tabpanel" class="ltc-demo_panel"><h3 class="ltc-demo_h3">排班派案，外勤與後台同步</h3><p class="ltc-demo_body">整合排班、派案、服務紀錄與核銷流程，提升外勤服務與後台管理效率。</p><div class="ltc-demo_pills"><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>排班</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>派案</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>服務紀錄</div></div></div><div class="ltc-demo_ui"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbb5224b51b6fea5cb9_System-UI-03.png" alt="今日班表狀態顯示待執行及已打卡中正常、異常與請假筆數及相對進度條。" loading="lazy" class="ltc-demo_ui-img"></div></div>
-</div></div></div></div></section><section id="proof" class="section_ltc-proof"><div class="padding-global padding-section-small"><div class="container-large">
-<div class="ltc-demo_header" data-ix-rise=""><div class="section_tag"><div class="text-size-tiny">客戶故事</div></div><h2 class="ltc-demo_h2">滑一滑，聽聽<br><span class="gradient-headline">照護現場的聲音</span></h2></div>
+<h1 class="ltc-demo_h1 is-h1-center" data-ix-hero="title">找到適合機構的<br><span class="gradient-headline">長照系統</span></h1>
+<p class="ltc-hero_belief" data-ix-hero="belief">從使用者出發，再決定科技如何協助。</p>
+<p class="ltc-hero_lead" data-ix-hero="lead">Jubo 從照護人員每天要完成的紀錄、交班、溝通與管理開始，和機構一起整理流程，減少重複工作，讓照護團隊保有更多時間，專注在與人相關的工作。</p>
+<div class="ltc-hero_cta" data-ix-hero="cta"><a data-button-animate="" href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars="" class="btn-animate-chars__text">預約展示</span></a><a href="#scenarios" class="ltc-hero_next">先看看你的機構 ↓</a></div>
+<div class="ltc-hero_services" data-ix-hero="services"><div class="ltc-hero_service"><div class="ltc-hero_service-title">照護管理系統</div><div class="ltc-hero_service-text">住宿、日照、居服，各有對應的日常流程。</div></div><div class="ltc-hero_service"><div class="ltc-hero_service-title">系統導入</div><div class="ltc-hero_service-text">和機構一起整理流程，再把系統放進需要的地方。</div></div><div class="ltc-hero_service"><div class="ltc-hero_service-title">教育訓練與使用支援</div><div class="ltc-hero_service-text">從上手到日常使用，協助團隊理解產品。</div></div></div>
+</div></div></div></section><section id="scenarios" class="section_ltc-pick"><div class="padding-global padding-section-small"><div class="container-large">
+<div class="ltc-demo_header" data-ix-rise=""><div class="section_tag"><div class="text-size-tiny">機構情境</div></div><h2 class="ltc-demo_h2">你的機構是<span class="gradient-headline">哪一種？</span></h2><p class="ltc-demo_body">選一個，看看每天會做的一件事。</p></div>
+<div data-current="Tab 1" data-easing="ease" data-duration-in="300" data-duration-out="100" class="ltc-pick_tabs w-tabs" data-ix-rise="">
+<div class="ltc-pick_menu w-tab-menu" role="tablist"><a data-w-tab="Tab 1" class="ltc-pick_tab w-inline-block w-tab-link w--current"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="" loading="lazy" class="ltc-pick_tab-img"><div class="ltc-pick_tab-text"><div class="ltc-pick_tab-type">住宿</div><div class="ltc-pick_tab-sub">住宿型機構</div></div></a><a data-w-tab="Tab 2" class="ltc-pick_tab w-inline-block w-tab-link"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="" loading="lazy" class="ltc-pick_tab-img"><div class="ltc-pick_tab-text"><div class="ltc-pick_tab-type">日照</div><div class="ltc-pick_tab-sub">日間照顧中心</div></div></a><a data-w-tab="Tab 3" class="ltc-pick_tab w-inline-block w-tab-link"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="" loading="lazy" class="ltc-pick_tab-img"><div class="ltc-pick_tab-text"><div class="ltc-pick_tab-type">居服</div><div class="ltc-pick_tab-sub">居家服務單位</div></div></a></div>
+<div class="ltc-pick_content w-tab-content"><div data-w-tab="Tab 1" class="ltc-pick_pane w-tab-pane w--tab-active"><div class="ltc-pick_panel"><div class="ltc-pick_panel-text"><h3 class="ltc-demo_h3">交班時，待追蹤的事一眼看清</h3><p class="ltc-demo_body">整合提醒、紀錄與評鑑管理，讓照護流程更標準、資訊更即時。</p><div class="ltc-demo_pills"><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>交班紀錄</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>個人化提醒</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>評鑑管理</div></div></div></div><div class="ltc-pick_ui"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbcda8cdfb73e5136ad_System-UI-01.png" alt="個人化提示功能介面，顯示彈性天數設定、個人化配置、合約監控和風險指標追蹤。" loading="lazy" class="ltc-demo_ui-img"></div></div></div><div data-w-tab="Tab 2" class="ltc-pick_pane w-tab-pane"><div class="ltc-pick_panel"><div class="ltc-pick_panel-text"><h3 class="ltc-demo_h3">每月核銷，少一次重複登打</h3><p class="ltc-demo_body">串接日常服務、交通、核銷與評鑑作業，減少重複登打與行政負擔。</p><div class="ltc-demo_pills"><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>日常服務</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>交通接送</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>核銷申報</div></div></div></div><div class="ltc-pick_ui"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbc83e3f7b26e1acb3d_System-UI-02.webp" alt="長者照護系統介面，顯示日常紀錄、生命徵象、接送記錄和異常紀錄等統計數據" loading="lazy" class="ltc-demo_ui-img"></div></div></div><div data-w-tab="Tab 3" class="ltc-pick_pane w-tab-pane"><div class="ltc-pick_panel"><div class="ltc-pick_panel-text"><h3 class="ltc-demo_h3">排班派案，外勤與後台同步</h3><p class="ltc-demo_body">整合排班、派案、服務紀錄與核銷流程，提升外勤服務與後台管理效率。</p><div class="ltc-demo_pills"><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>排班</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>派案</div></div><div class="ltc-demo_pill"><div class="ltc-demo_pill-dot"></div><div>服務紀錄</div></div></div></div><div class="ltc-pick_ui"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbb5224b51b6fea5cb9_System-UI-03.png" alt="今日班表狀態顯示待執行及已打卡中正常、異常與請假筆數及相對進度條。" loading="lazy" class="ltc-demo_ui-img"></div></div></div></div>
+</div></div></div></section><section id="proof" class="section_ltc-proof"><div class="padding-global padding-section-small"><div class="container-large">
+<div class="ltc-demo_header" data-ix-rise=""><div class="section_tag"><div class="text-size-tiny">客戶故事</div></div><h2 class="ltc-demo_h2">滑一滑，聽聽<br><span class="gradient-headline">照護團隊的聲音</span></h2></div>
 <div class="ltc-demo_story" data-ltc-story="" data-ix-rise="">
 <div class="ltc-demo_story-progress"><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div><div class="ltc-demo_story-bar"><div class="ltc-demo_story-fill"></div></div></div>
 <div class="ltc-demo_story-track">
-<div class="ltc-demo_story-card is-ribbon is-intro"><div class="ltc-demo_ribbon is-a" data-ltc-ribbon=""></div><div class="ltc-demo_grain"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">客戶故事・5 則</div></div><div class="ltc-demo_intro"><div class="ltc-demo_intro-title">5 個機構<br>5 種日常</div><p class="ltc-demo_intro-text">住宿、日照、居服的第一線，說說導入 Jubo 之後，每天的工作有什麼不一樣。</p><div class="ltc-demo_intro-hint"><div class="ltc-demo_glow"></div><div>點一下，看下一張</div></div></div></div>
+<div class="ltc-demo_story-card is-ribbon is-intro"><div class="ltc-demo_ribbon is-a" data-ltc-ribbon=""></div><div class="ltc-flow is-flow-glow" data-ltc-flow=""><div class="ltc-flow_a"></div><div class="ltc-flow_b"></div><div class="ltc-flow_c"></div><div class="ltc-flow_d"></div></div><div class="ltc-demo_grain"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">客戶故事・5 則</div></div><div class="ltc-demo_intro"><div class="ltc-demo_intro-title">5 個機構<br>5 種日常</div><p class="ltc-demo_intro-text">住宿、日照、居服的第一線，說說導入 Jubo 之後，每天的工作有什麼不一樣。</p><div class="ltc-demo_intro-hint"><div class="ltc-demo_glow"></div><div>點一下，看下一張</div></div></div></div>
 <div class="ltc-demo_story-card"><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6a434364ddf768b8b74c7f75_%E6%96%B0%E5%AE%98%E7%B6%B2%E8%AD%89%E8%A8%80%E5%8D%A1%E7%89%87%20(1).webp" alt="蘇燕玲 董事長，新北東可日照中心" loading="lazy" class="ltc-demo_story-bg"><div class="ltc-demo_story-scrim"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">日照</div></div><div class="ltc-demo_story-bottom"><div class="ltc-demo_glow"></div><div class="ltc-demo_story-line"></div><div class="ltc-demo_story-glass"><p class="ltc-demo_story-quote">「每位長輩的需求，都能在系統裡被好好記住」</p><div class="ltc-demo_story-who">蘇燕玲 董事長</div><div class="ltc-demo_story-org">新北東可日照中心</div><a href="/customer-stories/customer-success-stories-jubostory12" class="ltc-demo_story-link">閱讀完整故事 →</a></div></div></div><div class="ltc-demo_story-card"><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6a3a1e7dc7badc4ddc792442_%E6%9C%AA%E5%91%BD%E5%90%8D%E8%A8%AD%E8%A8%88%20(11).webp" alt="李思慧 主任，高雄淨覺老人養護中心" loading="lazy" class="ltc-demo_story-bg"><div class="ltc-demo_story-scrim"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">住宿</div><a href="https://youtu.be/GQBD_RkLx1c" data-ltc-video="GQBD_RkLx1c" class="ltc-demo_glass-pill is-play"><div class="ltc-demo_play-icon"></div><div>看影片</div></a></div><div class="ltc-demo_story-bottom"><div class="ltc-demo_glow"></div><div class="ltc-demo_story-line"></div><div class="ltc-demo_story-glass"><p class="ltc-demo_story-quote">「紀錄變快之後，我們真的可以多花一點時間陪長輩。」</p><div class="ltc-demo_story-who">李思慧 主任</div><div class="ltc-demo_story-org">高雄淨覺老人養護中心</div><a href="/customer-stories/customer-success-stories-jubostory03" class="ltc-demo_story-link">閱讀完整故事 →</a></div></div></div><div class="ltc-demo_story-card"><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6a3a28507993a05b5563bf81_%E6%9C%AA%E5%91%BD%E5%90%8D%E8%A8%AD%E8%A8%88%20(9).webp" alt="林芯妤 主任，新北三重興穀日照" loading="lazy" class="ltc-demo_story-bg"><div class="ltc-demo_story-scrim"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">日照</div><a href="https://youtu.be/8kUelt0f-Z8" data-ltc-video="8kUelt0f-Z8" class="ltc-demo_glass-pill is-play"><div class="ltc-demo_play-icon"></div><div>看影片</div></a></div><div class="ltc-demo_story-bottom"><div class="ltc-demo_glow"></div><div class="ltc-demo_story-line"></div><div class="ltc-demo_story-glass"><p class="ltc-demo_story-quote">「以前找一份紀錄要翻很久，現在整合起來方便很多」</p><div class="ltc-demo_story-who">林芯妤 主任</div><div class="ltc-demo_story-org">新北三重興穀日照</div><a href="/customer-stories/customer-success-stories-daycare-transition-20251105" class="ltc-demo_story-link">閱讀完整故事 →</a></div></div></div><div class="ltc-demo_story-card"><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6ad5ffdaad2d6b6a69808d2d_6ad5ff451916fb3d31ce51fc_jubo-story-customer-success-stories-jubostory11-headshot.webp" alt="陳玫如 總經理，至傑護理之家" loading="lazy" class="ltc-demo_story-bg"><div class="ltc-demo_story-scrim"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">住宿</div></div><div class="ltc-demo_story-bottom"><div class="ltc-demo_glow"></div><div class="ltc-demo_story-line"></div><div class="ltc-demo_story-glass"><p class="ltc-demo_story-quote">「排班和核銷再也不是我最頭痛的事！」</p><div class="ltc-demo_story-who">陳玫如 總經理</div><div class="ltc-demo_story-org">至傑護理之家</div><a href="/customer-stories/customer-success-stories-jubostory11" class="ltc-demo_story-link">閱讀完整故事 →</a></div></div></div><div class="ltc-demo_story-card"><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6ad5ffe587ec0daf886d6b6f_6ad5ff4569dab027954f4c08_jubo-story-using-smart-age-technology-let-us-maximize-the-value-of-care-2-headshot.webp" alt="劉妍芯 主任，宜蘭君城居家長照機構" loading="lazy" class="ltc-demo_story-bg"><div class="ltc-demo_story-scrim"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">居服</div><a href="https://youtu.be/usMYPRHyZgs" data-ltc-video="usMYPRHyZgs" class="ltc-demo_glass-pill is-play"><div class="ltc-demo_play-icon"></div><div>看影片</div></a></div><div class="ltc-demo_story-bottom"><div class="ltc-demo_glow"></div><div class="ltc-demo_story-line"></div><div class="ltc-demo_story-glass"><p class="ltc-demo_story-quote">「與時俱進的系統服務，是我們覺得最正確的選擇！」</p><div class="ltc-demo_story-who">劉妍芯 主任</div><div class="ltc-demo_story-org">宜蘭君城居家長照機構</div><a href="/customer-stories/using-smart-age-technology-let-us-maximize-the-value-of-care-2" class="ltc-demo_story-link">閱讀完整故事 →</a></div></div></div>
-<div class="ltc-demo_story-card is-ribbon is-gauge" data-ltc-gauge=""><div class="ltc-demo_ribbon is-b" data-ltc-ribbon=""></div><div class="ltc-demo_grain"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">Jubo 的數字</div></div><div class="ltc-demo_gauge-glass"><div class="ltc-demo_gauge"><div class="ltc-demo_gauge-ticks"></div><div class="ltc-demo_gauge-arc"></div><div class="ltc-demo_gauge-knob-rot" data-ltc-knob=""><div class="ltc-demo_gauge-knob"></div></div><div class="ltc-demo_gauge-center"><div class="ltc-demo_gauge-num" data-ltc-num="">2,800+</div><div class="ltc-demo_gauge-label" data-ltc-label="">家照護機構與醫療場域</div></div></div><div class="ltc-demo_seg is-glass"><div data-ltc-stat="2,800+" data-ltc-stat-label="家照護機構與醫療場域" data-ltc-stat-pos="0.72" class="ltc-demo_seg-item is-small is-active">機構</div><div data-ltc-stat="約 33 萬" data-ltc-stat-label="位照護夥伴與使用者" data-ltc-stat-pos="0.5" class="ltc-demo_seg-item is-small">使用者</div><div data-ltc-stat="逾 30 億" data-ltc-stat-label="筆照護資料" data-ltc-stat-pos="0.88" class="ltc-demo_seg-item is-small">照護紀錄</div></div></div><div class="ltc-demo_story-note">＊統計範圍確認中，上線前更新</div></div>
-<div class="ltc-demo_story-card is-ribbon is-end"><div class="ltc-demo_ribbon is-c" data-ltc-ribbon=""></div><div class="ltc-demo_grain"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">下一個故事</div></div><div class="ltc-demo_story-glass is-end"><div class="ltc-demo_story-end-title">換你的機構</div><p class="ltc-demo_story-end-text">預約一次系統展示，看看 Jubo 怎麼用在你的日常。</p><div class="ltc-demo_cta-row"><a data-button-animate="" href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars="" class="btn-animate-chars__text">預約展示</span></a></div></div></div>
+<div class="ltc-demo_story-card is-ribbon is-gauge" data-ltc-gauge=""><div class="ltc-demo_ribbon is-b" data-ltc-ribbon=""></div><div class="ltc-flow is-flow-glow" data-ltc-flow=""><div class="ltc-flow_a"></div><div class="ltc-flow_b"></div><div class="ltc-flow_c"></div><div class="ltc-flow_d"></div></div><div class="ltc-demo_grain"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">Jubo 的數字</div></div><div class="ltc-demo_stat-list"><div class="ltc-demo_stat"><div class="ltc-demo_stat-num"><span data-ltc-count="2,800">2,800</span>+</div><div class="ltc-demo_stat-label">家照護機構與醫療場域</div></div><div class="ltc-demo_stat"><div class="ltc-demo_stat-num">約 <span data-ltc-count="33">33</span> 萬</div><div class="ltc-demo_stat-label">位照護夥伴與使用者</div></div><div class="ltc-demo_stat"><div class="ltc-demo_stat-num">逾 <span data-ltc-count="30">30</span> 億</div><div class="ltc-demo_stat-label">筆照護資料</div></div></div><div class="ltc-demo_story-note">＊統計範圍確認中，上線前更新</div></div>
+<div class="ltc-demo_story-card is-ribbon is-end"><div class="ltc-demo_ribbon is-c" data-ltc-ribbon=""></div><div class="ltc-flow is-flow-glow" data-ltc-flow=""><div class="ltc-flow_a"></div><div class="ltc-flow_b"></div><div class="ltc-flow_c"></div><div class="ltc-flow_d"></div></div><div class="ltc-demo_grain"></div><div class="ltc-demo_story-top"><div class="ltc-demo_glass-pill">下一個故事</div></div><div class="ltc-demo_story-glass is-end"><div class="ltc-demo_story-end-title">換你的機構</div><p class="ltc-demo_story-end-text">預約一次系統展示，看看 Jubo 怎麼用在你的日常。</p><div class="ltc-demo_cta-row"><a data-button-animate="" href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars="" class="btn-animate-chars__text">預約展示</span></a></div></div></div>
 </div>
 <div class="ltc-demo_story-hint">左右滑動或點一下，看下一張 →</div>
 </div>
-</div></div></section><section id="about" class="section_ltc-about"><div class="padding-global padding-section-small"><div class="container-large">
+</div></div></section><section id="origin" class="section_ltc-origin"><div class="ltc-origin_track"><div class="ltc-origin_stage"><div class="ltc-origin_bg"></div><div class="ltc-flow is-flow-night" data-ltc-flow=""><div class="ltc-flow_a"></div><div class="ltc-flow_b"></div><div class="ltc-flow_c"></div><div class="ltc-flow_d"></div></div><div class="ltc-demo_grain is-grain-night"></div></div></div>
+<div class="ltc-origin_content">
+<div class="ltc-origin_scene " data-ltc-scene=""><div class="ltc-origin_eyebrow">Jubo 的初衷</div><p class="ltc-origin_text">康仕仲博士成長於醫療家庭。<br>2008 年起，他參與高齡照護科技合作，<br>理解照護團隊的資訊斷裂與行政負擔。</p></div>
+<div class="ltc-origin_scene is-scene-word" data-ltc-scene=""><div class="ltc-origin_index">01 / 03</div><div class="ltc-origin_word">長輩尊嚴</div></div><div class="ltc-origin_scene is-scene-word" data-ltc-scene=""><div class="ltc-origin_index">02 / 03</div><div class="ltc-origin_word">家人安心</div></div><div class="ltc-origin_scene is-scene-word" data-ltc-scene=""><div class="ltc-origin_index">03 / 03</div><div class="ltc-origin_word">照護輕省</div></div>
+<div class="ltc-origin_scene " data-ltc-scene=""><p class="ltc-origin_quote">從研究走進照護，<br>做出真正能用的工具。</p><div class="ltc-origin_sign"><div class="ltc-origin_line"></div><div><div class="ltc-origin_name">康仕仲博士</div><div class="ltc-origin_role">Jubo 創辦人暨執行長｜2018 年創立 Jubo</div></div></div></div>
+</div></section><section id="about" class="section_ltc-about"><div class="padding-global padding-section-small"><div class="container-large">
 <div class="ltc-demo_header is-left" data-ix-rise=""><div class="section_tag"><div class="text-size-tiny">智齡是誰</div></div><h2 class="ltc-demo_h2">智齡科技 Jubo 是專為醫療與長照場域打造的<span class="gradient-headline">智慧照護科技夥伴</span>。</h2><p class="ltc-demo_body">我們從照護現場出發，結合科技與導入服務，支持照護團隊的日常工作。</p></div>
 <div class="ltc-demo_about-grid" data-ix-rise="">
 <div class="ltc-demo_gradient-card"><div class="ltc-demo_aura is-light" data-ix-aura="2"></div><div class="ltc-demo_people"><div class="tag-people"><div class="portrait-icon is-color-3"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58bfb0d489ab98367d3_2.webp" alt="" loading="lazy"></div><div class="text-size-medium">護理師</div></div><div class="tag-people"><div class="portrait-icon is-color-4"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58ce42f82c0da515488_1.webp" alt="" loading="lazy"></div><div class="text-size-medium">社工師</div></div><div class="tag-people"><div class="portrait-icon is-color-2"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58bba6bdd450838c700_3.webp" alt="" loading="lazy"></div><div class="text-size-medium">軟體工程師</div></div></div></div>
@@ -249,36 +267,11 @@ var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var FINE=W.matchMedia&&W.matchMedia('(pointer: fine)').matches;
 
 /* anchor ids fallback (Designer DOM id may be unset) */
-[['.section_ltc-hero','top'],['.section_ltc-proof','proof']].forEach(function(a){var el=q(a[0]);if(el&&!el.id&&!d.getElementById(a[1]))el.id=a[1]});
-
-/* entry -> scenario tab (Slater tabs init is async) */
-qa('[data-ltc-entry]').forEach(function(a){a.addEventListener('click',function(){
-  var i=+a.getAttribute('data-ltc-entry'),n=0;
-  (function t(){var w=q('#scenarios [data-tabs="wrapper"]'),it=w?qa('[data-tabs="content-item"]',w):[];
-    if(w&&w.dataset.tabsInit==='true'&&it[i]){it[i].click()}else if(n++<40){setTimeout(t,100)}})();
-})});
-
-/* hero: photo crossfade synced with the segmented control */
-var hero=q('[data-ltc-hero]');
-if(hero){
-  var hs=0,ht=null,hn=3;
-  var setH=function(i){hs=i;qa('[data-ltc-slide]',hero).forEach(function(e){e.classList.toggle('is-active',+e.getAttribute('data-ltc-slide')===i)})};
-  var runH=function(){clearInterval(ht);if(!RM)ht=setInterval(function(){setH((hs+1)%hn)},4500)};
-  qa('.ltc-demo_seg-item[data-ltc-slide]',hero).forEach(function(b){
-    b.addEventListener('mouseenter',function(){clearInterval(ht);setH(+b.getAttribute('data-ltc-slide'))});
-    b.addEventListener('mouseleave',runH);
-  });
-  runH();
-}
+[['.section_ltc-hero2','top'],['.section_ltc-pick','scenarios'],['.section_ltc-proof','proof'],['.section_ltc-origin','origin']].forEach(function(a){var el=q(a[0]);if(el&&!el.id&&!d.getElementById(a[1]))el.id=a[1]});
 
 /* glow dot pulse + line grow (Web Animations, skipped for reduced motion) */
 if(!RM&&d.body.animate){
   qa('.ltc-demo_glow').forEach(function(g,i){g.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.35)',opacity:.65},{transform:'scale(1)',opacity:1}],{duration:2400,iterations:Infinity,delay:i*300,easing:'ease-in-out'})});
-}
-
-/* ribbon backgrounds: slow drift of the blurred bands */
-if(!RM&&d.body.animate){
-  qa('[data-ltc-ribbon]').forEach(function(r,i){r.animate([{transform:'scale(1) rotate(0deg) translate(0,0)'},{transform:'scale(1.08) rotate('+(i%2?-4:4)+'deg) translate(-3%,2%)'}],{duration:7000+i*900,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})});
 }
 
 /* story track: current card, progress fill, autoplay, tap-to-next */
@@ -302,19 +295,19 @@ qa('[data-ltc-story]').forEach(function(s){
   };
   var setCur=function(k){if(k===cur)return;cur=k;
     cs.forEach(function(c,i){var on=i===k;c.classList.toggle('is-ltc-on',on);var bg=q('.ltc-demo_story-bg',c);if(bg)bg.classList.toggle('is-ltc-zoom',on)});
-    var g=cs[k]&&cs[k].hasAttribute('data-ltc-gauge')?cs[k]:null;if(g)gauge(g,null);
+    if(cs[k]&&cs[k].hasAttribute('data-ltc-gauge'))countUp(cs[k]);
     paint()};
   var stop=function(){if(auto){auto=false;paint()}};
   tr.addEventListener('scroll',function(){requestAnimationFrame(function(){setCur(idx())})},{passive:true});
   ['pointerdown','wheel','touchstart'].forEach(function(e){tr.addEventListener(e,stop,{passive:true})});
   tr.addEventListener('click',function(e){
-    if(e.target.closest('a,[data-ltc-stat]'))return;
+    if(e.target.closest('a'))return;
     go((cur+1)%cs.length);
   });
   if('IntersectionObserver' in W){new IntersectionObserver(function(es){es.forEach(function(e){var v=e.isIntersecting;if(v!==vis){vis=v;paint()}})},{threshold:.5}).observe(tr)}
   /* subtle parallax on hover (mouse only) */
   if(FINE&&!RM)cs.forEach(function(c){
-    var gl=q('.ltc-demo_story-glass,.ltc-demo_gauge-glass',c);
+    var gl=q('.ltc-demo_story-glass,.ltc-demo_stat-list',c);
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       if(gl)gl.style.transform='translate('+(x*10).toFixed(1)+'px,'+(y*10).toFixed(1)+'px)'});
     c.addEventListener('pointerleave',function(){if(gl)gl.style.transform=''});
@@ -322,17 +315,31 @@ qa('[data-ltc-story]').forEach(function(s){
   setCur(0);
 });
 
-/* gauge card: segmented stats move the knob along the arc */
-function gauge(g,item){
-  var items=qa('[data-ltc-stat]',g);item=item||q('[data-ltc-stat].is-active',g)||items[0];if(!item)return;
-  items.forEach(function(b){b.classList.toggle('is-active',b===item)});
-  var num=q('[data-ltc-num]',g),lab=q('[data-ltc-label]',g),k=q('[data-ltc-knob]',g),p=parseFloat(item.getAttribute('data-ltc-stat-pos'))||0;
-  if(k){k.style.transform='rotate(-135deg)';void k.offsetWidth;k.style.transform='rotate('+(-135+p*270)+'deg)'}
-  [num,lab].forEach(function(el){if(el&&el.animate&&!RM)el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'})});
-  if(num)num.textContent=item.getAttribute('data-ltc-stat');
-  if(lab)lab.textContent=item.getAttribute('data-ltc-stat-label');
+/* numbers card: count up each figure when the card comes into focus */
+function countUp(g){
+  if(RM||g.getAttribute('data-ltc-counted'))return;g.setAttribute('data-ltc-counted','1');
+  qa('[data-ltc-count]',g).forEach(function(el,i){
+    var to=parseInt(el.getAttribute('data-ltc-count').replace(/,/g,''),10),t0=null,D=1400,delay=i*220;
+    var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')};
+    el.textContent='0';
+    var step=function(ts){if(t0===null)t0=ts+delay;var p=Math.min(Math.max((ts-t0)/D,0),1);p=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*p));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
 }
-qa('[data-ltc-gauge]').forEach(function(g){qa('[data-ltc-stat]',g).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();gauge(g,b)})})});
+
+/* origin: pinned background, each line fades in and out around the screen centre */
+var scenes=qa('[data-ltc-scene]');
+if(scenes.length&&!RM){
+  var tick=false;
+  var paintS=function(){tick=false;var vh=W.innerHeight;
+    scenes.forEach(function(sc){var top=sc.parentNode.getBoundingClientRect().top+sc.offsetTop,dd=(top+sc.offsetHeight/2-vh/2)/vh,a=Math.min(Math.abs(dd)/.55,1);
+      sc.style.opacity=(1-a*a).toFixed(3);
+      sc.style.transform='translate3d(0,'+(dd*60).toFixed(1)+'px,0) scale('+(1-a*.04).toFixed(3)+')';
+    });
+  };
+  W.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(paintS)}},{passive:true});
+  W.addEventListener('resize',paintS);paintS();
+}
 
 /* video modal (YouTube loads only after a tap) */
 var m=q('[data-ltc-modal]'),fr=m&&q('[data-ltc-frame]',m);
@@ -355,12 +362,22 @@ var st=d.getElementById('ltc-sticky');
 if(st&&'IntersectionObserver' in W){
   var v={},f=false;
   var ck=function(){var c=q('.fs-cc-banner_component');return !!(c&&c.offsetHeight>0&&getComputedStyle(c).display!=='none')};
-  var set=function(){st.classList.toggle('is-hidden',!!(v.top||v['book-demo']||f||ck()||(m&&m.classList.contains('is-open'))))};
+  var set=function(){st.classList.toggle('is-hidden',!!(v.top||v.origin||v['book-demo']||f||ck()||(m&&m.classList.contains('is-open'))))};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id]=e.isIntersecting});set()},{threshold:.1});
-  ['top','book-demo'].forEach(function(id){var el=d.getElementById(id);if(el)io.observe(el)});
+  ['top','origin','book-demo'].forEach(function(id){var el=d.getElementById(id);if(el)io.observe(el)});
   d.addEventListener('focusin',function(e){if(e.target.matches('input,select,textarea')){f=true;set()}});
   d.addEventListener('focusout',function(){f=false;setTimeout(set,60)});
   setInterval(set,1500);set();
 }
 })();
-</script></body></html>
+</script><script>(function(){var d=document;
+/* preview-only: Webflow native tabs (webflow.js is not loaded locally) */
+[].forEach.call(d.querySelectorAll('.w-tabs'),function(w){var ls=w.querySelectorAll('.w-tab-link'),ps=w.querySelectorAll('.w-tab-pane');
+[].forEach.call(ls,function(l){l.addEventListener('click',function(e){e.preventDefault();var t=l.getAttribute('data-w-tab');
+[].forEach.call(ls,function(x){x.classList.toggle('w--current',x===l)});[].forEach.call(ps,function(p){p.classList.toggle('w--tab-active',p.getAttribute('data-w-tab')===t)})})})});
+/* preview-only: stands in for the IX3 loops set up in Webflow */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var M={'ltc-flow_a':[[0,0,1],[18,12,1.25],9000],'ltc-flow_b':[[0,0,1.15],[-20,-10,.9],11000],'ltc-flow_c':[[0,0,1],[14,-16,1.2],13000],'ltc-flow_d':[[0,0,.9],[-12,18,1.2],10000]};
+Object.keys(M).forEach(function(k){var m=M[k];[].forEach.call(d.getElementsByClassName(k),function(el){el.animate([{transform:'translate('+m[0][0]+'%,'+m[0][1]+'%) scale('+m[0][2]+')'},{transform:'translate('+m[1][0]+'%,'+m[1][1]+'%) scale('+m[1][2]+')'}],{duration:m[2],iterations:Infinity,direction:'alternate',easing:'ease-in-out'})})});
+[].forEach.call(d.querySelectorAll('.ltc-demo_ribbon'),function(el){el.animate([{transform:'rotate(0deg) scale(1) translate(0,0)'},{transform:'rotate(14deg) scale(1.18) translate(-5%,3%)'}],{duration:12000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})});
+})();</script></body></html>
