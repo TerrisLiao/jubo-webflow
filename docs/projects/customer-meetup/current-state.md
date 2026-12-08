@@ -1,5 +1,15 @@
 # 現況
 
+## 本輪接續狀態（2026-12-08）
+
+- 使用者否決第三版的視覺，要求符合官網規範並重新做 Mobbin／大型活動研究。
+- 已完成 [改版提案與元件對照](design-review.md)、[手機優先靜態提案](preview/index.html) 及五個寬度的 Chromium 檢查。
+- 即時讀回確認：現版黑底／Ocean 底違反一般 section 不用深色滿版的規範；hero／marquee 核心包層、H1 階梯及 SEO 舊文案也需處理。
+- **尚未寫入 Webflow**：依設計矩陣 §1，先讓 Terris 確認 Section Flow 與元件對照。Designer 仍是下方第三版，不因本機提案而推定已更新。
+- 尚未發布 staging／production。
+
+## 既有 Designer 第三版（本輪讀回，尚未替換）
+
 - 文件更新日期：2026-12-08
 - Webflow 驗證日期與方式：2026-12-08，Webflow MCP（Designer 已連線）讀回元素樹、樣式與 IX3；`element_snapshot_tool` 截圖 hero、program、gallery、follow 四區（Designer 以手機寬度渲染）
 - 頁面：`/meetup`，Page ID `6b17af538b547212ee505c1b`，title「客戶見面會（Welcome Pack QR 草稿）」，**Draft**、排除 sitemap

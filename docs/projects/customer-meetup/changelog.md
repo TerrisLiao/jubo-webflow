@@ -25,3 +25,12 @@
 - Terris 追加：議程每場不同，不要放確切議程 → Program 改為四類通用內容、刪除兩列、hero 時間改為「議程依各場公告」、intro 標籤「長照積分課程」改「專業交流」。
 - 天下雜誌活動頁因 Cloudflare／403 無法讀取。
 - 未 Publish。
+
+## 2026-12-08 — 符合官網規範的改版提案
+
+- 接續已驗證遠端 head `cc613dd`，保留原分支。
+- 實際讀回 meetup 元素、相關四斷點 style、Variables、正式頁面結構，確認深色 section 違規、核心包層與 SEO 舊文案問題。
+- Mobbin 實際查看活動 hero、議程、活動資訊等 sections；記錄採用及捨棄的決定。天下雜誌指定活動頁仍回傳 403。
+- 新增 `design-review.md`，完成七項策略、Section Flow、元件對照及審稿用 HTML/CSS。
+- Chromium 檢查 360／390／767／991／1440px：無水平溢出、一個 H1、圖片解碼及觸控範圍通過。
+- 本輪只完成本機提案，依設計矩陣停在 Terris 確認點；未寫入 Webflow、未 Publish。

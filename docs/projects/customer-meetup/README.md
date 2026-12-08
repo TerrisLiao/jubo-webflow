@@ -1,6 +1,6 @@
 # 客戶見面會 Welcome Pack 頁
 
-狀態：**Webflow 草稿已建立，未 Publish**（2026-12-08）。頁面 `/meetup`（Draft、排除 sitemap），等 Terris 在 Designer Preview 檢查動畫與文案。
+狀態：**現有 Webflow 草稿視覺已被使用者否決；新版本機提案待確認，未寫入 Designer、未 Publish**（2026-12-08）。先看 [改版提案、規範問題與元件對照](design-review.md) 及 [審稿畫面](preview/index.html)。原 `/meetup`（Draft）仍保留第三版。
 
 ## 背景
 
