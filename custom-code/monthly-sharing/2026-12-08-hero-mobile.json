@@ -661,5 +661,173 @@
         }
       }
     }
+  },
+  "v3_square": {
+    "note": "第三版：正方形照片卡＋資源頁三三分享會女性笑容圖。before 值即 v2_collage.styles_after。",
+    "image": {
+      "element": "d0af9004-660e-d070-2c81-9630428ffd99",
+      "asset_after": "6a439b3da372a20b105727ab",
+      "alt_after": "女性在筆電前面帶笑容收看三三分享會直播",
+      "asset_before": "開場圖（見 v2_collage）"
+    },
+    "styles_after": {
+      "sansan-banner_visual": {
+        "main": {
+          "aspect-ratio": "100 / 86"
+        },
+        "small": {
+          "aspect-ratio": "100 / 94"
+        },
+        "tiny": {
+          "aspect-ratio": "100 / 98"
+        }
+      },
+      "sansan-live_window.is-main": {
+        "main": {
+          "removed": [
+            "right",
+            "bottom"
+          ],
+          "left": "0px",
+          "width": "78%",
+          "aspect-ratio": "1 / 1"
+        },
+        "small": {
+          "width": "84%"
+        },
+        "tiny": {
+          "width": "86%"
+        }
+      },
+      "sansan-live_img": {
+        "main": {
+          "height": "100%",
+          "object-position": "90% 50%"
+        }
+      },
+      "sansan-live_badge": {
+        "main": {
+          "removed": [
+            "right",
+            "bottom"
+          ],
+          "top": "1rem",
+          "left": "1rem"
+        },
+        "tiny": {
+          "removed": [
+            "right"
+          ],
+          "left": "0.75rem",
+          "bottom": "0.75rem",
+          "top": "auto"
+        }
+      },
+      "sansan-live_host": {
+        "main": {
+          "removed": [
+            "left"
+          ],
+          "right": "0px",
+          "top": "8%"
+        },
+        "small": {
+          "removed": [
+            "left"
+          ],
+          "right": "0px",
+          "top": "6%"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "removed": [
+            "left"
+          ],
+          "right": "0px",
+          "bottom": "0px",
+          "width": "50%",
+          "height": "46%"
+        },
+        "small": {
+          "width": "62%",
+          "height": "44%",
+          "bottom": "0px"
+        },
+        "tiny": {
+          "width": "74%",
+          "bottom": "0px"
+        }
+      }
+    },
+    "styles_before": {
+      "sansan-banner_visual": {
+        "main": {
+          "aspect-ratio": "20/17"
+        },
+        "small": {
+          "aspect-ratio": "1/1.12"
+        },
+        "tiny": {
+          "aspect-ratio": "1/1"
+        }
+      },
+      "sansan-live_window.is-main": {
+        "main": {
+          "right": "0",
+          "bottom": "0",
+          "width": "56%"
+        },
+        "small": {
+          "width": "64%"
+        },
+        "tiny": {
+          "width": "62%"
+        }
+      },
+      "sansan-live_img": {
+        "main": {
+          "height": "106.8%",
+          "object-position": "100% 0%"
+        }
+      },
+      "sansan-live_badge": {
+        "main": {
+          "right": "1rem",
+          "bottom": "1rem"
+        },
+        "tiny": {
+          "right": "0.75rem",
+          "bottom": "0.75rem"
+        }
+      },
+      "sansan-live_host": {
+        "main": {
+          "left": "4%",
+          "top": "9%"
+        },
+        "small": {
+          "left": "0",
+          "top": "7%"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "left": "0",
+          "bottom": "6%",
+          "width": "54%",
+          "height": "52%"
+        },
+        "small": {
+          "width": "66%",
+          "height": "50%",
+          "bottom": "5%"
+        },
+        "tiny": {
+          "width": "72%",
+          "bottom": "7%"
+        }
+      }
+    }
   }
 }
