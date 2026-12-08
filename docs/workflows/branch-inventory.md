@@ -92,4 +92,4 @@
 
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
-| `claude/elegant-hypatia-15nrwe` | `origin/master` @ `6b84235` | [客戶見面會 Welcome Pack 頁](../projects/customer-meetup/README.md) 提案與原型（平台指定分支名） | 2026-12-08 開始；未開 PR |
+| `claude/elegant-hypatia-15nrwe` | `origin/master` @ `6b84235` | [客戶見面會 Welcome Pack 頁](../projects/customer-meetup/README.md) 置中照片背景草稿與交接（平台指定分支名） | 2026-12-08；Draft PR #30；Designer 已套用，未 Publish |

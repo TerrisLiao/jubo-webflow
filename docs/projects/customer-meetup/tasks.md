@@ -1,14 +1,16 @@
 # 待辦
 
-| 優先級 | 工作 | 驗收條件 | 狀態／證據 |
-|---|---|---|---|
-| P0 | 確認 [新版 Section Flow、元件對照及手機排版](design-review.md) | Terris 確認新版方向 | 本機提案完成；待確認 |
-| P0 | 核准後把提案落實為原生 Webflow class／component instance，修核心結構及 metadata | 即時讀回；不改共用資產 | 尚未寫入 |
-| P0 | 重新檢查 13 個舊 IX3，依新版結構收斂並在 Preview 驗證 | 桌機／手機／reduced motion | 待新版落地 |
-| P0 | 確認 slug 與 QR 網址（`/meetup` + UTM） | 卡片送印前定案；印刷後不可改 | 待審 |
-| P1 | 授權 Publish（先 staging，再 production） | 發布後手機掃 QR 實測 | 待授權 |
-| P1 | 決定是否加 `noindex`（需 page head custom code） | Terris 授權後讀回 page settings | 待審 |
-| P2 | 視需要取得兩張 DSC 原圖 | 現有 DSC 為 400px，精選一～四為 2048px、團隊照為 1200px；小圖暫放小格 | 已讀回；非全數素材不足 |
-| P2 | 新版不沿用自製 hero 光暈，落地後確認無殘留互動目標 | Preview／元素樹／IX3 | 待確認新版方向 |
-| — | ~~Webflow Designer 建頁（`meetup_*` class、四斷點）~~ | 讀回元素樹；Navbar/Footer/Embed = 0 | 完成 2026-12-08 |
-| — | ~~議程改為通用內容，不放確切議程~~ | 讀回文字 | 完成 2026-12-08 |
+| 優先級 | 工作 | 狀態／驗收 |
+|---|---|---|
+| 完成 | 依回饋落實照片背景、置中 Hero、移除開頭 CTA | 原生元素／四斷點 style 讀回 |
+| 完成 | 地區改北中南、參與方式實體活動，補 IoT／午茶／抽獎 | 文字讀回、真實活動來源 |
+| 完成 | 原圖選片、resize、WebP 上傳及 asset 綁定 | 9 張來源與尺寸見 photo-manifest；10 個圖片元素有 alt |
+| 完成 | 移除舊 13 個頁面 IX3 與六個舊 section | 所有刪除結果成功；新頁靜態內容 |
+| 完成 | metadata、Draft、sitemap 與共用資產隔離 | Draft true、sitemap false；既有四斷點 styles 無差異 |
+| 完成 | 五寬度本機重建視覺驗證 | 360／390／767／991／1440px 通過 |
+| P0 | 最終 Designer Preview 目視驗收 | snapshot 工具失敗；需實際 Preview 看共用元件／Cookie／CTA 行為 |
+| P0 | 印刷前確認 `/meetup` 與 QR UTM | 網址不應在卡片印製後更動 |
+| P1 | 取得明確 Publish 授權後先 staging、再 production 驗證 | 本輪沒有發布授權，維持未發布 |
+| P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap；不是存取限制 |
+
+本輪設計方向已由使用者具體修正並落實，不再停在前輪的 Section Flow 確認點。發布與印刷屬另外的完成條件。

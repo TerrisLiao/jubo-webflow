@@ -1,7 +1,7 @@
-# 審稿用靜態提案
+# Webflow 草稿讀回審稿
 
-本目錄不是網站 build，也不是 Webflow Embed。`index.html` 引用原站公開 CSS、Logo SVG 和 Webflow Assets，`proposal.css` 僅說明要以原生 Designer class 落實的單頁排版。
+`index.html` 與 `proposal.css` 依 2026-12-08 最終 MCP 元素樹及四斷點 style 重建，引用原站公開 CSS、Logo 與 Webflow Assets。它不是網站 build、Webflow Embed、staging 或原生 Designer Preview，不要貼進網站 custom code。
 
-本機檢視：從本目錄執行 `python -m http.server 3000 --bind 0.0.0.0`，開 `/`。需要連線至原站 CSS、字體與圖片 CDN。沒有新增依賴。不要將 CSS 整段寫進 production custom code。
+本機可執行 `python -m http.server 3000 --bind 0.0.0.0`，開 `/`；需要連線至原站 CSS、字體及圖片 CDN，沒有新增依賴。只有審稿檔案的 robots meta；不要誤認正式 Webflow 已設定 noindex。
 
-版面、元件對照、來源與驗證限制見 [設計審查](../design-review.md)。圖片與檢查輸出是可重建產物，不提交 Git。
+共用 Global Style／Cookies／Page Gradient BG 僅保留註解，不模擬執行；CTA 依原實例文字與網址顯示靜態按鈕。截圖及 checks.json 為可重建產物，不提交 Git。[完整驗證與限制](../design-review.md)。

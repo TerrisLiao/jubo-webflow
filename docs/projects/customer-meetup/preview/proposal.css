@@ -1,93 +1,134 @@
-/* Review-only prototype. These declarations are a specification for native
-   Webflow classes, never an Embed or page-level CSS payload. Shared styles
-   come from the published Jubo stylesheet and are not changed here. */
-.section_meetup-welcome,.section_meetup-cover,.section_meetup-experience,.section_meetup-next{background-color:var(--neutral--white)}
-.meetup_masthead{display:flex;justify-content:space-between;align-items:center;gap:var(--desktop-spacer--regular)}
-.meetup_logo{display:flex;align-items:center;width:13.1875rem;height:3rem;color:var(--primary--accent)}
-.meetup_logo svg{height:1.8125rem}
-.meetup_home-link{display:inline-flex;align-items:center;gap:var(--mobile-spacer--xsmall);color:var(--neutral--black);font-size:.875rem;text-decoration:none;min-height:3rem}
-.meetup_cover-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:var(--desktop-spacer--medium);padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--medium)}
-.meetup_stack{display:flex;flex-direction:column;align-items:flex-start;gap:var(--desktop-spacer--small);min-width:0}
-.meetup_eyebrow{color:var(--primary--ocean);font-size:.875rem;line-height:1.5;letter-spacing:.08em;margin:0}
-.meetup_english{font-size:1.25rem;color:var(--neutral--black-60);line-height:1.5;margin:0}
-.meetup_cover-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--desktop-spacer--regular);max-width:31rem;justify-self:end}
-.meetup_cover-copy p,.meetup_story-copy p,.meetup_stack p,.meetup_topic p,.meetup_moments-copy{margin:0}
-.meetup_text-link{display:inline-flex;gap:var(--desktop-spacer--small);align-items:center;min-height:3rem;color:var(--neutral--black);text-decoration:none;border-bottom:1px solid var(--neutral--black)}
-.meetup_cover-photo{margin:0;aspect-ratio:2.5;max-height:34rem}
+/* Webflow MCP readback, 2026-12-08. Local review only; do not paste into page custom code. */
+:root{--primary--accent:#00b2c0;--neutral--black:#151717;--neutral--black-60:hsla(180, 4.55%, 8.63%, 0.60);--neutral--white:white;--neutral--white-30:hsla(0, 0.00%, 100.00%, 0.30);--neutral--white-50:hsla(0, 0.00%, 100.00%, 0.50);--neutral--bg-grey:#f8f8f8;--neutral--white-92:hsla(0, 0.00%, 100.00%, 0.92);--neutral--line:hsla(180, 4.55%, 8.63%, 0.08);--primary--tag-text:#6f7f9c;--primary--ocean:#175e5e;--gradient--yellow:hsla(60, 100.00%, 64.12%, 0.14);--gradient--purple:hsla(270.90909090909093, 100.00%, 54.71%, 0.50);--gradient--light-teal:#9df8ff;--gradient--teal:hsla(184.375, 100.00%, 37.65%, 0.14);--gradient--blue:rgba(59, 88, 255, 0.5);--gradient--announce-bar-purple:#b15dff;--desktop-spacer--large:8rem;--desktop-spacer--medium:4rem;--desktop-spacer--regular:2rem;--desktop-spacer--small:1.5rem;--desktop-spacer--xsmall:1rem;--tablet-spacer--large:5rem;--tablet-spacer--medium:3rem;--tablet-spacer--regular:1.25rem;--tablet-spacer--small:1rem;--tablet-spacer--xsmall:0.75rem;--mobile-spacer--large:3rem;--mobile-spacer--medium:2rem;--mobile-spacer--regular:1rem;--mobile-spacer--small:0.75rem;--mobile-spacer--xsmall:0.5rem;--jubo-digital--ink:#14213D;--jubo-digital--ink-60:rgba(20, 33, 61, 0.64);--jubo-digital--ink-10:rgba(20, 33, 61, 0.10);--jubo-digital--fog:#F6F7FB;--jubo-digital--sky:#6FC3F7;--jubo-digital--lavender:#A89CF5;--jubo-digital--blush:#F5B8D2;--jubo-digital--deep-teal:#0B6F78;--community--lime:#DDEB4A;--community--lilac:#CDBDFF;--community--cream:#FBFAF5;--community--ink:#0E3B3B;--community--live-red:#F2192B;--community--facebook:#0866FF;--community--line:#06C755;--jbc-sky:#4ca7ed;--jbc-violet:#a792ed;--jbc-line:rgba(105, 131, 146, .15)}
+.section_meetup-experience{background-color:var(--neutral--white)}
+.meetup_photo-item-figcaption{color:var(--neutral--black-60);font-size:0.875rem}
+.padding-global{padding-right:var(--desktop-spacer--medium);padding-left:var(--desktop-spacer--medium)}
+.meetup_cover-background{position:absolute;left:0px;top:0px;right:0px;bottom:0px;z-index:0;background-position-x:center;background-position-y:center;background-size:cover;background-image:url("https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b17cd342ff9c8482aa2af2e_meetup-hero-1600-v2.webp")}
+.meetup_center-heading{display:flex;max-width:56rem;margin-right:auto;margin-bottom:var(--desktop-spacer--medium);margin-left:auto;flex-direction:column;align-items:center;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);text-align:center;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.meetup_photo-secondary{display:flex;min-width:0px;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;flex-direction:column;grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);column-gap:var(--mobile-spacer--small);grid-column-end:auto;grid-column-start:span 2;row-gap:var(--mobile-spacer--small);grid-column:span 2}
+.meetup_cover-wash{position:absolute;left:0px;top:0px;right:0px;bottom:0px;z-index:1;background-color:var(--neutral--white);opacity:0.8}
+.meetup_center-heading-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60)}
+.meetup_photo-featured-mask{overflow-x:clip;overflow-y:clip;aspect-ratio:1.5 / 1;border-top-left-radius:var(--desktop-spacer--small);border-top-right-radius:var(--desktop-spacer--small);border-bottom-left-radius:var(--desktop-spacer--small);border-bottom-right-radius:var(--desktop-spacer--small)}
+.meetup_cover-center{position:relative;z-index:2;display:flex;max-width:56rem;margin-right:auto;margin-left:auto;flex-direction:column;align-items:center;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);text-align:center;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.meetup_experience-list{display:flex;flex-direction:column;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);column-gap:var(--desktop-spacer--medium);row-gap:var(--desktop-spacer--medium)}
+.meetup_photo-featured{display:flex;min-width:0px;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;flex-direction:column;grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);column-gap:var(--mobile-spacer--small);grid-column-end:auto;grid-column-start:span 2;row-gap:var(--mobile-spacer--small);grid-column:span 2}
+.meetup_eyebrow{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--primary--ocean);font-size:0.875rem;line-height:1.5;letter-spacing:0.08em}
+.meetup_experience-item{display:grid;align-items:center;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);grid-template-columns:1fr 1fr;grid-template-rows:auto;column-gap:var(--desktop-spacer--medium);row-gap:var(--desktop-spacer--medium)}
+.meetup_photo-signoff{display:flex;padding-top:var(--desktop-spacer--regular);justify-content:space-between;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);color:var(--neutral--black-60);font-size:0.875rem;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.meetup_english{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60);font-size:1.25rem;line-height:1.5}
+.meetup_experience-visual{overflow-x:clip;overflow-y:clip;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;aspect-ratio:1.5 / 1;border-top-left-radius:var(--desktop-spacer--small);border-top-right-radius:var(--desktop-spacer--small);border-bottom-left-radius:var(--desktop-spacer--small);border-bottom-right-radius:var(--desktop-spacer--small)}
+.meetup_photo-signoff-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px}
+.meetup_cover-introduction{max-width:42rem;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;font-size:1.25rem;line-height:1.65}
 .meetup_image{display:block;width:100%;height:100%;object-fit:cover}
-.meetup_facts{display:grid;grid-template-columns:repeat(3,1fr);padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--small);gap:var(--desktop-spacer--regular)}
-.meetup_fact{display:flex;flex-direction:column;gap:var(--mobile-spacer--small);border-right:1px solid var(--neutral--line)}
-.meetup_fact:last-child{border-right:0}
-.meetup_fact-label{font-size:.875rem;color:var(--neutral--black-60);margin:0}
-.meetup_note{font-size:.875rem;line-height:1.6;color:var(--neutral--black-60);margin:0}
-.meetup_story-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--desktop-spacer--medium)}
-.meetup_story-copy{display:flex;flex-direction:column;gap:var(--desktop-spacer--regular);max-width:35rem;padding-top:var(--desktop-spacer--medium)}
-.meetup_experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--desktop-spacer--medium)}
-.meetup_experience-photo{width:100%;margin:var(--desktop-spacer--regular) 0 0;aspect-ratio:1.7}
-.meetup_topics{display:flex;flex-direction:column;min-width:0}
-.meetup_topic{display:grid;grid-template-columns:2rem 1fr;gap:var(--desktop-spacer--small);padding:var(--desktop-spacer--regular) 0;border-top:1px solid var(--neutral--line)}
-.meetup_topic:first-child{padding-top:0;border-top:0}
-.meetup_topic:last-child{padding-bottom:0}
-.meetup_topic-number{font-size:.875rem;color:var(--primary--ocean);padding-top:var(--mobile-spacer--xsmall)}
-.meetup_topic .meetup_stack{gap:var(--mobile-spacer--small)}
-.meetup_topic p{color:var(--neutral--black-60)}
-.meetup_moments-heading{display:flex;justify-content:space-between;gap:var(--desktop-spacer--medium);align-items:end;margin-bottom:var(--desktop-spacer--medium)}
-.meetup_moments-copy{max-width:25rem;color:var(--neutral--black-60)}
-.meetup_photo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--desktop-spacer--regular)}
-.meetup_photo-item{grid-column:span 3;display:flex;flex-direction:column;gap:var(--mobile-spacer--small);margin:0;min-width:0}
-.meetup_photo-item:nth-child(n+3){grid-column:span 2}
-.meetup_photo-item .img-mask{aspect-ratio:1.5}
-.meetup_photo-item figcaption{font-size:.875rem;color:var(--neutral--black-60)}
-.meetup_photo-signoff{display:flex;justify-content:space-between;gap:var(--desktop-spacer--regular);padding-top:var(--desktop-spacer--regular);color:var(--neutral--black-60);font-size:.875rem}
-.meetup_photo-signoff p{margin:0}
-.meetup_next-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--desktop-spacer--medium)}
-.meetup_cta-wrap{display:flex;align-self:flex-start;min-height:3rem;margin-top:var(--desktop-spacer--small)}
-.meetup_channels{display:flex;flex-direction:column;justify-content:center;gap:var(--desktop-spacer--regular)}
-.meetup_channel{padding-bottom:var(--desktop-spacer--regular);border-bottom:1px solid var(--neutral--line)}
-.meetup_channel h3{font-size:1.25rem;margin-bottom:var(--mobile-spacer--small)}
-.meetup_channel p{font-size:.875rem;color:var(--neutral--black-60);margin:0}
-.meetup_signature{display:flex;justify-content:space-between;align-items:center;gap:var(--desktop-spacer--regular);padding-top:var(--desktop-spacer--medium);margin-top:var(--desktop-spacer--medium);border-top:1px solid var(--neutral--line);font-size:.875rem;color:var(--neutral--black-60)}
-.meetup_signature p{margin:0}
-@media screen and (max-width:991px){
- .meetup_cover-heading,.meetup_story-grid,.meetup_experience-grid,.meetup_next-grid{gap:var(--tablet-spacer--medium)}
- .meetup_cover-copy{max-width:none}
- .meetup_cover-photo{aspect-ratio:2}
- .meetup_moments-heading{display:grid;grid-template-columns:1fr;gap:var(--tablet-spacer--regular)}
- .meetup_moments-copy{max-width:35rem}
- .meetup_story-copy{padding-top:var(--tablet-spacer--regular)}
- .meetup_photo-grid{gap:var(--tablet-spacer--regular)}
+.section_meetup-next{background-color:var(--neutral--white)}
+.meetup_fact-value{margin-top:0rem;margin-bottom:0rem;color:var(--neutral--black);font-size:2rem;line-height:1.2;font-weight:400}
+.meetup_facts{position:relative;z-index:2;display:grid;margin-top:var(--desktop-spacer--medium);padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--small);grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);grid-template-columns:repeat(3, 1fr);grid-template-rows:auto;border-top-style:solid;border-top-width:1px;border-top-color:var(--neutral--line);text-align:center;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.meetup_experience-copy{display:flex;max-width:35rem;flex-direction:column;align-items:flex-start;grid-column-gap:var(--desktop-spacer--small);grid-row-gap:var(--desktop-spacer--small);column-gap:var(--desktop-spacer--small);row-gap:var(--desktop-spacer--small)}
+.meetup_next-grid{display:grid;justify-items:center;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);grid-template-columns:1fr;grid-template-rows:auto;text-align:center;column-gap:var(--desktop-spacer--medium);row-gap:var(--desktop-spacer--medium)}
+.meetup_fact{display:flex;flex-direction:column;grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);border-right-style:solid;border-right-width:1px;border-right-color:var(--neutral--line);column-gap:var(--mobile-spacer--small);row-gap:var(--mobile-spacer--small)}
+.meetup_experience-copy-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60)}
+.meetup_stack-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px}
+.meetup_fact-label{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60);font-size:0.875rem}
+.text-size-medium.text-align-center{font-weight:600}
+.page-wrapper{overflow:clip}
+.meetup_note{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60);font-size:0.875rem;line-height:1.6}
+.section_meetup-moments{position:relative}
+.hero_component{position:relative;z-index:2;display:flex;overflow:clip;flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;align-items:center;grid-column-gap:6rem;grid-row-gap:6rem}
+.text-align-center{margin-top:0px;padding-top:0px;font-weight:300;text-align:center;text-wrap:balance}
+.container-small{width:100%;max-width:56rem;margin-right:auto;margin-left:auto}
+.meetup_cta-wrap{display:flex;min-height:3rem;margin-top:var(--desktop-spacer--small);align-self:center}
+.meetup_channels{display:grid;width:100%;flex-direction:column;justify-content:center;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);grid-template-rows:auto;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular);grid-template-columns:repeat(3, 1fr)}
+.meetup_fact-last{display:flex;flex-direction:column;grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);border-right-style:none;border-right-width:0px;border-right-color:var(--neutral--line);column-gap:var(--mobile-spacer--small);row-gap:var(--mobile-spacer--small)}
+.meetup_experience-visual-reversed{overflow-x:clip;overflow-y:clip;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;order:2;aspect-ratio:1.5 / 1;border-top-left-radius:var(--desktop-spacer--small);border-top-right-radius:var(--desktop-spacer--small);border-bottom-left-radius:var(--desktop-spacer--small);border-bottom-right-radius:var(--desktop-spacer--small)}
+.meetup_channel{padding-bottom:var(--desktop-spacer--regular);border-bottom-style:solid;border-bottom-width:1px;border-bottom-color:var(--neutral--line)}
+.section_meetup-welcome{background-color:var(--neutral--white)}
+.meetup_story-grid{display:grid;justify-items:center;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);grid-template-columns:1fr;grid-template-rows:auto;text-align:center;column-gap:var(--desktop-spacer--medium);row-gap:var(--desktop-spacer--medium)}
+.meetup_moments-heading{display:flex;margin-bottom:var(--desktop-spacer--medium);flex-direction:column;justify-content:space-between;align-items:center;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);text-align:center;column-gap:var(--desktop-spacer--medium);row-gap:var(--desktop-spacer--medium)}
+.meetup_channel-h3{margin-bottom:var(--mobile-spacer--small);font-size:1.25rem}
+.meetup_masthead{display:flex;justify-content:space-between;align-items:center;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.meetup_stack{display:flex;min-width:0px;flex-direction:column;align-items:center;grid-column-gap:var(--desktop-spacer--small);grid-row-gap:var(--desktop-spacer--small);column-gap:var(--desktop-spacer--small);row-gap:var(--desktop-spacer--small)}
+.meetup_moments-copy{max-width:45rem;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60)}
+.meetup_channel-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60);font-size:0.875rem}
+.meetup_logo{display:flex;width:13.1875rem;height:3rem;align-items:center;color:var(--primary--accent)}
+.meetup_story-copy{display:flex;max-width:48rem;padding-top:0px;flex-direction:column;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);text-align:center;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.meetup_photo-grid{display:grid;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);grid-template-rows:auto;column-gap:var(--desktop-spacer--regular);grid-template-columns:repeat(6, 1fr);row-gap:var(--desktop-spacer--regular)}
+.meetup_signature{display:flex;margin-top:var(--desktop-spacer--medium);padding-top:var(--desktop-spacer--medium);justify-content:space-between;align-items:center;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--regular);border-top-style:solid;border-top-width:1px;border-top-color:var(--neutral--line);color:var(--neutral--black-60);font-size:0.875rem;column-gap:var(--desktop-spacer--regular);row-gap:var(--desktop-spacer--regular)}
+.padding-section-small{padding-top:var(--desktop-spacer--medium);padding-bottom:var(--desktop-spacer--medium)}
+.padding-global.padding-section-small{margin-bottom:0px}
+.meetup_logo-svg{height:1.8125rem}
+.meetup_story-copy-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px}
+.meetup_photo-item{display:flex;min-width:0px;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;flex-direction:column;grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);column-gap:var(--mobile-spacer--small);grid-column-end:auto;grid-column-start:span 3;row-gap:var(--mobile-spacer--small);grid-column:span 3}
+.padding-section-large{padding-top:var(--desktop-spacer--large);padding-bottom:var(--desktop-spacer--large)}
+.meetup_home-link{display:inline-flex;min-height:3rem;align-items:center;grid-column-gap:var(--mobile-spacer--xsmall);grid-row-gap:var(--mobile-spacer--xsmall);color:var(--neutral--black);font-size:0.875rem;column-gap:var(--mobile-spacer--xsmall);text-decoration-color:initial;text-decoration-style:initial;text-decoration-thickness:initial;row-gap:var(--mobile-spacer--xsmall);text-decoration-line:none}
+.meetup_note-story-copy{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;color:var(--neutral--black-60);font-size:0.875rem;line-height:1.6}
+.section_meetup-cover{position:relative;background-color:var(--neutral--white);isolation:isolate;overflow-x:hidden;overflow-y:hidden}
+.section_meetup-story{position:relative}
+.container-large{display:block;width:100%;max-width:82rem;margin-top:0px;margin-right:auto;margin-bottom:0px;margin-left:auto;padding-top:0px}
+.meetup_signature-p{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px}
+.meetup_photo-mask{overflow-x:clip;overflow-y:clip;aspect-ratio:1.5 / 1;border-top-left-radius:var(--desktop-spacer--small);border-top-right-radius:var(--desktop-spacer--small);border-bottom-left-radius:var(--desktop-spacer--small);border-bottom-right-radius:var(--desktop-spacer--small)}
+
+@media(max-width:991px){
+.padding-global{padding-right:var(--tablet-spacer--small);padding-left:var(--tablet-spacer--small)}
+.meetup_center-heading{grid-column-gap:var(--tablet-spacer--regular);grid-row-gap:var(--tablet-spacer--regular);column-gap:var(--tablet-spacer--regular);row-gap:var(--tablet-spacer--regular)}
+.meetup_cover-center{grid-column-gap:var(--tablet-spacer--regular);grid-row-gap:var(--tablet-spacer--regular);column-gap:var(--tablet-spacer--regular);row-gap:var(--tablet-spacer--regular)}
+.meetup_experience-item{grid-column-gap:var(--tablet-spacer--medium);grid-row-gap:var(--tablet-spacer--medium);column-gap:var(--tablet-spacer--medium);row-gap:var(--tablet-spacer--medium)}
+.meetup_next-grid{grid-column-gap:var(--tablet-spacer--medium);grid-row-gap:var(--tablet-spacer--medium);column-gap:var(--tablet-spacer--medium);row-gap:var(--tablet-spacer--medium)}
+.padding-global.padding-section-large{padding-top:var(--tablet-spacer--large);padding-bottom:var(--tablet-spacer--large)}
+.meetup_story-grid{grid-column-gap:var(--tablet-spacer--medium);grid-row-gap:var(--tablet-spacer--medium);column-gap:var(--tablet-spacer--medium);row-gap:var(--tablet-spacer--medium)}
+.meetup_moments-heading{display:grid;grid-column-gap:var(--tablet-spacer--regular);grid-row-gap:var(--tablet-spacer--regular);grid-template-columns:1fr;grid-template-rows:auto;column-gap:var(--tablet-spacer--regular);row-gap:var(--tablet-spacer--regular)}
+.meetup_moments-copy{max-width:35rem}
+.meetup_story-copy{padding-top:var(--tablet-spacer--regular)}
+.meetup_photo-grid{grid-column-gap:var(--tablet-spacer--regular);grid-row-gap:var(--tablet-spacer--regular);column-gap:var(--tablet-spacer--regular);row-gap:var(--tablet-spacer--regular)}
+.padding-global.padding-section-small{padding-top:var(--tablet-spacer--medium);padding-bottom:var(--tablet-spacer--medium)}
+.padding-section-large{padding-top:6rem;padding-bottom:6rem}
+.container-large{max-width:none}
 }
-@media screen and (max-width:767px){
- .meetup_logo{width:10rem}
- .meetup_logo svg{height:1.375rem}
- .meetup_masthead{gap:var(--mobile-spacer--regular)}
- .meetup_cover-heading,.meetup_story-grid,.meetup_experience-grid,.meetup_next-grid{grid-template-columns:1fr;gap:var(--mobile-spacer--medium)}
- .meetup_cover-heading{padding-top:0;padding-bottom:var(--mobile-spacer--medium)}
- .meetup_cover-copy{justify-self:start;gap:var(--mobile-spacer--regular)}
- .meetup_stack{gap:var(--mobile-spacer--regular)}
- .meetup_english{font-size:1rem}
- .meetup_cover-photo{aspect-ratio:1.5}
- .meetup_facts{gap:var(--mobile-spacer--small);padding-top:var(--mobile-spacer--medium);padding-bottom:0}
- .meetup_fact{gap:var(--mobile-spacer--small)}
- .meetup_fact h3{font-size:1.25rem}
- .meetup_fact-label,.meetup_fact .meetup_note{font-size:.875rem}
- .meetup_story-copy{padding-top:0;gap:var(--mobile-spacer--regular)}
- .meetup_experience-photo{margin-top:var(--mobile-spacer--regular)}
- .meetup_topic{padding:var(--mobile-spacer--medium) 0;gap:var(--mobile-spacer--regular)}
- .meetup_topic:first-child{padding-top:var(--mobile-spacer--medium);border-top:1px solid var(--neutral--line)}
- .meetup_moments-heading{gap:var(--mobile-spacer--regular);margin-bottom:var(--mobile-spacer--medium)}
- .meetup_photo-grid{grid-template-columns:1fr 1fr;gap:var(--mobile-spacer--regular)}
- .meetup_photo-item,.meetup_photo-item:nth-child(n+3){grid-column:span 1}
- .meetup_photo-item:nth-child(3){grid-column:1/-1;grid-row:1}
- .meetup_photo-item .img-mask{aspect-ratio:1.25}
- .meetup_photo-item:nth-child(3) .img-mask{aspect-ratio:1.8}
- .meetup_photo-signoff{flex-direction:column;gap:var(--mobile-spacer--xsmall);padding-top:var(--mobile-spacer--medium)}
- .meetup_cta-wrap{margin-top:var(--mobile-spacer--regular);min-height:3rem}
- .meetup_channels{gap:var(--mobile-spacer--regular)}
- .meetup_channel{padding-bottom:var(--mobile-spacer--regular)}
- .meetup_signature{flex-direction:column;align-items:flex-start;gap:var(--mobile-spacer--regular);padding-top:var(--mobile-spacer--medium);margin-top:var(--mobile-spacer--medium)}
+
+@media(max-width:767px){
+.padding-global{padding-right:var(--mobile-spacer--small);padding-left:var(--mobile-spacer--small)}
+.meetup_center-heading{margin-bottom:var(--mobile-spacer--medium);grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_photo-secondary{grid-column-end:-1;grid-column-start:1;grid-row-end:auto;grid-row-start:1;grid-column:span 1;grid-area:1 / 1 / auto / -1}
+.meetup_photo-featured-mask{aspect-ratio:1.8 / 1}
+.meetup_cover-center{grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_experience-list{grid-column-gap:var(--mobile-spacer--medium);grid-row-gap:var(--mobile-spacer--medium);column-gap:var(--mobile-spacer--medium);row-gap:var(--mobile-spacer--medium)}
+.meetup_photo-featured{grid-column-end:auto;grid-column-start:span 1;grid-column:span 1}
+.meetup_experience-item{grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);grid-template-columns:1fr;grid-template-rows:auto;column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_photo-signoff{padding-top:var(--mobile-spacer--medium);flex-direction:column;grid-column-gap:var(--mobile-spacer--xsmall);grid-row-gap:var(--mobile-spacer--xsmall);column-gap:var(--mobile-spacer--xsmall);row-gap:var(--mobile-spacer--xsmall)}
+.meetup_english{font-size:1rem}
+.meetup_cover-introduction{font-size:1.125rem}
+.meetup_fact-value{font-size:1.25rem}
+.meetup_facts{margin-top:var(--mobile-spacer--medium);padding-top:var(--mobile-spacer--regular);padding-bottom:0px;grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);column-gap:var(--mobile-spacer--small);row-gap:var(--mobile-spacer--small)}
+.meetup_experience-copy{align-items:center;grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);text-align:center;column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_next-grid{grid-column-gap:var(--mobile-spacer--medium);grid-row-gap:var(--mobile-spacer--medium);grid-template-columns:1fr;grid-template-rows:auto;column-gap:var(--mobile-spacer--medium);row-gap:var(--mobile-spacer--medium)}
+.meetup_fact{grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);column-gap:var(--mobile-spacer--small);row-gap:var(--mobile-spacer--small)}
+.meetup_fact-label{font-size:0.875rem}
+.text-size-medium.text-align-center{text-align:center}
+.meetup_note{font-size:0.875rem}
+.padding-global.padding-section-large{padding-top:var(--mobile-spacer--large);padding-bottom:var(--mobile-spacer--large)}
+.hero_component{grid-column-gap:5rem;grid-row-gap:5rem}
+.meetup_cta-wrap{min-height:3rem;margin-top:var(--mobile-spacer--regular)}
+.meetup_channels{grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);grid-template-columns:1fr;grid-template-rows:auto;column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_fact-last{grid-column-gap:var(--mobile-spacer--small);grid-row-gap:var(--mobile-spacer--small);column-gap:var(--mobile-spacer--small);row-gap:var(--mobile-spacer--small)}
+.meetup_experience-visual-reversed{order:0}
+.meetup_channel{padding-bottom:var(--mobile-spacer--regular)}
+.meetup_story-grid{grid-column-gap:var(--mobile-spacer--medium);grid-row-gap:var(--mobile-spacer--medium);grid-template-columns:1fr;grid-template-rows:auto;column-gap:var(--mobile-spacer--medium);row-gap:var(--mobile-spacer--medium)}
+.meetup_moments-heading{margin-bottom:var(--mobile-spacer--medium);grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_masthead{grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_stack{grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_logo{width:10rem}
+.meetup_story-copy{padding-top:0px;grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_photo-grid{grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);grid-template-columns:1fr 1fr;grid-template-rows:auto;column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.meetup_signature{margin-top:var(--mobile-spacer--medium);padding-top:var(--mobile-spacer--medium);flex-direction:column;align-items:flex-start;grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--mobile-spacer--regular);column-gap:var(--mobile-spacer--regular);row-gap:var(--mobile-spacer--regular)}
+.padding-section-small{padding-top:2rem;padding-bottom:2rem}
+.padding-global.padding-section-small{padding-top:var(--mobile-spacer--medium);padding-bottom:var(--mobile-spacer--medium)}
+.meetup_logo-svg{height:1.375rem}
+.meetup_photo-item{grid-column-end:auto;grid-column-start:span 1;grid-column:span 1}
+.padding-section-large{padding-top:4rem;padding-bottom:4rem}
+.meetup_photo-mask{aspect-ratio:1.25 / 1}
+.meetup_cover-center-h1{font-size:2.5rem}
 }
-@media screen and (max-width:479px){
- .meetup_cover-heading h1{font-size:2.5rem}
- .meetup_fact h3{font-size:1.25rem}
+
+@media(max-width:479px){
+.hero_component{grid-column-gap:2rem;grid-row-gap:2rem}
+.text-align-center{text-wrap:balance}
 }

@@ -34,3 +34,13 @@
 - 新增 `design-review.md`，完成七項策略、Section Flow、元件對照及審稿用 HTML/CSS。
 - Chromium 檢查 360／390／767／991／1440px：無水平溢出、一個 H1、圖片解碼及觸控範圍通過。
 - 本輪只完成本機提案，依設計矩陣停在 Terris 確認點；未寫入 Webflow、未 Publish。
+
+## 2026-12-08 — 置中照片背景新版落地
+
+- 使用者確認修改方向：開頭無 CTA、公司頁式照片背景與 align center、北中南、實體活動，補 IoT、午茶與抽獎。
+- 讀公司頁原生結構及樣式、活動新聞；使用者提供 Drive 原圖資料夾，檢視候選接觸表，選 9 張原圖縮為 WebP 並上傳。
+- 原生 Designer 建置六區，恢復 CF 包層；保留 Global Style、Cookies、CTA 實例，補正式 Page Gradient BG。圖片逐張綁 asset、設 alt。
+- 移除六個舊 section 及 13 個頁面 IX3；沒有沿用舊黑底、跑馬燈、自製光暈。
+- 修正匯入時的 variable gap／border 值，四斷點讀回沒有 unresolved raw 值；新增 57 個本頁 style 均有使用，既有 styles 無變更。
+- 更新 metadata；讀回 Draft true、sitemap false。五寬度本機讀回重建檢查通過；原生 snapshot 失敗，未驗證共用元件 Preview 播放。
+- 更新現況、決策、待辦、部署、設計審查與照片索引。沒有 Publish。
