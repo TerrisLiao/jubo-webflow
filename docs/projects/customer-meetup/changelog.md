@@ -15,3 +15,13 @@
 - 新版：深藍 Hero 拼貼、萊姆跑馬燈、六張彩色活動卡、春秋票根＋三城、照片牆、頁尾 FB／LINE。
 - 新增素材來源：`/resources/education` 見面會段落 10 張照片（400px）、Welcome Pack PDF 另三張插圖。
 - 更新同一個 Claude artifact；Playwright 360／390／1280px 無水平溢出。未動 Webflow。
+
+## 2026-12-08 — 第三版：Webflow 草稿
+
+- Terris 指示：不能用 Welcome Pack 圖片；先在 Webflow 做 draft；要有簡單描述、符合 Jubo 顏色；善用 IX3 動畫；參考天下雜誌大型活動的設計與質感。
+- 建立 `/meetup` 草稿頁（Page ID `6b17af538b547212ee505c1b`，Draft、排除 sitemap），以 whtml 建置六個 section；補上 Global Style、Cookies 元件與 CTA Button 元件。
+- 修正 whtml 建置副作用：空白 combo class（`is-light`、照片牆 `is-1`～`is-7` 三斷點格線位置）、漸層中的 Variables 被轉成錯誤靜態色、5 張照片未連到 Assets。
+- 建立 13 個 IX3 動畫（清單見 current-state）。
+- Terris 追加：議程每場不同，不要放確切議程 → Program 改為四類通用內容、刪除兩列、hero 時間改為「議程依各場公告」、intro 標籤「長照積分課程」改「專業交流」。
+- 天下雜誌活動頁因 Cloudflare／403 無法讀取。
+- 未 Publish。
