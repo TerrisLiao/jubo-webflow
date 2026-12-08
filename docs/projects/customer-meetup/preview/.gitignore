@@ -1,3 +1,6 @@
 *.png
 checks.json
 board.html
+
+*.webm
+*.mp4

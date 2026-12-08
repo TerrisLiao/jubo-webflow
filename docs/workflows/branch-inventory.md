@@ -92,4 +92,4 @@
 
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
-| `claude/elegant-hypatia-15nrwe` | `origin/master` @ `6b84235` | [客戶見面會 Welcome Pack 頁](../projects/customer-meetup/README.md) 置中照片背景草稿與交接（平台指定分支名） | 2026-12-08；Draft PR #30；Designer 已套用，未 Publish |
+| `claude/elegant-hypatia-15nrwe` | `origin/master` @ `6b84235` | [客戶見面會 Welcome Pack 頁](../projects/customer-meetup/README.md) 照片拼貼、滑動與 IX3 草稿（平台指定分支名） | 2026-12-08；Draft PR #30；Designer 已套用，未 Publish |

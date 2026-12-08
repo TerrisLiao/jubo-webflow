@@ -2,17 +2,18 @@
 
 ## 現行決策（2026-12-08）
 
-使用者在前輪提案後明確修正方向，已依此落實 Webflow 草稿。當前權威為 [design-review.md](design-review.md) 與 [current-state.md](current-state.md)。
+使用者否決前輪純靜態版本，要求參考其他官網頁面、Mobbin SaaS、更寬 margin、swipe、更多動畫及派對感，並再指示「繼續完成工作」。已依此套用草稿。[設計紀錄](design-review.md) 與 [現況](current-state.md) 為目前權威。
 
-- 主要目的是了解活動；開頭沒有 CTA，只有底部既有 LINE CTA。
-- 參考公司頁：照片作 Hero 背景，80% 白色覆蓋、置中標題與介紹；取代前輪「照片與文字分開」提案。
-- 活動地區只寫「北中南」，參與方式「實體活動」。
-- 五項常見內容：產品新知、專業交流、IoT 設備諮詢、午茶與同業交流、幸運抽獎。實際安排／抽獎方式依各場公告，不列固定講者、時段、積分或獎品。
-- 使用者提供 Drive 原圖；選 9 張、resize 為 WebP，再綁 Webflow Assets；不使用 Welcome Pack 插圖。
-- 移除舊 13 個頁面 IX3、跑馬燈與自製光暈，先讓內容直接可讀。正式共用元件保持原定義。
-- 仍是 `/meetup` Draft，排除 sitemap；沒有 staging／production Publish。
+- 維持置中照片 Hero、開頭無 CTA、北中南、實體活動及底部原 LINE CTA。
+- Hero 換有人群的現場照；加寬本頁 section 留白，不改共用 utility／container。
+- 五項常見內容保留，改為可滑動的原生 scroll-snap 卡片，露出下一張；不自動換頁。
+- 參考使用者指出的通用組展示草稿 story-track；公司頁提供 Hero 語彙，實習頁提供交錯照片參考。這些是材料，不複製整頁或改來源頁。
+- 新增三張錯落照片與 10 組頁面限定 IX3；取代前輪「完全靜態」決定。移除的舊 13 組動畫不恢復。
+- 原圖、通用議程與事實約束不變；不列固定講者、時段、積分或獎品。
+- 原生定義保存於 ix3-interactions.json；本機 motion-preview.js 僅作對照播放器，不寫入網站 custom code，也不冒充 Designer Preview。
+- Draft、排除 sitemap、未 Publish。正式 Preview 播放仍受 Designer 連線限制。
 
-以下為歷史紀錄，所有「採用／待審」只代表當時狀態，不覆蓋上述現行決策。
+以下為歷史紀錄，表中的「採用／待審」只代表當時狀態。
 
 ## 歷史決策與提案
 

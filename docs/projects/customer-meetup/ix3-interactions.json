@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "i-2e3e2c6e",
+    "name": "Meetup • invitation opening",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:load",
+        "config": {
+          "control": "play",
+          "controlType": "load"
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-13e9ccec",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Photo settles into invitation",
+            "name": "Photo settles into invitation",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec39"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 1.6,
+              "position": 0,
+              "ease": 26
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "scale": [
+                  1.08,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "id": "Customer label enters",
+            "name": "Customer label enters",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec3c"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.6,
+              "position": 0.1,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  16,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "Invitation title reveals",
+            "name": "Invitation title reveals",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec3e"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.9,
+              "position": 0.2,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "yPercent": [
+                  105,
+                  0
+                ]
+              }
+            },
+            "splitText": {
+              "type": "lines",
+              "mask": "lines"
+            }
+          },
+          {
+            "id": "Meetup subtitle enters",
+            "name": "Meetup subtitle enters",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec40"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.6,
+              "position": 0.45,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  16,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "Invitation copy enters",
+            "name": "Invitation copy enters",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec44"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.6,
+              "position": 0.6,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  16,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "Event fact 1",
+            "name": "Event fact 1",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec4d"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.6,
+              "position": 0.75,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  20,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "Event fact 2",
+            "name": "Event fact 2",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec54"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.6,
+              "position": 0.84,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  20,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "Event fact 3",
+            "name": "Event fact 3",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec5b"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.6,
+              "position": 0.9299999999999999,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  20,
+                  0
+                ]
+              }
+            }
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end",
+        "breakpoints": []
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-2bbd73d2",
+    "name": "Meetup • meet beyond the screen",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "d7e20acb-703e-a4f9-4756-db9f6c48ec65"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-a2283b80",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Story lines reveal",
+            "name": "Story heading enters",
+            "timing": {
+              "duration": 0.8,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec65"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-f5273dcd",
+    "name": "Meetup • conversation introduction",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "d7e20acb-703e-a4f9-4756-db9f6c48ec6d"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-bfa724a0",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Conversation copy enters",
+            "name": "Conversation copy enters",
+            "timing": {
+              "duration": 0.7,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  24,
+                  0
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec6d"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-492969bf",
+    "name": "Meetup • memories fan out",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "a83f24e4-5702-0db2-d21d-da1004fc6c28"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-a152f4bb",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Memory photo 1",
+            "name": "Memory photo 1",
+            "timing": {
+              "duration": 0.9,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  64,
+                  0
+                ],
+                "scale": [
+                  0.92,
+                  1
+                ],
+                "rotation": [
+                  -15,
+                  -7
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "a83f24e4-5702-0db2-d21d-da1004fc6c21"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "Memory photo 2",
+            "name": "Memory photo 2",
+            "timing": {
+              "duration": 0.9,
+              "position": 0.12,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  64,
+                  0
+                ],
+                "scale": [
+                  0.92,
+                  1
+                ],
+                "rotation": [
+                  -4,
+                  2
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "a83f24e4-5702-0db2-d21d-da1004fc6c24"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "Memory photo 3",
+            "name": "Memory photo 3",
+            "timing": {
+              "duration": 0.9,
+              "position": 0.24,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  64,
+                  0
+                ],
+                "scale": [
+                  0.92,
+                  1
+                ],
+                "rotation": [
+                  15,
+                  7
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "a83f24e4-5702-0db2-d21d-da1004fc6c27"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-e1265396",
+    "name": "Meetup • memories follow the scroll",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom 15%",
+            "scrub": 0.6,
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "a83f24e4-5702-0db2-d21d-da1004fc6c28"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-d09fda97",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Gentle photo wall travel",
+            "name": "Gentle photo wall travel",
+            "timing": {
+              "duration": 1,
+              "position": 0,
+              "ease": 0
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  12,
+                  -12
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "a83f24e4-5702-0db2-d21d-da1004fc6c28"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "canvasDuration": 1,
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "dont-animate"
+      },
+      {
+        "type": "breakpoint",
+        "breakpoints": [
+          "small",
+          "tiny"
+        ],
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-ce239908",
+    "name": "Meetup • explore the gathering",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "d7e20acb-703e-a4f9-4756-db9f6c48ec7c"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-e11d53e7",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Activities introduction enters",
+            "name": "Activities introduction enters",
+            "timing": {
+              "duration": 0.7,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec7c"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-dcf5972f",
+    "name": "Meetup • activity deck arrives",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "56734647-f0e0-7f9d-91ad-63f35ae142db"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-39ae3d66",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Activity card 1",
+            "name": "Activity card 1",
+            "timing": {
+              "duration": 0.7,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ],
+                "scale": [
+                  0.96,
+                  1
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec87"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "Activity card 2",
+            "name": "Activity card 2",
+            "timing": {
+              "duration": 0.7,
+              "position": 0.07,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ],
+                "scale": [
+                  0.96,
+                  1
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec8f"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "Activity card 3",
+            "name": "Activity card 3",
+            "timing": {
+              "duration": 0.7,
+              "position": 0.14,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ],
+                "scale": [
+                  0.96,
+                  1
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ec9a"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "Activity card 4",
+            "name": "Activity card 4",
+            "timing": {
+              "duration": 0.7,
+              "position": 0.21000000000000002,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ],
+                "scale": [
+                  0.96,
+                  1
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48eca5"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "Activity card 5",
+            "name": "Activity card 5",
+            "timing": {
+              "duration": 0.7,
+              "position": 0.28,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  32,
+                  0
+                ],
+                "scale": [
+                  0.96,
+                  1
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ecad"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-c83c6e5f",
+    "name": "Meetup • moments introduction",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "d7e20acb-703e-a4f9-4756-db9f6c48ecb9"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-0f955677",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Moments heading enters",
+            "name": "Moments heading enters",
+            "timing": {
+              "duration": 0.7,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  24,
+                  0
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ecb9"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-7eb01190",
+    "name": "Meetup • each memory appears",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:selector",
+          "value": ".section_meetup-moments figure",
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-52b08285",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Current memory enters",
+            "name": "Current memory enters",
+            "timing": {
+              "duration": 0.8,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  40,
+                  0
+                ],
+                "scale": [
+                  0.94,
+                  1
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:trigger-only",
+                "value": "",
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-fa0b11ac",
+    "name": "Meetup • see you next time",
+    "pageId": "6b17af538b547212ee505c1b",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6b17af538b547212ee505c1b"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:inst",
+          "value": [
+            "6b17af538b547212ee505c1b",
+            "d7e20acb-703e-a4f9-4756-db9f6c48ecfe"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-51df05e3",
+        "pageId": "6b17af538b547212ee505c1b",
+        "actions": [
+          {
+            "id": "Next gathering invitation enters",
+            "name": "Next gathering invitation enters",
+            "timing": {
+              "duration": 0.7,
+              "position": 0,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "y": [
+                  24,
+                  0
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6b17af538b547212ee505c1b",
+                  "d7e20acb-703e-a4f9-4756-db9f6c48ecfe"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "skip-to-end"
+      }
+    ],
+    "version": 1
+  }
+]

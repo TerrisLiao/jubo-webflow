@@ -44,3 +44,15 @@
 - 修正匯入時的 variable gap／border 值，四斷點讀回沒有 unresolved raw 值；新增 57 個本頁 style 均有使用，既有 styles 無變更。
 - 更新 metadata；讀回 Draft true、sitemap false。五寬度本機讀回重建檢查通過；原生 snapshot 失敗，未驗證共用元件 Preview 播放。
 - 更新現況、決策、待辦、部署、設計審查與照片索引。沒有 Publish。
+
+## 2026-12-08 — 活動照片、滑動與動態重做
+
+- 使用者否決純靜態版，要求更多留白、其他官網參考、Mobbin SaaS、swipe 與派對活動感。
+- 重新看 Mobbin Stripe、Eventbrite、Figma、Calendly 等圖片；讀公司、實習與通用組展示草稿元素及四斷點樣式。
+- Hero 換人群照並留外側圓角；加入 IoT／扭蛋／午茶三張錯落照片；五排圖文改原生吸附卡片，保留所有活動內容。
+- 加寬手機、平板、桌機留白，使用頁面專屬 section class，未改共用 utility。新增 8 個 class，皆使用中。
+- 原生建立 10 組 IX3，全部限 meetup 並有 reduced-motion；保存讀回定義。關於標題不拆字，避免中文換行在動畫前後改變。
+- API 對既有元素 set_attributes 回傳 MPS conflict，改用原生 builder 建可存取 wrapper，再移入原五卡、刪空 wrapper；最終 tabindex／role／aria-label／Lenis hook 讀回成功。
+- 多 class 直接 set_style 未成功套用 spacing，改用本頁 section 的 longhand padding；移除本輪未使用的兩個過渡 style。
+- 前景 Designer 連線失敗；使用者已表示開啟分頁，仍未取得原生 Preview 播放證據。工具曾因 workspace credits 拒絕連線檢查，使用者要求繼續後其餘讀寫已恢復，未繞過審查。
+- 完成本機動態對照、滑動及 reduced-motion 檢查；更新文件與 PR，未 Publish。

@@ -1,62 +1,58 @@
-# 客戶見面會改版與驗證
+# 見面會照片、滑動與動態改版
 
-狀態：**依使用者具體修正，已套用 Webflow 原生草稿；未 Publish**。日期：2026-12-08。[現況](current-state.md)｜[照片索引](photo-manifest.md)｜[本機審稿](preview/index.html)。
+狀態：**已套用 Webflow `/meetup` 草稿，未 Publish**。2026-12-08。[現況](current-state.md)｜[原生 IX3 讀回](ix3-interactions.json)｜[動態審稿](preview/index.html)。
 
-## 問題與結果
+## 本輪範圍與保留
 
-前版有黑／Ocean 色滿版 section、自製光暈、過大的 H1、跑馬燈，與 Jubo 一般頁面的淺底、字級及 CF 核心包層規範抵觸。前輪先完成七項策略與 Section Flow 提案；使用者接著指定開頭無 CTA、公司頁式照片背景與置中、北中南、實體活動，並要求補回 IoT、抽獎等實際內容。本輪依此落地，沒有再停在同一個設計確認點。
+使用者否決前版「非常無聊」，要求參考官網其他頁面、Mobbin SaaS、更寬 margin、swipe、更多動畫，呈現「好玩的派對」活動感。主要目標仍是讓 Welcome Pack 新客戶用手機了解見面會。保留置中照片 Hero、開頭無 CTA、北中南、實體活動、五項活動內容、真實照片、底部原 LINE CTA 與所有目的網址。不增加固定場次、報名表或獎品承諾。
 
-| 問題 | 已完成處理 |
-|---|---|
-| 深色滿版與自製紫青光暈 | 改白／既有淺灰底；Hero 用公司頁的照片＋白色 80% 覆蓋；補正式 Page Gradient BG 實例 |
-| 過大 H1 與不完整包層 | 桌機沿用官網 tag 階梯，手機 H1 2.5rem；每區回到 CF section／padding／container 結構 |
-| 開頭偏向導流 | 移除開頭 CTA，置中呈現活動介紹與三項基本資訊 |
-| 固定城市與內容過度簡化 | 僅寫北中南、實體活動；補齊五組照片與簡介 |
-| 400px 縮圖與不合適圖像 | 使用者提供原圖選片，resize 後重新上傳，不使用 Welcome Pack 插圖 |
-| 13 個舊動效與靜態初始狀態風險 | 移除所有舊頁面 IX3／舊 section；本頁內容靜態可讀 |
-| metadata 殘留時段／積分承諾 | 改為產品新知、專業交流、IoT、午茶、抽獎與實際公告說明 |
+## 實際參考與採用
 
-## 七項頁面策略
-
-1. **受眾**：新客戶的機構主管、行政及照護窗口，從 Welcome Pack 手機掃碼。
-2. **主要目標**：了解客戶見面會；底部 LINE 是接收下次消息的次要延伸。
-3. **價值主張**：與 Jubo、設備夥伴和同業面對面，了解產品與照護現場的新可能。
-4. **疑慮**：這是什麼、有哪些內容、在哪裡、如何知道下一場。
-5. **證據**：真實歷屆現場照，包含 IoT 廠商、分享、茶點與抽獎；不虛構講者與獎品承諾。
-6. **Section Flow**：品牌識別 → 置中照片 Hero 與基本資訊 → 關於 → 五項常見活動 → 現場片刻 → 下次消息。
-7. **CTA**：Hero 無 CTA；底部保留原 LINE CTA Button instance；回官網是次要出口。
-
-## 元件對照與原生實作
-
-| 區段 | 原生實作 | 沿用／隔離 |
+| 來源 | 實際看見／讀到的內容 | 本頁採用與界線 |
 |---|---|---|
-| 品牌識別 | `section_meetup-welcome`、原站 SVG Logo、回官網 | 官網 Logo，不自造新標誌 |
-| Hero | `section_meetup-cover`、背景照片／白色覆蓋、置中 H1／介紹／facts | `/company` 的 `full-img_wrap.is-company` 與 white80% 做法為參考；不改該共用 class |
-| 關於 | `section_meetup-story`、置中標題與段落 | 官網 H2、既有 container／padding utilities |
-| 常見內容 | `section_meetup-experience`、五組圖文 | 原生 Image／Heading／Paragraph；手機單欄置中、桌機雙欄 |
-| 照片牆 | `section_meetup-moments`、五張現場照與靜態落款 | 原生圖片格線，沒有輪播／跑馬燈 |
-| 下一場 | `section_meetup-next`、三個公告管道與原 LINE CTA | 原 CTA instance／props 與網址保留，不改 Definition |
-| 全頁 | `page-wrapper > main-wrapper > section_* > padding-global padding-section-* > container-*` | Global Style、Cookies、Page Gradient BG 正式實例；沒有新增排版 Embed |
+| Jubo 公司頁 `/company`，`69f3f3b4a6b6d4165031a4e7` | 置中 Hero、照片背景與白色覆蓋；正式元件與 CF 包層 | 延續 Hero 語彙，不修改來源頁 |
+| Jubo 實習頁 `/internship`，`6a82e38551992bc24c8eefc0` | `hero-intern_images`／slot 與交錯照片結構、cascading slider | 照片構圖的本地來源；不複製 Slater 專用 class 或整頁 |
+| 使用者所指通用組展示草稿 `/ltc-system-demo`，`6b175d6e6a9881cbf650f486` | `ltc-demo_story-track`、吸附 story-card、可滑動內容 | 採原生水平吸附模式，保留本頁圖文、建立可存取 wrapper；不沿用草稿色票或修改該頁 |
+| [Mobbin：Stripe Sessions](https://mobbin.com/sites/sections/a258f377-b240-4343-a509-2f8244634404) | 現場人群大圖、外側留白與活動資訊 | Hero 改人群照；仍採 Jubo 的淺色覆蓋、字體與 Variables |
+| [Mobbin：Eventbrite](https://mobbin.com/sites/sections/d2ac77c3-af65-4cfb-9f59-227d98a51578) | 人群照片背景、置中活動標題 | 活動照片與標題關係；不複製深色遮罩、大型窄字、日期 |
+| [Mobbin：Figma](https://mobbin.com/sites/sections/09bac752-13b5-4d35-9f6b-7c99c8959ec8) | 橫向卡片、下一張露出、圖片下方文字 | 五排內容改為水平活動卡片；不複製配色、產品 UI 或額外連結 |
+| [Mobbin：Calendly](https://mobbin.com/sites/sections/c4e62478-feca-4e26-b52d-ae0a6d56f212) | 置中介紹、橫向圖片卡片與下一張露出 | 與 Figma 同方向的內容分組；保持 Jubo 真實照片與文案 |
 
-Designer 工具將 HTML/CSS 結構轉為原生元素與 class；沒有將本機 HTML/CSS 貼入 Embed 或 page custom code。匯入後逐一修正圖片 asset 綁定、alt、heading、gap／border 變數及四斷點。57 個新增本頁 style 都在使用；刪除本輪產生但未使用的 4 個 style。既有 styles 的 main／medium／small／tiny 讀回與改版前完全一致，沒有改 Variables／共用元件定義／Slater。
+上述 Mobbin 圖片均已實際檢視。另看過 Zendesk、Tines、Sana、Ethiack，未把它們當成採用方向。靜態參考圖不證明動態行為；動畫時序與照片錯落角度是依 Jubo 原生互動規範、官網來源與使用者要求設計。天下雜誌前輪回傳 403，本輪沒有宣稱看過其視覺。
 
-## 參考與取捨
+## 具體改動
 
-| 實際看過的來源 | 採用 |
-|---|---|
-| Jubo `/company` 原生元素與樣式 | 使用者指定的置中 Hero、背景照片＋白色覆蓋，沿用品牌閱讀方式 |
-| [Mobbin：Stripe Sessions](https://mobbin.com/sites/sections/a258f377-b240-4343-a509-2f8244634404) | 真實會場照片與開頭活動資訊層級 |
-| [Mobbin：Eventbrite 議程](https://mobbin.com/sites/sections/940fe929-6490-41f6-9f8b-4e3573b86fbf) | 清楚分組的內容順序，不複製時間表／講者 |
-| [Mobbin：Figma 活動資訊](https://mobbin.com/sites/sections/880f8522-85a2-4c7d-bf0f-f3b03bcf5594) | 分組呈現時間、地區與參與方式，不複製配色或地圖 |
+| 問題 | 採用的做法 | 保留／新增 |
+|---|---|---|
+| 照片與長文逐排呈現、兩側太窄 | 增加本頁 section 留白，Hero 留外側圓角並換有人群的現場照 | 原品牌、標題、三項資訊保留；不改共用 utility |
+| 活動內容沒有可探索的節奏 | 五項內容改原生水平卡片、露出下一張，加入清楚滑動提示 | 原五項名稱、照片與描述保留；新增可存取 scroll region |
+| 使用者要現場派對感與更多動畫 | 關於區加入 IoT／扭蛋／午茶三張錯落照片，10 組頁面 IX3 控制開場、展開與捲動進場 | 真實素材重用；新標題與短文已記於 current-state；不新增假活動資料 |
 
-Mobbin 用於資訊層級研究，色彩、字級、間距、Logo 與圖像以 Jubo 既有規範為準。天下雜誌指定頁 `https://www.cw.com.tw/feature/topic/45thforum` 請求回傳 403，未取得可用畫面，沒有列為已驗證的視覺來源或繞過阻擋。
+實際左右留白：360／390／767px 為 24px，991px 為 32px，1440px 為 128px；前版為 12／16／64px。大區上下總留白為桌機 10rem、平板 6.25rem、手機 4rem。所有增量取用既有 spacing Variables，套在本頁 section class，CF 核心包層與共用值保持原樣。
 
-## 驗證與交付限制
+## 原生落地
 
-- MCP 最終讀回 228 個元素、六區 CF class、一個 H1、10 個內容圖片（asset 與 alt 完整）、四個共用元件實例與 CTA props。
-- 既有 style 無變更；57 個新增 style 全部有使用；四斷點沒有未解析 `@raw` 值。
-- 9 張 Drive 原圖輸出 960–1600px WebP，40,430–133,218 bytes，成功上傳；另有一張既有活動照優化版。圖片來源與 asset IDs 見 photo-manifest。
-- Chromium 以最終原生讀回重建，實測 360／390／767／991／1440px，無水平溢出、圖片全部解碼、一個 H1、連結觸控高度至少 44px。已目視 390／1440px 的照片裁切與順序。
-- `preview/index.html`／`proposal.css` 是可審稿的讀回重建；使用原站公開 CSS／字體／CDN。共用 Global Style、Cookies、Page Gradient BG 行為不模擬，CTA 為靜態表示。
-- 原生 element snapshot 最終回傳 `status:false`，無法以本次原生截圖驗證；未實際播放 Designer Preview 的 Cookie／CTA／共用背景行為。不把本機畫面當 staging 或原生 Preview。
-- metadata／Draft／sitemap 讀回成功；未執行 staging 或 production Publish，沒有聲稱新增 noindex。
+- 231 個元素、六區 CF 包層、一個 H1；13 張圖片中，10 張內容圖有 alt、3 張重複拼貼圖為裝飾且整組 `aria-hidden`。
+- 新增 8 個本頁 class，全部在使用；最終 72 個使用中 style 沒有未解析的 `@raw` 值。
+- 已讀取的共用 utility styles 改版前後完全一致。只修改本頁 meetup class；沒有修改共用 Component Definition、Variables、Slater、GA4 hooks 或來源頁。
+- `meetup_experience-list` 是原生 overflow／scroll-snap，有 tabindex、region／aria-label 與 Lenis 排除 hook。沒有自動換頁、額外 production 函式庫、假箭頭按鈕或排版 Embed。
+- 保留 Global Style、Cookies、Page Gradient BG、原 CTA Button 實例與 LINE props。原第三版 13 個互動仍已移除；本輪新建 10 組，全部只限 meetup。
+- 關於標題以整塊進場，避免拆行插件改變中文換行；H1 使用單行遮罩進場。每張照片的 scroll trigger 以 `wf:trigger-only` 回應該張照片。
+
+## 驗證結果
+
+MCP 建立後讀回元素、圖片、四斷點 style、全部 10 個 IX3、metadata 與 sitemap。Draft true、includeInSitemap false，未執行 Publish。
+
+本機 Chromium 使用最終原生資料與同版本 GSAP 3.15 對照播放器：
+
+- 360／390／767／991／1440px 全部無頁面水平溢出，一個 H1、Hero 無 CTA、五張活動卡片、圖片全部解碼，沒有 JS error。
+- 各寬度的 deck 方向鍵可移動，且可捲到第五張，末卡完整進入容器。
+- 390px 以 Chromium 原生 touchStart／touchMove／touchEnd 驗證 swipe，確實改變水平捲動位置。
+- 五張照片分別觸發後都到 opacity 1；桌機 14 個實際播放綁定、手機 13 個（停用照片牆 scrub）。
+- reduced-motion 的 390／1440px：10 組全部略過動態、0 個播放綁定，所有內容仍可閱讀，方向鍵仍可滑卡。
+- 390／1440px 完整畫面已目視；測試後清除焦點才截圖，但保留真實鍵盤 focus outline。前後圖、比較版與短錄影為本機審稿產物，不提交大型二進位。
+- `python tools/check_docs.py`、JSON 解析與 `git diff --check` 通過；提交／PR 狀態見 deployment。
+
+## 驗證界線
+
+`preview/motion-preview.js` 是針對本頁 IX3 子集的對照播放器，不是 Webflow 原生 runtime，也不會部署到網站。它不模擬共用 Cookie、CTA 或 Page Gradient BG 行為。實際 Designer 工具在使用者開啟分頁後仍回報無法連線；因此尚未驗證正式 Preview 播放，不以本機錄影冒充。頁面仍維持 Draft、排除 sitemap，沒有新增正式 noindex。
