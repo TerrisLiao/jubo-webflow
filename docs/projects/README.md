@@ -1,5 +1,6 @@
 # 專案列表
 
+- [首頁](home/README.md)
 - [社群追蹤頁](community/README.md)
 - [資安與隱私頁](security/README.md)
 - [日本市場頁面](jp/README.md)
