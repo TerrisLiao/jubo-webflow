@@ -1,5 +1,6 @@
 # 專案列表
 
+- [首頁](home/README.md)
 - [社群追蹤頁](community/README.md)
 - [三三分享會節目專區](monthly-sharing/README.md)
 - [資安與隱私頁](security/README.md)

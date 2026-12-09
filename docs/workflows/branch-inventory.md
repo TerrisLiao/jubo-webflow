@@ -121,3 +121,9 @@
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
 | `claude/wizardly-euler-pkb3in` | master `6b84235` | [首頁現場小紙條](../projects/home-notes/README.md)：專案文件與 `custom-code/home-notes/` | 進行中；Webflow 內容在草稿頁，未發布 |
+
+## 進行中分支
+
+| 分支 | 基底 | 用途 | 狀態 |
+|---|---|---|---|
+| `claude/wizardly-einstein-0iydxx` | master `6b84235` | 首頁解決方案輪播箭頭消失（SVG id 重複）；見 [首頁專案](../projects/home/README.md) | 平台指定分支；Designer 已改並於 2026-12-09 發布 production；文件未開 PR |
