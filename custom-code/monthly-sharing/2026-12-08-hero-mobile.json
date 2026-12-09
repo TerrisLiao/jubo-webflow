@@ -829,5 +829,164 @@
         }
       }
     }
+  },
+  "v4_chat_main": {
+    "date": "2026-12-09",
+    "note": "第四版：拿掉照片，聊天室當主視覺。照片窗 is-main 只設 display:none（元素、圖片、徽章、跑馬燈都保留，可回復）。",
+    "styles_before": {
+      "sansan-live_window.is-main": {
+        "main": {
+          "display": "(未設)"
+        }
+      },
+      "sansan-banner_visual": {
+        "main": {
+          "aspect-ratio": "100 / 86"
+        },
+        "small": {
+          "aspect-ratio": "100 / 94"
+        },
+        "tiny": {
+          "aspect-ratio": "100 / 98"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "top": "(未設)",
+          "width": "50%",
+          "height": "46%",
+          "radius": "1rem",
+          "box-shadow": "0 24px 48px -20px rgba(11,53,88,0.35)"
+        },
+        "small": {
+          "width": "62%",
+          "height": "44%",
+          "bottom": "0px"
+        },
+        "tiny": {
+          "width": "74%",
+          "height": "auto",
+          "bottom": "0px",
+          "radius": "0.875rem"
+        }
+      },
+      "sansan-live_host": {
+        "main": {
+          "right": "0px",
+          "top": "8%"
+        },
+        "small": {
+          "right": "0px",
+          "top": "6%"
+        }
+      },
+      "sansan-chat_head": {
+        "main": {
+          "padding": ".5rem .75rem"
+        },
+        "tiny": {
+          "display": "none"
+        }
+      },
+      "sansan-chat_title": {
+        "main": {
+          "font-size": ".75rem"
+        }
+      },
+      "sansan-chat_live": {
+        "main": {
+          "display": "none",
+          "font-size": ".625rem",
+          "padding": ".1rem .5rem"
+        }
+      },
+      "sansan-live_comment": {
+        "main": {
+          "margin": ".5rem .5rem .375rem .5rem",
+          "padding": ".5rem .625rem",
+          "radius": ".75rem"
+        },
+        "tiny": {
+          "margin": "0",
+          "padding": ".625rem .75rem",
+          "radius": "0",
+          "background-color": "white 變數"
+        }
+      },
+      "sansan-live_comment-avatar": {
+        "main": {
+          "size": "1.5rem"
+        }
+      },
+      "sansan-live_comment-meta": {
+        "main": {
+          "font-size": ".6875rem"
+        }
+      },
+      "sansan-live_comment-pin": {
+        "main": {
+          "font-size": ".625rem"
+        }
+      },
+      "sansan-live_comment-text": {
+        "main": {
+          "font-size": ".75rem"
+        }
+      },
+      "sansan-chat_row": {
+        "main": {
+          "padding": ".4rem .75rem",
+          "gap": ".5rem"
+        }
+      },
+      "sansan-chat_avatar-img": {
+        "main": {
+          "size": "1.5rem"
+        }
+      },
+      "sansan-chat_avatar": {
+        "main": {
+          "size": "1.5rem",
+          "font-size": ".625rem"
+        }
+      },
+      "sansan-chat_text": {
+        "main": {
+          "font-size": ".75rem"
+        }
+      },
+      "sansan-chat_input": {
+        "main": {
+          "display": "none",
+          "padding": ".5rem .75rem",
+          "gap": ".5rem",
+          "grid-row": "(未設)"
+        }
+      },
+      "sansan-chat_input-line": {
+        "main": {
+          "height": "1.25rem"
+        }
+      },
+      "sansan-chat_send": {
+        "main": {
+          "size": "1.25rem"
+        }
+      },
+      "sansan-chat": {
+        "main": {
+          "grid-template-rows": "auto auto minmax(0, 1fr)"
+        },
+        "tiny": {
+          "position": "relative"
+        }
+      },
+      "sansan-chat_viewport": {
+        "tiny": {
+          "display": "none"
+        }
+      }
+    },
+    "styles_after": "見 docs/audits/design/三三分享會Hero與手機版_2026-12-08.md「第四版」；原型 CSS 與 Webflow 值一致"
   }
 }
