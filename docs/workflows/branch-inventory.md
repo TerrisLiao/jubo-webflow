@@ -1,5 +1,49 @@
 # 分支盤點與整合狀態
 
+## 現況（2026-12-09 盤點與整併）
+
+GitHub 讀回遠端共 46 個分支（含 master）。master 仍為 `6b84235d9db02e098422bf9cc4192ebba4edf164`（2026-10-14），之後約 20 條分支的工作已上正式站，卻沒有併回 master；PR #24～#29 於 2026-12-07 關閉、未合併。
+
+平台指定分支 `claude/intelligent-heisenberg-jdd14j` 以 merge commit 整併下列已發布或已完成的分支（保留原提交；文件衝突以保留雙方內容處理，安心寶兩條分岔分支依 2026-12-09 正式站讀回人工合併現況）：
+
+| 分支 | 整併時 head | PR | 內容 |
+|---|---|---|---|
+| `codex/article-journey-tracking` | `f48c2caee3e39d928eaca18ad5cbe263d0f39178` | #25（關閉未合併） | 追蹤／consent Head；正式站已含 |
+| `claude/compassionate-hopper-1z7q40` | `975895fd51ef6e19c55b99e85100e59a4e1fdb08` | — | 首頁資安 banner IX3 正式站檢查紀錄 |
+| `claude/jolly-gauss-3ibqqy` | `3fbb544fa9b80f37b8dc42e179b5de83725ac33b` | — | 外部健檢覆核、areaServed、CMS 更正；10-19 已發布 |
+| `codex/cms-article-link-styles` | `e7643e364a81f942b5309ad31dcacfca890b59e6` | #26（關閉未合併） | CMS 文章連結／FAQ 圖示／資安 banner；正式站已含 |
+| `claude/compassionate-sagan-qkygoc` | `b04e8a406e7c3432cb0652146df7de1dff0ca154` | — | 客戶故事方案一、WebP；10-21 已發布 |
+| `claude/friendly-einstein-1bqrn0` | `97412f2132871396da49ca9db30ad89c0d13c911` | — | AEO／SEO 現況總整理（文件） |
+| `claude/eloquent-feynman-p6is8u` | `9d4f3f777f9443376a950b7259e07267a881cd36` | — | AEO C3 條列結構；10-21 已上線 |
+| `claude/christmas-sharing-page-3u67cr` | `96f8d0c0ec056e0acd5e0699915f99c5c6217da8` | #27（關閉未合併） | 三三分享會專區；已上線 |
+| `claude/awesome-keller-cz6e8g` | `e29add4ea630a3c17ebc0ec61ccf20773225bd33` | — | 市佔數字、台南據點、ISO 29191 上線紀錄 |
+| `claude/clever-ride-c8mw09` | `279a1898ef71c88bcf9ff432fc91b51ca75c4961` | — | 已含於 awesome-keller |
+| `claude/laughing-ritchie-glda6g` | `7c7798aa0de1732ea5a46b556e4b3a0d80e8e11f` | — | 已含於 awesome-keller |
+| `claude/wizardly-euler-pkb3in` | `ba2b092e75e020f56994e1a713952911dbc6b423` | — | 首頁現場小紙條（草稿頁未發布）、首頁 ISO 29191 徽章 |
+| `codex/familyline-hero-mobile` | `42c1137126ff67121e78edf25d098cbe1a92d8ec` | #28（關閉未合併） | 安心寶住宿型 Hero（與下一條分岔，已人工合併） |
+| `claude/optimistic-meitner-6s2xo4` | `f61a881d2afbe2113d02e30269b8f347ccbac320` | — | 安心寶住宿型頁；11-13 已發布 |
+| `claude/mobile-cwv-unused-code` | `9498a3b0e2266a4bf49b4c5fbd424aaf39a0e3f3` | #29（關閉未合併） | 行動版 CWV、字型自託管；12-07 已發布 |
+| `claude/wizardly-einstein-0iydxx` | `0d0a44e25b55e47065cc4f8cfb06c09770194d7c` | — | 首頁輪播箭頭修正；12-09 已發布 |
+| `claude/determined-brown-5bt0ef` | `aadc3b370d4600fb086034bebfe6353b2cedaa00` | — | 三三分享會 Hero v4、Glass Button 箭頭；12-09 已發布 |
+
+整併 PR 合併後，上表分支都會是 master 的祖先，可列為清理候選；刪除前仍需重新讀回 head，確認沒有新提交。
+
+### 未整併、仍在進行
+
+| 分支 | head | 原因 |
+|---|---|---|
+| `claude/relaxed-euler-hmfbm0` | `66662da54746ea4e6acfe8a89884e53818b43f78` | ltc 落地頁 v4，Webflow Draft，2026-12-09 仍在修改 |
+| `claude/confident-ramanujan-fivatw` | `e6bddc147dd2380bb310d2bb42863b9ff3fa04ce` | Jubo AI 改版原型，未發布；已包含 `claude/jubo-ai-agentic-redesign`（`e6a6c0ec77761e1ef0c80e950f26aaa91ee183d1`，PR #24 關閉） |
+| `claude/elegant-hypatia-15nrwe` | `2e1d80a1e56f38039481bf2bbe75a8e11ad8a742` | 客戶見面會，PR #30 Draft 開啟中 |
+
+### 異常與可刪除
+
+- `claude/confident-curie-6r3n6b` 在 2026-10-14 紀錄為已刪除（head `f01e920`），之後又以 `abceb8806f34a8dfa1e8a9c2951987e96405d31c` 出現在遠端，多一個「第七～八輪交接」提交；它仍使用舊目錄結構（根目錄 `社群追蹤頁/`、改 CLAUDE.md），**不可直接合併**。若需要第七～八輪內容，從 master 另開分支移入 `docs/projects/community/`。
+- `claude/gallant-einstein-3tvafg`（`b146ab3637f66358265c5240192c92b2851c275f`）與 `codex/repository-organization`（`63aa3c054352b35939742fdad148ac680603074e`）都已是 master 祖先，沒有新提交，可刪除。
+- 2026-10-13 盤點的 22 條舊工作分支（落後 master 74～124 個提交）狀態不變，仍依下方原紀錄保留。
+
+以下為歷史紀錄，日期以各節標題為準。
+
 > 最新清理結果（2026-10-14）：社群追蹤頁結案後，使用者刪除 `claude/confident-curie-6r3n6b`、`codex/community-card-motion`、`claude/gallant-einstein-3tvafg`；GitHub 讀回共 23 個遠端分支，含 master。詳見文末。
 >
 > 前次清理（2026-10-13）：使用者已從 Mac 終端機批次刪除 11 個已合併分支；GitHub 重新讀回共 24 個遠端分支，含 master。下方 ahead／behind 為合併前快照。
@@ -45,7 +89,7 @@
 | `docs/css-audit-slater-constraints` | `45da1d2274dfc27a7af7fca09caa714204049c79` | 0／145 | 2026-10-13 已刪除；提交保留於 master |
 | `master` | `c1a898d393e6ec2c285ffb497c9a326e55f6e717` | — | 長期主分支 |
 
-## 進行中工作分支
+## 進行中工作分支（2026-10-21，已於 2026-12-09 整併）
 
 - `claude/compassionate-sagan-qkygoc`（2026-10-21 起，基於 master `6b84235`）：客戶故事模板單欄版面研究、方案一規格與 Designer 修改紀錄；2026-10-21 已發布正式站並驗證。
 
@@ -92,13 +136,13 @@
 - GitHub 讀回：三個分支均不存在，遠端共 23 個分支。
 - `claude/gallant-einstein-3tvafg` 之後若因平台指定再出現，為新的短期工作分支，與上表刪除的版本無關。
 
-## 進行中分支（2026-10-21）
+## 進行中分支（2026-10-21，已於 2026-12-09 整併）
 
 | 分支 | 基底 | 用途 |
 |---|---|---|
 | `claude/friendly-einstein-1bqrn0` | master `6b84235` | 平台指定分支：AEO／SEO 現況總整理（[報告](../audits/aeo/AEO_SEO%E7%8F%BE%E6%B3%81%E7%B8%BD%E6%95%B4%E7%90%86_2026-10-21.md)），只有文件，未操作 Webflow |
 
-## 進行中工作分支（2026-11-05 登記）
+## 進行中工作分支（2026-11-05 登記，已於 2026-12-09 整併）
 
 | 分支 | 基底 | 用途 |
 |---|---|---|
@@ -116,13 +160,13 @@
 
 首頁 ISO/IEC 29191 徽章在 `claude/wizardly-euler-pkb3in`（`97c5e1b6c9a373b90b74af776066d1a54bf0dcb6`）記錄，只發布到 staging；正式站首頁尚無，本輪不改。
 
-## 2026-11-11 新增工作分支
+## 2026-11-11 新增工作分支（已於 2026-12-09 整併）
 
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
 | `claude/wizardly-euler-pkb3in` | master `6b84235` | [首頁現場小紙條](../projects/home-notes/README.md)：專案文件與 `custom-code/home-notes/` | 進行中；Webflow 內容在草稿頁，未發布 |
 
-## 進行中分支
+## 進行中分支（2026-12-09 前登記）
 
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|

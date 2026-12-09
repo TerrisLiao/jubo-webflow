@@ -334,4 +334,5 @@ Terris 提供文案，住宿型頁 `section_cta-process`（`e08398e8-…0e62`）
 | 三 | 查看照護資訊 | 家屬可在 LINE 查看生理數值、外診紀錄、帳單與生活照片。 |
 
 - 刪除第四步 `cta-process_tab-link`（`e08398e8-…0e5c`）。各步 `flex: 1` 平均分配；進度線 `timeline15_progress-bar` 基礎寬度 0%，不依步數寫死。
-- MCP 讀回 ✅。**Designer 已改、staging／production 尚未發布**（正式站仍是四步驟版本）。
+- MCP 讀回 ✅。當時 Designer 已改、未發布。
+- 2026-12-09 正式站讀回：已是三步驟版本（步驟一～三，無步驟四），可見之後另有整站發布；確切時間未記錄。
