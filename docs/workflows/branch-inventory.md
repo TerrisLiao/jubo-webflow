@@ -92,4 +92,4 @@
 
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
-| `claude/wizardly-einstein-0iydxx` | master `6b84235` | 首頁解決方案輪播箭頭消失（SVG id 重複）；見 [首頁專案](../projects/home/README.md) | 平台指定分支；Designer 已改、未發布、未開 PR |
+| `claude/wizardly-einstein-0iydxx` | master `6b84235` | 首頁解決方案輪播箭頭消失（SVG id 重複）；見 [首頁專案](../projects/home/README.md) | 平台指定分支；Designer 已改並於 2026-12-09 發布 production；文件未開 PR |

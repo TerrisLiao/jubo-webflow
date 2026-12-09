@@ -7,3 +7,4 @@
 - Designer：8 支 `.gradient-icon` embed 的 SVG 內部 id 改唯一（`hs-arrow-*`），讀回確認。
 - 未發布：Terris 授權後嘗試單頁發布，本站不支援；全站發布會連帶上線 `/weconnectcare` 的未審修改，因此中止。
 - 同日 Terris 授權 staging：全站發布到 `jubo-health.webflow.io`，四張卡箭頭皆正常；production 仍未發布。
+- 同日 Terris 指示：`/weconnectcare` 設為 Draft 後全站發布 production；`/weconnectcare` 自 production 下線（404）。

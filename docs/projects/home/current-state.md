@@ -16,7 +16,7 @@ Slater 的 cascading slider 會把未展開卡片的 `.cascading-slider_content-
 第 1 張一收合，它的 `<mask>`／`<linearGradient>` 就不再渲染，其他三張引用它的箭頭因此畫不出來。
 使用者截圖只顯示「大型整合」，但日照中心、居服單位同樣壞掉。
 
-**修正（Designer 已改，未發布）**：8 支 embed 的內部 id 改成各自唯一，其餘 SVG 內容一字不改。
+**修正（2026-12-09 已上線 production）**：8 支 embed 的內部 id 改成各自唯一，其餘 SVG 內容一字不改。
 
 | 卡片 | `.is-1` embed element id | `.is-2` embed element id | 新 id 前綴 |
 |---|---|---|---|
@@ -32,4 +32,4 @@ Slater 的 cascading slider 會把未展開卡片的 `.cascading-slider_content-
 - 已驗證：Designer 讀回 8 支 embed 皆為新 id（2026-12-09）。
 - 已驗證（本機模擬）：在 production 頁面上以瀏覽器把 id 換成唯一值後，依序展開第 2–4 張卡，三張都顯示 ↗ 箭頭。
 - 已驗證（staging，2026-12-09）：`jubo-health.webflow.io` 舊 id 0 次；四張卡展開時右下都有 ↗ 箭頭。
-- 未驗證：production（尚未發布）。
+- 已驗證（production，2026-12-09）：`www.jubo-health.com` 舊 id 0 次；四張卡展開時右下都有 ↗ 箭頭。
