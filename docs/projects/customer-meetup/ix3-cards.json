@@ -1,0 +1,566 @@
+{
+  "note": "2026-12-09 glass hero + swipe cards redesign. Read back from Webflow with get_interaction after the change. Page-scoped. The five scroll-lock scene pairs and the six older story/moments interactions were deleted. Unchanged and still live: i-e44cc5f6 (hero gradient drift loop), i-ce239908 (experience heading), i-fa0b11ac (see you next time).",
+  "page_id": "6b17af538b547212ee505c1b",
+  "unchanged": [
+    "i-e44cc5f6",
+    "i-ce239908",
+    "i-fa0b11ac"
+  ],
+  "deleted": [
+    "i-5147cf58",
+    "i-923d5bec",
+    "i-850981b0",
+    "i-b455b1d4",
+    "i-ab5636d7",
+    "i-9866e988",
+    "i-cd38d4a5",
+    "i-77fc6732",
+    "i-0decfd52",
+    "i-e66c382e",
+    "i-2bbd73d2",
+    "i-f5273dcd",
+    "i-492969bf",
+    "i-e1265396",
+    "i-c83c6e5f",
+    "i-7eb01190"
+  ],
+  "interactions": [
+    {
+      "id": "i-2e3e2c6e",
+      "name": "Meetup • glass hero opening",
+      "scope": {
+        "type": "pages",
+        "value": [
+          "6b17af538b547212ee505c1b"
+        ]
+      },
+      "triggers": [
+        {
+          "extensionKey": "wf:load",
+          "config": {
+            "control": "play",
+            "controlType": "load"
+          }
+        }
+      ],
+      "timelines": [
+        {
+          "id": "t-748194e9",
+          "actions": [
+            {
+              "id": "glows",
+              "name": "Gradient glows bloom",
+              "timing": {
+                "duration": 1.6,
+                "position": 0,
+                "stagger": {
+                  "each": 0.15,
+                  "from": "start"
+                },
+                "ease": 5
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "64a67ca5-01ff-13c6-0fd0-6cbc34e1dfa2"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                },
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "a7e6c00c-8f8c-68b8-022f-239c2230656e"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                },
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "2d61d297-ed34-242f-3245-27096d9baa7d"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "orbs",
+              "name": "Glass orbs float in",
+              "timing": {
+                "duration": 1.6,
+                "position": 0.1,
+                "stagger": {
+                  "each": 0.2,
+                  "from": "start"
+                },
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "scale": [
+                    0.85,
+                    1
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "c4f6f64e-ba54-c6f5-8925-14eb8083004a"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                },
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "f2e0dade-86b2-fba4-7ec8-0e82bb2a2674"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "logo",
+              "name": "Jubo logo arrives",
+              "timing": {
+                "duration": 0.9,
+                "position": 0.15,
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "scale": [
+                    0.9,
+                    1
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "d7e20acb-703e-a4f9-4756-db9f6c48ec30"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "eyebrow",
+              "name": "Label enters",
+              "timing": {
+                "duration": 0.6,
+                "position": 0.3,
+                "ease": 8
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "y": [
+                    14,
+                    0
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "d7e20acb-703e-a4f9-4756-db9f6c48ec3c"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "title",
+              "name": "Title rises",
+              "timing": {
+                "duration": 1,
+                "position": 0.4,
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "scale": [
+                    0.96,
+                    1
+                  ],
+                  "yPercent": [
+                    30,
+                    0
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "d7e20acb-703e-a4f9-4756-db9f6c48ec3e"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "intro",
+              "name": "Intro enters",
+              "timing": {
+                "duration": 0.7,
+                "position": 0.7,
+                "ease": 8
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "y": [
+                    14,
+                    0
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "d7e20acb-703e-a4f9-4756-db9f6c48ec44"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "actions",
+              "name": "Buttons enter",
+              "timing": {
+                "duration": 0.7,
+                "position": 0.85,
+                "ease": 8
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "y": [
+                    14,
+                    0
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "23cfda54-ed35-e40a-f28e-b0168857b3c0"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pills",
+              "name": "Glass pills rise",
+              "timing": {
+                "duration": 0.8,
+                "position": 1,
+                "stagger": {
+                  "each": 0.12,
+                  "from": "start"
+                },
+                "ease": 14
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "scale": [
+                    0.94,
+                    1
+                  ],
+                  "y": [
+                    24,
+                    0
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:class",
+                  "value": [
+                    "770ddf7d-367d-255f-d9bc-ae9e8c3b607a"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "caption",
+              "name": "Caption fades",
+              "timing": {
+                "duration": 0.8,
+                "position": 1.4,
+                "ease": 5
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:inst",
+                  "value": [
+                    "6b17af538b547212ee505c1b",
+                    "d4f4e0e6-14cd-1636-14af-c2924172691d"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditionalPlayback": [
+        {
+          "type": "prefers-reduced-motion",
+          "behavior": "skip-to-end"
+        }
+      ],
+      "version": 3
+    },
+    {
+      "id": "i-dcf5972f",
+      "name": "Meetup • story cards slide in",
+      "scope": {
+        "type": "pages",
+        "value": [
+          "6b17af538b547212ee505c1b"
+        ]
+      },
+      "triggers": [
+        {
+          "extensionKey": "wf:scroll",
+          "config": {
+            "controlType": "scroll",
+            "scrollTriggerConfig": {
+              "start": "top 85%",
+              "end": "bottom top",
+              "enter": "play",
+              "leave": "none",
+              "enterBack": "none",
+              "leaveBack": "none"
+            }
+          },
+          "target": {
+            "extensionKey": "wf:inst",
+            "value": [
+              "6b17af538b547212ee505c1b",
+              "56734647-f0e0-7f9d-91ad-63f35ae142db"
+            ],
+            "filterContext": {
+              "relationship": "none",
+              "filterBy": [
+                "wf:class",
+                []
+              ],
+              "firstMatchOnly": false
+            }
+          }
+        }
+      ],
+      "timelines": [
+        {
+          "id": "t-39ae3d66",
+          "actions": [
+            {
+              "id": "cards",
+              "name": "Cards slide in",
+              "timing": {
+                "duration": 0.8,
+                "position": 0,
+                "stagger": {
+                  "each": 0.08,
+                  "from": "start"
+                },
+                "ease": 8
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "xPercent": [
+                    18,
+                    0
+                  ]
+                }
+              },
+              "targets": [
+                {
+                  "extensionKey": "wf:class",
+                  "value": [
+                    "7d559470-177a-11a9-b3a7-620286e48677"
+                  ],
+                  "filterContext": {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditionalPlayback": [
+        {
+          "type": "prefers-reduced-motion",
+          "behavior": "skip-to-end"
+        }
+      ],
+      "version": 2
+    }
+  ]
+}

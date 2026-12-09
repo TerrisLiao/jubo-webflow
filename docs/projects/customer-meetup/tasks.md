@@ -10,9 +10,11 @@
 | 完成 | 五寬度與 reduced-motion 本機對照驗證 | 檢查、截圖與限制記於 design-review |
 | 完成 | Designer 連線、桌機及約 390px 手機原生 snapshot | 已進入 `/meetup`，修正照片牆分欄與標題換行；五區手機目視通過 |
 | 完成 | 確認使用者已進入手機 Preview | MCP mode 回報 preview，再取得四區 snapshot；可見內容完整 |
-| P0 | 正式 Designer Preview 播放驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
+| 完成 | 簡潔版：玻璃 Hero＋滑動故事卡（2026-12-09 晚） | staging 兩次讀回，三種寬度無溢出、無錯誤；手機問題已修 |
+| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
 | P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
+| P2 | 清理已無元素使用的舊 meetup class | 先對照 Slater selector 清單 |
 | P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap |
 
 使用者已指示繼續完成，這次落地不再重問相同設計方向；發布另需明確授權。

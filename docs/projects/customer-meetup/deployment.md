@@ -4,9 +4,9 @@
 |---|---|---|
 | Git／PR | 原分支續作；本次提交見 Git 歷史；Draft PR #30 | 本輪前 head `ede7fe08084ac84444e680ffd4ddd55a316a74ee` |
 | 本機動態審稿 | 最終原生元素／四斷點 style／IX3 定義重建，GSAP 對照播放 | preview/index.html、proposal.css、motion-preview.js；不是正式網站 code |
-| Webflow Designer | **2026-12-09：全螢幕 Hero、五幕鎖屏敘事與 12 組新／改寫 IX3 已套用**（前輪照片拼貼、原生滑動與 IX3 保留） | Page ID `6b17af538b547212ee505c1b`；建立後再讀回 |
+| Webflow Designer | **2026-12-09 晚：改成漸層玻璃 Hero＋七張滑動故事卡**；鎖屏敘事、拼貼、照片牆與 16 組 IX3 已刪除，2 組改寫 | Page ID `6b17af538b547212ee505c1b`；建立後再讀回 |
 | 原生手機視覺 | MCP snapshot 已取得；Preview mode 已確認 | Hero、拼貼、活動卡片、修正後照片牆；詳見 design-review |
-| staging | **2026-12-09 已發布並讀回（最後一次 16:02:55 UTC，含全螢幕 Hero 與鎖屏敘事）**（只發 Webflow 子網域）；每次發布前暫時取消 Draft、發布、輪詢確認新 class 出現後立刻改回 Draft | `https://jubo-health.webflow.io/meetup`；360／390／820／1440px 無橫向溢出、無 JS 錯誤 |
+| staging | **2026-12-09 已發布並讀回（最後一次 16:22:19 GMT，含玻璃 Hero 與滑動卡片）**（只發 Webflow 子網域）；每次發布前暫時取消 Draft、發布、輪詢確認新 class 出現後立刻改回 Draft | `https://jubo-health.webflow.io/meetup`；360／390／820／1440px 無橫向溢出、無 JS 錯誤 |
 | production | 未發布 | 沒有發布到自訂網域；頁面目前為 Draft |
 
 日期：2026-12-09。頁面維持 Draft、排除 sitemap；原共用元件實例與 CTA props 保留。Designer 已連線，桌機與約 390px 手機原生 snapshot 已目視，照片牆分欄已修正；使用者已進入 Preview，MCP mode 讀回確認。動畫時序及觸發過程無法由 snapshot 驗證，待使用者播放觀察；本機動態對照不等於原生 runtime。
@@ -29,4 +29,12 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - 已目視：Hero Logo 置中、H1 單行、往下滑提示；01–05 每幕標題、說明、膠囊與照片；03／05 兩行標題修正後正確斷行；360px 說明文字 balance 後不落單字。
 - staging CSS 讀回 `.meetup_scene-sub{…text-wrap:balance…}` 確認最後一次發布生效。
 - 截圖存於本次 session scratchpad（不提交二進位）。
+- production 未發布、未授權。
+
+## 2026-12-09 玻璃 Hero＋滑動卡片 staging 讀回
+
+- 兩次 staging 發布（16:20:18、16:22:19 GMT），流程同上；第二次帶上手機修正。每次確認 `Last Published` 後立刻改回 Draft，最後讀回 `draft: true`。
+- Playwright 1440×900、390×844、360×740：先接受 Cookie，截 Hero，滾輪捲到卡片區截圖，再把軌道捲到最後一張截圖，最後截底部。`scrollWidth` 分別為 1440／390／360（無橫向溢出），沒有頁面 JS 錯誤。
+- 第一次讀回發現並修正：手機卡片被頁面左右內距切掉（改負邊距延伸到螢幕邊）；「多一點驚喜」最後一字落單（改「扭蛋抽獎，多點驚喜」並加 balance）；360px 結尾卡按鈕換行（nowrap、縮內距）；360px「回到官網」蓋到 Logo（Hero 上方留 3rem）。
+- 第二次讀回已目視 1440 Hero 與 360 Hero／卡片開頭／卡片結尾，上述問題都已解決。
 - production 未發布、未授權。
