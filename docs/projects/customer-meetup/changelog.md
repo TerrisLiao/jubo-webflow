@@ -1,0 +1,68 @@
+# 變更歷程
+
+## 2026-12-08 — 提案與手機原型
+
+- 讀 Welcome Pack 卡片 PDF；確認見面會卡在第三章「03 STAY CONNECTED」。
+- 讀發布站 `/resources/education`、`/news`、`/news/client-meetup-2026h2`，整理現況（見 current-state）。
+- Mobbin 搜尋活動詳情、活動列表、「開放時通知我」模式（見 decisions）。
+- 完成手機優先 HTML 原型（報名中／籌備中兩態），發布為私人 Claude artifact；Playwright 360／390／1280px 截圖無水平溢出。
+- 未動 Webflow；未 Publish。
+
+## 2026-12-08 — 第二版：研討會風格常設介紹頁
+
+- Terris 回饋：報名已有 Microsoft Forms、FB、系統等入口，這頁幾乎無人使用，不想維護；改成介紹活動與照片的頁面，要像 Google Cloud／Salesforce 研討會一樣好玩。
+- 移除雙狀態、場次卡、議程時段、報名列、FAQ。
+- 新版：深藍 Hero 拼貼、萊姆跑馬燈、六張彩色活動卡、春秋票根＋三城、照片牆、頁尾 FB／LINE。
+- 新增素材來源：`/resources/education` 見面會段落 10 張照片（400px）、Welcome Pack PDF 另三張插圖。
+- 更新同一個 Claude artifact；Playwright 360／390／1280px 無水平溢出。未動 Webflow。
+
+## 2026-12-08 — 第三版：Webflow 草稿
+
+- Terris 指示：不能用 Welcome Pack 圖片；先在 Webflow 做 draft；要有簡單描述、符合 Jubo 顏色；善用 IX3 動畫；參考天下雜誌大型活動的設計與質感。
+- 建立 `/meetup` 草稿頁（Page ID `6b17af538b547212ee505c1b`，Draft、排除 sitemap），以 whtml 建置六個 section；補上 Global Style、Cookies 元件與 CTA Button 元件。
+- 修正 whtml 建置副作用：空白 combo class（`is-light`、照片牆 `is-1`～`is-7` 三斷點格線位置）、漸層中的 Variables 被轉成錯誤靜態色、5 張照片未連到 Assets。
+- 建立 13 個 IX3 動畫（清單見 current-state）。
+- Terris 追加：議程每場不同，不要放確切議程 → Program 改為四類通用內容、刪除兩列、hero 時間改為「議程依各場公告」、intro 標籤「長照積分課程」改「專業交流」。
+- 天下雜誌活動頁因 Cloudflare／403 無法讀取。
+- 未 Publish。
+
+## 2026-12-08 — 符合官網規範的改版提案
+
+- 接續已驗證遠端 head `cc613dd`，保留原分支。
+- 實際讀回 meetup 元素、相關四斷點 style、Variables、正式頁面結構，確認深色 section 違規、核心包層與 SEO 舊文案問題。
+- Mobbin 實際查看活動 hero、議程、活動資訊等 sections；記錄採用及捨棄的決定。天下雜誌指定活動頁仍回傳 403。
+- 新增 `design-review.md`，完成七項策略、Section Flow、元件對照及審稿用 HTML/CSS。
+- Chromium 檢查 360／390／767／991／1440px：無水平溢出、一個 H1、圖片解碼及觸控範圍通過。
+- 本輪只完成本機提案，依設計矩陣停在 Terris 確認點；未寫入 Webflow、未 Publish。
+
+## 2026-12-08 — 置中照片背景新版落地
+
+- 使用者確認修改方向：開頭無 CTA、公司頁式照片背景與 align center、北中南、實體活動，補 IoT、午茶與抽獎。
+- 讀公司頁原生結構及樣式、活動新聞；使用者提供 Drive 原圖資料夾，檢視候選接觸表，選 9 張原圖縮為 WebP 並上傳。
+- 原生 Designer 建置六區，恢復 CF 包層；保留 Global Style、Cookies、CTA 實例，補正式 Page Gradient BG。圖片逐張綁 asset、設 alt。
+- 移除六個舊 section 及 13 個頁面 IX3；沒有沿用舊黑底、跑馬燈、自製光暈。
+- 修正匯入時的 variable gap／border 值，四斷點讀回沒有 unresolved raw 值；新增 57 個本頁 style 均有使用，既有 styles 無變更。
+- 更新 metadata；讀回 Draft true、sitemap false。五寬度本機讀回重建檢查通過；原生 snapshot 失敗，未驗證共用元件 Preview 播放。
+- 更新現況、決策、待辦、部署、設計審查與照片索引。沒有 Publish。
+
+## 2026-12-08 — 活動照片、滑動與動態重做
+
+- 使用者否決純靜態版，要求更多留白、其他官網參考、Mobbin SaaS、swipe 與派對活動感。
+- 重新看 Mobbin Stripe、Eventbrite、Figma、Calendly 等圖片；讀公司、實習與通用組展示草稿元素及四斷點樣式。
+- Hero 換人群照並留外側圓角；加入 IoT／扭蛋／午茶三張錯落照片；五排圖文改原生吸附卡片，保留所有活動內容。
+- 加寬手機、平板、桌機留白，使用頁面專屬 section class，未改共用 utility。新增 8 個 class，皆使用中。
+- 原生建立 10 組 IX3，全部限 meetup 並有 reduced-motion；保存讀回定義。關於標題不拆字，避免中文換行在動畫前後改變。
+- API 對既有元素 set_attributes 回傳 MPS conflict，改用原生 builder 建可存取 wrapper，再移入原五卡、刪空 wrapper；最終 tabindex／role／aria-label／Lenis hook 讀回成功。
+- 多 class 直接 set_style 未成功套用 spacing，改用本頁 section 的 longhand padding；移除本輪未使用的兩個過渡 style。
+- 前景 Designer 連線失敗；使用者已表示開啟分頁，仍未取得原生 Preview 播放證據。工具曾因 workspace credits 拒絕連線檢查，使用者要求繼續後其餘讀寫已恢復，未繞過審查。
+- 完成本機動態對照、滑動及 reduced-motion 檢查；更新文件與 PR，未 Publish。
+
+
+## 2026-12-09 — Designer 連線與原生手機視覺複查
+
+- Designer MCP 重新連線成功，從首頁切到 `/meetup`。依使用者要求，只用 MCP／snapshot，不要求雲端登入。
+- 真正桌機 snapshot 發現照片牆跨欄沒有正確呈現；改本頁 flex-wrap，保留原節點、資產及 IX3 目標。重新截圖確認桌機及手機布局。
+- 活動標題加入明確換行與本頁 `meetup_activity-title`，避免「還／有」拆行。
+- 使用者切換約 390px 手機版，五區原生 snapshot 目視通過；進入 Preview 後 mode 讀回為 preview，另取得四區快照。
+- 10 個 IX3 重新核對 scope、targets 及 reduced-motion；播放時序無法用靜態快照驗證，已請使用者回報實際觀察。
+- 更新本機對照讀回；gallery calc 寬度的 API 有損正規化另作註記。頁面仍 Draft、排除 sitemap，未 Publish。

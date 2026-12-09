@@ -34,7 +34,7 @@ GitHub 讀回遠端共 46 個分支（含 master）。master 仍為 `6b84235d9db
 |---|---|---|
 | `claude/relaxed-euler-hmfbm0` | `66662da54746ea4e6acfe8a89884e53818b43f78` | ltc 落地頁 v4，Webflow Draft，2026-12-09 仍在修改 |
 | `claude/confident-ramanujan-fivatw` | `e6bddc147dd2380bb310d2bb42863b9ff3fa04ce` | Jubo AI 改版原型，未發布；已包含 `claude/jubo-ai-agentic-redesign`（`e6a6c0ec77761e1ef0c80e950f26aaa91ee183d1`，PR #24 關閉） |
-| `claude/elegant-hypatia-15nrwe` | `2e1d80a1e56f38039481bf2bbe75a8e11ad8a742` | 客戶見面會，PR #30 Draft 開啟中 |
+| `claude/elegant-hypatia-15nrwe` | `2e1d80a1e56f38039481bf2bbe75a8e11ad8a742` | 客戶見面會；2026-12-09 使用者要求續做，已併入本分支後在本分支繼續。PR #30 仍是 Draft，之後以本分支為準 |
 
 ### 異常與可刪除
 
@@ -171,3 +171,9 @@ GitHub 讀回遠端共 46 個分支（含 master）。master 仍為 `6b84235d9db
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
 | `claude/wizardly-einstein-0iydxx` | master `6b84235` | 首頁解決方案輪播箭頭消失（SVG id 重複）；見 [首頁專案](../projects/home/README.md) | 平台指定分支；Designer 已改並於 2026-12-09 發布 production；文件未開 PR |
+
+## 進行中工作分支
+
+| 分支 | 基底 | 用途 | 狀態 |
+|---|---|---|---|
+| `claude/elegant-hypatia-15nrwe` | `origin/master` @ `6b84235` | [客戶見面會 Welcome Pack 頁](../projects/customer-meetup/README.md) 照片拼貼、滑動與 IX3 草稿（平台指定分支名） | 2026-12-08；Draft PR #30；Designer 已套用，未 Publish |
