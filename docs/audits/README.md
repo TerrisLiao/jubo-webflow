@@ -5,7 +5,6 @@
 - [無障礙稽核與90%達標計畫.md](accessibility/%E7%84%A1%E9%9A%9C%E7%A4%99%E7%A8%BD%E6%A0%B8%E8%88%8790%25%E9%81%94%E6%A8%99%E8%A8%88%E7%95%AB.md)
 - [AEO稽核與優化計畫.md](aeo/AEO%E7%A8%BD%E6%A0%B8%E8%88%87%E5%84%AA%E5%8C%96%E8%A8%88%E7%95%AB.md)
 - [AEO_SEO現況總整理_2026-10-21.md](aeo/AEO_SEO%E7%8F%BE%E6%B3%81%E7%B8%BD%E6%95%B4%E7%90%86_2026-10-21.md)：合併 AEO、Schema、效能稽核，以 10/21 線上實測核對已完成與未完成項目
-
 - [Webflow_AEO_Assessment_2026-10-20.md](aeo/Webflow_AEO_Assessment_2026-10-20.md)：Webflow AEO 報告判讀、10/1 待辦複驗與新建議
 - [合規稽核報告.md](design/%E5%90%88%E8%A6%8F%E7%A8%BD%E6%A0%B8%E5%A0%B1%E5%91%8A.md)
 - [三三分享會Hero與手機版_2026-12-08.md](design/%E4%B8%89%E4%B8%89%E5%88%86%E4%BA%AB%E6%9C%83Hero%E8%88%87%E6%89%8B%E6%A9%9F%E7%89%88_2026-12-08.md)

@@ -14,9 +14,6 @@
 - [系統登入頁](login/README.md)
 - [設計系統維護](design-system/README.md)
 - [解決方案頁市佔數字](solutions-market-share/README.md)
-
 - [首頁現場小紙條](home-notes/README.md)
-
 - [住宿型安心寶產品頁](residential-familyline/README.md)
-
 - [共用導覽](navigation/README.md)
