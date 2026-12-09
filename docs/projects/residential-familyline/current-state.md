@@ -1,8 +1,10 @@
 # 現況
 
-- 文件更新日期：2026-11-13
-- Webflow 驗證日期與方式：2026-11-13 以 Webflow MCP 修改 Hero 並讀回整頁元素樹比對；素材 CDN 另行驗證。未發布；Designer 截圖工具失敗，四斷點目視尚待完成。
-- 頁面 slug／Page ID：`/products/familyline-residential`，`6af52afbbf57c45cf03e4154`，Draft（v1，待刪除）；可讀性優化 v2 草稿 `/products/familyline-residential-v2`，`6af55d996d00f5158ae0ac24`，**定案版本**，讀回 draft=false（未發布）；改版 v3 草稿 `/products/familyline-residential-v3`，`6af5c887d15f0b638d81d010`，Draft，已決定刪除（待 Designer 手動刪除）
+- 文件更新日期：2026-12-09（整併 `codex/familyline-hero-mobile` 與 `claude/optimistic-meitner-6s2xo4`）
+- 正式站讀回（2026-12-09，curl 抓 HTML）：`/products/familyline-residential` 已上線；H1「不論身在何處／隨時掌握機構近況」；副標為「透過智齡安心寶串接 LINE帳號，機構可讓家屬隨時查看長輩的生理數值、外診紀錄與生活照片，減少重複說明與電話往返。」；導入步驟為三步驟（聯繫客戶成功團隊／家屬掃碼綁定／查看照護資訊）；全頁無「免費」「加購」。三步驟版本在 11-13 08:27 發布之後才改，可見之後另有整站發布，確切時間未記錄。
+- Webflow 驗證日期與方式：2026-11-13 以 Webflow MCP 修改並逐項讀回 Designer；本次整併未讀 Designer。
+- 頁面 slug／Page ID：**定案頁** `/products/familyline-residential`，`6af55d996d00f5158ae0ac24`（原 v2），draft=false，**已上線**；已加 JSON-LD（BreadcrumbList＋SoftwareApplication＋FAQPage，不寫價格）。v1、v3 已由 Terris 在 Designer 刪除（2026-11-13，list_pages 確認，總頁數 66）；`fl3-*` class 已清除，只剩 combo `header-1_component.is-fl3`（無引用，MCP 刪除回報 not found，可在 Designer Style Manager 手動清）。
+- 價格對外說法：頁面不提免費或收費，一律請機構聯絡我們（Terris 2026-11-13 指示）。
 - 採用版本與範圍：第二版規格（比照官網附加產品頁版型），見 [頁面規格與文案](reference/頁面規格與文案.md)
 - Figma 圖檔：現行 `C6MRciANWNRkAw0Vq03Foh`（Jubo Design Team Pro，bg／focal 分層）；舊檔 `gofe4JuGyJbLUTCE2ln7SJ` 停用
 - 來源分支、提交、文件：`claude/optimistic-meitner-6s2xo4`；來源為使用者上傳的操作手冊 PDF／PPTX 與 Figma `epTBL1gVwoHNpKczaaYV3z`
@@ -10,7 +12,7 @@
 ## 現行 Hero（2026-11-13）
 
 - H1：第一行「不論身在何處」、第二行「隨時掌握機構近況」（6／8 字，保留原本換行）。
-- 副標：「長輩的照護日常，出門在外也能關心。家屬完成綁定後，用手機打開 LINE，生理數值、外診紀錄與生活照片，隨手就能查看。」（58 字，含空格與標點）。
+- 副標：Codex 11-13 曾改為「長輩的照護日常，出門在外也能關心。家屬完成綁定後，用手機打開 LINE…」（58 字）；之後又改回「透過智齡安心寶串接 LINE帳號…」，**正式站現行為後者**（2026-12-09 讀回）。
 - 三張情境照：左上保留手持手機的護理師；左下為機構內護理工作；右下為家屬探訪互動。後兩張不出現手機。
 - 右上 LINE 產品圖保留 `6af52b0ffe8c8a400767648c`。未修改 class、互動、CTA、共用元件或其他頁面。
 - 本次工作分支 `codex/familyline-hero-mobile`。詳細素材、前後對照與回退見 [Hero 更新紀錄](reference/Hero文案與情境圖更新_2026-11-13.md)。
