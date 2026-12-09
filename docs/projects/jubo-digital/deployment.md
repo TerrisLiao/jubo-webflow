@@ -7,6 +7,17 @@
 | staging | 本輪未發布、未查證最新版本 | 以來源各日期驗證紀錄為參考 |
 | production | 本輪未發布、未查證最新版本 | 不由 Git／staging 推定 |
 
+## 2026-12-09 頁首修正
+
+| 層次 | 狀態 |
+|---|---|
+| Git | 記錄於 `claude/intelligent-heisenberg-jdd14j` |
+| Designer | 已修改並讀回：combo `.all-sections-wrapper.is-jubo-digital`（style `ed27751c-91bc-8396-d038-4c3445c26b9d`）base 加 `display: flow-root`，其他屬性不變 |
+| staging | 未發布 |
+| production | 未發布；正式站仍有 96／160px 空帶與導覽壓 H1 |
+
+回退：移除該 combo 的 `display` 屬性。
+
 下次部署另記時間、提交、Page／Embed ID、內容比對及回退方式。
 
 ## 文件整理合併證據
