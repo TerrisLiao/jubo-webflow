@@ -97,3 +97,9 @@
 | 分支 | 基底 | 用途 |
 |---|---|---|
 | `claude/friendly-einstein-1bqrn0` | master `6b84235` | 平台指定分支：AEO／SEO 現況總整理（[報告](../audits/aeo/AEO_SEO%E7%8F%BE%E6%B3%81%E7%B8%BD%E6%95%B4%E7%90%86_2026-10-21.md)），只有文件，未操作 Webflow |
+
+## 進行中工作分支（2026-11-05 登記）
+
+| 分支 | 基底 | 用途 |
+|---|---|---|
+| `claude/christmas-sharing-page-3u67cr` | master `6b84235` | 平台自動命名。實際用途為 [三三分享會節目專區](../projects/monthly-sharing/README.md) 設計提案；與聖誕活動無關。 |
