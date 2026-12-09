@@ -12,7 +12,7 @@
 | 完成 | 確認使用者已進入手機 Preview | MCP mode 回報 preview，再取得四區 snapshot；可見內容完整 |
 | P0 | 正式 Designer Preview 播放驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
-| P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | 本輪沒有執行發布 |
+| P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
 | P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap |
 
 使用者已指示繼續完成，這次落地不再重問相同設計方向；發布另需明確授權。

@@ -6,9 +6,17 @@
 | 本機動態審稿 | 最終原生元素／四斷點 style／IX3 定義重建，GSAP 對照播放 | preview/index.html、proposal.css、motion-preview.js；不是正式網站 code |
 | Webflow Designer | **照片拼貼、原生滑動與 10 組 IX3 已套用** | Page ID `6b17af538b547212ee505c1b`；建立後再讀回 |
 | 原生手機視覺 | MCP snapshot 已取得；Preview mode 已確認 | Hero、拼貼、活動卡片、修正後照片牆；詳見 design-review |
-| staging | 未發布 | 沒有執行 Publish |
-| production | 未發布 | 沒有執行 Publish |
+| staging | **2026-12-09 已發布並讀回**（只發 Webflow 子網域）；每次發布前暫時取消 Draft、發布、輪詢確認新 class 出現後立刻改回 Draft | `https://jubo-health.webflow.io/meetup`；360／390／820／1440px 無橫向溢出、無 JS 錯誤 |
+| production | 未發布 | 沒有發布到自訂網域；頁面目前為 Draft |
 
 日期：2026-12-09。頁面維持 Draft、排除 sitemap；原共用元件實例與 CTA props 保留。Designer 已連線，桌機與約 390px 手機原生 snapshot 已目視，照片牆分欄已修正；使用者已進入 Preview，MCP mode 讀回確認。動畫時序及觸發過程無法由 snapshot 驗證，待使用者播放觀察；本機動態對照不等於原生 runtime。
 
 QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medium=qr`。發布前不能作為印刷掃碼驗收網址。舊 Claude artifact、第三版與前輪純靜態置中版本已取代。
+
+## 2026-12-09 staging 發布紀錄
+
+使用者授權「go staging and read」，production 未授權。
+
+- 流程：`draft:false` → `publish_site`（`customDomains: []`、`publishToWebflowSubdomain: true`）→ 輪詢 staging 直到新 class 出現 → `draft:true`。Webflow 發布時會把 Draft 頁從 staging 移除，所以之後任何一次 staging 發布前都要先暫時取消 Draft，否則 `/meetup` 會變 404；正式發布同理，Draft 狀態可避免他人正式發布時把本頁帶上線。
+- 本日共五次 staging 發布，最後一次同時帶上三三分享會專區修改；每次發布後都已改回 Draft（最後讀回 `draft: true`）。
+- 讀回：staging `/meetup` HTTP 200；360／390／820／1440px 無橫向溢出、無 JS pageerror；1440 頁高 5736px、390 約 4446px。

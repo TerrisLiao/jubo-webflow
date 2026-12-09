@@ -92,3 +92,13 @@
 - 單集 Template 的 LINE 背景改為 `.gradient-bg.is-sansan-line`。漸層使用 Jubo `#00b2c0` 的透明色與既有 bento-ai 黃色方向；瀏覽器實際讀回 `rgba(0,178,192,0.48)`→`rgba(255,255,128,0.72)`。獨立 combo，未改共用 is-bento-color-1/2、Variable 或按鈕。
 - 測試站發布 task `a197817c-38c6-4ef3-bd37-b2353982be1b`；正式發布 task `4f93cd41-e5ae-4752-8f6e-e46fe3cc14ea`。www／apex lastPublished 均 `2026-11-10T12:12:07.592Z`。
 - 驗證：真實 staging／production 採樣一個完整循環，10 組圖層樣本均有變化；離屏暫停、減少動態靜態、品牌 teal 色值、主頁與單集頁四斷點無溢出通過，主頁無 JS pageerror。正式站四分類切換仍各顯示一個 pane。證據 `2026-11-10-motion-qa.json`。
+
+## 2026-12-09 第二十六輪：版面整理（手機講師牆、關於卡、下載膠囊、釘選條不蓋 Footer）
+
+使用者要求大幅整理三三分享會頁並授權 staging；production 未授權。本頁已是正式上線頁，以下修改在 Designer，**下一次任何人正式發布時會一起上線**。只改本頁 `sansan-*` class，未動共用 Footer／Navbar／Glass Button、Variables、IX3。
+
+- 講師牆（`.sansan-speakers_list` small）：由兩欄長牆改為三列橫向滑動（`grid-auto-flow: column`、`grid-auto-columns: 82%`、`scroll-snap-type: x mandatory`）；`.sansan-sp_card` small 加 `scroll-snap-align: start`，tiny 改回橫排（頭像左、文字右）。
+- 關於直播三卡（`.sansan-about_grid`／`_card`／`_num`／`_card-title`／`_card-text`）：平板改三欄、內距 1.5rem；手機改為「數字在左、標題與說明在右」的兩欄格線，內距 1.25rem。
+- 過去直播「下載簡報」（`.sansan-ep_deck-link`）：改 accent 外框白底膠囊，hover 填 accent、白字，無底線。
+- 釘選條蓋住 Footer 最後一行：在 Footer instance 後、`.sansan-pin` 前新增 `div.sansan-pin_spacer`（`f44edfe5-c0b2-8ebd-e11a-7dcd3cdaa1c1`，`aria-hidden`），高 5.5rem（tiny 4.75rem），底色與 `.section_footer` 相同的 ocean Variable；捲到底時版權列在釘選條上方可見。
+- staging 讀回：360／820／1440px 無橫向溢出、無 JS pageerror；360px 頁高 8502→7210px，1440px 版權列不再被釘選條遮住。正式站 HTTP 200，未發布。

@@ -427,3 +427,10 @@
   - 固定時鐘（Asia/Taipei）11/18 11:59:20 開頁：隱藏；計時器推進 70 秒過 12:00：兩顆自動顯示，不需重新整理。
   - 點最新消息卡的「下載簡報」→ 導向 `/monthly-sharing/ep22`：H1 正確、問卷存在、索取集數＝「EP22 長照職場性騷擾與照護界線」、4 組 radio 分組、成功區初始隱藏、下載連結為 EP22 asset、`noindex,follow`。PDF CDN 200、843,857 bytes。無 JS 錯誤。
   - 未實際送出問卷（Cloudflare Turnstile 在雲端環境無法通過）。
+
+## 2026-12-09 第二十六輪：版面整理
+
+- 範圍與 ID 見 [現況](current-state.md) 第二十六輪。新增樣式 `sansan-pin_spacer`（`891f287f-3888-3c3b-56a6-54d1fa1707ad`）與元素 `f44edfe5-c0b2-8ebd-e11a-7dcd3cdaa1c1`；其餘為既有 `sansan-*` 樣式的斷點屬性。
+- staging：只發 Webflow 子網域（customDomains 空），輪詢到 `sansan-pin_spacer` 出現後截圖讀回。
+- production：未發布；正式站仍為 2026-11 版本。下一次正式發布會帶上本輪修改。
+- 回退：刪 spacer 元素與樣式；移除上述斷點屬性（speakers_list small 回 `repeat(2, minmax(0,1fr))`、sp_card tiny 回 column、about_grid medium 回 `1fr`）。

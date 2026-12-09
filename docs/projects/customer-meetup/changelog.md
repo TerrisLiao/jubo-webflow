@@ -66,3 +66,15 @@
 - 使用者切換約 390px 手機版，五區原生 snapshot 目視通過；進入 Preview 後 mode 讀回為 preview，另取得四區快照。
 - 10 個 IX3 重新核對 scope、targets 及 reduced-motion；播放時序無法用靜態快照驗證，已請使用者回報實際觀察。
 - 更新本機對照讀回；gallery calc 寬度的 API 有損正規化另作註記。頁面仍 Draft、排除 sitemap，未 Publish。
+
+## 2026-12-09 — 大幅視覺整理並發布 staging
+
+使用者：「polish it … a lot」並授權 staging。全部只改本頁 class（`meetup_*`），未動共用元件、Variables、utility。
+
+- Hero：封面改為白霧＋teal／紫色放射漸層（漸層用 rgba，MCP 會丟掉漸層內的 var）；H1 放大到 7rem（medium 5.5、small 3.5、tiny 3.25rem）、字重 500；英文副標改 ocean 大寫寬字距；eyebrow 改 g-teal 膠囊；三格資訊改玻璃卡（white50 底、white92 邊、1.5rem 圓角、陰影＋背景模糊）。tiny 斷點三張卡改為單欄、左標籤上數值、右側備註的兩欄格線，數值與備註不換行，修正「一輪／告」單字落行。
+- 故事區：桌機改兩欄（文字＋照片牆），平板以下置中堆疊；導言改「產品新知，當面聊；照護難題，一起想。」（`is-lead`）；關鍵字膠囊改 bggrey 底；新增三張貼紙「IoT 實機體驗」「幸運扭蛋」「午茶時光」（`meetup_sticker` 與 is-left／is-center／is-right）；照片牆 `aria-hidden`。
+- 活動卡片：line 邊框、陰影，hover 改 accent 邊框＋teal 陰影（不使用 transform，避免與 IX3 衝突）；滑動提示改白色膠囊。
+- 照片牆：圖說改左下角白色膠囊；平板改小字圓角卡避免換行破版；手機改為照片下方灰字。中英文收尾改置中大字（`is-en`）。
+- 下一場：白底 section＋漸層大卡；三個管道改白色圓角卡、ocean 標題；新增 `meetup_next-title`，tiny 為 1.75rem，避免「面。」落行。
+- OG 圖設為資產 `6b17c3fba41c56c74a67afc3`。
+- staging 讀回見 deployment；production 未發布，頁面維持 Draft。

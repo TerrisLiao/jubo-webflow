@@ -3,7 +3,8 @@
 2026-12-09，已取得連線 Designer 的桌機及手機原生 snapshot，並修正照片牆分欄與活動標題換行。前輪已依使用者「更寬留白、參考其他頁面、swipe、更多動畫、派對活動感」的回饋，完成原生 Designer 草稿調整。
 
 - Site ID `69ec2b02daa2e79f1da8772a`；Page ID `6b17af538b547212ee505c1b`；slug `/meetup`。
-- 頁面維持 Draft、排除 sitemap；沒有執行 staging 或 production Publish。
+- 頁面維持 Draft、排除 sitemap。2026-12-09 已依授權發布 staging（每次發布前後切換 Draft，見 deployment）；production 未發布。
+- 2026-12-09 大幅視覺整理（Hero 玻璃資訊卡、兩欄故事區、貼紙、照片圖說、下一場漸層卡、手機換行修正），細節見 changelog。
 - 231 個元素、一個 H1、六個 section；13 個圖片元素中，10 張內容圖片有 alt，3 張重複的拼貼照位於 `aria-hidden=true` 容器。
 - CF 包層仍是 `section_* > padding-global padding-section-* > container-*`。加寬使用本頁 section class，沒有修改共用 padding／container。
 - 保留 Global Style、Cookies、Page Gradient BG 與原 LINE CTA Button instance／props；沒有新增排版 Embed、修改 Component Definition、Variables、Slater 或 GA4 hooks。
