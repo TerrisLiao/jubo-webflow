@@ -110,3 +110,13 @@
 - IX3：改寫 3 組、新增 1 組、刪除 1 組（見 current-state）。
 - staging 三次發布讀回，修了三個問題：Hero Section Tag 白字白底（面板的白色文字被繼承）、手機 Hero CTA 被拉高（共用 `cta-button` 的 `flex-grow:1`，外包 `meetup_hero-cta`）、360px 事實卡「智齡客戶專屬」換行（改「客戶專屬」）。桌機卡片改兩欄等寬，標題不再斷成兩行。
 - production 未發布。
+
+## 2026-12-09 夜 — 使用者文案、瑞士切卡、便當格照片、拼貼字型 Hero
+
+- 套用使用者提供的五段文案（Hero／Our Purpose／The Experience／Our Moments／See You Soon），刪除團隊角色卡、Hero CTA 與事實卡、底部公告管道與署名。
+- 依使用者要求移除 header（masthead）與 footer 署名，底部加 JP 頁同款玻璃回頂箭頭（`#page-top`）。
+- 五張堆疊卡改瑞士切：上照片、中間漸層帶、下文字；新增 5 組 scrub IX3（照片縮放、漸層帶橫移）。
+- 新增 Our Moments：使用者再提供三張照片（全體大合照、主視覺牆三人合照、Jubo 麥克風方塊），轉 WebP 上傳；照片區改 4 欄便當格，大合照 3×2、黃金獎直式 1×2。
+- Hero 依使用者七張參考圖重做：淺天藍漸層、模糊光暈、毛玻璃板、漸層長條、顆粒，加上「客戶見面會」五字散排在 4×4 格線，黑字。新增 scrub 視差 IX3 `i-bcaa9bcd`，改寫載入 IX3 `i-2e3e2c6e`。
+- 刪除空的 `section_meetup-welcome`（舊 masthead 外殼），Hero 在桌機首屏完整可見。
+- staging 多次發布讀回，每次改回 Draft；production 未發布。

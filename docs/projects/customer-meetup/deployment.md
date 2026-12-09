@@ -47,3 +47,12 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - 第一次讀回發現並修正：Hero Section Tag 白字白底；手機 Hero CTA 被拉成 110px 高；桌機卡片標題斷兩行。第二次讀回確認 CTA 為 40px（390）／50px（1440）。第三次只改 360px 事實卡文字。
 - 截圖存於本次 session scratchpad（不提交二進位）。
 - production 未發布、未授權。
+
+## 2026-12-09 夜 文案／瑞士切卡／便當格／拼貼 Hero staging 讀回
+
+- staging 發布 17:09、17:15、17:21、17:23 GMT（子網域，`customDomains: []`），每次發布前暫時取消 Draft，輪詢 `https://jubo-health.webflow.io/meetup` 出現新 class 後改回 Draft；最後讀回 `draft: true`。
+- Playwright 1440×900、390×844、360×740 全頁逐段捲動：`scrollWidth` 等於視窗寬、無頁面 JS 錯誤、9 個 Section Tag（Our Purpose、The Experience、01–05、Our Moments、See You Soon）、masthead 與署名不存在、點回頂箭頭後 `scrollY` 為 0。
+- Hero 量測：H1 文字讀回「客戶見面會」；五字在 4×4 格線的位置三種寬度一致；顆粒 SVG 有渲染；載入動畫取樣（0.4／0.9／1.4／2.2s）可見玻璃板 yPercent −45→0、五字依序淡入上浮，2.2s 後全部歸位。
+- 便當格量測：桌機大合照 978×504、黃金獎 310×504、其餘 310×240；手機大合照與空會場 366×160、其餘 177×160；六張圖都載入完成。
+- 截圖存於本次 session scratchpad（不提交二進位）。
+- production 未發布、未授權。
