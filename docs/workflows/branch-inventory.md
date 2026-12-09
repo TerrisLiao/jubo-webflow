@@ -115,3 +115,9 @@
 | `claude/beautiful-lovelace-x8dv2l` | `b0ac499e0960e643d8a645c701f98baa97506fb7` | 比 10/13 盤點多一個提交（§12-66 ISO/IEC 29191）；舊目錄結構、PR #18 未合併，不併入。只在 `docs/projects/security/` 記錄上線狀態，保留分支 |
 
 首頁 ISO/IEC 29191 徽章在 `claude/wizardly-euler-pkb3in`（`97c5e1b6c9a373b90b74af776066d1a54bf0dcb6`）記錄，只發布到 staging；正式站首頁尚無，本輪不改。
+
+## 2026-11-11 新增工作分支
+
+| 分支 | 基底 | 用途 | 狀態 |
+|---|---|---|---|
+| `claude/wizardly-euler-pkb3in` | master `6b84235` | [首頁現場小紙條](../projects/home-notes/README.md)：專案文件與 `custom-code/home-notes/` | 進行中；Webflow 內容在草稿頁，未發布 |
