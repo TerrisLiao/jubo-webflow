@@ -1,5 +1,34 @@
 # 見面會照片、滑動與動態改版
 
+## 2026-12-09 全螢幕 Hero＋五幕鎖屏敘事
+
+狀態：已套用 Designer、已發布 staging 讀回；production 未發布，頁面 Draft。
+
+### Mobbin 參考（實際檢視圖片）
+
+| 來源 | 看到的 | 採用與界線 |
+|---|---|---|
+| [Eventbrite Reconvene Summit](https://mobbin.com/sites/sections/d2ac77c3-af65-4cfb-9f59-227d98a51578) | 滿版人群照、置中超大標題與副標 | 全螢幕現場照＋置中大字；不用深色遮罩與窄字體，改淺色霧面 |
+| [Maze Disco Conf](https://mobbin.com/sites/sections/f1932dd7-d181-45e1-a395-1b42541895d6) | 置中品牌字標在最上方、俏皮點綴、活動感 | Logo 置中最上方；點綴改成柔和光暈而非深底星形 |
+| [OFF+BRAND](https://mobbin.com/sites/sections/5bc9ede6-eb6d-41c3-95f5-509e61755ef2) | 捲動時大字段落逐段替換，左上 (3/4) 進度 | 每幕「01 / 05」編號膠囊與大字標題逐幕替換 |
+| [Inkwell](https://mobbin.com/sites/sections/d3d530a1-2a62-4ccf-8fec-ac7f8427f6e4) | 全螢幕漸層底、漂浮的圓形人像 | 每幕淺色漸層底＋兩張斜放漂浮現場照 |
+| [Windsurf](https://mobbin.com/sites/sections/c6e2bc26-ac62-4820-bc25-1dc3b073c812) | 柔和多色漸層 | 漸層取 Jubo 色（light-teal、lavender、blush、lime、sky）調淡；不用 Windsurf 深藍底 |
+
+另看過 [Stripe Sessions](https://mobbin.com/sites/sections/a258f377-b240-4343-a509-2f8244634404)（活動頁），未直接採用。靜態圖不代表動態，鎖屏與動畫節奏依 Jubo IX3 規範設計。
+
+### 做法
+
+- Hero：100svh 全螢幕；masthead 浮在上方只留「回到官網」；Logo → 膠囊 → 「客戶見面會」→ 介紹 → 往下滑提示。標題字級 9rem（平板 7、手機 4.75、小手機 3.75），單行不斷字。
+- 鎖屏敘事：五個 sticky 100svh 幕依序疊上，上緣 2rem 圓角＋上方陰影，讓「下一張蓋上來」看得出來；每幕後 60svh（手機 45svh）停留，停留中第二段內容出現。
+- 字級比例：每幕大字 8.5rem（6.5／4.25／3.25），編號膠囊 0.875rem、說明 1.375rem，形成大—小—中的節奏。
+
+### 驗證
+
+1440、390、360 三種寬度用滾輪實捲：五幕鎖住時 top 0、無橫向溢出、無頁面 JS 錯誤。第一次讀回發現 03／05 兩行標題被拆行動畫吃掉換行，已改整塊動畫並重新發布確認。手機的 Cookie 橫幅會蓋住下半部，截圖腳本已先按「接受全部」。動畫順暢度、實機觸控手感仍待使用者在手機上實際滑一次回報。
+
+---
+
+
 狀態：**已套用 Webflow `/meetup` 草稿，未 Publish**。2026-12-09（改版 12-08；原生視覺複查 12-09）。[現況](current-state.md)｜[原生 IX3 讀回](ix3-interactions.json)｜[動態審稿](preview/index.html)。
 
 ## 本輪範圍與保留

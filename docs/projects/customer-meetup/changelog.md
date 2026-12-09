@@ -78,3 +78,14 @@
 - 下一場：白底 section＋漸層大卡；三個管道改白色圓角卡、ocean 標題；新增 `meetup_next-title`，tiny 為 1.75rem，避免「面。」落行。
 - OG 圖設為資產 `6b17c3fba41c56c74a67afc3`。
 - staging 讀回見 deployment；production 未發布，頁面維持 Draft。
+
+## 2026-12-09 — 全螢幕 Hero＋五幕鎖屏敘事
+
+使用者：Hero 要全螢幕、不要卡片；現場照當背景，加一點漸層、顏色和動畫；Jubo Logo 置中在最上方，接著活動名稱，不要英文；用字級比例重塑中文；往下滑要像鎖住螢幕，一幕一幕跳出不同文字與動畫；並請用 Mobbin 找活動頁與 AI 軟體頁參考。
+
+- Mobbin 參考（實際看圖）：Eventbrite Reconvene Summit（滿版人群照＋置中大標）、Maze Disco Conf（置中標誌、俏皮星形點綴）、OFF+BRAND（捲動時大字逐段替換並有 1/4 進度）、Inkwell（漸層全螢幕＋漂浮人像）、Windsurf（柔和彩色漸層）、Stripe Sessions（活動頁）。採用與界線見 design-review。
+- Hero：全螢幕 100svh、去外框圓角；masthead 變透明浮層；Logo 移到中央最上方；刪英文副標與三張資訊卡；H1 放大到 9／7／4.75／3.75rem；減白覆蓋讓照片透出；三顆 teal／粉／紫光暈＋往下滑提示。
+- 新增 `section_meetup-scenes` 五幕 sticky 鎖屏敘事（每幕 100svh、下一幕滑上覆蓋、每幕後有停留空間），每幕不同漸層底、編號膠囊、大字標題、說明、膠囊與兩張斜放現場照。
+- IX3：改寫 `i-2e3e2c6e`；新增光暈漂移 loop `i-e44cc5f6`；每幕兩組捲動互動（進場／鎖住後），共 10 組。
+- 第一次 staging 讀回發現 03、05 兩行標題被 splitText lines 吃掉換行，改為整塊動畫後修正；再加 `text-wrap: balance` 避免手機落單字。
+- staging 共三次發布（每次暫時取消 Draft，發布後改回）；production 未發布。驗證見 deployment。
