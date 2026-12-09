@@ -5,4 +5,4 @@
 - 回報：首頁解決方案輪播「大型整合」右下圓鈕沒有 icon。
 - 實測 production：第 2–4 張卡展開時箭頭都不顯示，只有第 1 張正常；根因見 [現況](current-state.md)。
 - Designer：8 支 `.gradient-icon` embed 的 SVG 內部 id 改唯一（`hs-arrow-*`），讀回確認。
-- 未發布。
+- 未發布：Terris 授權後嘗試單頁發布，本站不支援；全站發布會連帶上線 `/weconnectcare` 的未審修改，因此中止。

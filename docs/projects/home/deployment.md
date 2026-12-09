@@ -7,4 +7,10 @@
 | staging | 未發布 | — | — |
 | production | 未發布；線上仍是舊版（箭頭只在第 1 張出現） | 2026-12-09 實測 | Playwright 讀回 `mask0_9287_5721` ×8 |
 
+### 2026-12-09 發布嘗試（已中止）
+
+- Terris 授權發布首頁。單頁發布（`publish_site` 帶 `pageId`）回 `400 Invalid parameter: pageId`：本站沒有 Single Page Publishing。
+- 只剩全站發布。站點上次發布 2026-12-09 06:38:14 UTC；之後除了首頁（08:54:22），`/weconnectcare`（Google Ad 廣告 Landing Page，`draft: false`，SEO 標題寫「草稿，請勿發布」）也在 08:54:11 被修改。全站發布會把這頁未審的修改一起推上線，因此**未發布**，回報 Terris 決定。
+- 頁面清單看不到 CMS item、樣式、Component、站點 custom code 的待發布變更；全站發布前需在 Designer 的 Publish 面板確認。
+
 回退方式：把 8 支 embed 的 `hs-arrow-<n><a|b>-mask`／`-grad` 改回 `mask0_9287_5721`／`paint0_linear_9287_5721`（會恢復原本的 bug）。
