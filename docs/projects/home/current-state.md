@@ -31,4 +31,5 @@ Slater 的 cascading slider 會把未展開卡片的 `.cascading-slider_content-
 
 - 已驗證：Designer 讀回 8 支 embed 皆為新 id（2026-12-09）。
 - 已驗證（本機模擬）：在 production 頁面上以瀏覽器把 id 換成唯一值後，依序展開第 2–4 張卡，三張都顯示 ↗ 箭頭。
-- 未驗證：發布後的 production 實測（尚未發布）。
+- 已驗證（staging，2026-12-09）：`jubo-health.webflow.io` 舊 id 0 次；四張卡展開時右下都有 ↗ 箭頭。
+- 未驗證：production（尚未發布）。
