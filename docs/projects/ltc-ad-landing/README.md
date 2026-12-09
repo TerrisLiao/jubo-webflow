@@ -1,6 +1,6 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**設計預覽待 Terris 確認**；Webflow Draft 頁尚未依新版重建、未發布。
+狀態：**v4 已在 Webflow Draft 頁重建，待 Terris 在 Designer 確認**；未發布。
 
 - Webflow 頁面：「通用組｜預約系統展示」，slug `ltc-system-demo`，Page ID `6b175d6e6a9881cbf650f486`，Draft。
 - 手機預覽原始檔：[preview/mobile-preview.html](preview/mobile-preview.html)（套正式站 shared CSS，`ltc-demo_*` 為新 class 提案）。
@@ -14,11 +14,13 @@
 | 單一轉換目標 | 送出「預約展示」表單 |
 | 價值主張 | 依機構類型（住宿／日照／居服）提供長照管理系統，先看一件每天會做的事 |
 | 主要疑慮 | 這是政府平台嗎？適不適合我的機構類型？導入會不會很麻煩？ |
-| 信任證據 | 松柏日照核銷 2–3 天 → 1 天（單一機構經驗）；2,800+ 家／約 33 萬使用者／逾 30 億筆資料（口徑待確認） |
-| Section Flow | 首屏 → 機構情境 → 證據 → 智齡是誰 → 預約表單 → 精簡頁尾 |
+| 信任證據 | 松柏日照核銷 2–3 天 → 1 天（單一機構經驗）；超過 2,700 家機構／約 33 萬名專業照護使用者／超過 30 億筆照護資料（2026 對外數據） |
+| Section Flow | 首屏（理念＋服務）→ 機構選擇 → 客戶故事 → Jubo 的初衷 → 智齡是誰 → 預約表單 → 精簡頁尾 |
 | Primary／Secondary CTA | 預約展示（CTA Button + sticky bar）／三個機構入口（切換情境分頁） |
 
 ## Section Flow 與元件對照
+
+下表為 v1–v2 的對照；v4 現況（原生 Tabs、初衷區等）見 [現況](current-state.md)。
 
 | # | 區塊 | Mobbin layout 參考（只取版型） | Jubo 元件／class |
 |---|---|---|---|
