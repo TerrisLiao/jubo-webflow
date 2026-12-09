@@ -1,0 +1,992 @@
+{
+  "page": {
+    "id": "6aed901905a96260ffcc4595",
+    "path": "/resources/jubo-33-live-stream",
+    "site": "69ec2b02daa2e79f1da8772a"
+  },
+  "date": "2026-12-08",
+  "published": false,
+  "structure": {
+    "moved": [
+      {
+        "element": "6dafa396-6bf7-a9df-f3a7-98147fc51a0f",
+        "name": "sansan-live_comment (A)",
+        "before_parent": "24e0bd6d-b189-2c83-923f-c44a27092df4 (is-main, after ticker)",
+        "after_parent": "382302ba-eb69-adc0-52dc-382910650f88 (sansan-chat, before viewport)"
+      },
+      {
+        "element": "6b18c74b-1df4-72cf-6e95-f74b228fbb0e",
+        "name": "sansan-live_comment is-next (B)",
+        "before_parent": "24e0bd6d-b189-2c83-923f-c44a27092df4 (is-main, after comment A)",
+        "after_parent": "382302ba-eb69-adc0-52dc-382910650f88 (sansan-chat, after comment A)"
+      }
+    ]
+  },
+  "styles": {
+    "sansan-banner_heading": {
+      "before": {
+        "main": {
+          "margin-top": "0",
+          "margin-bottom": "0"
+        },
+        "note": "font-size came from h1 tag: 5rem / medium 3.75rem / small 3.5rem / tiny 10vw"
+      },
+      "after": {
+        "main": {
+          "font-size": "min(5rem, 5.2vw)"
+        },
+        "medium": {
+          "font-size": "3.75rem"
+        },
+        "small": {
+          "font-size": "3.5rem",
+          "word-break": "keep-all"
+        },
+        "tiny": {
+          "font-size": "10vw"
+        }
+      }
+    },
+    "sansan-banner_lead": {
+      "before": {
+        "main": {
+          "max-width": "34rem",
+          "color": "var black-60",
+          "font-size": "1.125rem",
+          "line-height": "1.75",
+          "margin-bottom": "0"
+        }
+      },
+      "after": {
+        "small": {
+          "font-size": "1rem",
+          "line-height": "1.7"
+        }
+      }
+    },
+    "sansan-banner_visual": {
+      "before": {
+        "main": {
+          "position": "relative",
+          "width": "100%",
+          "min-height": "26rem"
+        },
+        "medium": {
+          "min-height": "26rem"
+        },
+        "tiny": {
+          "min-height": "16rem"
+        }
+      },
+      "after": {
+        "main": {
+          "min-height": "0",
+          "display": "grid",
+          "grid-template-columns": "minmax(0, 1fr)",
+          "overflow": "hidden",
+          "border-radius": "1.25rem",
+          "background-color": "var white (variable-987d0d75-243e-bfa4-e9a9-ba07d0ce8290)",
+          "box-shadow": "0 40px 80px -36px rgba(11,53,88,0.4), 0 12px 24px -16px rgba(11,53,88,0.12)"
+        },
+        "medium": {
+          "max-width": "40rem"
+        },
+        "small": {
+          "border-radius": "1rem"
+        }
+      }
+    },
+    "sansan-live_window": {
+      "before": {
+        "main": {
+          "position": "absolute",
+          "overflow": "hidden",
+          "border-radius": "1rem",
+          "box-shadow": "0 20px 48px -20px rgba(21, 23, 23, 0.22)"
+        }
+      },
+      "after": {
+        "main": {
+          "position": "relative",
+          "overflow": "hidden",
+          "border-radius": "0"
+        }
+      }
+    },
+    "sansan-live_window.is-main": {
+      "before": {
+        "main": {
+          "left": "0",
+          "top": "18%",
+          "z-index": "3",
+          "width": "82%"
+        },
+        "tiny": {
+          "top": "14%",
+          "width": "84%"
+        }
+      },
+      "after": {
+        "main": {
+          "display": "flex",
+          "flex-direction": "column"
+        }
+      }
+    },
+    "sansan-live_window.is-speaker": {
+      "before": {
+        "main": {
+          "top": "4%",
+          "right": "0",
+          "z-index": "4",
+          "width": "36%",
+          "height": "20rem"
+        },
+        "tiny": {
+          "width": "42%",
+          "height": "12rem",
+          "top": "0"
+        }
+      },
+      "after": {
+        "main": {
+          "height": "12rem",
+          "border-top": "1px solid var line (variable-93f887f5-d893-06fb-6a6c-420966d5f9b2)"
+        },
+        "tiny": {
+          "height": "12.5rem"
+        }
+      }
+    },
+    "sansan-live_img": {
+      "before": {
+        "main": {
+          "display": "block",
+          "width": "100%",
+          "height": "auto"
+        }
+      },
+      "after": {
+        "main": {
+          "aspect-ratio": "1120 / 588",
+          "object-fit": "cover",
+          "object-position": "50% 0%"
+        }
+      }
+    },
+    "sansan-live_ticker": {
+      "before": {
+        "main": {
+          "position": "absolute",
+          "left": "0",
+          "right": "0",
+          "bottom": "0",
+          "z-index": "2",
+          "height": "2rem"
+        }
+      },
+      "after": {
+        "main": {
+          "position": "relative",
+          "height": "2.25rem",
+          "flex-shrink": "0"
+        }
+      }
+    },
+    "sansan-chat": {
+      "before": {
+        "main": {
+          "display": "flex",
+          "height": "100%",
+          "flex-direction": "column",
+          "background-color": "var white"
+        }
+      },
+      "after": {
+        "main": {
+          "display": "grid",
+          "grid-template-columns": "minmax(0, 1fr)",
+          "grid-template-rows": "auto auto minmax(0, 1fr)",
+          "position": "absolute",
+          "inset": "0"
+        }
+      }
+    },
+    "sansan-chat_head": {
+      "before": {},
+      "after": {
+        "main": {
+          "grid-row": "1 / 2",
+          "grid-column": "1 / 2"
+        }
+      }
+    },
+    "sansan-chat_viewport": {
+      "before": {},
+      "after": {
+        "main": {
+          "grid-row": "3 / 4",
+          "grid-column": "1 / 2"
+        }
+      }
+    },
+    "sansan-chat_input": {
+      "before": {
+        "main": {
+          "display": "flex"
+        }
+      },
+      "after": {
+        "main": {
+          "display": "none"
+        }
+      }
+    },
+    "sansan-live_comment": {
+      "before": {
+        "main": {
+          "position": "absolute",
+          "left": ".75rem",
+          "right": "20%",
+          "bottom": "2.625rem",
+          "background-color": "var white",
+          "box-shadow": "0 8px 24px -8px rgba(11,53,88,0.35)"
+        },
+        "tiny": {
+          "right": "6%",
+          "bottom": "2.25rem",
+          "padding": ".375rem .5rem"
+        }
+      },
+      "after": {
+        "main": {
+          "position": "relative",
+          "grid-row": "2 / 3",
+          "grid-column": "1 / 2",
+          "margin": ".5rem .5rem .375rem .5rem",
+          "background-color": "var gradient teal (variable-7d032f29-4a88-a7a2-9bfc-5385cae8aab2)"
+        },
+        "tiny": {
+          "padding": ".375rem .5rem"
+        }
+      }
+    },
+    "sansan-live_comment-text": {
+      "before": {
+        "tiny": {
+          "font-size": ".6875rem"
+        }
+      },
+      "after": {
+        "tiny": {}
+      }
+    },
+    "sansan-speakers_list": {
+      "before": {
+        "main": {
+          "grid-template-columns": "repeat(auto-fill, minmax(19rem, 1fr))",
+          "gap": "1.25rem"
+        }
+      },
+      "after": {
+        "small": {
+          "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+          "gap": ".75rem"
+        }
+      }
+    },
+    "sansan-sp_card": {
+      "before": {
+        "main": {
+          "padding": "1.25rem 1.5rem 1.25rem 1.25rem",
+          "gap": "1.125rem",
+          "align-items": "center"
+        }
+      },
+      "after": {
+        "small": {
+          "padding": "1rem",
+          "gap": ".75rem"
+        },
+        "tiny": {
+          "flex-direction": "column",
+          "align-items": "flex-start"
+        }
+      }
+    },
+    "sansan-sp_photo": {
+      "before": {
+        "main": {
+          "width": "4.5rem",
+          "height": "4.5rem"
+        }
+      },
+      "after": {
+        "small": {
+          "width": "3.5rem",
+          "height": "3.5rem"
+        }
+      }
+    },
+    "sansan-sp_name": {
+      "before": {
+        "main": {
+          "font-size": "1.25rem"
+        }
+      },
+      "after": {
+        "small": {
+          "font-size": "1.0625rem"
+        }
+      }
+    },
+    "sansan-sp_title": {
+      "before": {
+        "main": {
+          "font-size": ".9375rem"
+        }
+      },
+      "after": {
+        "small": {
+          "font-size": ".8125rem"
+        }
+      }
+    },
+    "sansan-sp_org": {
+      "before": {
+        "main": {
+          "font-size": ".9375rem"
+        }
+      },
+      "after": {
+        "small": {
+          "font-size": ".8125rem"
+        }
+      }
+    },
+    "sansan-filter_list": {
+      "before": {
+        "main": {
+          "display": "grid",
+          "gap": "2rem 2.5rem",
+          "grid-template-columns": "repeat(3, minmax(0,1fr))"
+        },
+        "medium": {
+          "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+        },
+        "tiny": {
+          "grid-template-columns": "1fr"
+        }
+      },
+      "after": {
+        "small": {
+          "display": "flex",
+          "overflow-x": "auto",
+          "scroll-snap-type": "x mandatory",
+          "column-gap": "1rem",
+          "padding-bottom": ".75rem"
+        },
+        "tiny": {}
+      }
+    },
+    "sansan-ep_card": {
+      "before": {},
+      "after": {
+        "small": {
+          "width": "78vw",
+          "max-width": "22rem",
+          "flex-shrink": "0",
+          "scroll-snap-align": "start"
+        }
+      }
+    }
+  },
+  "interactions": {
+    "i-15c4768f": {
+      "before": {
+        "name": "Monthly Sharing · Live windows float loop (IX3)",
+        "actions": [
+          {
+            "id": "main",
+            "target": "wf:inst 24e0bd6d-b189-2c83-923f-c44a27092df4",
+            "y": [
+              null,
+              -8
+            ]
+          },
+          {
+            "id": "speaker",
+            "target": "wf:inst 24e0bd6d-b189-2c83-923f-c44a27092df7",
+            "y": [
+              null,
+              10
+            ]
+          }
+        ],
+        "timing": {
+          "duration": 3,
+          "ease": 30
+        },
+        "settings": {
+          "repeat": -1,
+          "yoyo": true
+        }
+      },
+      "after": {
+        "name": "Monthly Sharing · Live player float loop (IX3)",
+        "actions": [
+          {
+            "id": "card",
+            "target": "wf:inst 24e0bd6d-b189-2c83-923f-c44a27092dfe",
+            "y": [
+              null,
+              -8
+            ]
+          }
+        ]
+      }
+    },
+    "i-02c482e7": {
+      "before": {
+        "action": "windows",
+        "name": "Windows pop",
+        "target": "wf:class 24e0bd6d-b189-2c83-923f-c44a27092e08 (sansan-live_window)",
+        "opacity": [
+          "0%",
+          "100%"
+        ],
+        "scale": [
+          0.92,
+          1
+        ],
+        "timing": {
+          "duration": 0.9,
+          "position": 0.2,
+          "stagger": {
+            "each": 0.12
+          },
+          "ease": 8
+        }
+      },
+      "after": {
+        "action": "windows",
+        "name": "Player card pop",
+        "target": "wf:inst 24e0bd6d-b189-2c83-923f-c44a27092dfe",
+        "opacity": [
+          "0%",
+          "100%"
+        ],
+        "scale": [
+          0.96,
+          1
+        ],
+        "timing": {
+          "duration": 0.9,
+          "position": 0.2,
+          "ease": 8
+        }
+      }
+    }
+  },
+  "v2_collage": {
+    "note": "Second version, same day. 'before' for v2 is the v1 'after' values above.",
+    "new_element": {
+      "id": "be3d1bd4-176a-2a2f-4025-ceef482b0641",
+      "class": "sansan-live_host",
+      "parent": "24e0bd6d-b189-2c83-923f-c44a27092dfe (append)",
+      "avatars_asset_ids": [
+        "6aed9e871f6b05e615d27851",
+        "6aed9e871f6b05e615d27836",
+        "6aed90e0b61bf95900e04a20",
+        "6aed90de6c596876702c81e6"
+      ]
+    },
+    "new_classes": [
+      "sansan-live_host",
+      "sansan-live_host-avatars",
+      "sansan-live_host-avatar",
+      "sansan-live_host-title",
+      "sansan-live_host-sub"
+    ],
+    "styles_after": {
+      "sansan-banner_visual": {
+        "main": {
+          "display": "block",
+          "aspect-ratio": "20 / 17",
+          "removed": [
+            "grid-template-columns",
+            "overflow",
+            "border-radius",
+            "background-color",
+            "box-shadow"
+          ]
+        },
+        "medium": {
+          "max-width": "40rem"
+        },
+        "small": {
+          "aspect-ratio": "1 / 1.12"
+        },
+        "tiny": {
+          "aspect-ratio": "1 / 1"
+        }
+      },
+      "sansan-live_window": {
+        "main": {
+          "position": "absolute",
+          "overflow": "hidden"
+        }
+      },
+      "sansan-live_window.is-main": {
+        "main": {
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "width": "56%",
+          "border-radius": "1.5rem",
+          "box-shadow": "0 32px 64px -32px rgba(11,53,88,0.45)"
+        },
+        "small": {
+          "width": "64%",
+          "border-radius": "1.25rem"
+        },
+        "tiny": {
+          "width": "62%"
+        }
+      },
+      "sansan-live_img": {
+        "main": {
+          "width": "100%",
+          "height": "106.8%",
+          "max-width": "none",
+          "object-fit": "cover",
+          "object-position": "100% 0%"
+        }
+      },
+      "sansan-live_ticker": {
+        "main": {
+          "display": "none"
+        }
+      },
+      "sansan-live_badge": {
+        "main": {
+          "right": "1rem",
+          "bottom": "1rem",
+          "removed": [
+            "left .75rem",
+            "top .75rem"
+          ]
+        },
+        "tiny": {
+          "right": ".75rem",
+          "bottom": ".75rem"
+        }
+      },
+      "sansan-chat_live": {
+        "main": {
+          "display": "none (was flex)"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "left": "0",
+          "bottom": "6%",
+          "width": "54%",
+          "height": "52%",
+          "z-index": "3",
+          "background": "var white",
+          "border": "1px solid var line",
+          "border-radius": "1rem",
+          "box-shadow": "0 24px 48px -20px rgba(11,53,88,0.35)"
+        },
+        "small": {
+          "width": "66%",
+          "height": "50%",
+          "bottom": "5%"
+        },
+        "tiny": {
+          "width": "72%",
+          "height": "auto",
+          "bottom": "7%",
+          "border-radius": ".875rem"
+        }
+      },
+      "sansan-chat": {
+        "tiny": {
+          "position": "relative"
+        }
+      },
+      "sansan-chat_head": {
+        "tiny": {
+          "display": "none"
+        }
+      },
+      "sansan-chat_viewport": {
+        "tiny": {
+          "display": "none"
+        }
+      },
+      "sansan-live_comment": {
+        "tiny": {
+          "margin": "0",
+          "border-radius": "0",
+          "background": "var white",
+          "padding": ".625rem .75rem"
+        }
+      }
+    },
+    "interactions": {
+      "i-15c4768f": {
+        "before": "single action: visual 24e0...2dfe y[null,-8]",
+        "after": {
+          "name": "Monthly Sharing · Hero cards float loop (IX3)",
+          "actions": [
+            {
+              "id": "chat",
+              "target": "24e0bd6d-b189-2c83-923f-c44a27092df7",
+              "y": [
+                null,
+                -8
+              ]
+            },
+            {
+              "id": "host",
+              "target": "be3d1bd4-176a-2a2f-4025-ceef482b0641",
+              "y": [
+                null,
+                6
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "v3_square": {
+    "note": "第三版：正方形照片卡＋資源頁三三分享會女性笑容圖。before 值即 v2_collage.styles_after。",
+    "image": {
+      "element": "d0af9004-660e-d070-2c81-9630428ffd99",
+      "asset_after": "6a439b3da372a20b105727ab",
+      "alt_after": "女性在筆電前面帶笑容收看三三分享會直播",
+      "asset_before": "開場圖（見 v2_collage）"
+    },
+    "styles_after": {
+      "sansan-banner_visual": {
+        "main": {
+          "aspect-ratio": "100 / 86"
+        },
+        "small": {
+          "aspect-ratio": "100 / 94"
+        },
+        "tiny": {
+          "aspect-ratio": "100 / 98"
+        }
+      },
+      "sansan-live_window.is-main": {
+        "main": {
+          "removed": [
+            "right",
+            "bottom"
+          ],
+          "left": "0px",
+          "width": "78%",
+          "aspect-ratio": "1 / 1"
+        },
+        "small": {
+          "width": "84%"
+        },
+        "tiny": {
+          "width": "86%"
+        }
+      },
+      "sansan-live_img": {
+        "main": {
+          "height": "100%",
+          "object-position": "90% 50%"
+        }
+      },
+      "sansan-live_badge": {
+        "main": {
+          "removed": [
+            "right",
+            "bottom"
+          ],
+          "top": "1rem",
+          "left": "1rem"
+        },
+        "tiny": {
+          "removed": [
+            "right"
+          ],
+          "left": "0.75rem",
+          "bottom": "0.75rem",
+          "top": "auto"
+        }
+      },
+      "sansan-live_host": {
+        "main": {
+          "removed": [
+            "left"
+          ],
+          "right": "0px",
+          "top": "8%"
+        },
+        "small": {
+          "removed": [
+            "left"
+          ],
+          "right": "0px",
+          "top": "6%"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "removed": [
+            "left"
+          ],
+          "right": "0px",
+          "bottom": "0px",
+          "width": "50%",
+          "height": "46%"
+        },
+        "small": {
+          "width": "62%",
+          "height": "44%",
+          "bottom": "0px"
+        },
+        "tiny": {
+          "width": "74%",
+          "bottom": "0px"
+        }
+      }
+    },
+    "styles_before": {
+      "sansan-banner_visual": {
+        "main": {
+          "aspect-ratio": "20/17"
+        },
+        "small": {
+          "aspect-ratio": "1/1.12"
+        },
+        "tiny": {
+          "aspect-ratio": "1/1"
+        }
+      },
+      "sansan-live_window.is-main": {
+        "main": {
+          "right": "0",
+          "bottom": "0",
+          "width": "56%"
+        },
+        "small": {
+          "width": "64%"
+        },
+        "tiny": {
+          "width": "62%"
+        }
+      },
+      "sansan-live_img": {
+        "main": {
+          "height": "106.8%",
+          "object-position": "100% 0%"
+        }
+      },
+      "sansan-live_badge": {
+        "main": {
+          "right": "1rem",
+          "bottom": "1rem"
+        },
+        "tiny": {
+          "right": "0.75rem",
+          "bottom": "0.75rem"
+        }
+      },
+      "sansan-live_host": {
+        "main": {
+          "left": "4%",
+          "top": "9%"
+        },
+        "small": {
+          "left": "0",
+          "top": "7%"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "left": "0",
+          "bottom": "6%",
+          "width": "54%",
+          "height": "52%"
+        },
+        "small": {
+          "width": "66%",
+          "height": "50%",
+          "bottom": "5%"
+        },
+        "tiny": {
+          "width": "72%",
+          "bottom": "7%"
+        }
+      }
+    }
+  },
+  "v4_chat_main": {
+    "date": "2026-12-09",
+    "note": "第四版：拿掉照片，聊天室當主視覺。照片窗 is-main 只設 display:none（元素、圖片、徽章、跑馬燈都保留，可回復）。",
+    "styles_before": {
+      "sansan-live_window.is-main": {
+        "main": {
+          "display": "(未設)"
+        }
+      },
+      "sansan-banner_visual": {
+        "main": {
+          "aspect-ratio": "100 / 86"
+        },
+        "small": {
+          "aspect-ratio": "100 / 94"
+        },
+        "tiny": {
+          "aspect-ratio": "100 / 98"
+        }
+      },
+      "sansan-live_window.is-speaker": {
+        "main": {
+          "top": "(未設)",
+          "width": "50%",
+          "height": "46%",
+          "radius": "1rem",
+          "box-shadow": "0 24px 48px -20px rgba(11,53,88,0.35)"
+        },
+        "small": {
+          "width": "62%",
+          "height": "44%",
+          "bottom": "0px"
+        },
+        "tiny": {
+          "width": "74%",
+          "height": "auto",
+          "bottom": "0px",
+          "radius": "0.875rem"
+        }
+      },
+      "sansan-live_host": {
+        "main": {
+          "right": "0px",
+          "top": "8%"
+        },
+        "small": {
+          "right": "0px",
+          "top": "6%"
+        }
+      },
+      "sansan-chat_head": {
+        "main": {
+          "padding": ".5rem .75rem"
+        },
+        "tiny": {
+          "display": "none"
+        }
+      },
+      "sansan-chat_title": {
+        "main": {
+          "font-size": ".75rem"
+        }
+      },
+      "sansan-chat_live": {
+        "main": {
+          "display": "none",
+          "font-size": ".625rem",
+          "padding": ".1rem .5rem"
+        }
+      },
+      "sansan-live_comment": {
+        "main": {
+          "margin": ".5rem .5rem .375rem .5rem",
+          "padding": ".5rem .625rem",
+          "radius": ".75rem"
+        },
+        "tiny": {
+          "margin": "0",
+          "padding": ".625rem .75rem",
+          "radius": "0",
+          "background-color": "white 變數"
+        }
+      },
+      "sansan-live_comment-avatar": {
+        "main": {
+          "size": "1.5rem"
+        }
+      },
+      "sansan-live_comment-meta": {
+        "main": {
+          "font-size": ".6875rem"
+        }
+      },
+      "sansan-live_comment-pin": {
+        "main": {
+          "font-size": ".625rem"
+        }
+      },
+      "sansan-live_comment-text": {
+        "main": {
+          "font-size": ".75rem"
+        }
+      },
+      "sansan-chat_row": {
+        "main": {
+          "padding": ".4rem .75rem",
+          "gap": ".5rem"
+        }
+      },
+      "sansan-chat_avatar-img": {
+        "main": {
+          "size": "1.5rem"
+        }
+      },
+      "sansan-chat_avatar": {
+        "main": {
+          "size": "1.5rem",
+          "font-size": ".625rem"
+        }
+      },
+      "sansan-chat_text": {
+        "main": {
+          "font-size": ".75rem"
+        }
+      },
+      "sansan-chat_input": {
+        "main": {
+          "display": "none",
+          "padding": ".5rem .75rem",
+          "gap": ".5rem",
+          "grid-row": "(未設)"
+        }
+      },
+      "sansan-chat_input-line": {
+        "main": {
+          "height": "1.25rem"
+        }
+      },
+      "sansan-chat_send": {
+        "main": {
+          "size": "1.25rem"
+        }
+      },
+      "sansan-chat": {
+        "main": {
+          "grid-template-rows": "auto auto minmax(0, 1fr)"
+        },
+        "tiny": {
+          "position": "relative"
+        }
+      },
+      "sansan-chat_viewport": {
+        "tiny": {
+          "display": "none"
+        }
+      }
+    },
+    "styles_after": "見 docs/audits/design/三三分享會Hero與手機版_2026-12-08.md「第四版」；原型 CSS 與 Webflow 值一致"
+  }
+}
