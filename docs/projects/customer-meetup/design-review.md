@@ -1,5 +1,27 @@
 # 見面會照片、滑動與動態改版
 
+## 2026-12-09 最終版：照片 Hero＋團隊格線＋鎖屏堆疊卡
+
+狀態：已套用 Designer，staging 已發布讀回；production 未發布，頁面 Draft。
+
+### 參考
+
+| 來源 | 採用 |
+|---|---|
+| Mobbin [Altitude](https://mobbin.com/api/mcp/short/p42YE8em) Hero | 圓角照片面板、置中 Tag／標題／說明／按鈕、底部毛玻璃資訊列 |
+| Mobbin [VEED](https://mobbin.com/api/mcp/short/U7csDzRc) 堆疊卡 | 往下滑時卡片依序蓋上、上一張露出上緣；一張卡左文右圖 |
+| 站上 Tier A／B 元件 | Section Tag、CTA Button、`img-mask`、`section-header_wrapper`、`product-scroll-card_*` |
+
+十品牌比較：VEED、Samara、Altitude、Stripe、Mobbin、Epidemic Sound、Eventbrite、Miro Academy、Opennote、FLORA。比較圖只在 session 內，不提交。
+
+### 驗證
+
+1440、390、360 三種寬度用滾輪逐段捲動，每張堆疊卡各截一張：無橫向溢出、無頁面 JS 錯誤，堆疊上緣可見。修了 Hero Tag 看不見、手機 CTA 被拉高、桌機卡片標題斷行、360px 事實卡換行四個問題。動畫時序與實機觸控手感仍待使用者在手機上滑一次確認。
+
+---
+
+## 已被取代：簡潔版玻璃 Hero＋滑動故事卡（下方紀錄保留作歷史）
+
 ## 2026-12-09 晚 簡潔版：玻璃 Hero＋滑動故事卡
 
 狀態：已套用 Designer，staging 已發布讀回；production 未發布，頁面 Draft。

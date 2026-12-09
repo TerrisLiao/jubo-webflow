@@ -1,5 +1,15 @@
 # 決策
 
+## 現行決策（2026-12-09 最終：照片 Hero＋團隊格線＋鎖屏堆疊卡）
+
+- 取代下方「簡潔玻璃＋滑動卡片」。使用者指出前版違反設計規範、卡片沒鎖屏、少了真實照片。
+- Hero 照 Mobbin 的 [Altitude](https://mobbin.com/api/mcp/short/p42YE8em)（使用者從十品牌中選定）：圓角照片面板、置中 Tag／標題／說明／按鈕、底部毛玻璃資訊列。照片用現場滿座照，遮罩用 teal 漸層，讓深色只在面板內。
+- 新增「現場有誰」：PM、客戶成功、業務、設備夥伴。使用者明確要求，這也是見面會和線上課程最大的差別。
+- 活動內容改成鎖屏堆疊卡，照 Mobbin 的 [VEED](https://mobbin.com/api/mcp/short/U7csDzRc)：用站上既有 Tier B `product-scroll-card`，加本頁 combo 做 sticky 與遞增 `top`。不用 JS，reduced-motion 下仍是可讀的靜態卡片。
+- 全頁用 Tier A 元件：Section Tag、CTA Button、`img-mask`、`section-header_wrapper`；不改共用元件，只加本頁 combo。共用 `cta-button` 在直向 flex 會被 `flex-grow` 拉高，用本頁包層解決，不改元件。
+- 順序照活動頁規範：活動價值 → 現場有誰 → 議程 → 報名。
+- 本頁不再有 ambient loop，動畫只剩進場。
+
 ## 現行決策（2026-12-09 晚：簡潔玻璃＋滑動卡片）
 
 - 取代下方「全螢幕＋鎖屏敘事」。使用者認為鎖屏敘事與小照片卡不夠好，要求簡潔的軟體公司風格。

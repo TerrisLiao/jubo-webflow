@@ -98,3 +98,15 @@
 - 活動內容改成七張原生 scroll-snap 卡片：開場卡、五張現場照卡、結尾 LINE 卡。文案全部重寫，每張只有一句。
 - IX3：刪 16 組，改寫 `i-2e3e2c6e`（玻璃 Hero 開場）與 `i-dcf5972f`（卡片依序滑入），保留 3 組。
 - staging 發布兩次並讀回，修正四個手機問題（見 deployment）；頁面維持 Draft，production 未發布。
+
+## 2026-12-09 — 全新設計：照片 Hero＋團隊格線＋鎖屏堆疊卡
+
+- 使用者否決玻璃 Hero＋滑動卡：違反 repo 設計規範（自製 eyebrow／按鈕、沒用 Tier B 卡片）、卡片沒有鎖屏、要真實照片。要求從 Mobbin 找十個品牌挑一個照做，但元件仍用官網既有的（按鈕、Section Tag），並照設計順序。
+- 做十品牌比較圖（VEED、Samara、Altitude、Stripe、Mobbin、Epidemic Sound、Eventbrite、Miro Academy、Opennote、FLORA）。使用者選 Altitude 的 Hero，並要求加一段 PM、客戶成功、業務都會到場。
+- Hero 重做：圓角照片面板（滿座現場照＋teal 遮罩）、Section Tag、H1「和 Jubo 團隊，面對面。」、CTA Button、毛玻璃三格事實卡。刪除光暈、玻璃球、舊 hero、置中標題、滑動軌道與提示。
+- 新增 `section_meetup-team`：團隊合照＋四張角色卡（PM、CS、業務、設備夥伴）。
+- 活動區改成五張 `product-scroll-card` 鎖屏堆疊卡（照 VEED），每張一個 Section Tag。
+- 底部自製 eyebrow 換成 Section Tag「怎麼參加」，標題與說明改寫。
+- IX3：改寫 3 組、新增 1 組、刪除 1 組（見 current-state）。
+- staging 三次發布讀回，修了三個問題：Hero Section Tag 白字白底（面板的白色文字被繼承）、手機 Hero CTA 被拉高（共用 `cta-button` 的 `flex-grow:1`，外包 `meetup_hero-cta`）、360px 事實卡「智齡客戶專屬」換行（改「客戶專屬」）。桌機卡片改兩欄等寬，標題不再斷成兩行。
+- production 未發布。

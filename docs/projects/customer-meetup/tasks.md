@@ -11,6 +11,7 @@
 | 完成 | Designer 連線、桌機及約 390px 手機原生 snapshot | 已進入 `/meetup`，修正照片牆分欄與標題換行；五區手機目視通過 |
 | 完成 | 確認使用者已進入手機 Preview | MCP mode 回報 preview，再取得四區 snapshot；可見內容完整 |
 | 完成 | 簡潔版：玻璃 Hero＋滑動故事卡（2026-12-09 晚） | staging 兩次讀回，三種寬度無溢出、無錯誤；手機問題已修 |
+| 完成 | 全新設計：照片 Hero＋團隊格線＋鎖屏堆疊卡（2026-12-09 最終） | 用 Tier A／B 元件；staging 三次讀回，三種寬度無溢出、無錯誤；四個問題已修 |
 | P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
 | P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
