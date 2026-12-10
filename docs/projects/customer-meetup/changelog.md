@@ -149,3 +149,12 @@
 - 05：拿掉白底卡片外框，改左玻璃卡＋右全體大合照，上方加花瓣細線標記；容器改寬版。LINE 按鈕與 `data-meetup-line-slot` 不變。
 - 換行：標題與引言加 `word-break: keep-all`，讓「下一次，／我們現場見！」「掌握最新產品資訊，／拓展照護專業與交流機會」在逗號後換行；手機 H2 字級調小，修掉 360 寬的單字成行。
 - staging 三次發布讀回，每次改回 Draft；production 未發布。
+
+## 2026-12-10 — 滿版 Hero＋開場鎖捲動動畫
+
+- 使用者要求手機與桌機的 Hero 都改滿版、不用卡片，打開頁面就是整個 Hero、置中；開場時鎖住，藍底先進來、文字跳出、玻璃花瓣一片一片翻上來，再往下滑。
+- 結構：Hero 面板移到 section 底下，刪掉外層 `padding-global`／`container-large`／空的 `hero_component`；面板改 `100svh`、無圓角、置中，文字群比正中略高 2～4rem；花瓣扇桌機往下移（bottom −42%）。
+- 新增藍底層 `meetup_hero-wash`，底色從面板移過去，開場時由下往上升起。
+- 改寫載入 IX3 `i-2e3e2c6e`：藍底升起 → Logo、五字依序跳出（back.out）→ 副標 → 七片花瓣由左到右以底邊為軸從平躺翻起（rotationX 90°→0°）→ 花瓣扇緩緩擺正。
+- 新增頁面 footer 程式 [`intro-scroll-lock.html`](../../../custom-code/meetup/intro-scroll-lock.html)：開場時暫停 Lenis、擋滾輪與觸控捲動，最後一片花瓣出現後 0.4 秒放開（最多 4.5 秒）；鍵盤捲動不擋，reduced-motion、網址帶 #、上一頁返回時不鎖。
+- staging 發布一次讀回，改回 Draft；production 未發布。

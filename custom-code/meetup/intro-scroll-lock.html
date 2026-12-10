@@ -1,0 +1,38 @@
+<script>
+/* /meetup 開場鎖捲動：Hero 開場動畫（IX3 i-2e3e2c6e）播放時暫停滾輪與觸控捲動，最後一片花瓣出現後放開。
+   原始碼：custom-code/meetup/intro-scroll-lock.html（部署在 /meetup 頁面設定 Before </body>）。
+   鍵盤捲動不擋；reduced-motion、網址帶 #、上一頁返回、已不在頁首時不鎖；最多 4.5 秒。 */
+(function () {
+  var last = document.querySelector('[data-meetup-intro="last"]');
+  if (!last) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (location.hash) return;
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (nav && nav.type === 'back_forward') return;
+  if (window.scrollY > 0) return;
+
+  var done = false, started = false, t0 = Date.now();
+  var opts = { passive: false };
+  function block(e) { if (!done) e.preventDefault(); }
+  function release() {
+    if (done) return;
+    done = true;
+    window.removeEventListener('wheel', block, opts);
+    window.removeEventListener('touchmove', block, opts);
+    if (window.lenis && window.lenis.start) window.lenis.start();
+  }
+  window.addEventListener('wheel', block, opts);
+  window.addEventListener('touchmove', block, opts);
+
+  (function watch() {
+    if (done) return;
+    if (window.lenis && window.lenis.stop) window.lenis.stop();
+    var o = parseFloat(getComputedStyle(last).opacity);
+    var t = Date.now() - t0;
+    if (o < 0.5) started = true;
+    if (started && o > 0.99) return setTimeout(release, 400);
+    if (t > 4500 || (!started && t > 2000)) return release();
+    requestAnimationFrame(watch);
+  })();
+})();
+</script>

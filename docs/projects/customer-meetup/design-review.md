@@ -1,5 +1,21 @@
 # 見面會照片、滑動與動態改版
 
+## 2026-12-10 稍晚：滿版 Hero＋開場動畫
+
+狀態：已套用 Designer 與頁面 footer 程式，staging 發布一次讀回；production 未發布，頁面 Draft。
+
+### 試排
+
+- 先在 staging 頁面用注入樣式試排（不寫入 Webflow）：照原比例置中時，1440×900 花瓣頂 484 壓到副標底 569。改成文字群略高於正中（內距 2／10rem）、花瓣扇 bottom −42% 後，1440 花瓣頂 578、副標底 521。
+
+### 讀回
+
+- 開場逐格（1440×900、390×844）：藍底由下往上升起 → Logo、五字依序跳出（「會」最後）→ 副標 → 花瓣由左到右翻起；結束時七片花瓣停在 −68°～68°、不透明度 1、rotationX 0，五字不透明度 1。
+- 鎖捲動：桌機開場中滾輪 800px 後 `scrollY` 仍 0、Lenis `isStopped`；結束後滾輪可捲。手機開場第 1 秒觸控滑動 `scrollY` 0；從開始載入算起約 4.1 秒放開，之後觸控可捲 385px。reduced-motion 與 `/meetup#next` 不鎖。（CDP `synthesizeScrollGesture` 在 headless 對照組也捲不動，改用逐點觸控事件測。）
+- 九種尺寸的面板都等於視窗高、無水平溢出、無 JS 錯誤；320×568 花瓣與副標幾乎貼齊（差 2px），先接受。
+- 手機的光暈 `meetup_hero-glow.is-1` 在開場與結束都不明顯（原本就如此，不是這次造成）。
+- headless Chromium 是軟體繪圖，花瓣翻起時的毛玻璃與 3D 透視在實機 GPU（特別是 iOS Safari）上的樣子仍需使用者手機確認。
+
 ## 2026-12-10 深夜：下方 B 版＋Hero 改 #00b2c0
 
 狀態：已套用 Designer，staging 三次發布讀回；production 未發布，頁面 Draft。

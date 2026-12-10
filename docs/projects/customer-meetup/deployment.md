@@ -80,3 +80,11 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - agent 網路擋掉 challenges.cloudflare.com 與 googletagmanager.com 的請求，屬第三方資源，與頁面無關。
 - 截圖存於本次 session scratchpad（不提交二進位）。
 - production 未發布、未授權。
+
+## 2026-12-10 滿版 Hero＋開場鎖捲動 staging 讀回
+
+- Designer：Hero 結構與樣式、`meetup_hero-wash`、IX3 `i-2e3e2c6e` 改寫；頁面設定 Before `</body>` 寫入 [`custom-code/meetup/intro-scroll-lock.html`](../../../custom-code/meetup/intro-scroll-lock.html)，`get_page_freeform_code` 讀回與 repo 檔案一致（頁面原本沒有任何自訂程式碼）。
+- staging 發布一次（約 02:08 GMT，子網域，`customDomains: []`），發布前暫時取消 Draft，輪詢到 `meetup_hero-wash` 與 `data-meetup-intro` 出現後改回 Draft；最後讀回 `draft: true`。
+- Playwright 讀回結果見 design-review（開場逐格、鎖捲動、九種尺寸）。開場影片與截圖存於本次 session scratchpad（不提交二進位）。
+- 頁面層 custom code 只在發布後的網站執行，Designer 畫布不會鎖捲動。
+- production 未發布、未授權。
