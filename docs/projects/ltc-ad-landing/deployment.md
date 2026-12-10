@@ -2,32 +2,36 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | v6 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`，commit `05fe42e`（v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0`） |
-| Webflow Designer | v6 建在新頁，目前 draft:true（為了發布 staging 曾暫時取消 Draft，發布後已恢復）；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 新頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；Data API 讀回 |
-| staging | 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 06:41 UTC | Terris 授權發布 staging（用來錄製桌機／手機捲動影片）。做法：新頁取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 07:04 UTC 恢復 Draft。恢復 Draft 不會撤下已發布的 staging 頁，下次有人發布 staging 時才會消失。06:54 UTC 另有一次 staging 發布（不是這次工作），頁面同樣在內。curl：staging 200 |
-| production | 未發布 | — | 未授權發布。staging 發布後讀回兩個正式網域的 lastPublished 仍是 2026-12-09 09:01 UTC；`https://www.jubo-health.com/weconnectcare` 回 404 |
+| Git commit／PR | v7.1 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`。v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
+| Webflow Designer | v7.1 已套用到現行頁，draft:true；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
+| staging | 仍是 v6（`https://jubo-health.webflow.io/weconnectcare`）；v7 沒有發布 | 2026-12-10 06:41 UTC（v6） | v6 那次由 Terris 授權，用來錄製影片。做法：新頁取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 07:04 UTC 恢復 Draft。恢復 Draft 不會撤下已發布的 staging 頁。06:54 UTC 另有一次 staging 發布（不是這次工作）。v7 要上 staging 需要重新授權 |
+| production | 未發布 | — | 未授權發布。v6 staging 發布後讀回兩個正式網域的 lastPublished 仍是 2026-12-09 09:01 UTC；`https://www.jubo-health.com/weconnectcare` 回 404 |
 
-## 新頁客製程式碼（只在本頁）
+## 新頁客製程式碼（只在本頁，v7）
 
-- head freeform code（約 3.6 KB）：
+- head freeform code（約 4.5 KB）：
   - 一行 script：沒有 reduced-motion 時在 `<html>` 加 `is-motion`。
-  - `<style>`：環圈 conic-gradient（`--ltc6-p`）、`[data-reveal]` 進場、跑馬燈循環、分頁淡入。只有在 `is-motion` 時才隱藏進場元素。
-- footer freeform code（約 4.2 KB `<script>`，原始碼同 v6 預覽）：
-  - 跑馬燈複製一份內容（`[data-dup]`）。
+  - `<style>`：環圈 conic-gradient（`--ltc6-p`，機構分頁市佔環）、`[data-reveal]` 進場、產品與見證跑馬燈、分頁淡入、`ltc6Flow` 漸層圓點流動、N.Copilot SVG 尺寸、手機 bento 與強項卡的滑動對齊。只有在 `is-motion` 時才隱藏進場元素；reduced-motion 時停掉全部動畫。
+- footer freeform code（約 4.2 KB `<script>`，原始碼同 v7 預覽）：
+  - 跑馬燈複製一份內容（`[data-dup]`），產品與見證共用。
   - 數字跳動（`[data-count]`）與市佔環填色（`[data-ring]`）。
   - `[data-reveal]` 進場時加 `is-in`。
   - 機構類型分頁（`data-ltc-tabs`／`-tab`／`-pane`），支援點選、Enter、空白鍵、左右方向鍵。
   - 分頁 CTA 外層 `data-ltc-org` 帶入表單 `#org-type`。
   - 手機 sticky：首屏、表單可見、輸入框聚焦或 Cookie 橫幅顯示時隱藏。
-- 不使用 IX3，不使用 HtmlEmbed。
+- 不使用 IX3，不使用 HtmlEmbed。N.Copilot 標誌是 WHTML 插入的 inline SVG。
 
-## Asset（新頁）
+## Asset（現行頁，v7.1）
 
-- 產品截圖 `6a38bdbc83e3f7b26e1acb3d`。
-- 機構分頁照片 `6a4364ef0bcbad6086e9e7df`、`6a4364f151250af4c2fe0f0a`、`6a4364f152c6cbd76b2a67df`，tab 與 pane 各用一次。
-- 認識智齡 `6a2e51ce3c296e09310167da`、團隊 `6a2e51ceea05edc6fce71645`、教育平台 `6a2e51cdb835d8b66975cee0`、預約 `6a4364f151250af4c2fe0f11`。
-- ISO 27001 `6ab0cdb6ca5f528a582cf986`、ISO 27701 `6ab0cdb6fce834217f61d177`、ISO 29191 `6af471398e5b13707f905cc1`。
-- 沒有上傳新 asset。
+- 01 產品截圖 System-UI-02 `6a38bdbc83e3f7b26e1acb3d`。
+- 02 機構分頁照片 `6a4364ef0bcbad6086e9e7df`、`6a4364f151250af4c2fe0f0a`、`6a4364f152c6cbd76b2a67df`，tab 與 pane 各用一次。
+- 03 辦公室照「正式成立」`6a4214570f8b718ed79b20b7`（/company）。
+- 04 顧問照 IMG_5168 `6a83b037dfda9c9b17fc7100`（/internship）。
+- 05 服務卡：系統教學 Resource-UI-02 `6a38dac01cc38736b110cefd`、真人專屬顧問 `6a38e32bf092e143fbf0ebae`（/contact，AI 示意圖，待換）、生理量測 vitaltrolley-ksp-03 `6a38fd5ece24c9008af76974`、每月線上講座 EP23 封面 `6b0e60cc6d6938be626a9b09`、實體客戶見面會 DSC_1222 `6a2e51cdb835d8b66975cee0`、雲端訂閱制 System-UI-01 `6a38bdbcda8cdfb73e5136ad`。
+- 05 教育平台：照護人員照 `6a4341957865a7f0ca027d52`。
+- 06 預約 `6a4364f151250af4c2fe0f11`；ISO 27001 `6ab0cdb6ca5f528a582cf986`、ISO 27701 `6ab0cdb6fce834217f61d177`、ISO 29191 `6af471398e5b13707f905cc1`。
+- EP23 封面：Data API 建立 asset 時以檔案 MD5 對到素材庫既有的同一檔案（2026-12-01 建立），沒有上傳新檔。v7 沒有上傳新 asset。
+- v6 用過、v7 不再使用：03 的 DSC_1512 `6a2e51ce3c296e09310167da`、04 的 DSC_1544 `6a2e51ceea05edc6fce71645`，兩張都是客戶見面會照片。v7 本機預覽一度改用 /company 的工程師開會照與 /contact 的 AI 顧問示意圖，v7.1 依 Terris 回饋換成上列照片，這兩張沒有進 Webflow。asset 本身沒有刪除。
 
 ## 舊頁（v4，待刪除）
 
