@@ -121,3 +121,13 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - production 未發布、未授權。
 - 第二輪（約 06:19 GMT）：上傳 `6b1a4437b31214ff0f9f3cdb`（DSC_2920）、`6b1a4437ec207174d882b0c8`（DSC_1463），S3 201、CDN 200；換 03 第 3 列與便當格第 5 格、改 alt 並讀回。取消 Draft、發布（子網域，`customDomains: []`），輪詢到兩個新資產出現、DSC_1340 資產消失後改回 Draft，再確認 staging 仍 200；最後讀回 `draft: true`。Playwright 1440／390 讀回：新圖載入、alt 正確、舊圖都不在頁面上、無溢出、無頁面 JS 錯誤。production 未發布。
 - 使用者同意後 `delete_asset` 刪除 `6b1a40ffd4265697b177b649`（DSC_1340）：`get_asset` 回 404；直接網址 CDN／S3 仍回 200（Webflow 軟刪除），staging HTML 不含此資產。
+
+## 2026-12-10 文案、標題規範與 05 邀請區 staging 讀回
+
+- Designer：改 03 第 3 列 H3 與說明、05 第二段文字；四個 Section Tag 文字 prop；四個 H2 重建為 span（`gradient-headline`、`meetup_phrase`）；03 四個 H3 拿掉 class；四張卡 `meetup_row-no` 加 Icon-! 實例、刪 `meetup_row-no-line`；三張照片 alt；新增 `meetup_invite`（藍底、裝飾層、七片花瓣，玻璃卡移入），刪除 `meetup_next-grid` 與大合照。IX3：四組列進場改寫、`i-fa0b11ac` 改寫、`i-ad560ed7` 刪除，`list_interactions` 讀回本頁 25 組。新增 class `meetup_invite`、`meetup_phrase`；刪除舊 class（清單見 current-state）。`query_elements` 讀回頁面沒有「照護夥伴」「設備展示」與 `meetup_row-no-line`。
+- staging 發布兩次（子網域，`customDomains: []`）：
+  - 約 06:47 GMT：取消 Draft、發布，輪詢到 4 個 `gradient-headline` span、0 個 `meetup_row-no-line` 後讀回；發現 390 寬 03 標題「會」落單、一張 alt 還寫照護夥伴。頁面保持 `draft: false` 等第二次發布。
+  - 約 06:53 GMT：修正後發布，輪詢到 HTML 有 9 個 `meetup_phrase`、沒有舊 alt 後讀回，改回 Draft；`get_page_metadata` 讀回 `draft: true`，staging `/meetup` 仍 HTTP 200。
+- Playwright 讀回與效能量測見 design-review；截圖存於本次 session scratchpad（不提交二進位）。
+- agent 網路擋掉 challenges.cloudflare.com、googletagmanager.com（第三方）與 production 網域，production 無法從這裡讀取。
+- production 未發布、未授權。

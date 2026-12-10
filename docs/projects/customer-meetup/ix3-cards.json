@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 26 meetup interactions are page-scoped (11 entrance/hero ones plus 15 scroll parallax scrubs added in the 2026-12-10 continuous-gradient round; the other 4 interactions visible on the page are site-wide components). Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses. Since the 2026-12-10 continuous-gradient round, section headers animate their Section Tag (pop) and H2 (rise) separately instead of the whole wrapper, row/next/purpose glass cards stagger their inner text, and scroll scrubs move the gradient flow layers (meetup_flow), photo frames and gallery photos.",
+  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 25 meetup interactions are page-scoped (11 entrance/hero ones plus 14 scroll parallax scrubs; 15 were added in the 2026-12-10 continuous-gradient round and the 05 group photo scrub i-ad560ed7 was deleted with that photo in the 2026-12-10 copy/heading round; the other 4 interactions visible on the page are site-wide components). Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses. Since the 2026-12-10 continuous-gradient round, section headers animate their Section Tag (pop) and H2 (rise) separately instead of the whole wrapper, row/next/purpose glass cards stagger their inner text, and scroll scrubs move the gradient flow layers (meetup_flow), photo frames and gallery photos. 2026-12-10 copy/heading round: Section Tags lost their numbers, headings use the site h2/h3 tag styles (h2 class text-align-center with gradient-headline spans; H3 no class), each 03 card number got an Icon-! component instance instead of the 1px line (row IX: icon pop replaces line draw), and 05 became a hero-like invite panel (meetup_invite with wash, glow, grain and a seven-petal fan) instead of the duplicate group photo.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
@@ -528,7 +528,7 @@
       "id": "activity-row-reveals",
       "trigger": "wf:scroll top 80%, play on enter, on each meetup_row",
       "reduced_motion": "skip-to-end",
-      "actions": "row photo img scale 1.08 -> 1 and opacity 0 -> 100% (1.4s, expo.out, 0); glass card y 40 -> 0 and opacity (1.1s, expo.out, 0.25); number meetup_row-no-text x -12 -> 0 and opacity (0.7s, expo.out, 0.45); line meetup_row-no-line scaleX 0 -> 1 from the left (0.8s, power3.inOut, 0.5); H3 and text y 16 -> 0 and opacity, stagger 0.12 (0.8s, expo.out, 0.55)",
+      "actions": "row photo img scale 1.08 -> 1 and opacity 0 -> 100% (1.4s, expo.out, 0); glass card y 40 -> 0 and opacity (1.1s, expo.out, 0.25); Icon-! component instance scale 0.4 -> 1 and opacity (0.7s, back.out, 0.4); number meetup_row-no-text x -12 -> 0 and opacity (0.7s, expo.out, 0.5); H3 and text y 16 -> 0 and opacity, stagger 0.12 (0.8s, expo.out, 0.55)",
       "items": [
         {
           "id": "i-403c9208",
@@ -536,9 +536,9 @@
           "row_el": "99609a3a-5fbd-04be-b7c8-8f06f649e018",
           "image": "cb3f2e69",
           "glass": "00023667",
+          "icon": "43b13fb5",
           "timeline": "t-34ebc688",
           "number": "04992f43",
-          "line": "dfa24170",
           "h3": "cd78790c",
           "text": "433e8db4"
         },
@@ -548,9 +548,9 @@
           "row_el": "e647fb9a-8ba8-c4be-4e8d-22d945882d48",
           "image": "4f2a7bb2",
           "glass": "53cd05e9",
+          "icon": "6671a4dc",
           "timeline": "t-b2c7dc27",
           "number": "97491a51",
-          "line": "a930aec5",
           "h3": "cfc2c115",
           "text": "c093d1b3"
         },
@@ -560,9 +560,9 @@
           "row_el": "06ce49ea-c397-8c3d-34d3-8dc08dcbeda2",
           "image": "2af1799d",
           "glass": "67129d97",
+          "icon": "7cd9b5e8",
           "timeline": "t-6c2a4765",
           "number": "9ef1a05b",
-          "line": "453c2d36",
           "h3": "345a9ee2",
           "text": "ff76f6f8"
         },
@@ -572,14 +572,15 @@
           "row_el": "29b4fa0e-6ee8-3fee-bc11-6d586b82833c",
           "image": "9baac916",
           "glass": "c6bbdccd",
+          "icon": "800601d8",
           "timeline": "t-a2e4cd56",
           "number": "6abe181d",
-          "line": "7fc83fd2",
           "h3": "86ea8584",
           "text": "bb503eac"
         }
       ],
-      "removed": "Swiss-cut card scrubs i-c22b40b0, i-751f1699, i-da696d6a, i-2872b191 deleted 2026-12-10 with the stacked cards (i-504d84c2 for card 05 was deleted earlier)"
+      "removed": "Swiss-cut card scrubs i-c22b40b0, i-751f1699, i-da696d6a, i-2872b191 deleted 2026-12-10 with the stacked cards (i-504d84c2 for card 05 was deleted earlier)",
+      "changed": "2026-12-10 copy/heading round: the 1px line (meetup_row-no-line) and its scaleX draw were deleted; a gradient exclamation Icon-! component instance (3a1201c4-7a7b-97c6-cb1c-9ef65673a4ac) is prepended in each meetup_row-no and pops in at 0.4; the number moved from 0.45 to 0.5."
     },
     {
       "id": "i-61e469ff",
@@ -665,40 +666,100 @@
     },
     {
       "id": "i-fa0b11ac",
-      "name": "Meetup • see you next time glass card",
-      "trigger": "wf:scroll top 80%, play on enter, on d7e20acb-703e-a4f9-4756-db9f6c48ed06 (05 container)",
+      "name": "Meetup • closing invite (wash, glow, petal fan, glass card pops)",
+      "trigger": "wf:scroll top 75%, play on enter, on 8b8aab68-703b-72db-77b7-2e2abb7ed573 (meetup_invite)",
       "timeline": "t-7d3d0c4a",
       "reduced_motion": "skip-to-end",
       "actions": [
         {
-          "id": "photo",
-          "target": "df860e83 group photo",
-          "scale": [
-            1.08,
-            1
+          "id": "wash",
+          "target": "373810c9 meetup_hero-wash",
+          "yPercent": [
+            100,
+            0
           ],
+          "duration": 1,
+          "position": 0,
+          "ease": 9
+        },
+        {
+          "id": "grain",
+          "target": "a1ead002 meetup_hero-grain",
           "opacity": [
             "0%",
             "100%"
           ],
-          "duration": 1.5,
-          "position": 0,
+          "duration": 0.9,
+          "position": 0.6,
+          "ease": 8
+        },
+        {
+          "id": "glow",
+          "target": "f8ecd96b meetup_hero-glow.is-1",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "scale": [
+            0.6,
+            1
+          ],
+          "duration": 1.8,
+          "position": 0.6,
           "ease": 26
+        },
+        {
+          "id": "petals",
+          "target": "meetup_hero-petal is-1..is-7 (fb4cbe25, dc017568, ce62236e, 05b0ecd8, 55189013, 76d037e4, f6b5641c)",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "rotationX": [
+            90,
+            0
+          ],
+          "transformPerspective": [
+            1000,
+            1000
+          ],
+          "duration": 1.2,
+          "position": 0.75,
+          "stagger": {
+            "each": 0.12,
+            "from": "start"
+          },
+          "ease": 14
+        },
+        {
+          "id": "fan-settle",
+          "target": "a1038663 meetup_hero-fan",
+          "rotation": [
+            -3,
+            0
+          ],
+          "duration": 3.5,
+          "position": 0.75,
+          "ease": 30
         },
         {
           "id": "glass",
           "target": "d7e20acb-...eced meetup_glass.is-next",
-          "y": [
-            40,
-            0
-          ],
           "opacity": [
             "0%",
             "100%"
           ],
-          "duration": 1.1,
-          "position": 0.25,
-          "ease": 26
+          "y": [
+            48,
+            0
+          ],
+          "scale": [
+            0.92,
+            1
+          ],
+          "duration": 0.9,
+          "position": 0.9,
+          "ease": 14
         },
         {
           "id": "tag",
@@ -712,23 +773,23 @@
             1
           ],
           "duration": 0.6,
-          "position": 0.45,
+          "position": 1.2,
           "ease": 14
         },
         {
           "id": "title",
-          "target": "d7e20acb-...ece9 meetup_next-title",
+          "target": "d7e20acb-...ece9 H2 (text-align-center)",
           "opacity": [
             "0%",
             "100%"
           ],
           "yPercent": [
-            40,
+            50,
             0
           ],
-          "duration": 0.9,
-          "position": 0.55,
-          "ease": 26
+          "duration": 0.8,
+          "position": 1.3,
+          "ease": 14
         },
         {
           "id": "copy",
@@ -742,7 +803,7 @@
             0
           ],
           "duration": 0.8,
-          "position": 0.7,
+          "position": 1.45,
           "stagger": {
             "each": 0.12,
             "from": "start"
@@ -757,15 +818,15 @@
             "100%"
           ],
           "scale": [
-            0.9,
+            0.85,
             1
           ],
           "duration": 0.7,
-          "position": 0.95,
+          "position": 1.7,
           "ease": 14
         }
       ],
-      "note": "2026-12-10: the petal line mark above the 05 card was deleted at the user's request; its five leaf actions were removed and the photo / card start 0.2 s earlier."
+      "note": "Rewritten 2026-12-10 (copy/heading round): the 05 group photo duplicated the first bento photo, so it and its frame were deleted; 05 is now a hero-like teal panel (meetup_invite) whose wash rises, grain and brand glow bloom, seven glass petals flip up, and the glass card, tag, title, copy and LINE button pop in. The earlier petal line mark actions were removed before this."
     },
     {
       "id": "scroll-parallax-scrubs",
@@ -878,19 +939,6 @@
           "timeline": "t-42ed023e"
         },
         {
-          "id": "i-ad560ed7",
-          "name": "Meetup • parallax: next group photo frame",
-          "trigger": "self",
-          "target": "2a873bcd img-mask.is-meetup-next",
-          "transform": {
-            "y": [
-              30,
-              -30
-            ]
-          },
-          "timeline": "t-31d5fd34"
-        },
-        {
           "id": "i-1dc2194f",
           "name": "Meetup • parallax: gallery photo 1",
           "trigger": "b70468bc mask",
@@ -993,7 +1041,8 @@
           "timeline": "t-c6f10d5a"
         }
       ],
-      "note": "Every scrub moves a different element or property than the entrances: entrances animate the images (scale/opacity) and glass cards, scrubs move the frames (y). Gallery entrances move the masks, so gallery scrubs move the images inside. The team flow layer has no scrub because its top band continues the hero mist color and must stay aligned."
+      "note": "Every scrub moves a different element or property than the entrances: entrances animate the images (scale/opacity) and glass cards, scrubs move the frames (y). Gallery entrances move the masks, so gallery scrubs move the images inside. The team flow layer has no scrub because its top band continues the hero mist color and must stay aligned.",
+      "removed": "i-ad560ed7 (05 group photo frame, img-mask.is-meetup-next 2a873bcd) deleted 2026-12-10 with that photo"
     }
   ]
 }

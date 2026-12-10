@@ -1,6 +1,6 @@
 # 現況
 
-**2026-12-10 最新：依使用者要求從 Drive 換三張照片：03 IoT 廠商改成使用者指定的 QSHION 攤位照（DSC_2920），便當格第 5 格智齡人員改成 DSC_1463（第一輪選的 DSC_1340 裡的同事已離職，不能用），第 2 格直式格子把裁太多的頒獎照換成 Jubo 扭蛋機直式照（見 [photo-manifest](photo-manifest.md)）。同日前一輪：整頁改成一條連續漸層、動畫加多加細（使用者說手機版看起來分割開來）。拿掉 03 灰底與 05 白底，Hero 底部加一層霧接到 02，02～05 每區一層淡青／藍／紫的流動光，捲動時緩緩位移；區塊標題改成 Tag 彈出＋H2 上浮，卡片內文字、編號與短線依序進場，照片框與相簿照片有捲動視差，Hero 文字捲出時上移淡出。見下方「連續漸層背景」與 IX3。之前：Hero 改成滿版、剛好一個螢幕高（`100svh`）、內容置中，開場時暫停捲動播完進場動畫（藍底由下往上進來 → Logo 與五字跳出 → 七片玻璃花瓣由左到右一片片翻上來），之後才能往下滑（使用者指定，手機與桌機相同）。同日最後一輪：「客戶見面會」後方的光改成 Jubo 品牌色（藍、紫、淡青）漸層，整個 Hero 疊一層細顆粒，像官網背景那樣有質感；花瓣翻起放慢（每片 1.4 秒、間隔 0.16 秒）。Hero 第 04 款「花瓣扇形」底色是 Jubo 主色 #00b2c0；下方 02、03、05 照使用者選的 B 方向「左右交錯＋花瓣細線標記」重排：照片與白色毛玻璃卡左右交錯、卡片壓住照片邊緣，03 四項改成左右輪流的四列，02 標題與 05 卡片上方原本各有一個小花瓣細線標記，2026-12-10 最後使用者說品牌沒有這個圖案，已刪除。已建在 Designer，staging 已發布讀回；production 未發布，頁面維持 Draft。04 便當格不變。**
+**2026-12-10 最新：文案、標題規範與 05 邀請區（見下方「文案與標題規範」）。03 第 3 列改「IoT 合作廠商進駐」；Section Tag 拿掉編號，只留名稱；02～05 的 H2 改用官網 h2 標籤樣式（class 只有 `text-align-center`），重點詞用全站 `gradient-headline` 漸層；03 四個 H3 拿掉 class，用 h3 標籤樣式；照護夥伴全部改智齡夥伴；03 每張卡編號前加 Icon-! 元件（漸層驚嘆號），刪掉短線；05 不再放和 04 重複的大合照，改成像 Hero 的青色邀請區（藍底升起、光與顆粒、七片玻璃花瓣翻起、玻璃卡與標題「等你來見面會！」跳出），文案「關注智齡官方 LINE，一起共襄盛舉。」；刪除本頁已無元素使用的舊 class。staging 已發布讀回，production 未發布，頁面維持 Draft。前一輪：依使用者要求從 Drive 換三張照片：03 IoT 廠商改成使用者指定的 QSHION 攤位照（DSC_2920），便當格第 5 格智齡人員改成 DSC_1463（第一輪選的 DSC_1340 裡的同事已離職，不能用），第 2 格直式格子把裁太多的頒獎照換成 Jubo 扭蛋機直式照（見 [photo-manifest](photo-manifest.md)）。同日前一輪：整頁改成一條連續漸層、動畫加多加細（使用者說手機版看起來分割開來）。拿掉 03 灰底與 05 白底，Hero 底部加一層霧接到 02，02～05 每區一層淡青／藍／紫的流動光，捲動時緩緩位移；區塊標題改成 Tag 彈出＋H2 上浮，卡片內文字、編號與短線依序進場，照片框與相簿照片有捲動視差，Hero 文字捲出時上移淡出。見下方「連續漸層背景」與 IX3。之前：Hero 改成滿版、剛好一個螢幕高（`100svh`）、內容置中，開場時暫停捲動播完進場動畫（藍底由下往上進來 → Logo 與五字跳出 → 七片玻璃花瓣由左到右一片片翻上來），之後才能往下滑（使用者指定，手機與桌機相同）。同日最後一輪：「客戶見面會」後方的光改成 Jubo 品牌色（藍、紫、淡青）漸層，整個 Hero 疊一層細顆粒，像官網背景那樣有質感；花瓣翻起放慢（每片 1.4 秒、間隔 0.16 秒）。Hero 第 04 款「花瓣扇形」底色是 Jubo 主色 #00b2c0；下方 02、03、05 照使用者選的 B 方向「左右交錯＋花瓣細線標記」重排：照片與白色毛玻璃卡左右交錯、卡片壓住照片邊緣，03 四項改成左右輪流的四列，02 標題與 05 卡片上方原本各有一個小花瓣細線標記，2026-12-10 最後使用者說品牌沒有這個圖案，已刪除。已建在 Designer，staging 已發布讀回；production 未發布，頁面維持 Draft。04 便當格不變。**
 
 - Site ID `69ec2b02daa2e79f1da8772a`；Page ID `6b17af538b547212ee505c1b`；slug `/meetup`。
 - 頁面 Draft、排除 sitemap。staging 已發布讀回（見 deployment）；production 未發布、未授權。
@@ -13,10 +13,10 @@
 | # | Section | 內容 |
 |---|---|---|
 | 01 | `section_meetup-cover`（`#page-top`） | 花瓣扇形 Hero（見下） |
-| 02 | `section_meetup-team` | Section Tag「02 — 活動初衷」、H2「與照護夥伴一起成長」；左團隊合照、右側玻璃卡壓住照片右緣，兩段文字（第一段放大加深）「我們相信，好的產品來自對照護場域的理解，也來自每一位夥伴的真實回饋。」「每年春秋兩季，智齡走訪北、中、南，與各地的照護夥伴面對面交流，分享產品新知、傾聽使用需求，讓產品與服務持續進步。」 |
-| 03 | `section_meetup-experience` | Section Tag「03 — 活動內容」、H2「掌握最新產品資訊，拓展照護專業與交流機會」；四列左右交錯的照片＋玻璃卡（01、03 照片在左，02、04 照片在右；編號是青色數字＋1px 短線），下方小字「實際活動內容及積分認列依各場次公告為準。」（`meetup_stack-note`） |
-| 04 | `section_meetup-photos` | Section Tag「04 — 活動回顧」、H2「與智齡夥伴相聚的每一刻」、說明「一起學習、交流、分享，回顧歷屆客戶見面會的精彩時刻。」；六張照片便當格 |
-| 05 | `section_meetup-next`（`#next`） | 左側玻璃卡、右側全體大合照（與 04 便當格第一張是同一張），卡內 Section Tag「05 — 最新活動資訊」、H2「下一次，我們現場見！」、兩段說明（使用者第三版文案沒有提供，沿用第二版）「每年春秋，從北到南，期待與你相聚。」「關注智齡官方 LINE，不錯過下一次見面會。」、CTA Button「加入智齡 LINE 官方帳號」（LINE https://lin.ee/Clf7lXr，新分頁） |
+| 02 | `section_meetup-team` | Section Tag「活動初衷」、H2「與**智齡夥伴**一起成長」（粗體＝`gradient-headline` 漸層）；左團隊合照、右側玻璃卡壓住照片右緣，兩段文字（第一段放大加深）「我們相信，好的產品來自對照護場域的理解，也來自每一位夥伴的真實回饋。」「每年春秋兩季，智齡走訪北、中、南，與各地的智齡夥伴面對面交流，分享產品新知、傾聽使用需求，讓產品與服務持續進步。」 |
+| 03 | `section_meetup-experience` | Section Tag「活動內容」、H2「**掌握最新產品資訊，**／拓展照護專業與交流機會」；四列左右交錯的照片＋玻璃卡（01、03 照片在左，02、04 照片在右；編號前是 Icon-! 漸層驚嘆號），下方小字「實際活動內容及積分認列依各場次公告為準。」（`meetup_stack-note`） |
+| 04 | `section_meetup-photos` | Section Tag「活動回顧」、H2「與智齡夥伴相聚的**每一刻**」、說明「一起學習、交流、分享，回顧歷屆客戶見面會的精彩時刻。」；六張照片便當格 |
+| 05 | `section_meetup-next`（`#next`） | 青色邀請區 `meetup_invite`（像 Hero：藍底、品牌色光、顆粒、七片玻璃花瓣扇），中間白色玻璃卡：Section Tag「最新活動資訊」、H2「等你來**見面會**！」、兩段說明「每年春秋，從北到南，期待與你相聚。」「關注智齡官方 LINE，一起共襄盛舉。」、CTA Button「加入智齡 LINE 官方帳號」（LINE https://lin.ee/Clf7lXr，新分頁） |
 | — | `section_meetup-to-top` | JP 頁同款玻璃箭頭，連 `#page-top` |
 
 已刪除：masthead（Logo＋回到官網）、Hero 照片與 CTA、事實卡、團隊角色卡、底部公告管道與署名、空的 `section_meetup-welcome`；2026-12-10 再刪拼貼 Hero 的三片玻璃板、長條 2–5、「jubo.」文字、直書小字、Purpose 第三段 `is-emphasis`、第五張卡；同日改花瓣 Hero 時再刪五道拱形、長條 `is-1`、光暈 `is-2`／`is-3`、SVG 顆粒 HtmlEmbed（顆粒的 soft-light 混色會在毛玻璃花瓣上切出一條直線接縫）；改 B 版時刪除整個 `product-scroll-card_list`（四張瑞士切卡的外殼、漸層帶 `meetup_stack-cut`、卡片內 01–04 Section Tag 實例），照片、H3、說明移進新列。
@@ -64,23 +64,37 @@
 
 ## 下方區塊（B：左右交錯＋花瓣細線標記，標記已刪除）
 
-使用者看過 A／B／C 三種簡化方向後選 B。原則：一張照片只放一張玻璃卡；線條只當點綴（03 編號旁的短線；原本還有花瓣細線標記，已刪除）。
+使用者看過 A／B／C 三種簡化方向後選 B。原則：一張照片只放一張玻璃卡；線條只當點綴（原本 03 編號旁有短線、02 與 05 有花瓣細線標記，2026-12-10 都已刪除；03 編號前改放 Icon-! 漸層驚嘆號）。
 
 - 玻璃卡 `meetup_glass`：白色 80%→92% 漸層、`backdrop-filter: blur(20px) saturate(1.3)`、1px 白邊、1.5rem 圓角（手機 1.25rem）、`rgba(20,33,61,0.35)` 下方陰影＋上緣內光；文字靠左。
 - 02：`meetup_team-grid` 改 1.25fr／1fr（平板 1.15fr／1fr、手機一欄）、垂直置中、無間距；照片 `img-mask.is-meetup-team` 比例 5/4.2（手機 4/3.3）；文字區改 `meetup_glass.is-purpose`，左邊距 −8rem 壓住照片（平板 −5rem；手機改在照片下方往上疊 2.75rem、左右縮 0.75rem）。第一段 `meetup_purpose-p.is-lead`（1.5rem、字重 500、黑色變數、只在逗號後換行），第二段 1.0625rem。
-- 03：`meetup_rows`（直向、間距 3.5rem，手機 2.25rem）內四個 `meetup_row`，02、04 加 `is-flip`（`row-reverse`）。照片 `img-mask.is-meetup-stack` 寬 64%、比例 16/10.4（平板寬 60%；手機 100%、4/3）；玻璃卡 `meetup_glass.is-row` 寬 42%、左邊距 −6% 壓住照片（翻轉列用 `is-row.is-flip` 改右邊距 −6%；平板寬 46%、壓 10%；手機在照片下方往上疊 2.5rem）。卡內：`meetup_row-no`（深青 `jubo-digital/deep-teal` 數字＋`primary/accent` 1px 短線）、H3 `meetup_stack-h3`（1.5rem、字重 500）、說明 `meetup_stack-text`（1rem）。
-- 05：容器由 `container-small` 改 `container-large`；`meetup_next-grid` 去掉白底卡片外框，改 1fr／1.25fr；原 `meetup_stack` 改 `meetup_glass.is-next`，右邊距 −8rem 壓住照片（手機排在照片下方）；新增照片 `img-mask.is-meetup-next`（全體大合照，5/4.2）。標題 `meetup_next-title` 2.5rem（平板 2.125rem、手機 1.75rem、≤479 1.625rem），`word-break: keep-all` 讓「下一次，／我們現場見！」只在逗號後換行。LINE 按鈕與 `data-meetup-line-slot` 不變，`meetup_cta-wrap` 改靠左。
+- 03：`meetup_rows`（直向、間距 3.5rem，手機 2.25rem）內四個 `meetup_row`，02、04 加 `is-flip`（`row-reverse`）。照片 `img-mask.is-meetup-stack` 寬 64%、比例 16/10.4（平板寬 60%；手機 100%、4/3）；玻璃卡 `meetup_glass.is-row` 寬 42%、左邊距 −6% 壓住照片（翻轉列用 `is-row.is-flip` 改右邊距 −6%；平板寬 46%、壓 10%；手機在照片下方往上疊 2.5rem）。卡內：`meetup_row-no`（Icon-! 元件實例＋深青 `jubo-digital/deep-teal` 數字；原本數字旁的 `primary/accent` 1px 短線 2026-12-10 刪除）、H3（2026-12-10 起無 class，用官網 h3 標籤樣式：桌機 2rem、≤479 1.5rem、字重 400；原本是 `meetup_stack-h3` 1.5rem／500）、說明 `meetup_stack-text`（1rem）。
+- 05（2026-12-10 改成邀請區，見下方「文案與標題規範」）：容器 `container-large` 內只有 `meetup_invite`。原本的 `meetup_next-grid`（玻璃卡壓住右側全體大合照）、照片 `img-mask.is-meetup-next`、標題 class `meetup_next-title` 已刪除。玻璃卡 `meetup_glass.is-next` 改置中、寬 100%、最大 38rem、文字置中，拿掉右邊距 −8rem 與平板、手機的覆寫；`meetup_cta-wrap` 改置中。LINE 按鈕與 `data-meetup-line-slot` 不變。
 - （已刪除）花瓣細線標記 `meetup_petal-mark`（92×40px，手機 76×33px，`aria-hidden`）：五片 1px 青色橢圓 `meetup_petal-mark-leaf` `is-1`～`is-5`，以底部中央為軸旋轉 −60°、−30°、0°、30°、60°，呼應 Hero 花瓣；一個在 02 Section Tag 上方，一個（`is-next`）在 05 卡片上方。2026-12-10 最後使用者說「eyebrow 上面那個圖案要刪掉，我們沒有那個」，兩個標記與它們的進場動作都已刪除；class 保留未刪。
-- 區塊標題 `meetup_section-h2` 加 `word-break: keep-all`＋`overflow-wrap: anywhere`，手機字級 2.25rem（480–767px）、1.625rem（≤479px），「掌握最新產品資訊，／拓展照護專業與交流機會」在逗號後換行。
+- （2026-12-10 已改）區塊標題原本用本頁 class `meetup_section-h2`（`word-break: keep-all`、手機 2.25rem／1.625rem）；現在改用官網 h2 標籤樣式，class 已刪除，見下方。
+
+## 文案與標題規範（2026-12-10）
+
+使用者要求：eyebrow 不要編號；標題要用 GitHub 上已規範好的 headline 樣式與 class，刪掉不必要的標題 class；部分內容用漸層強調；照護夥伴改智齡夥伴；03 卡片加漸層驚嘆號 icon、刪掉短線；05 不要再放和 04 一樣的大合照，改成像 Hero 的動畫邀請區。
+
+- Section Tag（eyebrow）：四個實例的文字 prop 改成「活動初衷」「活動內容」「活動回顧」「最新活動資訊」，元件本身不動。
+- H2：依[核心結構與版面](../../standards/核心結構與版面.md)與 Client-First，標題不另加字級 class，直接用全站 h2 標籤樣式（3.8rem，≤991 3rem，≤767 2.75rem，≤479 2rem；字重 300、行高 120%），class 只有全站 utility `text-align-center`（置中＋`text-wrap: balance`）。重點詞包一層全站 `gradient-headline` span（主色青 → announce bar 紫），照首頁 home-notes 的做法。
+- 換行：中文標題在手機會把最後一兩個字擠到下一行（390 寬時 03 標題剩一個「會」）。全站 `text-style-nowrap` 在 ≤767 會改回 `normal`，用不上；所以新增本頁 class `meetup_phrase`（只有 `display: inline-block`），把每個詞組包起來，只在詞組之間換行。Webflow 對同一元素套兩個 class 會當成 combo，所以漸層 span 外面再包一層 `meetup_phrase`。03 標題第一句後有一個 `br`。
+- 實測換行（staging）：360 以上每行都在詞組之間斷開（390：「掌握最新產品資訊，」「拓展照護專業」「與交流機會」；414 以上兩行）；320 寬時漸層詞組「掌握最新產品資訊，」比螢幕寬，只能在詞組內斷成「掌握最新產」「品資訊，」，其他標題都正常。
+- H3：03 四個 H3 拿掉 `meetup_stack-h3`，用 h3 標籤樣式。
+- 03 icon：每張卡的 `meetup_row-no` 最前面放一個 Icon-! 元件實例（`3a1201c4-7a7b-97c6-cb1c-9ef65673a4ac`，元件內是漸層驚嘆號 HtmlEmbed，量到桌機 48px、手機 40px），刪除四條 `meetup_row-no-line`。編號 01～04 保留。
+- 照護夥伴 → 智齡夥伴：02 H2、02 第二段、03 第 3 列照片 alt、便當格第 3、5 格 alt。使用者語音輸入的「置頂夥伴」解讀為「智齡夥伴」。
+- 05 邀請區 `meetup_invite`（本頁新 class）：relative、flex 直排置中、`overflow: clip`、`isolation: isolate`、最小高度 42rem（手機 36rem）、內距 6rem 2rem 13rem（手機 3.5rem 1rem 10rem）、圓角 2.5rem（手機 1.5rem）、陰影 `0 40px 80px -40px rgba(0,120,140,0.45)`。裡面沿用 Hero 的 class：藍底 `meetup_hero-wash`、裝飾層 `meetup_hero-art`（光 `meetup_hero-glow.is-1`、顆粒 `meetup_hero-grain`、花瓣扇 `meetup_hero-fan` 與七片 `meetup_hero-petal`），裝飾都 `aria-hidden`；最上層是玻璃卡 `meetup_glass.is-next`。白色玻璃卡在青色底上，文字是黑色，區塊本身不是深色。
+- 05 文案：H2「下一次，我們現場見！」改「等你來見面會！」，第二段「關注智齡官方 LINE，不錯過下一次見面會。」改「關注智齡官方 LINE，一起共襄盛舉。」；按鈕文字「加入智齡 LINE 官方帳號」沒改。
 
 | 列 | 標題 | 說明 | 照片 | 版面 |
 |---|---|---|---|---|
 | 01 | 新產品與功能發表 | 第一時間掌握智齡最新產品、系統功能與未來發展，並與產品團隊直接交流。 | 平板示範系統 | 照片左 |
 | 02 | 長照專業與積分課程 | 邀請各領域專家分享產業趨勢與實務經驗，提升照護專業，同時累積長照積分。 | 專業主題分享 | 照片右 |
-| 03 | 智慧照護設備展示 | 與智齡系統串接的 IoT 合作廠商齊聚一堂，讓你一次認識、體驗不同的智慧照護設備，並直接向廠商諮詢。 | IoT 廠商攤位：廠商拿照護床墊樣品向夥伴說明（DSC_2920，使用者指定，2026-12-10 換） | 照片左 |
+| 03 | IoT 合作廠商進駐 | 與智齡系統串接的 IoT 合作廠商現場設攤，你可以親手試用設備、了解如何與智齡系統搭配，並直接向廠商諮詢。 | IoT 廠商攤位：廠商拿照護床墊樣品向夥伴說明（DSC_2920，使用者指定，2026-12-10 換） | 照片左 |
 | 04 | 夥伴交流與精彩活動 | 享用精心準備的午茶點心，與其他機構夥伴交流經驗，還有豐富的互動與抽獎活動。 | 午茶點心 | 照片右 |
 
-文案照使用者 2026-12-10 第三版原樣。
+文案照使用者 2026-12-10 第三版原樣；第 3 列 2026-12-10 依使用者要求由「智慧照護設備展示」改成「IoT 合作廠商進駐」，說明寫得更具體（現場設攤、親手試用、了解怎麼和智齡系統搭配）。
 
 ## Our Moments 便當格
 
@@ -92,10 +106,20 @@
 | 2 | Jubo 扭蛋機（直式，DSC_1800，2026-12-10 換掉裁切太多的頒獎照） | `is-tall` | 1 欄 × 2 列 | 1 × 1 |
 | 3 | 主視覺牆前三人合照（新） | — | 1 × 1 | 1 × 1 |
 | 4 | Jubo 麥克風方塊（新） | — | 1 × 1 | 1 × 1 |
-| 5 | 智齡團隊成員笑著與照護夥伴交談（DSC_1463，2026-12-10 換；DSC_1340 的同事已離職不能用） | — | 1 × 1 | 1 × 1 |
+| 5 | 智齡團隊成員笑著與智齡夥伴交談（DSC_1463，2026-12-10 換；DSC_1340 的同事已離職不能用） | — | 1 × 1 | 1 × 1 |
 | 6 | 空會場 | `is-wide` | 1 × 1 | 2 欄 × 1 列 |
 
 ## Class
+
+2026-12-10 文案與標題規範這輪：新增 `meetup_invite`、`meetup_phrase`（本頁專用）。修改 `meetup_glass.is-next`（置中、寬 100%、最大 38rem，刪平板與手機覆寫）、`meetup_cta-wrap`（置中）。H2 改用全站 `text-align-center`＋`gradient-headline`，沒有修改任何全站 class。刪除本頁已無元素使用的 class（刪除前查過頁面 0 個元素使用，`custom-code/` 與 Slater selector 清單都沒有引用）：
+
+- 標題：`meetup_section-h2`、`meetup_stack-h3`、`meetup_next-title`、`meetup_hero-h1`
+- 舊 eyebrow 編號：`meetup_section-header`、`meetup_section-label`、`meetup_section-num`、`meetup_section-name`
+- 這輪拿掉的元素：`meetup_next-grid`、`meetup_row-no-line`、`img-mask.is-meetup-next`（只刪 combo，共用 `img-mask` 不動）
+- 舊 Hero：`meetup_hero-bg`、`meetup_hero-overlay`、`meetup_hero-button`、`meetup_hero-fact`、`meetup_hero-facts`、`meetup_hero-fact-label`、`meetup_hero-fact-value`、`meetup_hero-pills`、`meetup_hero-pane`、`meetup_hero-arch`、`meetup_hero-bar`、`meetup_hero-link`、`meetup_hero-actions`、`meetup_hero-p`、`meetup_hero-cta`
+- 舊卡片：`meetup_glass-icon`、`meetup_glass-pill`、`meetup_glass-text`、`meetup_glass-title`、`meetup_stack-cut`、`meetup_stack-cut-fill`
+
+[本機動態審稿](preview/index.html) 是更早一輪的重建，裡面還有這些 class 名稱，是歷史紀錄，不跟著改。
 
 2026-12-10 連續漸層這輪新增（本頁專用）：`meetup_hero-copy`、`meetup_hero-mist`、`meetup_flow`（combo `is-team`、`is-exp`、`is-photos`、`is-next`）。修改：`section_meetup-team`、`section_meetup-photos`（加 isolation）、`section_meetup-experience`（拿掉底色與漸層，加 position relative、isolation）、`section_meetup-next`（拿掉底色，加 position relative、isolation）、`meetup_hero-wash`（漸層改成文字高度的壓暗帶）、`meetup_row-no-line`（`transform-origin: 0% 50%`，短線由左畫出）。元素：Hero 新增霧與文字外框（Logo、H1、副標移入）；02～05 各新增一個流動光。
 
@@ -115,11 +139,11 @@
 
 本輪修改：`meetup_hero-panel` 由置中 flex 改 4×4 grid＋漸層底；`meetup_gallery` 改 4 欄便當格；`img-mask.is-meetup-gallery`、`.is-wide` 改 auto 比例。
 
-已無元素使用、尚未刪除：`meetup_hero-pane`（`is-1`～`is-3`）、`meetup_hero-bar` `is-2`～`is-5`、`meetup_hero-note` `is-brand`／`is-vertical`、`meetup_purpose-p.is-emphasis`、`is-stack-5`、`meetup_hero-bg`、`meetup_hero-overlay`、`meetup_hero-h1`、`meetup_hero-p`、`meetup_hero-cta`、`meetup_hero-facts*`、`meetup_masthead*`、`section_meetup-welcome`、`meetup_role-*`，以及更早輪次的 `meetup_card-*`、`meetup_glass-*`、`meetup_orb`、`meetup_eyebrow` 等。刪除前要先對照 Slater selector 清單。
+（2026-12-10 文案與標題規範這輪已刪除其中一批，見本節開頭）已無元素使用、尚未刪除：`meetup_hero-pane`（`is-1`～`is-3`）、`meetup_hero-bar` `is-2`～`is-5`、`meetup_hero-note` `is-brand`／`is-vertical`、`meetup_purpose-p.is-emphasis`、`is-stack-5`、`meetup_hero-bg`、`meetup_hero-overlay`、`meetup_hero-h1`、`meetup_hero-p`、`meetup_hero-cta`、`meetup_hero-facts*`、`meetup_masthead*`、`section_meetup-welcome`、`meetup_role-*`，以及更早輪次的 `meetup_card-*`、`meetup_glass-*`、`meetup_orb`、`meetup_eyebrow` 等。刪除前要先對照 Slater selector 清單。
 
 ## IX3
 
-26 組頁面 scope（11 組進場與 Hero，加上 2026-12-10 連續漸層這輪新增的 15 組捲動視差），[讀回定義](ix3-cards.json)。進場動畫動的是照片與玻璃卡、捲動視差動的是照片框或照片內層，同一個元素同一個屬性不會同時被兩組動畫控制。
+25 組頁面 scope（11 組進場與 Hero，加上 14 組捲動視差；連續漸層那輪新增 15 組，文案與標題規範這輪隨 05 大合照刪掉 `i-ad560ed7`），[讀回定義](ix3-cards.json)。進場動畫動的是照片與玻璃卡、捲動視差動的是照片框或照片內層，同一個元素同一個屬性不會同時被兩組動畫控制。
 
 | ID | 作用 |
 |---|---|
@@ -128,11 +152,11 @@
 | `i-ce239908`「Meetup • team header enters」 | 02 標題：Section Tag 由 0.85 倍彈出（0.6s back.out），0.12s 後 H2 由下方 40% 上浮淡入（0.9s expo.out）。原本整個標題框一起上浮，花瓣細線標記動作已刪除 |
 | `i-dcf5972f`（B 版改寫） | 02 團隊照片 1.08→1 淡入，0.3s 玻璃卡上浮 40px 淡入，0.6s 起卡內兩段文字每 0.14s 上浮 16px 淡入 |
 | `i-4e805994` | 03 標題：Tag 彈出＋H2 上浮，同 02 |
-| `i-403c9208`、`i-122dc6ed`、`i-bce9f285`、`i-c50b6216`（B 版新增） | 03 四列各自進場：照片 1.08→1 淡入，0.25s 玻璃卡上浮淡入，0.45s 編號由左 12px 滑入，0.5s 短線由左畫出（scaleX 0→1），0.55s 起 H3、說明每 0.12s 上浮淡入（原四組瑞士切卡 scrub 已刪除） |
+| `i-403c9208`、`i-122dc6ed`、`i-bce9f285`、`i-c50b6216`（B 版新增） | 03 四列各自進場：照片 1.08→1 淡入，0.25s 玻璃卡上浮淡入，0.4s Icon-! 由 0.4 倍彈出（0.7s back.out），0.5s 編號由左 12px 滑入，0.55s 起 H3、說明每 0.12s 上浮淡入（2026-12-10 短線畫出動作換成 icon 彈出；原四組瑞士切卡 scrub 已刪除） |
 | `i-61e469ff` | 04 標題：Tag 彈出、H2 上浮、0.24s 說明上浮；0.3s 起六張照片每 0.1s 依序上浮 |
-| `i-fa0b11ac`（B 版改寫；刪標記後調整） | 05 大合照 1.08→1 淡入（0s）、玻璃卡上浮淡入（0.25s）、Tag 彈出（0.45s）、標題上浮（0.55s）、兩段文字依序（0.7s 起）、LINE 按鈕由 0.9 倍彈出（0.95s）；花瓣細線標記動作已刪除 |
+| `i-fa0b11ac`「Meetup • closing invite (wash, glow, petal fan, glass card pops)」（2026-12-10 文案與標題規範這輪改寫） | 05 邀請區進入畫面 75% 時播放：0s 藍底由下往上升起（1s power3.inOut）；0.6s 顆粒淡入、品牌色光由 0.6 倍放大淡入（1.8s）；0.75s 起七片花瓣每 0.12s 由平躺 90° 翻起（1.2s back.out），花瓣扇由 −3° 擺正（3.5s）；0.9s 玻璃卡由 0.92 倍、下方 48px 彈出；1.2s Tag 彈出；1.3s 標題由下方 50% 跳上來；1.45s 起兩段文字依序；1.7s LINE 按鈕由 0.85 倍彈出；reduced-motion 直接跳到結尾。原本是大合照淡入＋玻璃卡上浮 |
 | `i-5fe15489`、`i-75c8857b`、`i-5807ad6c`（連續漸層新增） | 03、04、05 的流動光隨捲動 80→−80px（區塊進入畫面到離開畫面，scrub 1）；reduced-motion 不播 |
-| `i-8c66c7d5`、`i-4f342b5d`、`i-75e8d767`、`i-b7b42441`、`i-ca843d58`、`i-ad560ed7`（同上） | 02、03 四列、05 的照片框隨捲動 30→−30px，和壓在上面的玻璃卡產生前後層次；reduced-motion 不播 |
+| `i-8c66c7d5`、`i-4f342b5d`、`i-75e8d767`、`i-b7b42441`、`i-ca843d58`（同上） | 02、03 四列的照片框隨捲動 30→−30px，和壓在上面的玻璃卡產生前後層次；reduced-motion 不播（05 大合照的 `i-ad560ed7` 2026-12-10 隨照片刪除） |
 | `i-1dc2194f`、`i-87d31015`、`i-8759d4cc`、`i-90b39451`、`i-39e41805`、`i-be67ea1c`（同上） | 04 六張相簿照片放大 1.14 倍，在框內隨捲動 −6%→6% 上下移（框本身是進場動畫的目標，所以動內層照片）；reduced-motion 不播 |
 
 [ix3-interactions.json](ix3-interactions.json) 是更早一輪的定義，供本機 preview 使用，是歷史紀錄。

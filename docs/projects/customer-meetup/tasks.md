@@ -21,13 +21,15 @@
 | 完成 | 刪除 02、05 eyebrow 上方的花瓣細線標記（2026-12-10 最後） | staging 讀回：0 個標記、三種寬度無溢出、無錯誤 |
 | 完成 | 整頁連續漸層＋動畫加多加細（2026-12-10） | staging 讀回：手機與桌機各段底色連成一片；新增進場與 15 組捲動視差結束狀態正確；無溢出、無錯誤；Hero 版面不變、對比提高、鎖捲動正常 |
 | 完成 | 從 Drive 換 03 IoT 廠商照、便當格智齡人員照與直式頒獎照（2026-12-10） | 第二輪定案 DSC_2920（使用者指定）、DSC_1463、DSC_1800；DSC_1340 同事已離職不能用；staging 讀回載入、alt 正確、無溢出、無錯誤 |
+| 完成 | 文案（IoT 合作廠商進駐、CTA）、標題規範、eyebrow 去編號、智齡夥伴、03 icon、05 邀請區、刪舊 class（2026-12-10） | staging 兩次讀回：四種寬度無溢出、無錯誤；360 以上標題只在詞組間換行；IX 結束狀態正確；全體大合照只剩一張；手機效能改版前後量測 |
 | P1 | 使用者確認 02 團隊合照 DSC_3007 沒有已離職同事 | 比對臉看不出有她，但不是百分之百確定。DSC_1340 資產已依使用者同意刪除（Assets 軟刪除）；原檔直接網址仍可開，要完全下架需請 Webflow 支援 |
 | P0 | 使用者用手機實機看開場動畫與鎖捲動 | 特別是 iOS Safari 的花瓣 3D 翻起、毛玻璃與顆粒；鎖住時間（約 3.5 秒動畫＋載入時間）是否太長 |
-| P0 | 使用者確認 B 版與青色 Hero | 白字在青色 Hero 上仍低於 AA（2026-12-10 最新：副標桌機約 2.9:1、手機約 3.6:1）；05 大合照與便當格重複，可換照片 |
-| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替。2026-12-10 新增的捲動視差與流動光要在實機看是否順、會不會太多 |
+| P0 | 使用者確認 B 版與青色 Hero | 白字在青色 Hero 上仍低於 AA（2026-12-10 最新：副標桌機約 2.9:1、手機約 3.6:1）；05 大合照與便當格重複的問題已在 2026-12-10 改成邀請區解決 |
+| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替。2026-12-10 新增的捲動視差與流動光要在實機看是否順、會不會太多；05 玻璃花瓣在降速 CPU 稍慢，實機卡的話可拿掉 05 花瓣的 blur |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
 | P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
-| P2 | 清理已無元素使用的舊 meetup class | 先對照 Slater selector 清單；B 版後新增 `meetup_stack`、`meetup_purpose-text`、`meetup_stack-cut`、`meetup_stack-cut-fill`、`product-scroll-card_*` 的 meetup combo；刪標記後新增 `meetup_petal-mark`、`meetup_petal-mark-leaf`；`custom-code/jubo-motion.css` 仍針對 `.product-scroll-card_item`（本頁已不用） |
+| P2 | 清理剩下已無元素使用的舊 meetup class | 2026-12-10 已刪一批（見 current-state）；剩下的先對照 Slater selector 清單；B 版後新增 `meetup_stack`、`meetup_purpose-text`、`meetup_stack-cut`、`meetup_stack-cut-fill`、`product-scroll-card_*` 的 meetup combo；刪標記後新增 `meetup_petal-mark`、`meetup_petal-mark-leaf`；`custom-code/jubo-motion.css` 仍針對 `.product-scroll-card_item`（本頁已不用） |
+| P2 | 320 寬 03 標題漸層詞組在詞組內斷行 | 「掌握最新產／品資訊，」；拆成兩個漸層 span 會讓桌機漸層斷成兩段，先接受 |
 | P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap |
 
 使用者已指示繼續完成，這次落地不再重問相同設計方向；發布另需明確授權。
