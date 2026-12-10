@@ -119,3 +119,4 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - staging 發布一次（約 06:06 GMT，子網域，`customDomains: []`）：先取消 Draft、發布，輪詢到 HTML 同時出現三個新資產網址後才改回 Draft；最後讀回 `draft: true`。
 - Playwright（1440×900、390×844）讀回：三張新圖都載入、alt 正確、舊的三個資產不再出現在頁面；`scrollWidth` 等於視窗寬；無頁面 JS 錯誤（agent 網路擋 challenges.cloudflare.com、googletagmanager.com，屬第三方）。截圖存於本次 session scratchpad（不提交二進位）。
 - production 未發布、未授權。
+- 第二輪（約 06:19 GMT）：上傳 `6b1a4437b31214ff0f9f3cdb`（DSC_2920）、`6b1a4437ec207174d882b0c8`（DSC_1463），S3 201、CDN 200；換 03 第 3 列與便當格第 5 格、改 alt 並讀回。取消 Draft、發布（子網域，`customDomains: []`），輪詢到兩個新資產出現、DSC_1340 資產消失後改回 Draft，再確認 staging 仍 200；最後讀回 `draft: true`。Playwright 1440／390 讀回：新圖載入、alt 正確、舊圖都不在頁面上、無溢出、無頁面 JS 錯誤。production 未發布。

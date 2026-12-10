@@ -194,3 +194,4 @@
 - 便當格第 2 格（直式 `is-tall`）：頒獎照 DSC_1497 → Jubo「We Connect Care」扭蛋機直式照 DSC_1800。頒獎照全是橫式兩人站兩側，放直式格子一定會切到人或獎牌。
 - 三張都轉 WebP 上傳、換圖、寫新 alt；版面、class、IX3 都沒改。
 - staging 發布一次讀回，改回 Draft；production 未發布。
+- 第二輪：使用者指定 IoT 改用 DSC_2920（QSHION 攤位）；DSC_1340 的同事已離職，這張不能用，改用 DSC_1463（另一位同事笑著與來賓交談，比對過臉不是同一人）；扭蛋機 DSC_1800 保留。再上傳兩張、換圖、改 alt，staging 發布一次讀回，改回 Draft；production 未發布。

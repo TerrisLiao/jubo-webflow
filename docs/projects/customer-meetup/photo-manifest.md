@@ -51,3 +51,18 @@ Hero 的空會場照也用於照片牆小格；其他圖分配至活動內容與
 其他看過的候選：IoT 有 [DSC_2920](https://drive.google.com/file/d/149pRaAs8kSnkwJOXO6Cc6emyXAHMS155/view)（QSHION 床墊攤位，明亮乾淨，但看到的是床墊而不是連網設備）、[DSC_2895](https://drive.google.com/file/d/1LHYVo215KLIjnUUK8BgR7-X56tgbvluH/view)（AI 科技照護攤位，前景頭髮模糊）；智齡人員有 [DSC_1385](https://drive.google.com/file/d/1-Notgpzug-edAmqdZpUUp8MAftqcmpfz/view)（主視覺牆前拿手機說明）、[DSC_1346](https://drive.google.com/file/d/1y4_PR4Bya5XJeyFXbtDt6hMMjLIB_cIl/view)（Day Care 展架前聽客戶說話，方格裁切會切到人）；直式格子有 [DSC_1441](https://drive.google.com/file/d/1tq2PRowX_swXRNNv96TactNNuSQ3CYt5/view)（台上主持人與「客戶見面會」主視覺投影）。頒獎照 DSC_1476～1505 全是橫式、兩人拿獎牌站兩側，放進直式格子一定會切掉人或獎牌，所以這格改放直式照片。
 
 舊的三個資產（`6b17cd36010b7b434e0202d5`、`6b17cd39d5784bff8f165eae`、`6b17cd38bb03948a07e84a51`）頁面已不再使用，保留在 Assets 未刪除。
+
+### 同日第二輪：使用者改選 IoT 照、人員照不能用
+
+使用者看過第一輪後指定 IoT 換成 DSC_2920；DSC_1340 裡的同事已離職，這張不能用；扭蛋機 DSC_1800 的裁切保留。
+
+| 位置 | 原圖 | 輸出尺寸 | Bytes | Webflow Asset ID | 取代 |
+|---|---|---|---|---|---|
+| 03 第 3 列 IoT 廠商 | [DSC_2920.jpg](https://drive.google.com/file/d/149pRaAs8kSnkwJOXO6Cc6emyXAHMS155/view) | 1600×1067 | 97,598 | `6b1a4437b31214ff0f9f3cdb` | DSC_1757 |
+| 便當格第 5 格 智齡人員 | [DSC_1463.jpg](https://drive.google.com/file/d/1hi6iB-hAtclWExHMFSmtczMiyN8KZKEw/view) | 1400×933 | 56,458 | `6b1a4437ec207174d882b0c8` | DSC_1340 |
+
+新 alt：IoT「合作廠商在攤位拿著照護床墊樣品，向照護夥伴說明產品」（布條是 QSHION 照護床墊系列，alt 照畫面寫）；人員「智齡團隊成員笑著與來訪的照護夥伴交談」。
+
+人員照再看過約 30 張：DSC_1707（男同事拿平板示範量測推車）裁成方格後人偏左、右邊大片空牆；DSC_1346 方格會切到同事；DSC_1401 方格會切到臉。DSC_1463 和 DSC_1385 是同一位同事（馬尾、瀏海），比對過臉，和 DSC_1340 不是同一人；選笑容較自然的 1463，1385（主視覺牆前拿手機說明）為備選。02 區塊用的團隊合照 DSC_3007 也比對過，看不出有 DSC_1340 那位同事，但不是百分之百確定，已請使用者確認。
+
+**限制：DSC_1340 的同事已離職，之後任何頁面都不要用有她入鏡的照片。** DSC_1757 與 DSC_1340 兩個資產（`6b1a40ff94ea293dbd7d445f`、`6b1a40ffd4265697b177b649`）頁面已不用，暫留在 Assets，是否刪除待使用者決定。
