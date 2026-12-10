@@ -1,10 +1,10 @@
 {
-  "note": "2026-12-10 arches hero (option 10) + user copy v2 + Swiss-cut cards (4) + bento gallery. Read back from Webflow update results. All 11 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 26 = expo.out. The stack cards also keep the scroll-driven CSS entrance in custom-code/jubo-motion.css.",
+  "note": "2026-12-10 petal fan hero (crystal option 04) + user copy v3 + Swiss-cut cards (4) + bento gallery. Read back from Webflow update results. All 11 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 26 = expo.out, 30 = sine.inOut. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The stack cards also keep the scroll-driven CSS entrance in custom-code/jubo-motion.css.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
       "id": "i-2e3e2c6e",
-      "name": "Meetup • arches hero opening",
+      "name": "Meetup • petal fan hero opening",
       "trigger": "wf:load",
       "timeline": "t-748194e9",
       "reduced_motion": "skip-to-end",
@@ -12,58 +12,162 @@
         {
           "id": "glow",
           "targets": [
-            "9aea00a7-31bf-7104-3657-33f27169b9cf",
-            "2a808656-f44e-f27b-0e09-3ece6a86d057",
-            "1e4e4f31-b1ad-2ce7-a84d-a7f7c2f0ae6a"
+            "9aea00a7-31bf-7104-3657-33f27169b9cf"
           ],
           "position": 0,
-          "duration": 2.2,
+          "duration": 2.4,
           "ease": 26,
           "transform": {
             "scale": [
-              0.6,
+              0.5,
               1
             ]
           }
         },
         {
-          "id": "arches",
+          "id": "petal-1",
           "targets": [
-            "38748ee5-1dd5-a871-dfe5-cd7e24a89058",
-            "95e37c66-a0be-9f57-ccac-b09a0225e667",
-            "31019c0f-90bc-e2cd-f1d8-a4234378d003",
-            "17db251f-f06b-e2d0-5415-ad349cff01d4",
-            "0d04af93-b49d-1b65-3ae2-16a3ed15a41b"
+            "41901193-e8eb-bba0-d464-f418752294c4"
           ],
-          "position": 0,
-          "duration": 1.8,
-          "stagger": {
-            "each": 0.08,
-            "from": "start"
-          },
+          "position": 0.72,
+          "duration": 2,
           "ease": 26,
           "transform": {
-            "xPercent": [
-              -14,
-              0
+            "rotation": [
+              0,
+              -68
+            ],
+            "opacity": [
+              "0%",
+              "100%"
             ]
           }
         },
         {
-          "id": "bar",
+          "id": "petal-2",
           "targets": [
-            "07c85187-6b17-a924-4356-ff8bc52a0da7"
+            "4d1ff436-3204-919a-4dff-0eabf313a047"
           ],
-          "position": 0.5,
-          "duration": 1.1,
+          "position": 0.53,
+          "duration": 2,
           "ease": 26,
           "transform": {
+            "rotation": [
+              0,
+              -45
+            ],
             "opacity": [
               "0%",
               "100%"
+            ]
+          }
+        },
+        {
+          "id": "petal-3",
+          "targets": [
+            "7974cb8a-267b-b0e2-6f11-8492c1c50052"
+          ],
+          "position": 0.33,
+          "duration": 2,
+          "ease": 26,
+          "transform": {
+            "rotation": [
+              0,
+              -22
             ],
-            "xPercent": [
-              -50,
+            "opacity": [
+              "0%",
+              "100%"
+            ]
+          }
+        },
+        {
+          "id": "petal-4",
+          "targets": [
+            "2fa2c063-c926-4659-0f9e-d653c735ebdd"
+          ],
+          "position": 0.15,
+          "duration": 2,
+          "ease": 26,
+          "transform": {
+            "rotation": [
+              0,
+              0
+            ],
+            "opacity": [
+              "0%",
+              "100%"
+            ]
+          }
+        },
+        {
+          "id": "petal-5",
+          "targets": [
+            "9cd2c715-3f8e-798d-6004-123b0afab686"
+          ],
+          "position": 0.33,
+          "duration": 2,
+          "ease": 26,
+          "transform": {
+            "rotation": [
+              0,
+              22
+            ],
+            "opacity": [
+              "0%",
+              "100%"
+            ]
+          }
+        },
+        {
+          "id": "petal-6",
+          "targets": [
+            "5e8d9ea6-87c8-b6f4-68e5-99f2847e941e"
+          ],
+          "position": 0.53,
+          "duration": 2,
+          "ease": 26,
+          "transform": {
+            "rotation": [
+              0,
+              45
+            ],
+            "opacity": [
+              "0%",
+              "100%"
+            ]
+          }
+        },
+        {
+          "id": "petal-7",
+          "targets": [
+            "399e7442-71ce-c0fc-ab0d-874c89b24b09"
+          ],
+          "position": 0.72,
+          "duration": 2,
+          "ease": 26,
+          "transform": {
+            "rotation": [
+              0,
+              68
+            ],
+            "opacity": [
+              "0%",
+              "100%"
+            ]
+          }
+        },
+        {
+          "id": "fan-settle",
+          "targets": [
+            "ad0581dd-2daa-739c-76cc-2807e2f042b4"
+          ],
+          "position": 0.4,
+          "duration": 4.5,
+          "ease": 30,
+          "transform": {
+            "rotation": [
+              -3,
               0
             ]
           }
@@ -71,10 +175,10 @@
         {
           "id": "logo",
           "targets": [
-            "029a2717-62eb-5a23-575d-854e629d5cd4 meetup_hero-logo"
+            "029a2717-62eb-5a23-575d-854e629d5cd4"
           ],
-          "position": 0.2,
-          "duration": 0.9,
+          "position": 0.35,
+          "duration": 1,
           "ease": 8,
           "transform": {
             "opacity": [
@@ -82,7 +186,7 @@
               "100%"
             ],
             "y": [
-              -12,
+              -14,
               0
             ]
           }
@@ -90,26 +194,26 @@
         {
           "id": "chars",
           "targets": [
-            "d5ea970e-c5af-3a07-ba25-584ef1fd86f7 客",
-            "fd13205d-e32f-17ef-8747-15fb4aca0f66 戶",
-            "13979d21-6f83-6cab-ab86-3891357123ff 見",
-            "b6d19ec3-749b-b00e-e14f-bb44e0a1c5f5 面",
-            "9da38dc2-5fe9-22a9-ef7c-33061e581f26 會"
+            "d5ea970e-c5af-3a07-ba25-584ef1fd86f7",
+            "fd13205d-e32f-17ef-8747-15fb4aca0f66",
+            "13979d21-6f83-6cab-ab86-3891357123ff",
+            "b6d19ec3-749b-b00e-e14f-bb44e0a1c5f5",
+            "9da38dc2-5fe9-22a9-ef7c-33061e581f26"
           ],
-          "position": 0.35,
-          "duration": 0.9,
+          "position": 0.55,
+          "duration": 1,
+          "ease": 8,
           "stagger": {
-            "each": 0.09,
+            "each": 0.08,
             "from": "start"
           },
-          "ease": 8,
           "transform": {
             "opacity": [
               "0%",
               "100%"
             ],
             "yPercent": [
-              50,
+              30,
               0
             ]
           }
@@ -117,10 +221,10 @@
         {
           "id": "sub",
           "targets": [
-            "11a81144-caa3-7be8-1756-733094df7b25 meetup_hero-note is-sub"
+            "11a81144-caa3-7be8-1756-733094df7b25"
           ],
-          "position": 0.95,
-          "duration": 0.8,
+          "position": 1.25,
+          "duration": 0.9,
           "ease": 8,
           "transform": {
             "opacity": [
@@ -137,45 +241,38 @@
     },
     {
       "id": "i-bcaa9bcd",
-      "name": "Meetup • arches hero parallax",
-      "trigger": "wf:scroll on 2eafbb27-f931-4488-0527-01a4cad48f4b (meetup_hero-panel), start top top, end bottom top, scrub 1",
+      "name": "Meetup • petal fan hero parallax",
+      "trigger": "wf:scroll on meetup_hero-panel 2eafbb27-f931-4488-0527-01a4cad48f4b, start 'top top', end 'bottom top', scrub 1",
       "timeline": "t-7fc0d04b",
       "reduced_motion": "dont-animate",
       "actions": [
         {
-          "id": "arches-up",
-          "targets": "meetup_hero-arch is-1..is-5",
-          "stagger": {
-            "each": 0.04,
-            "from": "start"
-          },
+          "id": "fan-sink",
+          "targets": [
+            "ad0581dd-2daa-739c-76cc-2807e2f042b4"
+          ],
+          "position": 0,
+          "duration": 1,
           "ease": 0,
           "transform": {
             "y": [
               0,
-              -80
-            ]
-          }
-        },
-        {
-          "id": "bar-up",
-          "targets": "meetup_hero-bar is-1",
-          "ease": 0,
-          "transform": {
-            "y": [
-              0,
-              -90
+              90
             ]
           }
         },
         {
           "id": "glow-drift",
-          "targets": "meetup_hero-glow is-1, is-3",
+          "targets": [
+            "9aea00a7-31bf-7104-3657-33f27169b9cf"
+          ],
+          "position": 0,
+          "duration": 1,
           "ease": 0,
           "transform": {
-            "xPercent": [
+            "yPercent": [
               0,
-              25
+              18
             ]
           }
         }
