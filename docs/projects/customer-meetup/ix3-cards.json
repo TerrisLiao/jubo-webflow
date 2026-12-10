@@ -1,10 +1,10 @@
 {
-  "note": "2026-12-09 collage hero + user copy + Swiss-cut cards + bento gallery. Read back from Webflow list_interactions and update results. All 12 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 26 = expo.out. The stack cards also keep the scroll-driven CSS entrance in custom-code/jubo-motion.css.",
+  "note": "2026-12-10 arches hero (option 10) + user copy v2 + Swiss-cut cards (4) + bento gallery. Read back from Webflow update results. All 11 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 26 = expo.out. The stack cards also keep the scroll-driven CSS entrance in custom-code/jubo-motion.css.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
       "id": "i-2e3e2c6e",
-      "name": "Meetup • collage hero opening",
+      "name": "Meetup • arches hero opening",
       "trigger": "wf:load",
       "timeline": "t-748194e9",
       "reduced_motion": "skip-to-end",
@@ -27,41 +27,35 @@
           }
         },
         {
-          "id": "panes",
+          "id": "arches",
           "targets": [
-            "3755649e-636f-1ae1-5390-01a20f6f7859",
-            "e79229e1-a33a-472f-d82a-2fd57abb4a63",
-            "35aff364-e44b-1ff9-ecd0-9a95d6d53b3a"
+            "38748ee5-1dd5-a871-dfe5-cd7e24a89058",
+            "95e37c66-a0be-9f57-ccac-b09a0225e667",
+            "31019c0f-90bc-e2cd-f1d8-a4234378d003",
+            "17db251f-f06b-e2d0-5415-ad349cff01d4",
+            "0d04af93-b49d-1b65-3ae2-16a3ed15a41b"
           ],
-          "position": 0.1,
-          "duration": 1.4,
+          "position": 0,
+          "duration": 1.8,
           "stagger": {
-            "each": 0.12,
-            "from": "end"
+            "each": 0.08,
+            "from": "start"
           },
           "ease": 26,
           "transform": {
-            "yPercent": [
-              -45,
+            "xPercent": [
+              -14,
               0
             ]
           }
         },
         {
-          "id": "bars",
+          "id": "bar",
           "targets": [
-            "07c85187-6b17-a924-4356-ff8bc52a0da7",
-            "89664f1c-1489-094f-5514-c75087760b87",
-            "d9740a99-1658-3a90-e346-6b5c0d62b49b",
-            "c869fc54-a166-bedd-ef42-55dc3ed6dde6",
-            "c04d9936-133b-0b60-6bf8-1d95be5c2ac8"
+            "07c85187-6b17-a924-4356-ff8bc52a0da7"
           ],
-          "position": 0.3,
+          "position": 0.5,
           "duration": 1.1,
-          "stagger": {
-            "each": 0.08,
-            "from": "start"
-          },
           "ease": 26,
           "transform": {
             "opacity": [
@@ -75,6 +69,25 @@
           }
         },
         {
+          "id": "logo",
+          "targets": [
+            "029a2717-62eb-5a23-575d-854e629d5cd4 meetup_hero-logo"
+          ],
+          "position": 0.2,
+          "duration": 0.9,
+          "ease": 8,
+          "transform": {
+            "opacity": [
+              "0%",
+              "100%"
+            ],
+            "y": [
+              -12,
+              0
+            ]
+          }
+        },
+        {
           "id": "chars",
           "targets": [
             "d5ea970e-c5af-3a07-ba25-584ef1fd86f7 客",
@@ -83,7 +96,7 @@
             "b6d19ec3-749b-b00e-e14f-bb44e0a1c5f5 面",
             "9da38dc2-5fe9-22a9-ef7c-33061e581f26 會"
           ],
-          "position": 0.4,
+          "position": 0.35,
           "duration": 0.9,
           "stagger": {
             "each": 0.09,
@@ -102,18 +115,12 @@
           }
         },
         {
-          "id": "notes",
+          "id": "sub",
           "targets": [
-            "ecd86b22-54bc-87e2-bc7c-4b7a8627dd59 jubo.",
-            "1f7c47ae-272a-5015-1d38-a192e1c7e1c4 subtitle",
-            "fe84dcd4-7bf0-98df-d240-38fc41b36b35 We Connect Care."
+            "11a81144-caa3-7be8-1756-733094df7b25 meetup_hero-note is-sub"
           ],
           "position": 0.95,
           "duration": 0.8,
-          "stagger": {
-            "each": 0.1,
-            "from": "start"
-          },
           "ease": 8,
           "transform": {
             "opacity": [
@@ -130,41 +137,34 @@
     },
     {
       "id": "i-bcaa9bcd",
-      "name": "Meetup • collage hero parallax",
+      "name": "Meetup • arches hero parallax",
       "trigger": "wf:scroll on 2eafbb27-f931-4488-0527-01a4cad48f4b (meetup_hero-panel), start top top, end bottom top, scrub 1",
       "timeline": "t-7fc0d04b",
       "reduced_motion": "dont-animate",
       "actions": [
         {
-          "id": "panes-up",
-          "targets": "meetup_hero-pane is-1..is-3",
+          "id": "arches-up",
+          "targets": "meetup_hero-arch is-1..is-5",
+          "stagger": {
+            "each": 0.04,
+            "from": "start"
+          },
           "ease": 0,
           "transform": {
             "y": [
               0,
-              -140
+              -80
             ]
           }
         },
         {
-          "id": "bars-up",
-          "targets": "meetup_hero-bar is-1, is-3, is-5",
+          "id": "bar-up",
+          "targets": "meetup_hero-bar is-1",
           "ease": 0,
           "transform": {
             "y": [
               0,
               -90
-            ]
-          }
-        },
-        {
-          "id": "bars-down",
-          "targets": "meetup_hero-bar is-2, is-4",
-          "ease": 0,
-          "transform": {
-            "y": [
-              0,
-              60
             ]
           }
         },
@@ -240,16 +240,9 @@
           "image": "9baac916",
           "band_fill": "fd69e9d1",
           "timeline": "t-922d3655"
-        },
-        {
-          "id": "i-504d84c2",
-          "card": "05",
-          "item": "0e5fea11-a5b1-6286-a1ca-0fe334e72802",
-          "image": "37043f43",
-          "band_fill": "c67a4364",
-          "timeline": "t-7c07eccb"
         }
-      ]
+      ],
+      "removed": "i-504d84c2 (card 05) deleted 2026-12-10 with the card"
     },
     {
       "id": "i-61e469ff",

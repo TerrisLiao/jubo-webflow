@@ -56,3 +56,10 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - 便當格量測：桌機大合照 978×504、黃金獎 310×504、其餘 310×240；手機大合照與空會場 366×160、其餘 177×160；六張圖都載入完成。
 - 截圖存於本次 session scratchpad（不提交二進位）。
 - production 未發布、未授權。
+
+## 2026-12-10 拱形層 Hero＋第二版文案 staging 讀回
+
+- staging 發布 00:37、00:40 GMT（子網域，`customDomains: []`），每次發布前暫時取消 Draft，讀回後改回 Draft；最後讀回 `draft: true`。
+- Playwright 1440×900、390×844、360×740：`scrollWidth` 等於視窗寬、無頁面 JS 錯誤、Section Tag「02 — 活動初衷」「03 — 活動體驗」「01」–「04」「04 — 精彩回顧」「05 — 下次見面」、四張卡、CTA「加入智齡 LINE 官方帳號」連 https://lin.ee/Clf7lXr、回頂後 `scrollY` 0。
+- 截圖存於本次 session scratchpad（不提交二進位）。
+- production 未發布、未授權。
