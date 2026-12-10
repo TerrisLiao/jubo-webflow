@@ -50,7 +50,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - 頁面 script 沒有錯誤；JuboFont 正常載入。
   - 唯一失敗的請求是表單的 Cloudflare Turnstile，被沙箱網路擋下，與畫面無關。
   - 頁高：桌機 9,858px，手機 14,354px。
-  - 手機 sticky 在捲過首屏後出現；分頁切換、市佔環、數字跳動待完整錄影檢查。
+  - 錄影逐格檢查：分頁點選後切換到日照（46%）、居服（65%），市佔環與數字跳動正常，跑馬燈正常；手機 sticky 捲過首屏後出現，預約區出現時隱藏。
 - 錄製影片：桌機與手機慢速捲動影片，交給 Terris 看整體設計，不放進 repo。錄製時擋掉 GTM 等分析請求，避免灌入假流量。Cookie 橫幅只用 CSS 藏起來，沒有按同意。
 - 站台共用的 Page Gradient BG（`home-gradient-bg`，blur 50px 加 3 個循環動畫）會從多數區塊透出來，是頁面外觀的一部分。在沒有 GPU 的瀏覽器裡它讓畫面只有約 10fps，所以影片改成逐格錄製。
 
@@ -69,7 +69,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 - 未驗證：
   - Designer 畫面與四個斷點：Designer 未連線，元素快照失敗。
   - select 的選項：API 讀不到也寫不了 option，需要在 Designer 確認。
-  - 輸入框 placeholder：`placeholder` 是保留屬性，API 不能設定，目前沒有 placeholder。
+  - 輸入框 placeholder（更正）：聯絡人、聯絡電話沿用舊表單欄位，staging 上顯示 Webflow 預設 placeholder「Example Text」，機構名稱則沒有 placeholder。`placeholder` 是保留屬性，API 不能改，需要在 Designer 清掉或改成「你的稱呼／手機或市話」。
   - 表單實際送出：沒有在 staging 送出測試資料。
   - production：沒有發布。
 - Designer 畫布不會執行頁面 head code，所以 `[data-reveal]` 的隱藏只在預覽與正式頁生效，畫布上會全部顯示。機構分頁在畫布上只顯示 pane 0，其他 pane 預設是 `display:none`。

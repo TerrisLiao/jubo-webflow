@@ -12,11 +12,11 @@
 | P0 | 取得顧問張麗君同意，在廣告頁放上姓名與經歷 | 本人同意，或改為不具名 | 待確認 |
 | P0 | 確認創辦人引言改成兩行後的斷句 | 負責人確認 | 待確認 |
 | P0 | 確認個資同意文案與隱私權政策連結 | 有負責人確認 | 待確認 |
-| P0 | Terris 看桌機／手機錄影，回覆整體設計意見 | 回覆核可或修改意見 | 錄製中（2026-12-10，staging） |
+| P0 | Terris 看桌機／手機錄影，回覆整體設計意見 | 回覆核可或修改意見 | 已交付（2026-12-10）：桌機與手機慢速捲動影片、整頁截圖 |
 | P0 | 發布 production | Terris 明確授權後才發布；發布前需先取消 Draft、改掉 SEO title 的「草稿，請勿發布」 | 未授權，未發布 |
 | — | 發布 staging | Terris 授權 | 已完成（2026-12-10，僅 webflow.io；頁面已恢復 Draft） |
-| P1 | （選做）在 Designer 為輸入框加 placeholder：例：○○護理之家／你的稱呼／手機或市話 | Designer 中可見 | API 不能設定 `placeholder` |
-| P1 | 在 staging 測試頁面 script：分頁切換與鍵盤操作、CTA 帶入機構類型、數字跳動、市佔環、跑馬燈、sticky 隱藏 | staging 截圖正常，console 沒有頁面 script 錯誤 | 進行中（2026-12-10）：staging 桌機與手機都沒有 script 錯誤，手機 sticky 正常；其餘待完整錄影檢查；鍵盤操作與 CTA 帶入未測 |
+| P0 | 在 Designer 清掉聯絡人、聯絡電話的預設 placeholder「Example Text」（或改成「你的稱呼／手機或市話」；機構名稱可加「例：○○護理之家」） | staging 與 Designer 都不再顯示「Example Text」 | 待 Designer；API 不能設定 `placeholder`；2026-12-10 staging 截圖發現 |
+| P1 | 在 staging 測試頁面 script：分頁切換與鍵盤操作、CTA 帶入機構類型、數字跳動、市佔環、跑馬燈、sticky 隱藏 | staging 截圖正常，console 沒有頁面 script 錯誤 | 大部分完成（2026-12-10）：staging 沒有 script 錯誤；分頁點選、市佔環、數字跳動、跑馬燈、手機 sticky 在錄影中逐格檢查正常；鍵盤操作與 CTA 帶入機構類型未測 |
 | P1 | 在 staging 實際送出一次表單 | 送出成功，Webflow 表單後台收到；通知信正常 | 未測；需決定用哪組測試資料 |
 | P1 | v6 依 Terris 指定的 Section Flow 在新 Draft 頁建置 | Data API 讀回一致；仍為 Draft | 已完成（2026-12-10，Data API 讀回） |
 | P1 | 表單：機構類型選項、送出鈕 | 不使用 /contact | 已完成（2026-12-10）；選項待 Designer 目視 |
