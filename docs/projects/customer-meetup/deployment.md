@@ -7,11 +7,11 @@
 | Webflow Designer | **2026-12-10 最新：05 品牌漸層＋玻璃卡片、H2「一起共襄盛舉」、按鈕「加入智齡 LINE 官方帳號」；網址 `/resources/customer-event`、名稱與分享資訊更新；頁面已取消 Draft**（各輪內容見下方與 current-state） | Page ID `6b17af538b547212ee505c1b`；`get_page_metadata`、`get_interaction` 讀回 |
 | 原生手機視覺 | MCP snapshot 已取得；Preview mode 已確認 | Hero、拼貼、活動卡片、修正後照片牆；詳見 design-review |
 | staging | **2026-12-10 08:14:23 GMT 已用新網址發布並讀回**（只發 Webflow 子網域；頁面已取消 Draft，不再發布後改回） | `https://jubo-health.webflow.io/resources/customer-event`；1440／768／390／320 無橫向溢出、無 JS 錯誤；舊 `/meetup` 已 404 |
-| production | **未發布**（使用者已授權，但單頁發布不支援；整站發布會帶上其他頁面的待發修改，待使用者確認） | www／apex lastPublished 仍 `2026-12-09T09:01:33Z`；`https://www.jubo-health.com/resources/customer-event` 目前 404 |
+| production | **2026-12-10 08:25:06 GMT 已整站發布並讀回**（使用者確認整站發布；一併帶上其他頁面待發修改，見下方） | www／apex lastPublished `2026-12-10T08:25:06.170Z`；`https://www.jubo-health.com/resources/customer-event` 200，apex 301 到 www；四種寬度無溢出、無錯誤 |
 
 日期：2026-12-09。頁面維持 Draft、排除 sitemap；原共用元件實例與 CTA props 保留。Designer 已連線，桌機與約 390px 手機原生 snapshot 已目視，照片牆分欄已修正；使用者已進入 Preview，MCP mode 讀回確認。動畫時序及觸發過程無法由 snapshot 驗證，待使用者播放觀察；本機動態對照不等於原生 runtime。
 
-QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-event?utm_source=welcome-pack&utm_medium=qr`（原 `/meetup` 建議已取代）。正式站發布並讀回前不能作為印刷掃碼驗收網址。舊 Claude artifact、第三版與前輪純靜態置中版本已取代。
+QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-event?utm_source=welcome-pack&utm_medium=qr`（原 `/meetup` 建議已取代）。2026-12-10 正式站已上線，帶 UTM 的網址 HTTP 200；印刷前請實際用手機掃一次。舊 Claude artifact、第三版與前輪純靜態置中版本已取代。
 
 ## 2026-12-09 staging 發布紀錄
 
@@ -157,3 +157,15 @@ QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-
 - 整站發布會帶上的其他修改（比對 staging 與正式站 HTML、共用 CSS）：導覽「每日每日活動」錯字、`/resources/education`「。。」、媒合平台「媒和」、`/internship` 手機 grid、`/ecosystem/jubo-digital` 頁首 `display: flow-root`（以上見全站稽核紀錄）；`/resources/iot-partners` 廠商申請表換 v2（見 iot-partners 紀錄）；三三分享會第 26 輪排版（`sansan-*`）；未上線草稿用的 `ltc6-*` 樣式與 `.is-y`、`.is-dark` combo（已上線頁面沒有元素使用）。這些在 repo 都記為 Designer 已改、未取得正式發布授權。
 - staging 整站發布 08:14:23 GMT（子網域，`customDomains: []`）：輪詢到 `/resources/customer-event` 200 且 HTML 有新縮圖。讀回 `<title>`、description、og:title、og:description、og:image、twitter 標籤都是新值；canonical `https://www.jubo-health.com/resources/customer-event`；`robots: noindex`（排除 sitemap 造成）。四種寬度整頁讀回見 design-review。頁面維持 `draft: false`。
 - production 未發布：www／apex lastPublished 仍 `2026-12-09T09:01:33Z`。
+
+## 2026-12-10 production 整站發布
+
+- 使用者：「好，整站發布上正式站」。
+- 發布前檢查：頁面 `draft: false`、metadata 讀回一致。網站 `lastUpdated` 08:23:30 晚於上次比對（08:14），所有頁面 `lastUpdated` 都早於 08:14，所以先再發一次 staging（08:24 GMT）比對共用 CSS：`a8d86ed25` → `d320410db`，差異全部是 `ltc6-*`／`section_ltc6-*`（另一個 session 的 ltc 落地頁草稿，頁面仍 Draft；已上線頁面沒有元素使用），沒有其他頁面內容變動。
+- `publish_site`（兩個自訂網域＋Webflow 子網域，整站）：第一次 429（每分鐘一次），等待後成功，2026-12-10 08:25:06 GMT。
+- 讀回：
+  - `https://www.jubo-health.com/resources/customer-event` 200；`<title>`、description、og:title、og:image（新縮圖，CDN 200、121,842 bytes）、canonical 正確；`robots: noindex`（排除 sitemap）。
+  - `https://jubo-health.com/resources/customer-event` 301 → www；帶 `?utm_source=welcome-pack&utm_medium=qr` 200。
+  - Playwright 1440／768／390／320：無橫向溢出、無頁面錯誤；H2「一起共襄盛舉」、按鈕連 https://lin.ee/Clf7lXr 新分頁、`data-meetup-line-slot` 在；玻璃卡角度與手機隱藏正確；舊元素 0。
+  - 正式站與 staging 比對 9 頁（首頁、IoT 設備列表、三三分享會、長照專業成長、媒合平台、實習、智齡數位、公司、本頁）文字與 meta 0 差異；正式站共用 CSS `d320410db` 與 staging 相同；「每日每日」0 個；IoT 頁下載連結為 v2 docx。
+- 一併上線的其他修改：全站稽核錯字與實習、智齡數位頁首修正（見稽核與 jubo-digital 紀錄）、IoT 廠商申請表 v2（紀錄在分支 `claude/zealous-mendel-9cs2kg`，不在本分支）、三三分享會第 26 輪排版（見 monthly-sharing）、ltc 草稿用的未使用樣式。

@@ -235,3 +235,8 @@
 - 取消 Draft；維持排除 sitemap（noindex）。
 - 單頁發布被 Webflow 拒絕；整站發布會帶上其他頁面待發修改，先列出差異請使用者確認，production 未發布。staging 以新網址發布並讀回 meta 與整頁。
 - QR 建議改成 `https://www.jubo-health.com/resources/customer-event?utm_source=welcome-pack&utm_medium=qr`。
+
+## 2026-12-10 — 上正式站
+
+- 使用者確認整站發布。發布前再發一次 staging 比對：08:14 之後新增的樣式只有 ltc 落地頁草稿的 `ltc6-*`，已上線頁面沒用到。
+- 2026-12-10 08:25:06 GMT 整站發布到 www／apex 與 Webflow 子網域。正式站 `/resources/customer-event` 四種寬度讀回通過、分享標籤正確；9 頁與 staging 一致。一併上線：全站稽核修正、IoT 申請表 v2、三三分享會第 26 輪排版。

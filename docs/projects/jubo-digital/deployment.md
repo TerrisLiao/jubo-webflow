@@ -13,8 +13,8 @@
 |---|---|
 | Git | 記錄於 `claude/intelligent-heisenberg-jdd14j` |
 | Designer | 已修改並讀回：combo `.all-sections-wrapper.is-jubo-digital`（style `ed27751c-91bc-8396-d038-4c3445c26b9d`）base 加 `display: flow-root`，其他屬性不變 |
-| staging | 未發布 |
-| production | 未發布；正式站仍有 96／160px 空帶與導覽壓 H1 |
+| staging | 2026-12-09 已發布（見全站稽核） |
+| production | 2026-12-10 08:25:06 GMT 隨客戶見面會整站發布（使用者確認）；正式站共用 CSS `d320410db` 含此規則，頁面文字與 staging 0 差異。未另外截圖量頁首 |
 
 回退：移除該 combo 的 `display` 屬性。
 

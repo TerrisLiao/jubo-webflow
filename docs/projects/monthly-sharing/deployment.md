@@ -432,5 +432,5 @@
 
 - 範圍與 ID 見 [現況](current-state.md) 第二十六輪。新增樣式 `sansan-pin_spacer`（`891f287f-3888-3c3b-56a6-54d1fa1707ad`）與元素 `f44edfe5-c0b2-8ebd-e11a-7dcd3cdaa1c1`；其餘為既有 `sansan-*` 樣式的斷點屬性。
 - staging：只發 Webflow 子網域（customDomains 空），輪詢到 `sansan-pin_spacer` 出現後截圖讀回。
-- production：未發布；正式站仍為 2026-11 版本。下一次正式發布會帶上本輪修改。
+- production：2026-12-10 08:25:06 GMT 隨客戶見面會整站發布（使用者確認）。讀回：正式站 `/resources/jubo-33-live-stream` 與 staging 文字 0 差異，共用 CSS `d320410db` 含 `sansan-pin_spacer` 等本輪規則；未另外截圖。見 [customer-meetup 部署](../customer-meetup/deployment.md)。
 - 回退：刪 spacer 元素與樣式；移除上述斷點屬性（speakers_list small 回 `repeat(2, minmax(0,1fr))`、sp_card tiny 回 column、about_grid medium 回 `1fr`）。
