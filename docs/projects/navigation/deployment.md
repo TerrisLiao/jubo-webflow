@@ -32,5 +32,13 @@ Git：來源與分類已合併至 master（PR #20，2026-10-13）。Designer／s
 - Navbar 一度修改後已還原：刪除新增節點與 `card-wrapper is-5`、`mm-single-text_wrapper is-5` 兩個 combo（讀回已不存在），Navbar definition 讀回和修改前完全一致。
 - 預覽（不是 staging）：在正式站長照專業成長頁用 Playwright 複製三三分享會那顆按鈕、改文字與連結後放進客戶見面會列：1440 與 390 位置和其他列一致、無橫向溢出。
 - 影響：Footer 是全站元件，只能整站發布（單頁發布本站會被拒），發布後所有頁面同時生效。
-- 發布：**未發布**，待使用者授權。發布後要讀回：Footer 連結 `href="/resources/customer-event"`、長照專業成長頁按鈕連結、見面會頁頁尾、無橫向溢出。
+- 發布前檢查：使用者回覆「ok」授權整站發布。08:25 正式發布後改過的頁面只有見面會頁、長照專業成長頁，和另一個工作階段的草稿頁 `weconnectcare`（Draft，不會公開）。
+- staging：publish task `ab759139-73cf-4939-8e1f-13eee322ff15`。比對 staging 與正式站 40 頁（全部靜態頁，加新聞、客戶案例、功能、三三集數範本各一頁）：文字差異只有 33 頁 Footer 多「客戶見面會」、長照專業成長頁多按鈕、見面會頁多 Footer；沒有用這個 Footer 的 4 頁（官方社群、智齡數位、日文兩頁）無差異；meta 0 差異。共用 CSS 只差 `ltc6-*` 規則，是 `weconnectcare` 草稿頁的樣式，40 頁都沒用到，草稿頁在 staging 與正式站都是 404，所以一併上線不影響公開頁面。
+- production：publish task `31292bbf-2a12-4007-b40a-276f4c39b9ed`，www／apex lastPublished `2026-12-10T09:38:59.057Z`。
+- 讀回（正式站，[讀回紀錄](../../../custom-code/meetup/2026-12-10-entrances-qa.json)）：
+  - 首頁、公司、三三分享會、新聞、聯絡、長照專業成長、見面會頁的 Footer「資源」都有「客戶見面會」→ `/resources/customer-event`，順序：新聞中心、長照專業成長、三三分享會、客戶見面會、系統教學報名、長照機構媒合平台、IoT 設備列表。從公司頁點 Footer 連結會到見面會頁。
+  - 長照專業成長頁：「了解更多客戶見面會」1 顆，在客戶見面會說明段落後，連 `/resources/customer-event`（同分頁開啟），1440／390／320 可見。
+  - 見面會頁：1440／768／390／320 都有 Footer、沒有 Navbar、`data-meetup-line-slot` 的 LINE 連結還在。
+  - Navbar：5 頁的大選單都沒有「客戶見面會」，圖卡仍只有 `is-1`～`is-4`。
+  - 所有讀回頁面無橫向溢出、無頁面錯誤（GTM、Turnstile、Google Maps 請求是本機沙盒網路擋下，不是網站錯誤）。
 - 回退：刪除 Footer 新連結、刪除長照專業成長頁 Glass Button 實例 `dd9ddce3-…8744`、刪除見面會頁 Footer 實例後整站發布。

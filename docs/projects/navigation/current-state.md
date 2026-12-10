@@ -13,7 +13,7 @@
 
 ## 2026-12-10：客戶見面會入口（Footer 資源＋長照專業成長頁按鈕）
 
-使用者要求客戶見面會（`/resources/customer-event`，page `6b17af538b547212ee505c1b`）加進 Footer「資源」，並在長照專業成長頁提到客戶見面會的地方加按鈕；**不進 Navbar**。**Designer 已改、已讀回；staging 與 production 都未發布**（Footer 是共用元件，需整站發布）。
+使用者要求客戶見面會（`/resources/customer-event`，page `6b17af538b547212ee505c1b`）加進 Footer「資源」，並在長照專業成長頁提到客戶見面會的地方加按鈕；**不進 Navbar**。**已整站發布並讀回：staging 先發布比對，production 2026-12-10 09:38:59 GMT（www／apex）**（Footer 是共用元件，只能整站發布）。
 
 - Footer definition `bf559d46-0de7-0e5d-3110-35684e2ba87f`（實例數 41→42，多的是見面會頁）：「資源」欄在「三三分享會」後新增 `a6075235-ee66-ccc1-eeaa-b0ba8af02c00`（`footer-link`＋`data-underline-link`＞div「客戶見面會」，page link）。前後完整樹比對：194→197 節點，只有新增子樹與父層子節點清單變動。
 - `/resources/education`（page `6a2e38cda77c1ee08c7f8ba1`）分頁區第三列「客戶見面會」：原本是四列中唯一沒有按鈕的一列。在說明段落後新增 Glass Button 實例 `dd9ddce3-426b-0d9d-9ac5-21f5c8918744`，只覆寫 CTA Text「了解更多客戶見面會」與 CTA Links（page link 到見面會頁），和三三分享會列的「了解更多三三分享會」同一種寫法；Glass Button definition、樣式與其他 6 個實例不變。

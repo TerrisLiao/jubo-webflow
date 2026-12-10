@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-10",
+ "scope": "Footer 資源「客戶見面會」、長照專業成長頁按鈕、見面會頁 Footer；production 讀回",
+ "publish": {
+  "staging_task": "ab759139-73cf-4939-8e1f-13eee322ff15",
+  "production_task": "31292bbf-2a12-4007-b40a-276f4c39b9ed",
+  "production_lastPublished": "2026-12-10T09:38:59.057Z",
+  "domains": [
+   "www.jubo-health.com",
+   "jubo-health.com"
+  ]
+ },
+ "note": "errs 只列 pageerror；GTM、Cloudflare Turnstile、Google Maps 請求被本機沙盒網路擋下，不是網站錯誤",
+ "meetup": {
+  "d": {
+   "status": 200,
+   "overflowX": 0,
+   "navbar": false,
+   "mainWrapperChildren": [
+    "home-gradient-bg",
+    "",
+    "section_footer"
+   ],
+   "footerCustomerEvent": [
+    {
+     "href": "/resources/customer-event",
+     "visible": true
+    }
+   ],
+   "lineSlot": true,
+   "pageErrors": []
+  },
+  "t": {
+   "status": 200,
+   "overflowX": 0,
+   "navbar": false,
+   "mainWrapperChildren": [
+    "home-gradient-bg",
+    "",
+    "section_footer"
+   ],
+   "footerCustomerEvent": [
+    {
+     "href": "/resources/customer-event",
+     "visible": true
+    }
+   ],
+   "lineSlot": true,
+   "pageErrors": []
+  },
+  "m": {
+   "status": 200,
+   "overflowX": 0,
+   "navbar": false,
+   "mainWrapperChildren": [
+    "home-gradient-bg",
+    "",
+    "section_footer"
+   ],
+   "footerCustomerEvent": [
+    {
+     "href": "/resources/customer-event",
+     "visible": true
+    }
+   ],
+   "lineSlot": true,
+   "pageErrors": []
+  },
+  "s": {
+   "status": 200,
+   "overflowX": 0,
+   "navbar": false,
+   "mainWrapperChildren": [
+    "home-gradient-bg",
+    "",
+    "section_footer"
+   ],
+   "footerCustomerEvent": [
+    {
+     "href": "/resources/customer-event",
+     "visible": true
+    }
+   ],
+   "lineSlot": true,
+   "pageErrors": []
+  }
+ },
+ "education": {
+  "d": {
+   "status": 200,
+   "overflowX": 0,
+   "buttonCount": 1,
+   "button": {
+    "href": "/resources/customer-event",
+    "target": "",
+    "w": 247,
+    "h": 52,
+    "visible": true
+   },
+   "textBefore": "定期邀請智齡客戶參與實體交流，分享產品更新、系統優化、實務應用與不同機構的使用經驗。",
+   "pageErrors": []
+  },
+  "m": {
+   "status": 200,
+   "overflowX": 0,
+   "buttonCount": 1,
+   "button": {
+    "href": "/resources/customer-event",
+    "target": "",
+    "w": 229,
+    "h": 45,
+    "visible": true
+   },
+   "textBefore": "定期邀請智齡客戶參與實體交流，分享產品更新、系統優化、實務應用與不同機構的使用經驗。",
+   "pageErrors": []
+  },
+  "s": {
+   "status": 200,
+   "overflowX": 0,
+   "buttonCount": 1,
+   "button": {
+    "href": "/resources/customer-event",
+    "target": "",
+    "w": 229,
+    "h": 45,
+    "visible": true
+   },
+   "textBefore": "定期邀請智齡客戶參與實體交流，分享產品更新、系統優化、實務應用與不同機構的使用經驗。",
+   "pageErrors": []
+  }
+ },
+ "footerResourcesColumn": [
+  "新聞中心",
+  "長照專業成長",
+  "三三分享會",
+  "客戶見面會",
+  "系統教學報名",
+  "長照機構媒合平台",
+  "IoT 設備列表"
+ ],
+ "otherPages": {
+  "/": {
+   "status": 200,
+   "footerCustomerEvent": [
+    "/resources/customer-event"
+   ],
+   "navbarMentions": 0,
+   "navbarCardSets": [
+    "card-wrapper is-1",
+    "card-wrapper is-2",
+    "card-wrapper is-3",
+    "card-wrapper is-4"
+   ],
+   "pageErrors": []
+  },
+  "/company": {
+   "status": 200,
+   "footerCustomerEvent": [
+    "/resources/customer-event"
+   ],
+   "navbarMentions": 0,
+   "navbarCardSets": [
+    "card-wrapper is-1",
+    "card-wrapper is-2",
+    "card-wrapper is-3",
+    "card-wrapper is-4"
+   ],
+   "pageErrors": []
+  },
+  "/resources/jubo-33-live-stream": {
+   "status": 200,
+   "footerCustomerEvent": [
+    "/resources/customer-event"
+   ],
+   "navbarMentions": 0,
+   "navbarCardSets": [
+    "card-wrapper is-1",
+    "card-wrapper is-2",
+    "card-wrapper is-3",
+    "card-wrapper is-4"
+   ],
+   "pageErrors": []
+  },
+  "/news": {
+   "status": 200,
+   "footerCustomerEvent": [
+    "/resources/customer-event"
+   ],
+   "navbarMentions": 0,
+   "navbarCardSets": [
+    "card-wrapper is-1",
+    "card-wrapper is-2",
+    "card-wrapper is-3",
+    "card-wrapper is-4"
+   ],
+   "pageErrors": []
+  },
+  "/contact": {
+   "status": 200,
+   "footerCustomerEvent": [
+    "/resources/customer-event"
+   ],
+   "navbarMentions": 0,
+   "navbarCardSets": [
+    "card-wrapper is-1",
+    "card-wrapper is-2",
+    "card-wrapper is-3",
+    "card-wrapper is-4"
+   ],
+   "pageErrors": []
+  }
+ },
+ "footerClickThrough": {
+  "url": "https://www.jubo-health.com/resources/customer-event",
+  "title": "智齡客戶見面會｜與智齡夥伴一起成長｜Jubo 智齡科技"
+ },
+ "sizes": {
+  "d": "1440x900",
+  "t": "768x1024",
+  "m": "390x844",
+  "s": "320x640"
+ },
+ "stagingVsProductionBeforePublish": {
+  "pagesCompared": 40,
+  "textDiffs": {
+   "33 pages": "Footer +客戶見面會",
+   "/resources/education": "+了解更多客戶見面會 button, Footer +客戶見面會",
+   "/resources/customer-event": "+Footer",
+   "4 pages without this Footer (/community, /ecosystem/jubo-digital, /jp/*)": "none"
+  },
+  "metaDiffs": 0,
+  "sharedCssDiff": "only ltc6-* rules (draft weconnectcare page; not used by any of the 40 public pages; that page is 404 on staging and production)"
+ }
+}

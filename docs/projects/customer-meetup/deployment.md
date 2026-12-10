@@ -170,9 +170,11 @@ QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-
   - 正式站與 staging 比對 9 頁（首頁、IoT 設備列表、三三分享會、長照專業成長、媒合平台、實習、智齡數位、公司、本頁）文字與 meta 0 差異；正式站共用 CSS `d320410db` 與 staging 相同；「每日每日」0 個；IoT 頁下載連結為 v2 docx。
 - 一併上線的其他修改：全站稽核錯字與實習、智齡數位頁首修正（見稽核與 jubo-digital 紀錄）、IoT 廠商申請表 v2（紀錄在分支 `claude/zealous-mendel-9cs2kg`，不在本分支）、三三分享會第 26 輪排版（見 monthly-sharing）、ltc 草稿用的未使用樣式。
 
-## 2026-12-10 Footer 與長照專業成長頁入口：Designer 已改、未發布
+## 2026-12-10 Footer 與長照專業成長頁入口：已整站發布
 
 - 本頁 `main-wrapper` 子節點讀回：Page Gradient BG → 內容包 `d7e20acb-…ed09` → Footer `7d1820e9-c27b-ae06-0e9b-e90243ad4e26`；沒有 Navbar。
 - Footer、長照專業成長頁按鈕與 Navbar 還原的讀回見 [導覽部署](../navigation/deployment.md)。
 - 預覽：在正式站本頁用 Playwright 插入正式站 Footer HTML（加上新連結）模擬：1440／768／390 無橫向溢出，回頂箭頭區下接 Footer，Footer「資源」欄順序正確。這是模擬，不是 staging。
-- staging／production：都未發布；Footer 是全站元件，需整站發布，等待使用者授權。
+- 發布：使用者回覆「ok」授權。staging（task `ab759139-73cf-4939-8e1f-13eee322ff15`）先發布，和正式站比對 40 頁，文字差異只有 Footer「客戶見面會」、長照專業成長頁按鈕與本頁 Footer；共用 CSS 另有草稿頁 `weconnectcare` 的 `ltc6-*` 規則，公開頁面都沒用到。production task `31292bbf-2a12-4007-b40a-276f4c39b9ed`，www／apex 2026-12-10 09:38:59 GMT。
+- 正式站讀回（[讀回紀錄](../../../custom-code/meetup/2026-12-10-entrances-qa.json)）：本頁 1440／768／390／320 都有 Footer、沒有 Navbar、無橫向溢出、無頁面錯誤，LINE 連結 `data-meetup-line-slot` 還在；Footer「資源」的「客戶見面會」連到本頁；長照專業成長頁按鈕「了解更多客戶見面會」連到本頁。
+- 回退：見 [導覽部署](../navigation/deployment.md)「回退」。
