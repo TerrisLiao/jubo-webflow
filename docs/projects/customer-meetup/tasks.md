@@ -23,14 +23,17 @@
 | 完成 | 從 Drive 換 03 IoT 廠商照、便當格智齡人員照與直式頒獎照（2026-12-10） | 第二輪定案 DSC_2920（使用者指定）、DSC_1463、DSC_1800；DSC_1340 同事已離職不能用；staging 讀回載入、alt 正確、無溢出、無錯誤 |
 | 完成 | 文案（IoT 合作廠商進駐、CTA）、標題規範、eyebrow 去編號、智齡夥伴、03 icon、05 邀請區、刪舊 class（2026-12-10） | staging 兩次讀回：四種寬度無溢出、無錯誤；360 以上標題只在詞組間換行；IX 結束狀態正確；全體大合照只剩一張；手機效能改版前後量測 |
 | 完成 | CTA「一起共襄盛舉」、05 改十二片玻璃花（無 blur）、刪 03 編號、鎖捲動最多 3 秒（2026-12-10） | staging 兩次讀回：第一次發現平板與手機花偏右，修正後四種寬度置中、無溢出、無錯誤；鎖捲動一般與降速都約 3.0 秒放開；backdrop-filter 21→14 |
+| 完成 | 05 改品牌漸層＋六張裁切玻璃卡、H2「一起共襄盛舉」、按鈕改回加 LINE（2026-12-10） | 三種原型比較後採 B；staging 讀回四種寬度無溢出、無錯誤，卡片角度與手機隱藏正確；fps 在誤差內，will-change 與拿掉視差都沒穩定改善 |
+| 完成 | 名稱、SEO、meta description、分享標題與 1200×630 縮圖（2026-12-10） | `get_page_metadata` 讀回；staging 新網址 HTML 的 title、description、og、twitter 標籤都是新值 |
+| P0 | 使用者確認整站發布到正式站 | 單頁發布不支援；整站會帶上錯字修正、實習與智齡數位頁修正、IoT 申請表 v2、三三分享會第 26 輪排版（見 deployment）。確認後發布並讀回 `https://www.jubo-health.com/resources/customer-event`、分享預覽 |
 | P1 | 使用者確認 02 團隊合照 DSC_3007 沒有已離職同事 | 比對臉看不出有她，但不是百分之百確定。DSC_1340 資產已依使用者同意刪除（Assets 軟刪除）；原檔直接網址仍可開，要完全下架需請 Webflow 支援 |
 | P0 | 使用者用手機實機看開場動畫與鎖捲動 | 特別是 iOS Safari 的花瓣 3D 翻起、毛玻璃與顆粒；鎖住時間（2026-12-10 起最多 3 秒，從頁面出現起算）是否合適 |
 | P0 | 使用者確認 B 版與青色 Hero | 白字在青色 Hero 上仍低於 AA（2026-12-10 最新：副標桌機約 2.9:1、手機約 3.6:1）；05 大合照與便當格重複的問題已在 2026-12-10 改成邀請區解決 |
-| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替。2026-12-10 新增的捲動視差與流動光要在實機看是否順、會不會太多；05 花瓣的 blur 已在 2026-12-10 拿掉，05 改成整朵玻璃花，要在實機看轉正與花瓣長出是否順 |
-| P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
-| P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
+| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替。2026-12-10 新增的捲動視差與流動光要在實機看是否順、會不會太多；05 已改成品牌漸層＋玻璃卡片（2026-12-10），要在實機看卡片彈出與兩層視差是否順 |
+| P0 | 印刷前用正式站驗收 QR | 網址定案 `/resources/customer-event`（2026-12-10，之後不再改）；建議 QR `https://www.jubo-health.com/resources/customer-event?utm_source=welcome-pack&utm_medium=qr`，正式站發布後實際掃一次 |
+| 完成 | 取得 Publish 授權、取消 Draft、決定 sitemap | 2026-12-10 使用者授權上正式站；頁面已取消 Draft；維持排除 sitemap（noindex），要收錄再到頁面設定打開 |
 | P2 | 清理剩下已無元素使用的舊 meetup class | 2026-12-10 已刪一批（見 current-state）；剩下的先對照 Slater selector 清單；B 版後新增 `meetup_stack`、`meetup_purpose-text`、`meetup_stack-cut`、`meetup_stack-cut-fill`、`product-scroll-card_*` 的 meetup combo；刪標記後新增 `meetup_petal-mark`、`meetup_petal-mark-leaf`；`custom-code/jubo-motion.css` 仍針對 `.product-scroll-card_item`（本頁已不用） |
 | P2 | 320 寬 03 標題漸層詞組在詞組內斷行 | 「掌握最新產／品資訊，」；拆成兩個漸層 span 會讓桌機漸層斷成兩段，先接受 |
-| P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap |
+| 完成 | noindex | 排除 sitemap 時 Webflow 已自動輸出 `robots: noindex`（staging 讀回），不用另加 head 設定 |
 
 使用者已指示繼續完成，這次落地不再重問相同設計方向；發布另需明確授權。

@@ -4,14 +4,14 @@
 |---|---|---|
 | Git／PR | 原分支續作；本次提交見 Git 歷史；Draft PR #30 | 本輪前 head `ede7fe08084ac84444e680ffd4ddd55a316a74ee` |
 | 本機動態審稿 | 最終原生元素／四斷點 style／IX3 定義重建，GSAP 對照播放 | preview/index.html、proposal.css、motion-preview.js；不是正式網站 code |
-| Webflow Designer | **2026-12-09 最終：照片 Hero（Altitude）＋團隊格線卡＋五張鎖屏堆疊卡（VEED）**；玻璃 Hero、滑動卡已刪除；IX3 改寫 3、新增 1、刪除 1 | Page ID `6b17af538b547212ee505c1b`；建立後再讀回 |
+| Webflow Designer | **2026-12-10 最新：05 品牌漸層＋玻璃卡片、H2「一起共襄盛舉」、按鈕「加入智齡 LINE 官方帳號」；網址 `/resources/customer-event`、名稱與分享資訊更新；頁面已取消 Draft**（各輪內容見下方與 current-state） | Page ID `6b17af538b547212ee505c1b`；`get_page_metadata`、`get_interaction` 讀回 |
 | 原生手機視覺 | MCP snapshot 已取得；Preview mode 已確認 | Hero、拼貼、活動卡片、修正後照片牆；詳見 design-review |
-| staging | **2026-12-09 已發布並讀回（最後一次 16:51:44 GMT，含照片 Hero、團隊區與鎖屏堆疊卡）**（只發 Webflow 子網域）；每次發布前暫時取消 Draft、發布、輪詢確認新內容出現後立刻改回 Draft | `https://jubo-health.webflow.io/meetup`；360／390／1440px 無橫向溢出、無 JS 錯誤 |
-| production | 未發布 | 沒有發布到自訂網域；頁面目前為 Draft |
+| staging | **2026-12-10 08:14:23 GMT 已用新網址發布並讀回**（只發 Webflow 子網域；頁面已取消 Draft，不再發布後改回） | `https://jubo-health.webflow.io/resources/customer-event`；1440／768／390／320 無橫向溢出、無 JS 錯誤；舊 `/meetup` 已 404 |
+| production | **未發布**（使用者已授權，但單頁發布不支援；整站發布會帶上其他頁面的待發修改，待使用者確認） | www／apex lastPublished 仍 `2026-12-09T09:01:33Z`；`https://www.jubo-health.com/resources/customer-event` 目前 404 |
 
 日期：2026-12-09。頁面維持 Draft、排除 sitemap；原共用元件實例與 CTA props 保留。Designer 已連線，桌機與約 390px 手機原生 snapshot 已目視，照片牆分欄已修正；使用者已進入 Preview，MCP mode 讀回確認。動畫時序及觸發過程無法由 snapshot 驗證，待使用者播放觀察；本機動態對照不等於原生 runtime。
 
-QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medium=qr`。發布前不能作為印刷掃碼驗收網址。舊 Claude artifact、第三版與前輪純靜態置中版本已取代。
+QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-event?utm_source=welcome-pack&utm_medium=qr`（原 `/meetup` 建議已取代）。正式站發布並讀回前不能作為印刷掃碼驗收網址。舊 Claude artifact、第三版與前輪純靜態置中版本已取代。
 
 ## 2026-12-09 staging 發布紀錄
 
@@ -142,3 +142,18 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - Playwright 讀回與效能量測見 design-review；截圖存於本次 session scratchpad（不提交二進位）。
 - agent 網路擋掉 challenges.cloudflare.com、googletagmanager.com（第三方），與頁面無關。
 - production 未發布、未授權。
+
+## 2026-12-10 05 品牌漸層＋玻璃卡片 staging 讀回
+
+- Designer：新增 class `meetup_invite-gradient`、`meetup_invite-tiles`、`meetup_invite-tile`（combo `is-1`～`is-6`）與對應元素；刪除 05 藍底、光、整朵花與十二片花瓣，以及 class `meetup_invite-bloom`、`meetup_invite-petal`；H2 改「一起共襄盛舉」；CTA Button Text prop 改回「加入智齡 LINE 官方帳號」（讀回一致，連結不變）。IX3：`i-fa0b11ac` 改寫（version 6）、新增 `i-16f87fe0`，`get_interaction` 讀回；`list_interactions` 本頁 26 組＋全站 4 組。
+- staging 發布約 08:02 GMT（子網域）：取消 Draft、發布，輪詢到漸層 1 個、花 0 個、按鈕文字、玻璃卡 6 張後改回 Draft（`draft: true` 讀回、staging `/meetup` 200）。
+- 讀回與效能見 design-review。
+
+## 2026-12-10 網址、名稱與分享資訊；staging 新網址讀回；production 待確認
+
+- 網址：另一個工具（使用者請 ChatGPT）把 slug 改成 `customer-event`、放進 resources 資料夾（parent `6a029bfad88e65b84b9a8e10`），`publishedPath` `/resources/customer-event`。本 repo 的 agent 沒有改 slug。
+- `update_page_settings`：名稱、SEO 標題與 description、og:title／og:description（不再複製 SEO）、og:image 資產 `6b1a5e9d96bfff748823e015`；`get_page_metadata` 讀回一致。縮圖由 Playwright 拍 staging Hero（1200×630、裝置像素比 2 縮回 1200 寬），上傳後 CDN 讀回 200、image/jpeg、121,842 bytes。
+- 正式發布嘗試：`draft:false`（讀回）後呼叫 `publish_site` 帶 `pageId` 與兩個自訂網域，Webflow 回 400 `Invalid parameter: pageId`，本站方案不支援單頁發布，正式站沒有變動。
+- 整站發布會帶上的其他修改（比對 staging 與正式站 HTML、共用 CSS）：導覽「每日每日活動」錯字、`/resources/education`「。。」、媒合平台「媒和」、`/internship` 手機 grid、`/ecosystem/jubo-digital` 頁首 `display: flow-root`（以上見全站稽核紀錄）；`/resources/iot-partners` 廠商申請表換 v2（見 iot-partners 紀錄）；三三分享會第 26 輪排版（`sansan-*`）；未上線草稿用的 `ltc6-*` 樣式與 `.is-y`、`.is-dark` combo（已上線頁面沒有元素使用）。這些在 repo 都記為 Designer 已改、未取得正式發布授權。
+- staging 整站發布 08:14:23 GMT（子網域，`customDomains: []`）：輪詢到 `/resources/customer-event` 200 且 HTML 有新縮圖。讀回 `<title>`、description、og:title、og:description、og:image、twitter 標籤都是新值；canonical `https://www.jubo-health.com/resources/customer-event`；`robots: noindex`（排除 sitemap 造成）。四種寬度整頁讀回見 design-review。頁面維持 `draft: false`。
+- production 未發布：www／apex lastPublished 仍 `2026-12-09T09:01:33Z`。

@@ -219,3 +219,19 @@
 - 開場鎖捲動保底上限 6 秒 → 3 秒（`custom-code/meetup/intro-scroll-lock.html` 與頁面 Before `</body>` 同步，讀回一致）。
 - staging 發布兩次：第一次讀回發現平板與手機上花偏右（花比面板寬時 `left/right: 0` 加 `margin: auto` 會靠左），改成 `left: 50%` 加負 margin 後第二次讀回置中。最後改回 Draft；production 未發布。
 - 手機效能與鎖捲動時間重新量測，見 design-review。
+
+## 2026-12-10 — 05 品牌漸層＋玻璃卡片
+
+- 使用者：標題用「一起共襄盛舉」、按鈕改回加 LINE 原本的字；背景改成一些漸層和玻璃卡片，形狀不用一樣。
+- H2「等你來見面會！」→「一起共襄盛舉」（「共襄盛舉」漸層）；按鈕「一起共襄盛舉」→「加入智齡 LINE 官方帳號」（連結不變）。
+- 05：刪除藍底、光、整朵玻璃花與十二片花瓣（含兩個 class）；新增品牌色漸層 `meetup_invite-gradient` 與六張裁切的玻璃卡片 `meetup_invite-tile`（圓角卡、方塊、圓、膠囊，分前後兩層，手機隱藏中間兩張）。`i-fa0b11ac` 改寫成漸層縮回＋卡片彈出；新增捲動視差 `i-16f87fe0`（近層 60→−60px、遠層 24→−24px）。本頁 IX3 26 組。
+- staging 注入三種原型比較後採品牌漸層＋裁切玻璃卡；staging 發布讀回，四種寬度無溢出、無錯誤。
+- 效能：捲動 fps 和改版前在 headless 誤差內；加 `will-change` 或拿掉視差都沒有穩定改善，維持原設計。
+
+## 2026-12-10 — 網址定案、名稱與分享資訊；準備上正式站
+
+- 使用者請 ChatGPT 把網址改到 resources 底下（讀回 `/resources/customer-event`），要做 QR 給設計師，網址之後不再改；授權上正式站，並請更新 meta description、分享縮圖與名稱。
+- 頁面名稱「智齡客戶見面會」；SEO 標題「智齡客戶見面會｜與智齡夥伴一起成長｜Jubo 智齡科技」；新 description；分享標題「智齡客戶見面會｜一期一會，專屬智齡夥伴的交流時光」與分享說明；新分享縮圖（Hero 畫面 1200×630 JPG，資產 `6b1a5e9d96bfff748823e015`）。
+- 取消 Draft；維持排除 sitemap（noindex）。
+- 單頁發布被 Webflow 拒絕；整站發布會帶上其他頁面待發修改，先列出差異請使用者確認，production 未發布。staging 以新網址發布並讀回 meta 與整頁。
+- QR 建議改成 `https://www.jubo-health.com/resources/customer-event?utm_source=welcome-pack&utm_medium=qr`。

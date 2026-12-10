@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 25 meetup interactions are page-scoped (11 entrance/hero ones plus 14 scroll parallax scrubs; 15 were added in the 2026-12-10 continuous-gradient round and the 05 group photo scrub i-ad560ed7 was deleted with that photo in the 2026-12-10 copy/heading round; the other 4 interactions visible on the page are site-wide components). Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses. Since the 2026-12-10 continuous-gradient round, section headers animate their Section Tag (pop) and H2 (rise) separately instead of the whole wrapper, row/next/purpose glass cards stagger their inner text, and scroll scrubs move the gradient flow layers (meetup_flow), photo frames and gallery photos. 2026-12-10 copy/heading round: Section Tags lost their numbers, headings use the site h2/h3 tag styles (h2 class text-align-center with gradient-headline spans; H3 no class), each 03 card number got an Icon-! component instance instead of the 1px line (row IX: icon pop replaces line draw), and 05 became a hero-like invite panel (meetup_invite with wash, glow, grain and a seven-petal fan) instead of the duplicate group photo. 2026-12-10 closing-invite bloom round: the 03 card numbers (meetup_row-no-text) were deleted at the user's request, so each meetup_row-no holds only its Icon-! and the row IX lost the number action (text now starts at 0.5); the 05 invite's seven-petal half fan (a copy of the hero) was replaced by a full twelve-petal glass bloom (meetup_invite-bloom with meetup_invite-petal is-1..is-12, no backdrop blur) that turns into place, so the closing section differs from the hero in the same style.",
+  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 26 meetup interactions are page-scoped (11 entrance/hero ones plus 15 scroll parallax scrubs; 15 were added in the 2026-12-10 continuous-gradient round and the 05 group photo scrub i-ad560ed7 was deleted with that photo in the 2026-12-10 copy/heading round; the other 4 interactions visible on the page are site-wide components). Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses. Since the 2026-12-10 continuous-gradient round, section headers animate their Section Tag (pop) and H2 (rise) separately instead of the whole wrapper, row/next/purpose glass cards stagger their inner text, and scroll scrubs move the gradient flow layers (meetup_flow), photo frames and gallery photos. 2026-12-10 copy/heading round: Section Tags lost their numbers, headings use the site h2/h3 tag styles (h2 class text-align-center with gradient-headline spans; H3 no class), each 03 card number got an Icon-! component instance instead of the 1px line (row IX: icon pop replaces line draw), and 05 became a hero-like invite panel (meetup_invite with wash, glow, grain and a seven-petal fan) instead of the duplicate group photo. 2026-12-10 closing-invite bloom round: the 03 card numbers (meetup_row-no-text) were deleted at the user's request, so each meetup_row-no holds only its Icon-! and the row IX lost the number action (text now starts at 0.5); the 05 invite's seven-petal half fan (a copy of the hero) was replaced by a full twelve-petal glass bloom (meetup_invite-bloom with meetup_invite-petal is-1..is-12, no backdrop blur) that turns into place, so the closing section differs from the hero in the same style. 2026-12-10 closing gradient round: the user asked for gradients and glass cards in any shape instead of the bloom, so the 05 invite's wash, glow and twelve-petal bloom (meetup_invite-bloom, meetup_invite-petal is-1..is-12) were deleted; 05 now has a brand gradient layer (meetup_invite-gradient) and six cropped glass shapes (meetup_invite-tile is-1..is-6: three rounded cards, a square, a circle and a pill) in a near and a far layer, the H2 reads 一起共襄盛舉 and the CTA is back to 加入智齡 LINE 官方帳號. A scroll scrub i-16f87fe0 moves the two layers at different speeds. The page slug became resources/customer-event the same day (changed outside this repo's agents).",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
@@ -662,21 +662,25 @@
     },
     {
       "id": "i-fa0b11ac",
-      "name": "Meetup • closing invite (wash, glow, glass bloom, card pops)",
+      "name": "Meetup • closing invite (brand gradient, glass cards, card pops)",
       "trigger": "wf:scroll top 75%, play on enter, on 8b8aab68-703b-72db-77b7-2e2abb7ed573 (meetup_invite)",
       "timeline": "t-7d3d0c4a",
       "reduced_motion": "skip-to-end",
       "actions": [
         {
-          "id": "wash",
-          "target": "373810c9 meetup_hero-wash",
-          "yPercent": [
-            100,
-            0
+          "id": "gradient",
+          "target": "54244a20-95dd-7306-dd7c-de8c8daaebf0 meetup_invite-gradient",
+          "opacity": [
+            "0%",
+            "100%"
           ],
-          "duration": 1,
+          "scale": [
+            1.15,
+            1
+          ],
+          "duration": 1.6,
           "position": 0,
-          "ease": 9
+          "ease": 26
         },
         {
           "id": "grain",
@@ -686,12 +690,12 @@
             "100%"
           ],
           "duration": 0.9,
-          "position": 0.6,
+          "position": 0.4,
           "ease": 8
         },
         {
-          "id": "glow",
-          "target": "f8ecd96b meetup_hero-glow.is-1",
+          "id": "tiles-near",
+          "target": "meetup_invite-tile is-1, is-2, is-3 (3563a01b, 30287085, 191bb5f2)",
           "opacity": [
             "0%",
             "100%"
@@ -700,36 +704,37 @@
             0.6,
             1
           ],
-          "duration": 1.8,
-          "position": 0.6,
-          "ease": 26
-        },
-        {
-          "id": "bloom-turn",
-          "target": "97460e83 meetup_invite-bloom",
-          "rotation": [
-            -40,
+          "y": [
+            90,
             0
           ],
-          "duration": 3.2,
-          "position": 0.6,
-          "ease": 8
+          "duration": 1.1,
+          "position": 0.25,
+          "stagger": {
+            "each": 0.1,
+            "from": "start"
+          },
+          "ease": 14
         },
         {
-          "id": "petals",
-          "target": "meetup_invite-petal is-1..is-12 (9db60653, 7c5dbbed, 879f5c0e, ffbc7478, dfa98494, 9edf2f29, 9fbf6927, 45961341, a1c90beb, d7bc350d, 84a77c3d, ef6409b3)",
+          "id": "tiles-far",
+          "target": "meetup_invite-tile is-4, is-5, is-6 (5adf56df, ad64e168, 8fc2f53a)",
           "opacity": [
             "0%",
             "100%"
           ],
           "scale": [
-            0.2,
+            0.6,
             1
           ],
+          "y": [
+            60,
+            0
+          ],
           "duration": 1.1,
-          "position": 0.7,
+          "position": 0.4,
           "stagger": {
-            "each": 0.07,
+            "each": 0.1,
             "from": "start"
           },
           "ease": 14
@@ -750,7 +755,7 @@
             1
           ],
           "duration": 0.9,
-          "position": 0.9,
+          "position": 0.6,
           "ease": 14
         },
         {
@@ -765,7 +770,7 @@
             1
           ],
           "duration": 0.6,
-          "position": 1.2,
+          "position": 0.9,
           "ease": 14
         },
         {
@@ -780,7 +785,7 @@
             0
           ],
           "duration": 0.8,
-          "position": 1.3,
+          "position": 1.0,
           "ease": 14
         },
         {
@@ -795,7 +800,7 @@
             0
           ],
           "duration": 0.8,
-          "position": 1.45,
+          "position": 1.15,
           "stagger": {
             "each": 0.12,
             "from": "start"
@@ -814,11 +819,11 @@
             1
           ],
           "duration": 0.7,
-          "position": 1.7,
+          "position": 1.4,
           "ease": 14
         }
       ],
-      "note": "Rewritten 2026-12-10 (copy/heading round): the 05 group photo duplicated the first bento photo, so it and its frame were deleted; 05 is now a hero-like teal panel (meetup_invite) whose wash rises, grain and brand glow bloom, seven glass petals flip up, and the glass card, tag, title, copy and LINE button pop in. The earlier petal line mark actions were removed before this. 2026-12-10 bloom round: the user wanted the closing section to differ from the hero in the same style, so the seven-petal half fan (a1038663 meetup_hero-fan with seven meetup_hero-petal) and its flip and fan-settle actions were removed; a full twelve-petal glass bloom (meetup_invite-bloom, 64rem, 44rem on small; petals rotate 0..330 deg in 30 deg steps from the bloom centre, no backdrop blur) grows out clockwise from 0.2x while the whole bloom turns from -40 deg to 0 over 3.2s. Read back with get_interaction (version 5)."
+      "note": "Rewritten 2026-12-10 (copy/heading round): the 05 group photo duplicated the first bento photo, so 05 became a hero-like teal panel (meetup_invite). Bloom round: a twelve-petal glass bloom replaced the hero's seven-petal fan. Closing gradient round (same day): the user did not like the bloom background and asked for gradients and glass cards in any shape, so the wash (373810c9), glow (f8ecd96b) and bloom (97460e83 with 12 petals) and their actions were deleted. A brand gradient layer (meetup_invite-gradient: three radial highlights in light cyan, white and purple over a 125deg #00b2c0 -> #3b58ff -> #b15dff linear gradient) settles from 1.15x, then six cropped glass shapes (meetup_invite-tile: white 55% -> 14% gradient, 1px white border, soft shadow, no backdrop blur; CSS rotations -10/14/12/0/20/-8 deg are kept by GSAP) pop up in a near and a far group before the card copy. is-5 and is-6 are hidden at 767px and below. Read back with get_interaction (version 6)."
     },
     {
       "id": "scroll-parallax-scrubs",
@@ -1031,6 +1036,24 @@
             ]
           },
           "timeline": "t-c6f10d5a"
+        },
+        {
+          "id": "i-16f87fe0",
+          "name": "Meetup • parallax: invite glass card layers",
+          "trigger": "8b8aab68 meetup_invite",
+          "target": "f9a79053-f46f-3052-1595-ed8b4773617b near layer (meetup_invite-tiles) y 60 -> -60; 90924cb9-a4fc-104a-2c34-d03d0521089a far layer (meetup_invite-tiles) y 24 -> -24",
+          "transform": {
+            "y_near": [
+              60,
+              -60
+            ],
+            "y_far": [
+              24,
+              -24
+            ]
+          },
+          "timeline": "t-f6082829",
+          "added": "2026-12-10 closing gradient round"
         }
       ],
       "note": "Every scrub moves a different element or property than the entrances: entrances animate the images (scale/opacity) and glass cards, scrubs move the frames (y). Gallery entrances move the masks, so gallery scrubs move the images inside. The team flow layer has no scrub because its top band continues the hero mist color and must stay aligned.",
