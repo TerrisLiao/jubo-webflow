@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card) + bento gallery. Read back from Webflow update/create results. All 13 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. Petal mark leaves are meetup_petal-mark-leaf is-1..is-5 (-60, -30, 0, 30, 60 deg). The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses.",
+  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 13 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
@@ -343,7 +343,7 @@
     },
     {
       "id": "i-ce239908",
-      "name": "Meetup • team header enters with petal mark",
+      "name": "Meetup • team header enters",
       "trigger": "wf:scroll top 85%, play on enter, on ce01363a-b4d1-e551-30fa-71fbc0270ade (02 header)",
       "timeline": "t-45659548",
       "reduced_motion": "skip-to-end",
@@ -362,78 +362,9 @@
           "duration": 0.7,
           "position": 0,
           "ease": 8
-        },
-        {
-          "target": "485586d5-d599-8ea9-dc57-81699d2f37ad",
-          "rotation": [
-            0,
-            -60
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.55,
-          "ease": 26
-        },
-        {
-          "target": "9b54d9b1-9a7e-97fe-8353-b837051ed74d",
-          "rotation": [
-            0,
-            -30
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.35,
-          "ease": 26
-        },
-        {
-          "target": "c7fc398f-4133-b480-2ecb-30d2dfe8ad62",
-          "rotation": [
-            0,
-            0
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.15,
-          "ease": 26
-        },
-        {
-          "target": "681e939f-42a4-c5fd-faad-2ea51001b978",
-          "rotation": [
-            0,
-            30
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.35,
-          "ease": 26
-        },
-        {
-          "target": "94336274-4e73-8ee0-6a08-22813bda2d03",
-          "rotation": [
-            0,
-            60
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.55,
-          "ease": 26
         }
-      ]
+      ],
+      "note": "2026-12-10: the petal line mark above the 02 eyebrow was deleted at the user's request; its five leaf actions were removed."
     },
     {
       "id": "i-dcf5972f",
@@ -583,76 +514,6 @@
       "reduced_motion": "skip-to-end",
       "actions": [
         {
-          "target": "ca281afe-ecd7-7c1d-5206-d5fa05bf80f2",
-          "rotation": [
-            0,
-            -60
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.4,
-          "ease": 26
-        },
-        {
-          "target": "12be98bb-f8e6-9b22-ea18-95d4da755322",
-          "rotation": [
-            0,
-            -30
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.2,
-          "ease": 26
-        },
-        {
-          "target": "3779d158-744a-a903-a90c-9187addefcb0",
-          "rotation": [
-            0,
-            0
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.0,
-          "ease": 26
-        },
-        {
-          "target": "4e0934c4-38a6-247b-ca52-da06c602e5f0",
-          "rotation": [
-            0,
-            30
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.2,
-          "ease": 26
-        },
-        {
-          "target": "c46069c6-a41d-e3d2-a419-2c2a26dedb86",
-          "rotation": [
-            0,
-            60
-          ],
-          "opacity": [
-            "0%",
-            "100%"
-          ],
-          "duration": 1.2,
-          "position": 0.4,
-          "ease": 26
-        },
-        {
           "id": "photo",
           "target": "df860e83 group photo",
           "scale": [
@@ -664,7 +525,7 @@
             "100%"
           ],
           "duration": 1.5,
-          "position": 0.2,
+          "position": 0,
           "ease": 26
         },
         {
@@ -679,10 +540,11 @@
             "100%"
           ],
           "duration": 1.1,
-          "position": 0.45,
+          "position": 0.25,
           "ease": 26
         }
-      ]
+      ],
+      "note": "2026-12-10: the petal line mark above the 05 card was deleted at the user's request; its five leaf actions were removed and the photo / card start 0.2 s earlier."
     }
   ]
 }

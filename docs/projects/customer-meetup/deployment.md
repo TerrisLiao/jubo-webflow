@@ -95,3 +95,9 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - staging 發布兩次（約 02:20、02:27 GMT，子網域，`customDomains: []`），每次發布前暫時取消 Draft，輪詢到新內容（顆粒資產網址與 `t > 6000`；第二次是共用 CSS 出現 `at 52% 88%`）後改回 Draft；最後讀回 `draft: true`。
 - Playwright 讀回結果見 design-review。開場影片與截圖存於本次 session scratchpad（不提交二進位）。
 - production 未發布、未授權。
+
+## 2026-12-10 刪除花瓣細線標記 staging 讀回
+
+- Designer：先改 IX3 `i-ce239908`、`i-fa0b11ac` 拿掉花瓣動作，再刪兩個 `meetup_petal-mark` 元素；`query_elements` 讀回 0 個。
+- staging 發布一次（約 02:39 GMT，子網域，`customDomains: []`），發布前暫時取消 Draft，輪詢到 HTML 不再有 `meetup_petal-mark` 後改回 Draft；最後讀回 `draft: true`。
+- production 未發布、未授權。

@@ -168,3 +168,10 @@
 - 鎖捲動程式保底上限由 4.5 秒改 6 秒；實測開場後約 3.4～3.6 秒放開。
 - 第一次 staging 讀回發現淡青亮斑在副標正後方，白字對比降到約 2.1:1；把亮斑移到花瓣後面、藍紫加深，第二次讀回副標約 2.8:1（手機 3.3:1）。
 - staging 發布兩次讀回，每次改回 Draft；production 未發布。
+
+## 2026-12-10 — 刪除 eyebrow 上方的花瓣細線標記
+
+- 使用者說 Section Tag（eyebrow）上方的圖案品牌沒有，要刪掉。
+- 刪除 02「活動初衷」上方與 05 卡片上方兩個 `meetup_petal-mark`（含各五片 `meetup_petal-mark-leaf`）；class 保留未刪。
+- IX3：`i-ce239908` 只保留 02 標題進場，改名「Meetup • team header enters」；`i-fa0b11ac` 拿掉五片花瓣動作，大合照與玻璃卡各提前 0.2s 開始。
+- staging 發布一次讀回，改回 Draft；production 未發布。
