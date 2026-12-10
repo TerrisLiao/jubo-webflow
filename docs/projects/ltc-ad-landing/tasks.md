@@ -2,9 +2,12 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 審 v7.1（`weconnectcare`，Page ID `6b1a402d…`）：淺色版面、見證卡、手機單一按鈕、N.Copilot 標誌、服務 bento、照片 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；本機預覽 `preview/v7-preview.html`，截圖已交付；Designer 快照失敗 |
+| P0 | Terris 審 v8（`weconnectcare`，Page ID `6b1a402d…`）：首屏雙環用回來、首屏淺色品牌漸層、01 功能卡改成上方畫面 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；本機預覽 `preview/v8-preview.html`，桌機與手機截圖已交付；Designer 快照失敗 |
+| P0 | 發布 v8 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 未授權；staging 仍是 v7.1 |
+| P0 | 確認 01 的示意內容：IoT 量測面板數值、Jubo AI 提問框文字、主卡游標名牌 | 負責人確認可以這樣呈現，或換成真實產品畫面 | 待確認 |
+| — | Terris 審 v7.1：淺色版面、見證卡、手機單一按鈕、N.Copilot 標誌、服務 bento、照片 | 回覆核可或修改意見 | 已完成（2026-12-10）：Terris 要求環圈用回來、首屏換色、功能卡改上方畫面，做 v8 |
 | — | 發布 v7.1 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 已完成（2026-12-10）：09:08 UTC 發布，僅 webflow.io，頁面已恢復 Draft；桌機 89 秒、手機 110 秒影片已交付 |
-| P0 | Terris 看 v7.1 錄影，回覆整體設計意見 | 回覆核可或修改意見 | 待回覆 |
+| — | Terris 看 v7.1 錄影，回覆整體設計意見 | 回覆核可或修改意見 | 已完成（2026-12-10）：回饋見「Terris 審 v7.1」那一列，做 v8 |
 | P0 | 確認顧問照片 IMG_5168（/internship）中的顧問同意用在廣告頁 | 本人同意，或改用其他真實照片 | 待確認 |
 | P0 | 換掉「真人專屬顧問」服務卡的 AI 示意圖（/contact 的顧問諮詢圖） | 換成真實的團隊照片 | 待 Terris 提供照片 |
 | P1 | 每月線上講座卡換成不帶日期的三三分享會主視覺 | 卡片圖片不含特定日期 | 待素材；目前用 EP23 封面（asset `6b0e60cc6d6938be626a9b09`） |
@@ -25,7 +28,8 @@
 | P1 | 在 staging 實際送出一次表單 | 送出成功，Webflow 表單後台收到；通知信正常 | 未測；需決定用哪組測試資料 |
 | P1 | v6 依 Terris 指定的 Section Flow 在新 Draft 頁建置 | Data API 讀回一致；仍為 Draft | 已完成（2026-12-10，Data API 讀回） |
 | P1 | v7／v7.1 套用到同一個 Draft 頁：樣式、元素、圖片、CTA 文字、頁面自訂碼，刪除不再使用的 v6 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
-| P1 | 在 Designer 目視 v7 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer 連線 |
+| P1 | v8 套用到同一個 Draft 頁：首屏雙環與漸層、01 的 5 張功能卡、產品畫面 asset 與替代文字、head code，刪除不再使用的 8 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
+| P1 | 在 Designer 目視 v8 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer；元素快照一直失敗 |
 | P1 | 表單：機構類型選項、送出鈕 | 不使用 /contact | 已完成（2026-12-10）；選項待 Designer 目視 |
 | P2 | Designer「Clean up」未使用的 class：舊頁刪除後 v4 的 `ltc-demo*`、`ltc-hero2*`、`ltc-pick*` 等，以及 v4 之前的 `ltc-demo-old_*` | 未使用 class 已清除；資安頁 `is-current` 不受影響 | 待舊頁刪除 |
 | — | v5 審核、v5 在 Webflow 重建 | — | 被 v6 取代 |

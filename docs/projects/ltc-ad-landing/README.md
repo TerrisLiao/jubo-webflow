@@ -1,16 +1,16 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v7.1 已套用到 Webflow Draft 頁並發布到 staging（僅 webflow.io），production 未發布，待 Terris 確認**。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
+狀態：**v8 已套用到 Webflow Draft 頁，未發布，待 Terris 確認**。staging（僅 webflow.io）仍是 v7.1，production 未發布。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
 
-- Webflow 頁面（v7.1）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
+- Webflow 頁面（v8）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
 - 舊頁（v4，待刪除）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，slug `weconnectcare-v4-old`，Page ID `6b175d6e6a9881cbf650f486`，Draft。
-- v7 預覽：[preview/v7-preview.html](preview/v7-preview.html)。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
-- 舊預覽：[v6](preview/v6-preview.html)（v7 的前一版）、[v5](preview/v5-preview.html)（未建置）、[v4](preview/mobile-preview.html)（舊 Draft 頁的依據）。
-- 數字出處：[reference/v5-數據來源.md](reference/v5-數據來源.md)；v6、v7 新增的出處列在 v7 預覽的「審稿附註」與[現況](current-state.md)。
+- v8 預覽：[preview/v8-preview.html](preview/v8-preview.html)。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
+- 舊預覽：[v7](preview/v7-preview.html)（v7.1，目前 staging 上的版本）、[v6](preview/v6-preview.html)、[v5](preview/v5-preview.html)（未建置）、[v4](preview/mobile-preview.html)（舊 Draft 頁的依據）。
+- 數字出處：[reference/v5-數據來源.md](reference/v5-數據來源.md)；v6 之後新增的出處列在 v8 預覽的「審稿附註」與[現況](current-state.md)。
 - [現況](current-state.md)｜[待辦](tasks.md)｜[決策](decisions.md)｜[歷程](changelog.md)｜[部署](deployment.md)
 - 工作分支：`claude/exciting-bohr-1id5px`。
 
-## 七項定義（v6 訂定，v7 沿用）
+## 七項定義（v6 訂定，v7、v8 沿用）
 
 | 項目 | 內容 |
 |---|---|
@@ -27,18 +27,23 @@
 v7 視覺規則（Terris，2026-12-10）：
 - 除了頁尾，全部用白色或淺色底；背景的漸層圓球拿掉。
 - 內容要簡潔直覺，給第一次看到智齡的人看。手機只留一顆按鈕，不用框把按鈕包起來。
-- Jubo AI 用 N.Copilot 標誌。IoT 等其他產品不另做 logo，只用單純的漸層色圓點，可以緩慢流動。
+- Jubo AI 用 N.Copilot 標誌。IoT 等其他產品不另做 logo。（漸層色圓點在 v8 改成上方畫面卡，見下方 v8 規則。）
 - 照片以真實照片為主：客戶見面會的照片只用在見面會相關內容；顧問用 /internship 拿麥克風講解的照片；台大起源段用 /company 辦公室照片。
 - 服務區參考資安頁的 Bento 卡：上半圖片、下半文字，搭配站內 gradient。
 
-## Section Flow 與元件對照（v7）
+v8 視覺規則（Terris，2026-12-10）：
+- 首屏的環型設計用回來（v6 的雙環），配合淺色底改成淺色玻璃環。
+- 首屏顏色和其他區塊稍微不同：青綠 → 長春花藍 → 淡紫的淺色漸層，底部漸隱到頁面底色。
+- 01 產品的每張功能卡都是白卡：上方是漸層底的畫面，下方是標題與說明。畫面放真實產品畫面（照護管理系統、Hi 居服 App、家屬 LINE）或 HTML 小畫面（N.Copilot 提問框、IoT 量測面板），不再用漸層小圓點。參考 Terris 提供的兩張功能卡圖。
+
+## Section Flow 與元件對照（v8）
 
 Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。依[設計權威分層](../../standards/設計權威分層與頁面選擇矩陣.md) §1，這份指示就是 Section Flow 的確認依據。版型參考 Mobbin。
 
 | # | 區塊（H1／H2） | 回答的問題 | Mobbin 參考 | Webflow 做法 |
 |---|---|---|---|---|
-| 首屏 | 「把時間／還給照顧」：淺色底、青綠 logo、說明、CTA、四項服務軌道、數字膠囊 | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊 | `section_ltc6-hero`；第二行用 `gradient-headline`；CTA Button 實例 |
-| 01 | 產品「一個平台／串起每天的照護」：系統、Jubo AI（N.Copilot 標誌）、行動 App、智齡安心寶、IoT 五格 bento，加上導入後數字與 IoT 設備跑馬燈 | 有哪些產品 | Slash、Superhuman 的 bento | `ltc6-bento_*`；產品截圖綁 asset；圓點漸層流動寫在頁面 head code |
+| 首屏 | 「把時間／還給照顧」：淺色品牌漸層底、淺色玻璃雙環、青綠 logo、說明、CTA、四項服務軌道、數字膠囊 | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊 | `section_ltc6-hero`；第二行用 `gradient-headline`；雙環 `ltc6-hero_rings`（進場放大寫在頁面 head code）；CTA Button 實例 |
+| 01 | 產品「一個平台／串起每天的照護」：五張上方畫面卡，照護管理系統（主卡：系統畫面加護理師／社工／照服員游標）、Jubo AI（N.Copilot 標誌加提問框）、行動 App（Hi 居服 App 畫面）、智齡安心寶（家屬 LINE 血壓趨勢）、IoT（量測面板）；加上導入後數字與 IoT 設備跑馬燈 | 有哪些產品 | Slash、Superhuman 的 bento；Terris 提供的功能卡圖 | `ltc6-product_*`；畫面底色用站內 `gradient-bg` 色 combo；產品畫面綁 asset；提問框流動與游標浮動寫在頁面 head code |
 | 02 | 機構類型「選擇你的機構類型／看看日常怎麼變輕鬆」：住宿、日照、居服 | 適不適合我 | Headspace、Beside 的客群分流 | 原生 div 加 `data-ltc-tab`／`data-ltc-pane` 屬性，由頁面 footer script 切換 `is-ltc-on`，不用 Webflow Tabs 元件；三個 pane 各有市佔環、三項好處、常用模組、CTA；CTA 外層 `data-ltc-org` 會把機構類型帶入表單 |
 | 03 | 認識智齡「從台大研究室出發／走進全台長照現場」：起源、辦公室照片、數字、國際夥伴、四項強項、創辦人引言 | 團隊是誰、強項是什麼 | Customer.io、Mistral 的 about 加數字 | 淺色區；照片綁 asset；強項四格（手機左右滑） |
 | 04 | 顧問團隊「導入那天開始／顧問一路陪著你」：顧問照片、導入三階段、機構夥伴怎麼說（7 則見證跑馬燈） | 導入後有沒有人幫忙、別人用得怎樣 | Intercom、Cake 的支援區 | 見證卡跑馬燈（`[data-dup]` 複製，滑過暫停） |
@@ -52,12 +57,13 @@ Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。�
 - 頁面 head code 依 reduced-motion 決定是否加 `is-motion`。
 - 頁面 footer script（約 4.2 KB）負責 `[data-reveal]` 進場、數字跳動、市佔環、跑馬燈複製、機構類型分頁、表單帶入與手機 sticky。
 
-v6、v7 都不用舊頁的三個 IX3，它們只套用在舊頁。
+v6 之後都不用舊頁的三個 IX3，它們只套用在舊頁。
 
 落地頁不放 Navbar、Footer、Announce Bar，保留 Global Style、Cookies、page-wrapper、main-wrapper、Page Gradient BG。
 
 ## 舊版
 
+- v7.1（2026-12-10，同一個 Draft 頁，目前在 staging）：淺色版面、首屏沒有環圈、01 功能卡用漸層小圓點與 N.Copilot 標誌，主卡左右排版。v8 依 Terris 回饋把環圈用回來，功能卡改成上方畫面。
 - v6（2026-12-10，同一個 Draft 頁，曾發布到 staging）：深色首屏與白色 logo、背景漸層球、03 深色區、張麗君名片與秉心三則引言、六格服務。v7 依 Terris 回饋改成淺色、簡化、真實照片。
 - v5（2026-12-10，只在 Git）：見面會風格首屏，加上省時數據、模組循環、三層平台、IoT、市佔環圖。v6 保留它的視覺語彙與數字，Section Flow 改依 Terris 的新指示。
 - v4（2026-12-09，舊 Draft 頁）：首屏理念與服務 → 機構 Tabs → 客戶故事 → 初衷 → 智齡是誰 → 表單。細節見[歷程](changelog.md)。

@@ -2,17 +2,17 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | v7.1 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`。v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
-| Webflow Designer | v7.1 已套用到現行頁，draft:true；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
-| staging | v7.1 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 09:08:37 UTC（v7.1）；先前 06:41 UTC（v6） | 兩次都由 Terris 授權（v7.1：「可以，發布到 staging 然後錄影片給我看」）。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 立刻恢復 Draft（v7.1 這次約 5 秒後）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
+| Git commit／PR | v8 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`。v8 預覽 commit `26f39f7`，v8 文件在其後的 commit；v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
+| Webflow Designer | v8 已套用到現行頁，draft:true；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
+| staging | v7.1 已發布，僅 `jubo-health.webflow.io`；v8 沒有發布（這一輪沒有授權）；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 09:08:37 UTC（v7.1）；先前 06:41 UTC（v6） | 兩次都由 Terris 授權（v7.1：「可以，發布到 staging 然後錄影片給我看」）。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 立刻恢復 Draft（v7.1 這次約 5 秒後）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
 | production | 未發布本頁 | — | 未授權發布。兩個正式網域的 lastPublished 在 2026-12-10 08:25:06 UTC 有一次更新，不是這次工作，當時本頁是 Draft；v7.1 staging 發布後讀回仍是 08:25:06 UTC。`https://www.jubo-health.com/weconnectcare` 回 404 |
 
-## 新頁客製程式碼（只在本頁，v7）
+## 新頁客製程式碼（只在本頁，v8）
 
-- head freeform code（約 4.5 KB）：
+- head freeform code（約 4.9 KB）：
   - 一行 script：沒有 reduced-motion 時在 `<html>` 加 `is-motion`。
-  - `<style>`：環圈 conic-gradient（`--ltc6-p`，機構分頁市佔環）、`[data-reveal]` 進場、產品與見證跑馬燈、分頁淡入、`ltc6Flow` 漸層圓點流動、N.Copilot SVG 尺寸、手機 bento 與強項卡的滑動對齊。只有在 `is-motion` 時才隱藏進場元素；reduced-motion 時停掉全部動畫。
-- footer freeform code（約 4.2 KB `<script>`，原始碼同 v7 預覽）：
+  - `<style>`：環圈 conic-gradient（`--ltc6-p`，機構分頁市佔環）、`[data-reveal]` 進場、產品與見證跑馬燈、分頁淡入、`ltc6Flow` 流動（首屏膠囊圓點、顧問區圓點、v8 的 Jubo AI 提問框；v8 拿掉產品圓點）、v8 首屏雙環進場放大（`ltc6Pop`）與產品卡游標浮動（`ltc6Float`）、N.Copilot SVG 尺寸、手機 bento 與強項卡的滑動對齊。只有在 `is-motion` 時才隱藏進場元素；reduced-motion 時停掉全部動畫。
+- footer freeform code（約 4.2 KB `<script>`，v8 沒有改，原始碼同 v7／v8 預覽）：
   - 跑馬燈複製一份內容（`[data-dup]`），產品與見證共用。
   - 數字跳動（`[data-count]`）與市佔環填色（`[data-ring]`）。
   - `[data-reveal]` 進場時加 `is-in`。
@@ -21,9 +21,9 @@
   - 手機 sticky：首屏、表單可見、輸入框聚焦或 Cookie 橫幅顯示時隱藏。
 - 不使用 IX3，不使用 HtmlEmbed。N.Copilot 標誌是 WHTML 插入的 inline SVG。
 
-## Asset（現行頁，v7.1）
+## Asset（現行頁，v8）
 
-- 01 產品截圖 System-UI-02 `6a38bdbc83e3f7b26e1acb3d`。
+- 01 產品畫面（v8）：照護管理系統 System-UI-02 `6a38bdbc83e3f7b26e1acb3d`（v7 已用，移到新主卡）、Hi 居服 App `6a3cdfb1e0fdd27ee9a6a37d`、家屬 LINE 血壓趨勢 `6af52b0a82e1b1efb1d5c0e2`。都是素材庫既有的 asset，v8 沒有上傳新檔。替代文字依畫面內容改寫，不用 asset 預設文字。
 - 02 機構分頁照片 `6a4364ef0bcbad6086e9e7df`、`6a4364f151250af4c2fe0f0a`、`6a4364f152c6cbd76b2a67df`，tab 與 pane 各用一次。
 - 03 辦公室照「正式成立」`6a4214570f8b718ed79b20b7`（/company）。
 - 04 顧問照 IMG_5168 `6a83b037dfda9c9b17fc7100`（/internship）。
