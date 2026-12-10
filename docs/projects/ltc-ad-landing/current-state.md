@@ -2,13 +2,13 @@
 
 - 文件更新日期：2026-12-10
 - 採用版本：v7.1，已套用到 v6 建立的同一個 Draft 頁，未發布。依據 [preview/v7-preview.html](preview/v7-preview.html)；v6 預覽保留作對照。Section Flow 與定義見 [README](README.md)。
-- staging 目前仍是 v6 的畫面（2026-12-10 06:41 UTC 發布）。v7 沒有發布到任何網域。
+- staging 已是 v7.1（2026-12-10 09:08 UTC，Terris 授權）。production 沒有發布。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v7.1） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 已是 v7.1；staging 停在 v6；production 未發布 |
+| 現行頁（v7.1） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v7.1；production 未發布 |
 | v4（待刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | draft:true，未發布；元素未動 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
@@ -44,10 +44,11 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - head（約 4.5 KB）：reduced-motion 判斷加 `is-motion`，加上 `<style>`。v7 新增 `ltc6Flow` 漸層流動、見證跑馬燈、N.Copilot SVG 尺寸、手機 bento 滑動對齊；拿掉首屏環圈動畫。
   - footer（約 4.2 KB）：`<script>`，功能與 v6 相同，見證跑馬燈沿用 `[data-dup]` 複製。
 
-## Staging（2026-12-10，v6）
+## Staging（2026-12-10）
 
-- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 授權發布 staging 以錄製 v6 影片；只發布 Webflow 子網域，兩個正式網域沒有動。這次授權只涵蓋那一輪，v7 要再發布需重新取得授權。
-- 發布後頁面已恢復 Draft，避免之後有人發布 production 時把未核可的頁面一起上線。staging 頁會保留 v6 內容，直到下次 staging 發布。
+- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 兩次授權發布 staging 錄製影片：06:41 UTC 是 v6，09:08 UTC 是 v7.1。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- 發布後頁面立刻恢復 Draft，避免之後有人發布 production 時把未核可的頁面一起上線。staging 頁會保留到下次 staging 發布。
+- v7.1 staging 讀回（Playwright，1440×900 與 iPhone 13）：頁面 script 沒有錯誤；只有被擋的 GTM 與 Cloudflare Turnstile 請求失敗。5 個 CTA 文字正確；見證跑馬燈複製後 14 張卡；手機強項卡與服務卡可左右滑（scroll-snap），沒有橫向溢出（page-wrapper `overflow-x: clip`）。頁高：桌機 10,186px，手機 11,266px。
 - v6 staging 實測（Playwright，1440×900 與 iPhone 13）：頁面 script 沒有錯誤；唯一失敗的請求是表單的 Cloudflare Turnstile，被沙箱網路擋下。分頁、市佔環、數字跳動、跑馬燈、手機 sticky 在錄影中逐格檢查正常。
 - 站台共用的 Page Gradient BG（`home-gradient-bg`）在沒有 GPU 的瀏覽器裡讓畫面只有約 10fps，所以影片改成逐格錄製。
 
@@ -62,7 +63,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 - 已驗證（本機預覽，Playwright）：v7 在 1440 與 390 的全頁與分區截圖目視通過；v7.1 換照後 03、04 的裁切在 1440 與 390 正常。沙箱擋 Poppins 字型主機，截圖用的是替代字型。
 - 未驗證：
   - v7 的 Designer 畫面與四個斷點：Designer 連線斷斷續續，元素快照失敗。
-  - v7 在 staging 或正式頁的實際畫面與 script：沒有發布，未測。
+  - production：沒有發布。
   - select 的選項：API 讀不到也寫不了 option，需要在 Designer 確認。
   - 輸入框 placeholder：聯絡人、聯絡電話仍顯示 Webflow 預設「Example Text」，API 不能改，需要在 Designer 處理。
   - 表單實際送出：沒有送出測試資料。

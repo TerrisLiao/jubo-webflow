@@ -1,6 +1,6 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v7.1 已套用到 Webflow Draft 頁，未發布，待 Terris 確認**。staging 上仍是 v6 的畫面。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
+狀態：**v7.1 已套用到 Webflow Draft 頁並發布到 staging（僅 webflow.io），production 未發布，待 Terris 確認**。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
 
 - Webflow 頁面（v7.1）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
 - 舊頁（v4，待刪除）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，slug `weconnectcare-v4-old`，Page ID `6b175d6e6a9881cbf650f486`，Draft。
@@ -58,6 +58,6 @@ v6、v7 都不用舊頁的三個 IX3，它們只套用在舊頁。
 
 ## 舊版
 
-- v6（2026-12-10，同一個 Draft 頁，staging 上仍是這版）：深色首屏與白色 logo、背景漸層球、03 深色區、張麗君名片與秉心三則引言、六格服務。v7 依 Terris 回饋改成淺色、簡化、真實照片。
+- v6（2026-12-10，同一個 Draft 頁，曾發布到 staging）：深色首屏與白色 logo、背景漸層球、03 深色區、張麗君名片與秉心三則引言、六格服務。v7 依 Terris 回饋改成淺色、簡化、真實照片。
 - v5（2026-12-10，只在 Git）：見面會風格首屏，加上省時數據、模組循環、三層平台、IoT、市佔環圖。v6 保留它的視覺語彙與數字，Section Flow 改依 Terris 的新指示。
 - v4（2026-12-09，舊 Draft 頁）：首屏理念與服務 → 機構 Tabs → 客戶故事 → 初衷 → 智齡是誰 → 表單。細節見[歷程](changelog.md)。

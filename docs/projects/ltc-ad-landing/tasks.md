@@ -3,7 +3,7 @@
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
 | P0 | Terris 審 v7.1（`weconnectcare`，Page ID `6b1a402d…`）：淺色版面、見證卡、手機單一按鈕、N.Copilot 標誌、服務 bento、照片 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；本機預覽 `preview/v7-preview.html`，截圖已交付；Designer 快照失敗 |
-| P0 | 發布 v7 到 staging，給 Terris 看實際頁面 | Terris 明確授權 | 待授權；staging 上仍是 v6 |
+| — | 發布 v7.1 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 已發布（2026-12-10 09:08 UTC，僅 webflow.io；頁面已恢復 Draft）；錄影見歷程 |
 | P0 | 確認顧問照片 IMG_5168（/internship）中的顧問同意用在廣告頁 | 本人同意，或改用其他真實照片 | 待確認 |
 | P0 | 換掉「真人專屬顧問」服務卡的 AI 示意圖（/contact 的顧問諮詢圖） | 換成真實的團隊照片 | 待 Terris 提供照片 |
 | P1 | 每月線上講座卡換成不帶日期的三三分享會主視覺 | 卡片圖片不含特定日期 | 待素材；目前用 EP23 封面（asset `6b0e60cc6d6938be626a9b09`） |
