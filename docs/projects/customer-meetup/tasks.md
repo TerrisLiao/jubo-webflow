@@ -19,9 +19,10 @@
 | 完成 | 滿版 Hero＋開場鎖捲動動畫（2026-12-10 稍晚） | staging 讀回：九種尺寸滿版無溢出；開場中滾輪與觸控被擋、結束後可捲；reduced-motion 與 #next 不鎖 |
 | 完成 | Hero 品牌色顆粒光＋花瓣放慢（2026-12-10 最後一輪） | staging 兩次讀回：花瓣無接縫、七種尺寸無溢出、鎖捲動約 3.4～3.6 秒放開；文字對比比原本好 |
 | 完成 | 刪除 02、05 eyebrow 上方的花瓣細線標記（2026-12-10 最後） | staging 讀回：0 個標記、三種寬度無溢出、無錯誤 |
+| 完成 | 整頁連續漸層＋動畫加多加細（2026-12-10） | staging 讀回：手機與桌機各段底色連成一片；新增進場與 15 組捲動視差結束狀態正確；無溢出、無錯誤；Hero 版面不變、對比提高、鎖捲動正常 |
 | P0 | 使用者用手機實機看開場動畫與鎖捲動 | 特別是 iOS Safari 的花瓣 3D 翻起、毛玻璃與顆粒；鎖住時間（約 3.5 秒動畫＋載入時間）是否太長 |
-| P0 | 使用者確認 B 版與青色 Hero | 白字在 #00b2c0 上對比約 2.6:1（低於 AA）；05 大合照與便當格重複，可換照片 |
-| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
+| P0 | 使用者確認 B 版與青色 Hero | 白字在青色 Hero 上仍低於 AA（2026-12-10 最新：副標桌機約 2.9:1、手機約 3.6:1）；05 大合照與便當格重複，可換照片 |
+| P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替。2026-12-10 新增的捲動視差與流動光要在實機看是否順、會不會太多 |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
 | P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
 | P2 | 清理已無元素使用的舊 meetup class | 先對照 Slater selector 清單；B 版後新增 `meetup_stack`、`meetup_purpose-text`、`meetup_stack-cut`、`meetup_stack-cut-fill`、`product-scroll-card_*` 的 meetup combo；刪標記後新增 `meetup_petal-mark`、`meetup_petal-mark-leaf`；`custom-code/jubo-motion.css` 仍針對 `.product-scroll-card_item`（本頁已不用） |

@@ -101,3 +101,14 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - Designer：先改 IX3 `i-ce239908`、`i-fa0b11ac` 拿掉花瓣動作，再刪兩個 `meetup_petal-mark` 元素；`query_elements` 讀回 0 個。
 - staging 發布一次（約 02:39 GMT，子網域，`customDomains: []`），發布前暫時取消 Draft，輪詢到 HTML 不再有 `meetup_petal-mark` 後改回 Draft；最後讀回 `draft: true`。
 - production 未發布、未授權。
+
+## 2026-12-10 整頁連續漸層＋動畫加多加細 staging 讀回
+
+- Designer：新增 `meetup_hero-copy`、`meetup_hero-mist`、`meetup_flow`（四個 combo）與對應元素，Logo、H1、副標移入文字外框；改四個區塊 class 與 `meetup_hero-wash`、`meetup_row-no-line`。IX3 改寫 9 組（`i-bcaa9bcd`、`i-ce239908`、`i-4e805994`、`i-61e469ff`、`i-dcf5972f`、四組 03 列、`i-fa0b11ac`），新增 15 組捲動視差；`list_interactions` 讀回本頁 26 組。
+- staging 發布三次（子網域，`customDomains: []`）：
+  - 約 05:32 GMT：送出發布後立刻改回 Draft，發布結果把頁面當草稿處理，staging `/meetup` 變 404。教訓：一定要輪詢到新內容出現後才改回 Draft。
+  - 約 05:34 GMT：重新取消 Draft、發布，輪詢到 `meetup_hero-mist` 出現（HTTP 200）後改回 Draft。
+  - 約 05:38 GMT：帶上文字高度壓暗帶，輪詢到共用 CSS 的 `.meetup_hero-wash` 出現 `#0b6f7842` 後改回 Draft。
+- 最後讀回 `draft: true`。Playwright 讀回結果見 design-review；截圖與影片存於本次 session scratchpad（不提交二進位）。
+- agent 網路擋掉 challenges.cloudflare.com 與 googletagmanager.com 的請求，屬第三方資源，與頁面無關。
+- production 未發布、未授權。

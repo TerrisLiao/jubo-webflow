@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 13 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses.",
+  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card, since deleted) + bento gallery. Read back from Webflow update/create results. All 26 meetup interactions are page-scoped (11 entrance/hero ones plus 15 scroll parallax scrubs added in the 2026-12-10 continuous-gradient round; the other 4 interactions visible on the page are site-wide components). Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The petal line marks (meetup_petal-mark) above the 02 and 05 eyebrows were deleted at the end of 2026-12-10. The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses. Since the 2026-12-10 continuous-gradient round, section headers animate their Section Tag (pop) and H2 (rise) separately instead of the whole wrapper, row/next/purpose glass cards stagger their inner text, and scroll scrubs move the gradient flow layers (meetup_flow), photo frames and gallery photos.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
@@ -304,7 +304,7 @@
     },
     {
       "id": "i-bcaa9bcd",
-      "name": "Meetup • petal fan hero parallax",
+      "name": "Meetup • hero scroll-out parallax (fan, glow, copy, mist)",
       "trigger": "wf:scroll on meetup_hero-panel 2eafbb27-f931-4488-0527-01a4cad48f4b, start 'top top', end 'bottom top', scrub 1",
       "timeline": "t-7fc0d04b",
       "reduced_motion": "dont-animate",
@@ -338,8 +338,54 @@
               18
             ]
           }
+        },
+        {
+          "id": "copy-rise",
+          "targets": [
+            "f642c6d3-c6ae-62f8-a045-9a905487a561 meetup_hero-copy"
+          ],
+          "position": 0,
+          "duration": 1,
+          "ease": 0,
+          "transform": {
+            "y": [
+              0,
+              -120
+            ]
+          }
+        },
+        {
+          "id": "copy-fade",
+          "targets": [
+            "f642c6d3-c6ae-62f8-a045-9a905487a561 meetup_hero-copy"
+          ],
+          "position": 0,
+          "duration": 0.7,
+          "ease": 0,
+          "transform": {
+            "opacity": [
+              "100%",
+              "0%"
+            ]
+          }
+        },
+        {
+          "id": "mist-grow",
+          "targets": [
+            "0b85a437-77ba-208d-1038-73d526614126 meetup_hero-mist"
+          ],
+          "position": 0,
+          "duration": 1,
+          "ease": 0,
+          "transform": {
+            "scaleY": [
+              1,
+              1.8
+            ]
+          }
         }
-      ]
+      ],
+      "note": "2026-12-10 continuous-gradient round: logo, H1 and subtitle moved into meetup_hero-copy so they lift and fade together; the bottom mist grows as the hero scrolls away."
     },
     {
       "id": "i-ce239908",
@@ -349,22 +395,37 @@
       "reduced_motion": "skip-to-end",
       "actions": [
         {
-          "id": "head",
-          "target": "ce01363a header",
+          "id": "tag",
+          "target": "8db0d6ea-f0c9-fc20-823e-775aa9739bac Section Tag instance",
           "opacity": [
             "0%",
             "100%"
           ],
-          "y": [
-            32,
+          "scale": [
+            0.85,
+            1
+          ],
+          "duration": 0.6,
+          "position": 0,
+          "ease": 14
+        },
+        {
+          "id": "h2",
+          "target": "5863665b-3c2e-3884-d395-8d30dda45b1d meetup_section-h2",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "yPercent": [
+            40,
             0
           ],
-          "duration": 0.7,
-          "position": 0,
-          "ease": 8
+          "duration": 0.9,
+          "position": 0.12,
+          "ease": 26
         }
       ],
-      "note": "2026-12-10: the petal line mark above the 02 eyebrow was deleted at the user's request; its five leaf actions were removed."
+      "note": "2026-12-10: the petal line mark above the 02 eyebrow was deleted; in the continuous-gradient round the wrapper fade was replaced by a tag pop and an H2 rise."
     },
     {
       "id": "i-dcf5972f",
@@ -402,6 +463,25 @@
           "duration": 1.1,
           "position": 0.3,
           "ease": 26
+        },
+        {
+          "id": "copy",
+          "target": "d697b817 lead + a4bea062 meetup_purpose-p",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "y": [
+            16,
+            0
+          ],
+          "duration": 0.8,
+          "position": 0.6,
+          "stagger": {
+            "each": 0.14,
+            "from": "start"
+          },
+          "ease": 26
         }
       ]
     },
@@ -410,13 +490,45 @@
       "name": "Meetup • experience header enters",
       "trigger": "wf:scroll top 85%, play on enter, on 5665b49a-7958-25c3-242c-71cb6753460b",
       "timeline": "t-87612cc0",
-      "reduced_motion": "skip-to-end"
+      "reduced_motion": "skip-to-end",
+      "actions": [
+        {
+          "id": "tag",
+          "target": "de63a2ba-2297-00fd-3132-5c9063866bf4 Section Tag instance",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "scale": [
+            0.85,
+            1
+          ],
+          "duration": 0.6,
+          "position": 0,
+          "ease": 14
+        },
+        {
+          "id": "h2",
+          "target": "0947cd02-3905-66d0-855a-a52e661aac5b meetup_section-h2",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "yPercent": [
+            40,
+            0
+          ],
+          "duration": 0.9,
+          "position": 0.12,
+          "ease": 26
+        }
+      ]
     },
     {
       "id": "activity-row-reveals",
       "trigger": "wf:scroll top 80%, play on enter, on each meetup_row",
       "reduced_motion": "skip-to-end",
-      "actions": "row photo img scale 1.08 -> 1 and opacity 0 -> 100% (1.4s, expo.out, position 0); row glass card y 40 -> 0 and opacity 0 -> 100% (1.1s, expo.out, position 0.25)",
+      "actions": "row photo img scale 1.08 -> 1 and opacity 0 -> 100% (1.4s, expo.out, 0); glass card y 40 -> 0 and opacity (1.1s, expo.out, 0.25); number meetup_row-no-text x -12 -> 0 and opacity (0.7s, expo.out, 0.45); line meetup_row-no-line scaleX 0 -> 1 from the left (0.8s, power3.inOut, 0.5); H3 and text y 16 -> 0 and opacity, stagger 0.12 (0.8s, expo.out, 0.55)",
       "items": [
         {
           "id": "i-403c9208",
@@ -424,7 +536,11 @@
           "row_el": "99609a3a-5fbd-04be-b7c8-8f06f649e018",
           "image": "cb3f2e69",
           "glass": "00023667",
-          "timeline": "t-34ebc688"
+          "timeline": "t-34ebc688",
+          "number": "04992f43",
+          "line": "dfa24170",
+          "h3": "cd78790c",
+          "text": "433e8db4"
         },
         {
           "id": "i-122dc6ed",
@@ -432,7 +548,11 @@
           "row_el": "e647fb9a-8ba8-c4be-4e8d-22d945882d48",
           "image": "4f2a7bb2",
           "glass": "53cd05e9",
-          "timeline": "t-b2c7dc27"
+          "timeline": "t-b2c7dc27",
+          "number": "97491a51",
+          "line": "a930aec5",
+          "h3": "cfc2c115",
+          "text": "c093d1b3"
         },
         {
           "id": "i-bce9f285",
@@ -440,7 +560,11 @@
           "row_el": "06ce49ea-c397-8c3d-34d3-8dc08dcbeda2",
           "image": "2af1799d",
           "glass": "67129d97",
-          "timeline": "t-6c2a4765"
+          "timeline": "t-6c2a4765",
+          "number": "9ef1a05b",
+          "line": "453c2d36",
+          "h3": "345a9ee2",
+          "text": "ff76f6f8"
         },
         {
           "id": "i-c50b6216",
@@ -448,7 +572,11 @@
           "row_el": "29b4fa0e-6ee8-3fee-bc11-6d586b82833c",
           "image": "9baac916",
           "glass": "c6bbdccd",
-          "timeline": "t-a2e4cd56"
+          "timeline": "t-a2e4cd56",
+          "number": "6abe181d",
+          "line": "7fc83fd2",
+          "h3": "86ea8584",
+          "text": "bb503eac"
         }
       ],
       "removed": "Swiss-cut card scrubs i-c22b40b0, i-751f1699, i-da696d6a, i-2872b191 deleted 2026-12-10 with the stacked cards (i-504d84c2 for card 05 was deleted earlier)"
@@ -461,20 +589,49 @@
       "reduced_motion": "skip-to-end",
       "actions": [
         {
-          "id": "head",
+          "id": "tag",
+          "target": "7e1300f1-1db4-73dd-bd12-9ab627a08bd3 Section Tag instance",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "scale": [
+            0.85,
+            1
+          ],
+          "duration": 0.6,
           "position": 0,
-          "duration": 0.7,
-          "ease": 8,
-          "transform": {
-            "opacity": [
-              "0%",
-              "100%"
-            ],
-            "y": [
-              32,
-              0
-            ]
-          }
+          "ease": 14
+        },
+        {
+          "id": "h2",
+          "target": "981668ae-9862-cfee-e5df-d83a2d4dbf6e meetup_section-h2",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "yPercent": [
+            40,
+            0
+          ],
+          "duration": 0.9,
+          "position": 0.12,
+          "ease": 26
+        },
+        {
+          "id": "p",
+          "target": "8f3a3528 meetup_section-p",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "y": [
+            16,
+            0
+          ],
+          "duration": 0.8,
+          "position": 0.24,
+          "ease": 26
         },
         {
           "id": "tiles",
@@ -486,7 +643,7 @@
             "51f664d3-5840-9e82-0640-7c28f21ae8cf feedback",
             "71f80366-b4b5-041d-dc0b-47fc5445ba9c room"
           ],
-          "position": 0.2,
+          "position": 0.3,
           "duration": 0.9,
           "stagger": {
             "each": 0.1,
@@ -542,9 +699,301 @@
           "duration": 1.1,
           "position": 0.25,
           "ease": 26
+        },
+        {
+          "id": "tag",
+          "target": "1e85cb62 Section Tag instance",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "scale": [
+            0.85,
+            1
+          ],
+          "duration": 0.6,
+          "position": 0.45,
+          "ease": 14
+        },
+        {
+          "id": "title",
+          "target": "d7e20acb-...ece9 meetup_next-title",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "yPercent": [
+            40,
+            0
+          ],
+          "duration": 0.9,
+          "position": 0.55,
+          "ease": 26
+        },
+        {
+          "id": "copy",
+          "target": "d7e20acb-...eceb + 25be1634 meetup_stack-p",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "y": [
+            16,
+            0
+          ],
+          "duration": 0.8,
+          "position": 0.7,
+          "stagger": {
+            "each": 0.12,
+            "from": "start"
+          },
+          "ease": 26
+        },
+        {
+          "id": "cta",
+          "target": "d7e20acb-...ecec meetup_cta-wrap (data-meetup-line-slot kept)",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "scale": [
+            0.9,
+            1
+          ],
+          "duration": 0.7,
+          "position": 0.95,
+          "ease": 14
         }
       ],
       "note": "2026-12-10: the petal line mark above the 05 card was deleted at the user's request; its five leaf actions were removed and the photo / card start 0.2 s earlier."
+    },
+    {
+      "id": "scroll-parallax-scrubs",
+      "added": "2026-12-10 continuous-gradient round",
+      "trigger": "wf:scroll, start 'top bottom', end 'bottom top', scrub 1 (each item has its own trigger)",
+      "reduced_motion": "dont-animate",
+      "items": [
+        {
+          "id": "i-5fe15489",
+          "name": "Meetup • parallax: experience gradient flow",
+          "trigger": "d7e20acb-...ecb1 section_meetup-experience",
+          "target": "d337ea3a-40b6-1b04-06cf-d6f14d1bf0ac meetup_flow.is-exp",
+          "transform": {
+            "y": [
+              80,
+              -80
+            ]
+          },
+          "timeline": "t-cc3f6b49"
+        },
+        {
+          "id": "i-75c8857b",
+          "name": "Meetup • parallax: moments gradient flow",
+          "trigger": "a42ad091 section_meetup-photos",
+          "target": "75f4643a-1f53-2a0b-3d39-a73301127164 meetup_flow.is-photos",
+          "transform": {
+            "y": [
+              80,
+              -80
+            ]
+          },
+          "timeline": "t-d8796163"
+        },
+        {
+          "id": "i-5807ad6c",
+          "name": "Meetup • parallax: next gradient flow",
+          "trigger": "d7e20acb-...ed08 section_meetup-next",
+          "target": "a53ecec7-1294-ca16-978b-734a01117d00 meetup_flow.is-next",
+          "transform": {
+            "y": [
+              80,
+              -80
+            ]
+          },
+          "timeline": "t-ce945d1c"
+        },
+        {
+          "id": "i-8c66c7d5",
+          "name": "Meetup • parallax: team photo frame",
+          "trigger": "self",
+          "target": "85370bae img-mask.is-meetup-team",
+          "transform": {
+            "y": [
+              30,
+              -30
+            ]
+          },
+          "timeline": "t-eb8cdcb1"
+        },
+        {
+          "id": "i-4f342b5d",
+          "name": "Meetup • parallax: activity row 01 photo frame",
+          "trigger": "self",
+          "target": "f37e2ce4 img-mask.is-meetup-stack",
+          "transform": {
+            "y": [
+              30,
+              -30
+            ]
+          },
+          "timeline": "t-f4c81daf"
+        },
+        {
+          "id": "i-75e8d767",
+          "name": "Meetup • parallax: activity row 02 photo frame",
+          "trigger": "self",
+          "target": "444e7fc5 img-mask.is-meetup-stack",
+          "transform": {
+            "y": [
+              30,
+              -30
+            ]
+          },
+          "timeline": "t-f3d36d8b"
+        },
+        {
+          "id": "i-b7b42441",
+          "name": "Meetup • parallax: activity row 03 photo frame",
+          "trigger": "self",
+          "target": "651aa17c img-mask.is-meetup-stack",
+          "transform": {
+            "y": [
+              30,
+              -30
+            ]
+          },
+          "timeline": "t-730e9d25"
+        },
+        {
+          "id": "i-ca843d58",
+          "name": "Meetup • parallax: activity row 04 photo frame",
+          "trigger": "self",
+          "target": "340b879c img-mask.is-meetup-stack",
+          "transform": {
+            "y": [
+              30,
+              -30
+            ]
+          },
+          "timeline": "t-42ed023e"
+        },
+        {
+          "id": "i-ad560ed7",
+          "name": "Meetup • parallax: next group photo frame",
+          "trigger": "self",
+          "target": "2a873bcd img-mask.is-meetup-next",
+          "transform": {
+            "y": [
+              30,
+              -30
+            ]
+          },
+          "timeline": "t-31d5fd34"
+        },
+        {
+          "id": "i-1dc2194f",
+          "name": "Meetup • parallax: gallery photo 1",
+          "trigger": "b70468bc mask",
+          "target": "ec94b783 img",
+          "transform": {
+            "scale": [
+              1.14,
+              1.14
+            ],
+            "yPercent": [
+              -6,
+              6
+            ]
+          },
+          "timeline": "t-12c74fa9"
+        },
+        {
+          "id": "i-87d31015",
+          "name": "Meetup • parallax: gallery photo 2",
+          "trigger": "0b16c916 mask",
+          "target": "b89d1ee4 img",
+          "transform": {
+            "scale": [
+              1.14,
+              1.14
+            ],
+            "yPercent": [
+              -6,
+              6
+            ]
+          },
+          "timeline": "t-39ee2d2f"
+        },
+        {
+          "id": "i-8759d4cc",
+          "name": "Meetup • parallax: gallery photo 3",
+          "trigger": "28fff027 mask",
+          "target": "86963a90 img",
+          "transform": {
+            "scale": [
+              1.14,
+              1.14
+            ],
+            "yPercent": [
+              -6,
+              6
+            ]
+          },
+          "timeline": "t-7bc4ac66"
+        },
+        {
+          "id": "i-90b39451",
+          "name": "Meetup • parallax: gallery photo 4",
+          "trigger": "3a60bf85 mask",
+          "target": "1a63f8fb img",
+          "transform": {
+            "scale": [
+              1.14,
+              1.14
+            ],
+            "yPercent": [
+              -6,
+              6
+            ]
+          },
+          "timeline": "t-9c06f9d1"
+        },
+        {
+          "id": "i-39e41805",
+          "name": "Meetup • parallax: gallery photo 5",
+          "trigger": "51f664d3 mask",
+          "target": "c3f9d192 img",
+          "transform": {
+            "scale": [
+              1.14,
+              1.14
+            ],
+            "yPercent": [
+              -6,
+              6
+            ]
+          },
+          "timeline": "t-9223aba7"
+        },
+        {
+          "id": "i-be67ea1c",
+          "name": "Meetup • parallax: gallery photo 6",
+          "trigger": "71f80366 mask",
+          "target": "d463a3ee img",
+          "transform": {
+            "scale": [
+              1.14,
+              1.14
+            ],
+            "yPercent": [
+              -6,
+              6
+            ]
+          },
+          "timeline": "t-c6f10d5a"
+        }
+      ],
+      "note": "Every scrub moves a different element or property than the entrances: entrances animate the images (scale/opacity) and glass cards, scrubs move the frames (y). Gallery entrances move the masks, so gallery scrubs move the images inside. The team flow layer has no scrub because its top band continues the hero mist color and must stay aligned."
     }
   ]
 }
