@@ -112,3 +112,10 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - 最後讀回 `draft: true`。Playwright 讀回結果見 design-review；截圖與影片存於本次 session scratchpad（不提交二進位）。
 - agent 網路擋掉 challenges.cloudflare.com 與 googletagmanager.com 的請求，屬第三方資源，與頁面無關。
 - production 未發布、未授權。
+
+## 2026-12-10 從 Drive 換三張照片 staging 讀回
+
+- Designer：上傳 3 個 WebP 資產（`6b1a40ff94ea293dbd7d445f`、`6b1a40ffd4265697b177b649`、`6b1a40ffae4f9f736976fab3`，S3 201、CDN 200 大小一致）；`set_image_asset` 換 03 第 3 列、便當格第 2、5 格，`altText` 改寫；`get_settings` 讀回新資產 ID 與 alt。
+- staging 發布一次（約 06:06 GMT，子網域，`customDomains: []`）：先取消 Draft、發布，輪詢到 HTML 同時出現三個新資產網址後才改回 Draft；最後讀回 `draft: true`。
+- Playwright（1440×900、390×844）讀回：三張新圖都載入、alt 正確、舊的三個資產不再出現在頁面；`scrollWidth` 等於視窗寬；無頁面 JS 錯誤（agent 網路擋 challenges.cloudflare.com、googletagmanager.com，屬第三方）。截圖存於本次 session scratchpad（不提交二進位）。
+- production 未發布、未授權。

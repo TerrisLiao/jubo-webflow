@@ -31,3 +31,23 @@ Hero 的空會場照也用於照片牆小格；其他圖分配至活動內容與
 | 全體大合照（feature） | 2000×1333 | 201,768 | `6b198c43dee1520a43619956` |
 | 主視覺牆前三人合照 | 2000×1502 | 158,046 | `6b198c433227f715f6537086` |
 | Jubo 麥克風方塊 | 2000×1333 | 241,486 | `6b198c4383c623ad07a161c7` |
+
+## 2026-12-10 使用者要求換三張照片
+
+使用者說 03「智慧照護設備展示」的 IoT 廠商照不太 OK，04 便當格的智齡人員照與頒獎照（直式格子裁得太嚴重）也要換，請從同一個 Drive 資料夾找。重新看過全部 341 張縮圖（接觸表與原圖只存在 session scratchpad，不提交 Git），挑出下面三張，原圖 6048×4032（扭蛋為直式 4032×6048）縮小轉 WebP（quality 80）上傳，CDN 讀回 200、大小一致。
+
+| 位置 | 原圖 | 輸出尺寸 | Bytes | Webflow Asset ID | 取代 |
+|---|---|---|---|---|---|
+| 03 第 3 列 IoT 廠商 | [DSC_1757.jpg](https://drive.google.com/file/d/151LBDXndnQfed9p2xS3dadoPiTW5eGV_/view) | 1600×1067 | 173,766 | `6b1a40ff94ea293dbd7d445f` | iot-demo DSC_1375 |
+| 便當格第 5 格 智齡人員 | [DSC_1340.jpg](https://drive.google.com/file/d/1V-gRI_d3rz7W4kFyVr3odO2YmWZ_JgOo/view) | 1400×933 | 104,428 | `6b1a40ffd4265697b177b649` | feedback DSC_1471 |
+| 便當格第 2 格（直式 `is-tall`） | [DSC_1800.jpg](https://drive.google.com/file/d/1U1E93qXleuALz7MjxwPZCcBWEPFIeYZ0/view) | 1100×1650 | 93,660 | `6b1a40ffae4f9f736976fab3` | prize DSC_1497 |
+
+新 alt：
+
+- IoT：「IoT 合作廠商在攤位用平板與感測設備，向照護夥伴說明使用方式」
+- 智齡人員：「智齡團隊成員拿著筆電，笑著向照護夥伴介紹系統」
+- 扭蛋：「與會夥伴轉動智齡 We Connect Care 扭蛋機」
+
+其他看過的候選：IoT 有 [DSC_2920](https://drive.google.com/file/d/149pRaAs8kSnkwJOXO6Cc6emyXAHMS155/view)（QSHION 床墊攤位，明亮乾淨，但看到的是床墊而不是連網設備）、[DSC_2895](https://drive.google.com/file/d/1LHYVo215KLIjnUUK8BgR7-X56tgbvluH/view)（AI 科技照護攤位，前景頭髮模糊）；智齡人員有 [DSC_1385](https://drive.google.com/file/d/1-Notgpzug-edAmqdZpUUp8MAftqcmpfz/view)（主視覺牆前拿手機說明）、[DSC_1346](https://drive.google.com/file/d/1y4_PR4Bya5XJeyFXbtDt6hMMjLIB_cIl/view)（Day Care 展架前聽客戶說話，方格裁切會切到人）；直式格子有 [DSC_1441](https://drive.google.com/file/d/1tq2PRowX_swXRNNv96TactNNuSQ3CYt5/view)（台上主持人與「客戶見面會」主視覺投影）。頒獎照 DSC_1476～1505 全是橫式、兩人拿獎牌站兩側，放進直式格子一定會切掉人或獎牌，所以這格改放直式照片。
+
+舊的三個資產（`6b17cd36010b7b434e0202d5`、`6b17cd39d5784bff8f165eae`、`6b17cd38bb03948a07e84a51`）頁面已不再使用，保留在 Assets 未刪除。
