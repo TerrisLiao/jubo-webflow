@@ -38,3 +38,6 @@
   - 01 產品：依 Terris 提供的兩張功能卡參考，5 張卡都改成白卡，上方漸層畫面、下方標題與說明，取代漸層小圓點。主卡放 System-UI-02 系統畫面與三個游標名牌（護理師／社工／照服員），標題改「住宿・日照・居服，三套專屬系統」；Jubo AI 放 N.Copilot 標誌、發光提問框與三個 AI 標籤；行動 App 放 Hi 居服 App 畫面；智齡安心寶放家屬 LINE 血壓趨勢；IoT 放玻璃量測面板（數值是示意）。桌機主卡跨 4 欄、Jubo AI 跨 2 欄，第二排三張各 2 欄；手機單欄。
   - Webflow：插入首屏雙環與 5 張新卡，移除舊的 5 張卡；N.Copilot 標誌移進 Jubo AI 卡；更新首屏底色與產品卡樣式，補平板、手機斷點；3 張產品畫面綁站內既有 asset 並改寫替代文字（WHTML 插入時沒帶 asset，App、LINE 兩張也漏了 class，已補上）；頁面 head code 換成 v8；刪除 8 個不再使用的 class。
   - 驗證：MCP 讀回元素、class、asset、替代文字、樣式與 head code 一致；本機 1440／820／390 截圖目視通過，桌機與手機截圖已交付。Designer 元素快照仍失敗，四個斷點沒有在 Designer 目視；Webflow 實際輸出沒有看過（未發布）。
+- 2026-12-10：依 Terris 授權把 v8 發布到 staging，交付連結（這次沒有錄影）。
+  - 發布：10:58:42 UTC，只發布 `jubo-health.webflow.io`；頁面取消 Draft 約 8 秒後恢復 Draft。兩個正式網域的 lastPublished 仍是 09:38:59 UTC（那次不是這次工作），正式網址仍是 404。
+  - staging 讀回（Playwright，1440×900 與 iPhone 13）：頁面 script 沒有錯誤；首屏雙環、01 的 5 張卡與 3 張產品畫面都正常載入，沒有橫向溢出；首屏與 01 截圖和本機預覽一致。

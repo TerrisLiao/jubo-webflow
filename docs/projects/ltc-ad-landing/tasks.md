@@ -2,8 +2,8 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 審 v8（`weconnectcare`，Page ID `6b1a402d…`）：首屏雙環用回來、首屏淺色品牌漸層、01 功能卡改成上方畫面 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；本機預覽 `preview/v8-preview.html`，桌機與手機截圖已交付；Designer 快照失敗 |
-| P0 | 發布 v8 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 未授權；staging 仍是 v7.1 |
+| P0 | Terris 審 v8（`weconnectcare`，Page ID `6b1a402d…`）：首屏雙環用回來、首屏淺色品牌漸層、01 功能卡改成上方畫面 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；staging 連結已交付；Designer 快照失敗 |
+| — | 發布 v8 到 staging 並給 Terris 連結 | Terris 明確授權 | 已完成（2026-12-10）：10:58 UTC 發布，僅 webflow.io，頁面已恢復 Draft；這次沒有錄影 |
 | P0 | 確認 01 的示意內容：IoT 量測面板數值、Jubo AI 提問框文字、主卡游標名牌 | 負責人確認可以這樣呈現，或換成真實產品畫面 | 待確認 |
 | — | Terris 審 v7.1：淺色版面、見證卡、手機單一按鈕、N.Copilot 標誌、服務 bento、照片 | 回覆核可或修改意見 | 已完成（2026-12-10）：Terris 要求環圈用回來、首屏換色、功能卡改上方畫面，做 v8 |
 | — | 發布 v7.1 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 已完成（2026-12-10）：09:08 UTC 發布，僅 webflow.io，頁面已恢復 Draft；桌機 89 秒、手機 110 秒影片已交付 |

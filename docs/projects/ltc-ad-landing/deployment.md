@@ -4,8 +4,8 @@
 |---|---|---|---|
 | Git commit／PR | v8 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`。v8 預覽 commit `26f39f7`，v8 文件在其後的 commit；v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
 | Webflow Designer | v8 已套用到現行頁，draft:true；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
-| staging | v7.1 已發布，僅 `jubo-health.webflow.io`；v8 沒有發布（這一輪沒有授權）；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 09:08:37 UTC（v7.1）；先前 06:41 UTC（v6） | 兩次都由 Terris 授權（v7.1：「可以，發布到 staging 然後錄影片給我看」）。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 立刻恢復 Draft（v7.1 這次約 5 秒後）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
-| production | 未發布本頁 | — | 未授權發布。兩個正式網域的 lastPublished 在 2026-12-10 08:25:06 UTC 有一次更新，不是這次工作，當時本頁是 Draft；v7.1 staging 發布後讀回仍是 08:25:06 UTC。`https://www.jubo-health.com/weconnectcare` 回 404 |
+| staging | v8 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 10:58:42 UTC（v8）；先前 09:08:37 UTC（v7.1）、06:41 UTC（v6） | 三次都由 Terris 授權（v8：「go staging and give me links」；v7.1：「可以，發布到 staging 然後錄影片給我看」）。v8 這次取消 Draft 到恢復 Draft 約 8 秒，curl 讀回 HTML 含 `ltc6-hero_rings`、5 個 `ltc6-product_visual`。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 立刻恢復 Draft（v7.1 這次約 5 秒後）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
+| production | 未發布本頁 | — | 未授權發布。兩個正式網域的 lastPublished 在 2026-12-10 08:25:06 UTC 有一次更新，不是這次工作，當時本頁是 Draft；v7.1 staging 發布後讀回仍是 08:25:06 UTC。之後在 09:38:59 UTC 又有一次正式網域發布，也不是這次工作，當時本頁是 Draft；v8 staging 發布後讀回仍是 09:38:59 UTC。`https://www.jubo-health.com/weconnectcare` 回 404 |
 
 ## 新頁客製程式碼（只在本頁，v8）
 
