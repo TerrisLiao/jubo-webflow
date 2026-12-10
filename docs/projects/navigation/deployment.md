@@ -26,11 +26,11 @@ Git：來源與分類已合併至 master（PR #20，2026-10-13）。Designer／s
 
 驗證完成：正式站首頁、資源頁、三三專區與 12 月 News，以及 staging 資源頁，每頁僅一個 Footer 新入口；點擊 Footer／資源頁 CTA 均到專區，四尺寸無橫向溢出、無 JS pageerror，Footer 新連結字色／字級／行高與相鄰連結一致。
 
-## 2026-12-10 客戶見面會入口（Navbar／Footer）
+## 2026-12-10 客戶見面會入口（Footer＋長照專業成長頁按鈕）
 
-- Designer：見 current-state「2026-12-10：客戶見面會入口」。三個新 Link 用 builder 建立時沒有存到連結（和 2026-10-14 同樣情況），已用 `set_link` 補上 page link 並讀回；icon HtmlEmbed 程式碼讀回一致。
-- 新資產 `6b1a6ce408ebbdf8166bc3e0`（`Resource-UI-05.webp`，57,250 bytes），S3 201、CDN 200 image/webp。
-- 預覽（不是 staging）：在正式站頁面用 Playwright 注入相同結構與 combo CSS 模擬。1440×900、1280×720、1024×768 第五項跨兩欄、滑過顯示第五張圖卡；390 手機選單「資源」展開有「客戶見面會」；Footer 欄位順序正確。
-- 影響：Navbar 與 Footer 是全站元件，只能整站發布（單頁發布本站會被拒），發布後所有頁面同時生效。
-- 發布：**未發布**，待使用者授權。發布後要讀回：任一頁大選單第五項連結與圖卡、手機選單、Footer 連結 `href="/resources/customer-event"`、各頁無橫向溢出。
-- 回退：刪除四個新增節點（大選單文字項、圖卡、手機連結、Footer 連結）與兩個 `is-5` combo 後整站發布。
+- Designer：見 current-state「2026-12-10：客戶見面會入口」。Footer 新 Link 用 builder 建立時沒有存到連結（和 2026-10-14 同樣情況），已用 `set_link` 補上 page link 並讀回。Glass Button 實例 props 讀回：CTA Text「了解更多客戶見面會」、CTA Links `{mode: page, pageId: 6b17af538b547212ee505c1b}`。
+- Navbar 一度修改後已還原：刪除新增節點與 `card-wrapper is-5`、`mm-single-text_wrapper is-5` 兩個 combo（讀回已不存在），Navbar definition 讀回和修改前完全一致。
+- 預覽（不是 staging）：在正式站長照專業成長頁用 Playwright 複製三三分享會那顆按鈕、改文字與連結後放進客戶見面會列：1440 與 390 位置和其他列一致、無橫向溢出。
+- 影響：Footer 是全站元件，只能整站發布（單頁發布本站會被拒），發布後所有頁面同時生效。
+- 發布：**未發布**，待使用者授權。發布後要讀回：Footer 連結 `href="/resources/customer-event"`、長照專業成長頁按鈕連結、見面會頁頁尾、無橫向溢出。
+- 回退：刪除 Footer 新連結、刪除長照專業成長頁 Glass Button 實例 `dd9ddce3-…8744`、刪除見面會頁 Footer 實例後整站發布。

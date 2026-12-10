@@ -7,7 +7,7 @@
 - 沒有修改共用 Component、utility、Variables、Slater 或 GA4 hooks；共用 class 只加本頁 combo。`data-meetup-line-slot` 保留在 `meetup_cta-wrap`。
 - 頁面設定 Before `</body>` 有一段開場鎖捲動程式（[原始碼](../../../custom-code/meetup/intro-scroll-lock.html)，2026-12-10 新增，讀回與 repo 一致）：IX3 做不到暫停 Lenis，所以用頁面層 JS；以最後一片花瓣的 `data-meetup-intro="last"` 為鉤子。花瓣放慢後，保底上限由 4.5 秒改 6 秒（同日最後一輪，讀回一致）；05 玻璃花這輪依使用者要求改成最多鎖 3 秒（從程式執行、頁面出現時起算），慢速網路下動畫還沒播完也會放開、動畫繼續播（讀回與 repo 一致）。
 - 使用者要求：不要 header，最底放和 JP 頁一樣的回到頂端箭頭。2026-12-10 使用者改為要加 Footer（「至少讓他們有個地方可以離開」），Header 仍不加，讓 Hero 乾淨。
-- 2026-12-10（Designer 已改、未發布）：共用 Footer 實例 `7d1820e9-c27b-ae06-0e9b-e90243ad4e26` 放在 `main-wrapper` 內、內容包 `d7e20acb-…ed09` 之後（同 `/resources/jubo-33-live-stream` 的位置），回頂箭頭留在 Footer 上方。全站 Navbar「資源」大選單（第五項＋圖卡）、手機選單與 Footer「資源」都加了「客戶見面會」，細節見 [導覽現況](../navigation/current-state.md)。
+- 2026-12-10（Designer 已改、未發布）：共用 Footer 實例 `7d1820e9-c27b-ae06-0e9b-e90243ad4e26` 放在 `main-wrapper` 內、內容包 `d7e20acb-…ed09` 之後（同 `/resources/jubo-33-live-stream` 的位置），回頂箭頭留在 Footer 上方。Footer「資源」加了「客戶見面會」，長照專業成長頁「客戶見面會」列加了「了解更多客戶見面會」按鈕；不進導覽列（一度加到 Navbar，使用者說不要，已還原）。細節見 [導覽現況](../navigation/current-state.md)。
 
 ## Section Flow
 

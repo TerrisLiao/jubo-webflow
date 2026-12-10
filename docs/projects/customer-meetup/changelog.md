@@ -241,9 +241,10 @@
 - 使用者確認整站發布。發布前再發一次 staging 比對：08:14 之後新增的樣式只有 ltc 落地頁草稿的 `ltc6-*`，已上線頁面沒用到。
 - 2026-12-10 08:25:06 GMT 整站發布到 www／apex 與 Webflow 子網域。正式站 `/resources/customer-event` 四種寬度讀回通過、分享標籤正確；9 頁與 staging 一致。一併上線：全站稽核修正、IoT 申請表 v2、三三分享會第 26 輪排版。
 
-## 2026-12-10 — 加入導覽與 Footer（未發布）
+## 2026-12-10 — Footer 與長照專業成長頁入口（未發布）
 
-- 使用者：把入口加到導覽「資源」與 Footer「資源」，本頁加 Footer、不加 Header。
-- 共用 Navbar：大選單「資源」第五項「客戶見面會」（跨兩欄）＋第五張圖卡（大合照，新資產 `Resource-UI-05.webp`）、手機選單「資源」加一項；共用 Footer「資源」三三分享會後加「客戶見面會」。
+- 使用者：入口加到 Footer「資源」，本頁加 Footer、不加 Header。
+- 先誤加到 Navbar「資源」大選單（第五項＋圖卡）與手機選單；使用者更正不要放導覽列，改在長照專業成長頁提到客戶見面會的地方加按鈕。Navbar 已刪除新增節點與兩個 `is-5` combo，讀回和原本完全一致。
+- 共用 Footer「資源」三三分享會後加「客戶見面會」；長照專業成長頁分頁區「客戶見面會」列加 Glass Button「了解更多客戶見面會」（連本頁）。
 - 本頁：`main-wrapper` 內容後加 Footer 實例；不加 Navbar。
-- 前後完整樹比對與注入模擬見 [導覽部署](../navigation/deployment.md)。未發布 staging／production。
+- 讀回與注入模擬見 [導覽部署](../navigation/deployment.md)。未發布 staging／production。

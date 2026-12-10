@@ -11,15 +11,10 @@
 - `/resources/education`（page `6a2e38cda77c1ee08c7f8ba1`）Glass Button instance `2179076d-4294-fc5f-f4b8-650f613dd46d`：只覆寫 CTA Text 與 CTA Links，不改 Glass Button definition、樣式與其他實例。
 - 已正式發布 task `9de59f8f-6ad3-447f-8f72-041d614e48ef`，www／apex lastPublished 均 `2026-11-10T11:03:04.349Z`，並發布 staging。驗證見 `custom-code/monthly-sharing/2026-11-10-entrances-qa.json`。
 
-## 2026-12-10：客戶見面會入口（Navbar 資源、手機選單、Footer 資源）
+## 2026-12-10：客戶見面會入口（Footer 資源＋長照專業成長頁按鈕）
 
-使用者要求把客戶見面會（`/resources/customer-event`，page `6b17af538b547212ee505c1b`）加進導覽「資源」與 Footer「資源」。**Designer 已改、已讀回；staging 與 production 都未發布**（共用元件，需整站發布）。
+使用者要求客戶見面會（`/resources/customer-event`，page `6b17af538b547212ee505c1b`）加進 Footer「資源」，並在長照專業成長頁提到客戶見面會的地方加按鈕；**不進 Navbar**。**Designer 已改、已讀回；staging 與 production 都未發布**（Footer 是共用元件，需整站發布）。
 
-- Navbar definition `24d484de-b8de-0ddb-97f8-bf58fc68c6bf`（42 個實例）：
-  - 桌機大選單 `mega-menu_wrapper is-resources`：右側在「IoT設備列表」後新增 `f5d1f00b-c9e1-6bcd-90c4-5ee25b33f8de`（`mm-single-text_wrapper is-5`，page link），Material Symbols `diversity_3` 圖示（同其他四項的 32px 青色圓底 HtmlEmbed `mm-text_icon`），標題「客戶見面會」，說明「每年春秋走訪北中南，與智齡夥伴面對面交流新功能、積分課程與 IoT 體驗」。左側在 `card-wrapper is-4` 後新增 `81eab207-6c86-c389-9a9a-1c0eb6099247`（`card-wrapper is-5`）＞`solution_content-wrapper`＞`menu-ui-card` 圖 `Resource-UI-05.webp`（資產 `6b1a6ce408ebbdf8166bc3e0`，1120×680 透明底、中間 864×466 圓角大合照，格式同 Resource-UI-01～04）＋`Mega Menu Gradient BG` 實例。
-  - Slater `60292.js` 的大選單滑過切卡邏輯用 `is-\d+` 對應同號 `card-wrapper`，`is-5` 不用改程式。
-  - 新 combo：`.card-wrapper.is-5`（同 `is-4`：absolute、padding 0）、`.mm-single-text_wrapper.is-5`（`grid-column` 跨兩欄）。原本是 2×2，第五項放第三列滿寬，避免單獨一格。
-  - 手機選單「資源」accordion：在「IoT設備列表」後新增 `422f0940-080a-2c81-6f53-b0c07cc97b9e`（`mobile-sub_link`＞div「客戶見面會」，page link）。
-- Footer definition `bf559d46-0de7-0e5d-3110-35684e2ba87f`（實例數 41→42）：「資源」欄在「三三分享會」後新增 `a6075235-ee66-ccc1-eeaa-b0ba8af02c00`（`footer-link`＋`data-underline-link`＞div「客戶見面會」，page link）。
-- 前後完整樹比對：Navbar 290→304 節點、Footer 194→197，只有上述新增子樹與三個父層的子節點清單變動，其他節點與設定完全一致。
-- 沒有改既有 class、Variables、Slater／GA4 依賴；Jubo-Digital-Navbar／Footer 沒有資源欄，未動。
+- Footer definition `bf559d46-0de7-0e5d-3110-35684e2ba87f`（實例數 41→42，多的是見面會頁）：「資源」欄在「三三分享會」後新增 `a6075235-ee66-ccc1-eeaa-b0ba8af02c00`（`footer-link`＋`data-underline-link`＞div「客戶見面會」，page link）。前後完整樹比對：194→197 節點，只有新增子樹與父層子節點清單變動。
+- `/resources/education`（page `6a2e38cda77c1ee08c7f8ba1`）分頁區第三列「客戶見面會」：原本是四列中唯一沒有按鈕的一列。在說明段落後新增 Glass Button 實例 `dd9ddce3-426b-0d9d-9ac5-21f5c8918744`，只覆寫 CTA Text「了解更多客戶見面會」與 CTA Links（page link 到見面會頁），和三三分享會列的「了解更多三三分享會」同一種寫法；Glass Button definition、樣式與其他 6 個實例不變。
+- Navbar：一度在「資源」大選單與手機選單加了第五項，使用者說不要放導覽列，已刪除三個新增節點與兩個 `is-5` combo；讀回 Navbar definition 和修改前**完全一致**（290 節點，整棵樹 JSON 相同）。為它上傳的選單圖 `Resource-UI-05.webp`（資產 `6b1a6ce408ebbdf8166bc3e0`）現在沒有地方使用，未刪除。

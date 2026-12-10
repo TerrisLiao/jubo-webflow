@@ -170,9 +170,9 @@ QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-
   - 正式站與 staging 比對 9 頁（首頁、IoT 設備列表、三三分享會、長照專業成長、媒合平台、實習、智齡數位、公司、本頁）文字與 meta 0 差異；正式站共用 CSS `d320410db` 與 staging 相同；「每日每日」0 個；IoT 頁下載連結為 v2 docx。
 - 一併上線的其他修改：全站稽核錯字與實習、智齡數位頁首修正（見稽核與 jubo-digital 紀錄）、IoT 廠商申請表 v2（紀錄在分支 `claude/zealous-mendel-9cs2kg`，不在本分支）、三三分享會第 26 輪排版（見 monthly-sharing）、ltc 草稿用的未使用樣式。
 
-## 2026-12-10 加入導覽與 Footer：Designer 已改、未發布
+## 2026-12-10 Footer 與長照專業成長頁入口：Designer 已改、未發布
 
 - 本頁 `main-wrapper` 子節點讀回：Page Gradient BG → 內容包 `d7e20acb-…ed09` → Footer `7d1820e9-c27b-ae06-0e9b-e90243ad4e26`；沒有 Navbar。
-- Navbar／Footer 改動與讀回見 [導覽部署](../navigation/deployment.md)。
+- Footer、長照專業成長頁按鈕與 Navbar 還原的讀回見 [導覽部署](../navigation/deployment.md)。
 - 預覽：在正式站本頁用 Playwright 插入正式站 Footer HTML（加上新連結）模擬：1440／768／390 無橫向溢出，回頂箭頭區下接 Footer，Footer「資源」欄順序正確。這是模擬，不是 staging。
-- staging／production：都未發布；Navbar 與 Footer 是全站元件，需整站發布，等待使用者授權。
+- staging／production：都未發布；Footer 是全站元件，需整站發布，等待使用者授權。
