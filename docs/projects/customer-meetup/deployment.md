@@ -131,3 +131,14 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - Playwright 讀回與效能量測見 design-review；截圖存於本次 session scratchpad（不提交二進位）。
 - agent 網路擋掉 challenges.cloudflare.com、googletagmanager.com（第三方）與 production 網域，production 無法從這裡讀取。
 - production 未發布、未授權。
+
+## 2026-12-10 05 玻璃花與文案收尾 staging 讀回
+
+- Designer：新增 class `meetup_invite-bloom`、`meetup_invite-petal`（combo `is-1`～`is-12`）與花、十二片花瓣元素（`97460e83` 等）；刪除 05 花瓣扇 `a1038663` 與七片花瓣、03 四個編號元素；改 `meetup_invite` 內距、05 第二段文字、CTA Button 實例 Text prop「一起共襄盛舉」（讀回一致，連結不變）；刪除 class `meetup_row-no-text`。IX3：`i-fa0b11ac` 與四組列進場改寫，`get_interaction` 讀回；`list_interactions` 本頁仍 25 組。
+- 頁面 Before `</body>`：`set_page_freeform_code` 寫入 3 秒上限版本，`get_page_freeform_code` 讀回與 repo 檔一致。
+- staging 發布兩次（子網域，`customDomains: []`）：
+  - 約 07:17 GMT：取消 Draft、發布，輪詢到 HTML 有 `meetup_invite-bloom`、「一起共襄盛舉」、`MAX = 3000`，`meetup_row-no-text` 0 個後改回 Draft（`draft: true` 讀回、staging 200）。讀回發現平板與手機花偏右。
+  - 約 07:21 GMT：`meetup_invite-bloom` 改 `left: 50%`＋負 margin 後再取消 Draft、發布，輪詢到共用 CSS 出現 `margin:auto 0 auto -32rem` 後改回 Draft；`get_page_metadata` 讀回 `draft: true`，staging `/meetup` 仍 HTTP 200。
+- Playwright 讀回與效能量測見 design-review；截圖存於本次 session scratchpad（不提交二進位）。
+- agent 網路擋掉 challenges.cloudflare.com、googletagmanager.com（第三方），與頁面無關。
+- production 未發布、未授權。

@@ -209,3 +209,13 @@
 - 刪除本頁已無元素使用的舊 class（標題、舊 eyebrow 編號、舊 Hero、舊卡片等，清單見 current-state）。
 - 手機效能：改版前後各量一次（一般與降速 4G＋CPU 4 倍）。整頁少約 190 KB；動畫不增加下載量；捲動時沒有長任務；05 的玻璃花瓣讓降速 CPU 捲動稍慢（fps 26→24）。
 - staging 發布兩次：第一次讀回發現 390 寬 03 標題最後的「會」落單，改成詞組 span 後第二次讀回解決。最後改回 Draft；production 未發布。
+
+## 2026-12-10 — 05 玻璃花與文案收尾
+
+- 使用者同意兩項建議：05 花瓣拿掉毛玻璃、開場鎖捲動最多約 3 秒，然後再 staging 一次。過程中再加兩項：最後的 CTA 改成「一起共襄盛舉」，05 跟開頭要有點不一樣但同樣風格；03 的 01、02、03 編號直接刪掉，只用標題。
+- CTA 按鈕文字「加入智齡 LINE 官方帳號」→「一起共襄盛舉」（連結不變）；05 第二段「關注智齡官方 LINE，一起共襄盛舉。」→「關注智齡官方 LINE，掌握下一場見面會消息。」，避免重複。
+- 05：刪掉複製 Hero 的七片花瓣扇；新增 `meetup_invite-bloom` 與十二片 `meetup_invite-petal`（`is-1`～`is-12` 每 30° 一片，沒有 backdrop blur），在玻璃卡後方置中成一整朵花。`i-fa0b11ac` 改寫：花瓣順時針由 0.2 倍長出、整朵花由 −40° 轉正（3.2s）。`meetup_invite` 內距調整（桌機下方 13→6rem，手機上下 6.5rem）。
+- 03：刪除四個編號元素與 `meetup_row-no-text` class；四組列進場 IX 拿掉編號滑入，H3 與說明改 0.5s 開始。
+- 開場鎖捲動保底上限 6 秒 → 3 秒（`custom-code/meetup/intro-scroll-lock.html` 與頁面 Before `</body>` 同步，讀回一致）。
+- staging 發布兩次：第一次讀回發現平板與手機上花偏右（花比面板寬時 `left/right: 0` 加 `margin: auto` 會靠左），改成 `left: 50%` 加負 margin 後第二次讀回置中。最後改回 Draft；production 未發布。
+- 手機效能與鎖捲動時間重新量測，見 design-review。
