@@ -71,3 +71,12 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - 第一次發布後發現花瓣接縫，刪除顆粒 HtmlEmbed 後重新發布，第二次讀回接縫消失。
 - 截圖存於本次 session scratchpad（不提交二進位）。
 - production 未發布、未授權。
+
+## 2026-12-10 下方區塊 B 版＋Hero #00b2c0 staging 讀回
+
+- staging 發布三次（約 01:29、01:33、01:37 GMT，子網域，`customDomains: []`），每次發布前暫時取消 Draft，輪詢共用 CSS 出現新規則（如 `.meetup_next-title` 的新字級）後讀回，再改回 Draft；最後讀回 `draft: true`。
+- Playwright 1440×900、991×800、390×844、360×740：`scrollWidth` 等於視窗寬、無頁面 JS 錯誤、Hero 底色 `rgb(0, 178, 192)`、0 個 `product-scroll-card_list`、4 個 `meetup_row`、6 張 `meetup_glass` 不透明度 1、兩組花瓣細線標記展開；LINE 按鈕仍連 https://lin.ee/Clf7lXr。
+- 第一、二次讀回修正標題與引言換行（見 design-review），第三次讀回通過。
+- agent 網路擋掉 challenges.cloudflare.com 與 googletagmanager.com 的請求，屬第三方資源，與頁面無關。
+- 截圖存於本次 session scratchpad（不提交二進位）。
+- production 未發布、未授權。

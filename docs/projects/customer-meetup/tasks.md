@@ -15,11 +15,12 @@
 | 完成 | 使用者文案、瑞士切卡、便當格照片、拼貼字型 Hero（2026-12-09 夜） | staging 多次讀回，三種寬度無溢出、無錯誤；回頂箭頭可用 |
 | 完成 | 第 10 款拱形層 Hero＋第二版文案（2026-12-10） | staging 兩次讀回，三種寬度無溢出、無錯誤；CTA 確定連 LINE |
 | 完成 | 花瓣扇形 Hero＋第三版文案（2026-12-10 晚） | staging 兩次讀回，四種寬度無溢出、無錯誤；顆粒接縫已修 |
-| P0 | 下方區塊照片玻璃卡新版型 | 使用者從 A／B／C 選一個後才在 Designer 建；選定前不動版型 |
+| 完成 | 下方區塊 B 版（左右交錯＋花瓣細線標記）＋Hero 改 #00b2c0（2026-12-10 深夜） | staging 三次讀回，四種寬度無溢出、無錯誤；換行已修，320 寬 H2 保底斷行先接受 |
+| P0 | 使用者確認 B 版與青色 Hero | 白字在 #00b2c0 上對比約 2.6:1（低於 AA）；05 大合照與便當格重複，可換照片 |
 | P0 | 手機實機滑動與動畫驗收 | 已請使用者回報實際播放；snapshot 不提供時序／手勢證據，不能以靜態截圖代替 |
 | P0 | 印刷前確認 `/meetup` 與 QR UTM | 卡片印製後不應改網址 |
 | P1 | 明確取得 Publish 授權後，先 staging 再 production 驗證 | staging 已發布並讀回（2026-12-09）；production 待使用者授權，發布前需取消 Draft 並決定是否加入 sitemap |
-| P2 | 清理已無元素使用的舊 meetup class | 先對照 Slater selector 清單 |
+| P2 | 清理已無元素使用的舊 meetup class | 先對照 Slater selector 清單；B 版後新增 `meetup_stack`、`meetup_purpose-text`、`meetup_stack-cut`、`meetup_stack-cut-fill`、`product-scroll-card_*` 的 meetup combo；`custom-code/jubo-motion.css` 仍針對 `.product-scroll-card_item`（本頁已不用） |
 | P2 | 如需 noindex，再決定頁面 head 設定 | 目前只有排除 sitemap |
 
 使用者已指示繼續完成，這次落地不再重問相同設計方向；發布另需明確授權。

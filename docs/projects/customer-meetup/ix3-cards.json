@@ -1,5 +1,5 @@
 {
-  "note": "2026-12-10 petal fan hero (crystal option 04) + user copy v3 + Swiss-cut cards (4) + bento gallery. Read back from Webflow update results. All 11 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 26 = expo.out, 30 = sine.inOut. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. The stack cards also keep the scroll-driven CSS entrance in custom-code/jubo-motion.css.",
+  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card) + bento gallery. Read back from Webflow update/create results. All 13 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 26 = expo.out, 30 = sine.inOut. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. Petal mark leaves are meetup_petal-mark-leaf is-1..is-5 (-60, -30, 0, 30, 60 deg). The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
@@ -280,18 +280,136 @@
     },
     {
       "id": "i-ce239908",
-      "name": "Meetup • team header enters",
-      "trigger": "wf:scroll top 85%, play on enter, on ce01363a-b4d1-e551-30fa-71fbc0270ade (Our Purpose header)",
-      "timeline": "t-e11d53e7",
-      "reduced_motion": "skip-to-end"
+      "name": "Meetup • team header enters with petal mark",
+      "trigger": "wf:scroll top 85%, play on enter, on ce01363a-b4d1-e551-30fa-71fbc0270ade (02 header)",
+      "timeline": "t-45659548",
+      "reduced_motion": "skip-to-end",
+      "actions": [
+        {
+          "id": "head",
+          "target": "ce01363a header",
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "y": [
+            32,
+            0
+          ],
+          "duration": 0.7,
+          "position": 0,
+          "ease": 8
+        },
+        {
+          "target": "485586d5-d599-8ea9-dc57-81699d2f37ad",
+          "rotation": [
+            0,
+            -60
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.55,
+          "ease": 26
+        },
+        {
+          "target": "9b54d9b1-9a7e-97fe-8353-b837051ed74d",
+          "rotation": [
+            0,
+            -30
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.35,
+          "ease": 26
+        },
+        {
+          "target": "c7fc398f-4133-b480-2ecb-30d2dfe8ad62",
+          "rotation": [
+            0,
+            0
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.15,
+          "ease": 26
+        },
+        {
+          "target": "681e939f-42a4-c5fd-faad-2ea51001b978",
+          "rotation": [
+            0,
+            30
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.35,
+          "ease": 26
+        },
+        {
+          "target": "94336274-4e73-8ee0-6a08-22813bda2d03",
+          "rotation": [
+            0,
+            60
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.55,
+          "ease": 26
+        }
+      ]
     },
     {
       "id": "i-dcf5972f",
-      "name": "Meetup • purpose text rises",
-      "trigger": "wf:scroll top 85%, play on enter, on e782c61a-d31e-239a-d21c-bda3ec77c9c6 (meetup_purpose-text)",
-      "timeline": "t-39ae3d66",
+      "name": "Meetup • purpose photo and glass card rise",
+      "trigger": "wf:scroll top 80%, play on enter, on 9423f595-161a-bf6a-bd7b-eddc56a1eab9 (meetup_team-grid)",
+      "timeline": "t-a0af3d2e",
       "reduced_motion": "skip-to-end",
-      "actions": "wf:class meetup_purpose-p, stagger 0.12, opacity and y rise"
+      "actions": [
+        {
+          "id": "photo",
+          "target": "285d4925 team photo",
+          "scale": [
+            1.08,
+            1
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.6,
+          "position": 0,
+          "ease": 26
+        },
+        {
+          "id": "glass",
+          "target": "e782c61a meetup_glass.is-purpose",
+          "y": [
+            40,
+            0
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.1,
+          "position": 0.3,
+          "ease": 26
+        }
+      ]
     },
     {
       "id": "i-4e805994",
@@ -301,45 +419,45 @@
       "reduced_motion": "skip-to-end"
     },
     {
-      "id": "swiss-card-scrubs",
-      "trigger": "wf:scroll on each card item, start top bottom, end top 15%, scrub 1",
-      "actions": "photo img scale 1.2 -> 1; gradient band fill xPercent 0 -> -50",
+      "id": "activity-row-reveals",
+      "trigger": "wf:scroll top 80%, play on enter, on each meetup_row",
       "reduced_motion": "skip-to-end",
+      "actions": "row photo img scale 1.08 -> 1 and opacity 0 -> 100% (1.4s, expo.out, position 0); row glass card y 40 -> 0 and opacity 0 -> 100% (1.1s, expo.out, position 0.25)",
       "items": [
         {
-          "id": "i-c22b40b0",
-          "card": "01",
-          "item": "de39a4e9-d965-38d4-bd4b-503a4c68218a",
+          "id": "i-403c9208",
+          "row": "01",
+          "row_el": "99609a3a-5fbd-04be-b7c8-8f06f649e018",
           "image": "cb3f2e69",
-          "band_fill": "11ffb5dc",
-          "timeline": "t-787db793"
+          "glass": "00023667",
+          "timeline": "t-34ebc688"
         },
         {
-          "id": "i-751f1699",
-          "card": "02",
-          "item": "99b7e21a-ea2b-1982-bd90-78df24984a44",
+          "id": "i-122dc6ed",
+          "row": "02",
+          "row_el": "e647fb9a-8ba8-c4be-4e8d-22d945882d48",
           "image": "4f2a7bb2",
-          "band_fill": "29908630",
-          "timeline": "t-7239bf8e"
+          "glass": "53cd05e9",
+          "timeline": "t-b2c7dc27"
         },
         {
-          "id": "i-da696d6a",
-          "card": "03",
-          "item": "ab1018f2-6959-00e0-0cd9-2ccba0f87abb",
+          "id": "i-bce9f285",
+          "row": "03",
+          "row_el": "06ce49ea-c397-8c3d-34d3-8dc08dcbeda2",
           "image": "2af1799d",
-          "band_fill": "e806e9de",
-          "timeline": "t-c608177d"
+          "glass": "67129d97",
+          "timeline": "t-6c2a4765"
         },
         {
-          "id": "i-2872b191",
-          "card": "04",
-          "item": "e804fec5-de0b-1d78-ca42-00a787f9d104",
+          "id": "i-c50b6216",
+          "row": "04",
+          "row_el": "29b4fa0e-6ee8-3fee-bc11-6d586b82833c",
           "image": "9baac916",
-          "band_fill": "fd69e9d1",
-          "timeline": "t-922d3655"
+          "glass": "c6bbdccd",
+          "timeline": "t-a2e4cd56"
         }
       ],
-      "removed": "i-504d84c2 (card 05) deleted 2026-12-10 with the card"
+      "removed": "Swiss-cut card scrubs i-c22b40b0, i-751f1699, i-da696d6a, i-2872b191 deleted 2026-12-10 with the stacked cards (i-504d84c2 for card 05 was deleted earlier)"
     },
     {
       "id": "i-61e469ff",
@@ -396,10 +514,112 @@
     },
     {
       "id": "i-fa0b11ac",
-      "name": "Meetup • see you next time",
-      "trigger": "wf:scroll top 85%, play on enter, on d7e20acb-703e-a4f9-4756-db9f6c48ecfe",
-      "timeline": "t-51df05e3",
-      "reduced_motion": "skip-to-end"
+      "name": "Meetup • see you next time glass card",
+      "trigger": "wf:scroll top 80%, play on enter, on d7e20acb-703e-a4f9-4756-db9f6c48ed06 (05 container)",
+      "timeline": "t-7d3d0c4a",
+      "reduced_motion": "skip-to-end",
+      "actions": [
+        {
+          "target": "ca281afe-ecd7-7c1d-5206-d5fa05bf80f2",
+          "rotation": [
+            0,
+            -60
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.4,
+          "ease": 26
+        },
+        {
+          "target": "12be98bb-f8e6-9b22-ea18-95d4da755322",
+          "rotation": [
+            0,
+            -30
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.2,
+          "ease": 26
+        },
+        {
+          "target": "3779d158-744a-a903-a90c-9187addefcb0",
+          "rotation": [
+            0,
+            0
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.0,
+          "ease": 26
+        },
+        {
+          "target": "4e0934c4-38a6-247b-ca52-da06c602e5f0",
+          "rotation": [
+            0,
+            30
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.2,
+          "ease": 26
+        },
+        {
+          "target": "c46069c6-a41d-e3d2-a419-2c2a26dedb86",
+          "rotation": [
+            0,
+            60
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.2,
+          "position": 0.4,
+          "ease": 26
+        },
+        {
+          "id": "photo",
+          "target": "df860e83 group photo",
+          "scale": [
+            1.08,
+            1
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.5,
+          "position": 0.2,
+          "ease": 26
+        },
+        {
+          "id": "glass",
+          "target": "d7e20acb-...eced meetup_glass.is-next",
+          "y": [
+            40,
+            0
+          ],
+          "opacity": [
+            "0%",
+            "100%"
+          ],
+          "duration": 1.1,
+          "position": 0.45,
+          "ease": 26
+        }
+      ]
     }
   ]
 }
