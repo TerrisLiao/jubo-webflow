@@ -1,29 +1,73 @@
 # 現況
 
 - 文件更新日期：2026-12-10
-- v5（2026-12-10）：重新構想的本機預覽 [preview/v5-preview.html](preview/v5-preview.html)，**只在 Git，Webflow 未改**，待 Terris 確認方向與數字。內容與元件對照見 [README](README.md)，數字出處見 [reference/v5-數據來源.md](reference/v5-數據來源.md)。
-  - 已驗證（本機 Playwright，套正式站 shared CSS）：1920／1440／1280×720／991／768／390／360／320 寬皆無頁面 script 錯誤、頁面無橫向捲動（320 寬只有「審稿附註」表格超出，已放在可橫向捲動的框內，不上正式頁）；1440／768／390 全頁與 1280×720、768×1024、390×844、360×740 首屏截圖目視檢查；reduced-motion 下不加 `is-motion`、所有區塊可見。首屏白字對比：桌機副標 4.83:1、H1 4.17:1（大字）；手機副標 4.64:1、標籤 4.86:1。
-  - 未驗證：沙箱擋 Poppins 字型主機，截圖中文字型為替代字型；未在 Webflow Designer 建置或截圖；環圖、循環環、跑馬燈在 IX3 的可行性待 Designer 實測。
-- 以下為 Webflow Draft 頁現況（v4）。
-- Webflow 驗證日期與方式：2026-12-09 以 Webflow MCP（Data API）讀回元素樹、樣式、IX3、頁尾 code、頁面 metadata，並查詢新 class 沒有 `-1` 重複。Designer 未連線，未取得元素快照。
-- 頁面 slug／Page ID：`ltc-system-demo`／`6b175d6e6a9881cbf650f486`（draft:true，SEO title 標註「草稿，請勿發布」）
-- 採用版本與範圍：v4。
-  - Hero（`section_ltc-hero2`）：滿版品牌青綠流動漸層＋置中文字，紫色只做點綴色塊。內容依序為 Section Tag「智齡科技 Jubo｜長照管理系統」、H1「找到適合機構的長照系統」、理念、說明、CTA「預約展示」、三項服務。
-  - 機構選擇（`#scenarios`）：Webflow 原生 Tabs，三種機構（住宿／日照／居服）各有照片 tab 與產品畫面 pane。
-  - 客戶故事：開場卡為長春花藍／玫瑰／蜜桃色系流動背景；數字卡改成數字清單「超過 2,700 家／約 33 萬名／超過 30 億筆」，註明「＊2026 年對外統計」。
-  - Jubo 的初衷（`#origin`）：釘選滿版區，包含創辦人初衷與三個價值「長輩尊嚴｜照護輕省｜家人安心」。
-  - 智齡是誰、預約表單。
-- 來源分支、提交、文件：`claude/relaxed-euler-hmfbm0`；預覽 [preview/mobile-preview.html](preview/mobile-preview.html)
-- 已驗證：
-  - 本機預覽 390px／1440px Playwright 截圖：分頁切換（目前 tab 1／pane 1）、數字跳動（2,700／33／30）、初衷區捲動場景、sticky CTA 在 hero／初衷／表單隱藏、在機構選擇顯示，無頁面 script 錯誤（`Draggable`、`Lenis` 未定義來自站台共用 script）。
-  - Webflow：hero、機構選擇、故事、初衷、智齡是誰已依 v4 更新；Section Tag／CTA Button 實例設定文字與 `#book-demo`；tab 與 pane 圖片綁站內 asset。
-  - IX3：Hero 進場指向新元素（無逐字拆分）；「Flow 流動背景」循環 hero 色塊 a–d、`ltc-flow_a`–`_d`、緞帶與 aura。
-- 未驗證／被取代／待審：
-  - DOM id 仍寫不進 builder 產生的 section（`[Conflict] component map`；`id` 屬性為保留字）。改用建立時就帶 `domId` 的空 div 當錨點（`#top`、`#scenarios`、`#origin`），sticky 改為觀察 section class。
-  - 目前 tab 外觀放在 HtmlEmbed `<style>`：style tool 建立 `w--current` combo 會變成 `._w--current`，無法使用。
-  - 尚未在 Designer 目視四個斷點（Designer 未連線；未授權發布）。
-  - 初衷區沒有可用的執行長照片（僅有日經專訪截圖），目前只有文字。
-  - 機構選擇使用 System UI 截圖；產品參考提到系統畫面不宜對外，需確認可否公開。
-  - 個資同意文案待確認；機構類型選項與送出鈕待在 Designer 加入。
-  - 未使用 class 待 Designer「Clean up」：`ltc-demo-old_*`、儀表盤／分段 class、`ltc-demo_unused-state`、舊 hero class。
-  - 漸層色值在 Webflow 內是固定值（Variable 無法連到 gradient stop），改色需手動同步。
+- 採用版本：v6，建在新的 Draft 頁，未發布。依據 [preview/v6-preview.html](preview/v6-preview.html)，Section Flow 與定義見 [README](README.md)。
+
+## Webflow 頁面
+
+| 頁面 | Page ID | 標題／slug | 狀態 |
+|---|---|---|---|
+| v6（現行） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true，未發布 |
+| v4（待刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | draft:true，未發布；元素未動 |
+
+- slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
+- 舊頁刪除：Data API 沒有刪除頁面的功能，需要 Terris 在 Designer 手動刪除（Pages → 舊頁齒輪 → Delete page）。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）只套用在舊頁；刪頁後若還留著，一併刪除。
+
+## v6 結構（新頁）
+
+main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global Style、Cookies 仍在 page-wrapper。
+
+| 區塊 | 元素 ID | 備註 |
+|---|---|---|
+| 首屏 `section_ltc6-hero` | `fec28d08-…fe4f` | DOM id `top`、`data-ltc-hide-sticky`；白色 logo 連結 `…fdf4` |
+| 01 產品 | `ae2a7265-11d6-5850-51ab-6dc127d532f6` | 深色區，標題用 `is-dark` combo |
+| 02 機構類型 | `7bc21c71-e9b2-f7ec-19b0-70e9f3d43527` | `data-ltc-tabs`；pane 0 預設 `is-ltc-on` |
+| 03 認識智齡 | `77f5da4a-9cdc-ec24-a181-20a53fc1dc8d` | logo `…dc82` |
+| 04 顧問團隊 | `144cec2f-59cb-6c8a-5f84-af1c2f5c0e98` | |
+| 05 服務 | `bce32c28-1d4e-2ef1-16b0-86632099a7a0` | |
+| 06 預約 | `dc3a4be8-a477-ab7a-2919-9f5b4f1ad502` | DOM id `book-demo`、`data-ltc-hide-sticky` |
+| 頁尾 | `f8a4d84a-b559-3849-f223-6966674ab09e` | `footer` tag；logo 連結 `…b092` |
+| 手機 sticky | `b55fc13a-e0e7-9da1-b9d7-0614497f5579` | `ltc6-sticky is-hidden` |
+
+- class 前綴：`section_ltc6-*`、`ltc6-*`、`ltc6_*`。沒有改動共用 Components、utility、Variables、tag selector。顏色使用既有 Variables（如 `--neutral--white`）。
+- 標題：1 個 h1，每區 1 個 h2，區內 h3／h4，共 32 個。全部標題都是兩行，沒有逗號。
+- CTA Button 實例 5 個（首屏、三個機構 pane、sticky），連結都是 `#book-demo`。
+- 圖片：14 個 Image 都綁了站內 asset，包括產品截圖、三張機構照片、團隊與見面會照片、教育平台、ISO 三張。asset ID 見[部署](deployment.md)。
+- 表單：沿用 v4 原有 Form，表單名稱「通用落地頁｜預約系統展示」不變。
+  - FormWrapper `5c5dd602-…791c` 移到預約卡內，FormForm `…791d` 的 DOM id 是 `ltc-demo-form`。
+  - 欄位依序為：機構類型下拉（name `機構類型`、DOM id `org-type`、必填，選項為請選擇／住宿型機構／日間照顧中心／居家服務單位／其他）、機構名稱、聯絡人、聯絡電話（tel），以及同意勾選。
+  - 送出鈕文字「送出預約」，送出中顯示「送出中…」。成功訊息「已收到你的預約資料。」，失敗訊息「送出未成功，請稍後再試。」
+  - 舊的機構類型 label 與沒有選項的 select 已刪除，改用 WHTML 在 FormForm 內重建。
+- 頁面自訂碼（只在本頁，原本是空的）：
+  - head：reduced-motion 判斷加 `is-motion`，以及約 3.5 KB 的 `<style>`。內容包括環圈 conic-gradient、`[data-reveal]` 進場、跑馬燈、分頁淡入。
+  - footer：約 4.2 KB 的 `<script>`。原始碼在 v6 預覽內，用途見[部署](deployment.md)。
+
+## 驗證
+
+- 已驗證（2026-12-10，Webflow MCP Data API 讀回）：
+  - 元素樹順序與上表一致。
+  - combo 都存在，包括 `is-ltc-on`、`is-light`、`is-dark`、`is-small`、`is-rev`、`is-hidden`、`is-full`、`is-ai`、`is-violet`、`is-ocean`、`is-last`、`is-right`。
+  - `ltc6-book_input:focus` 與 `ltc6-book_submit:hover` 狀態已建立。
+  - 14 張圖都已綁 asset；5 個 CTA 實例的連結都是 `#book-demo`。
+  - select 的 name、DOM id、必填設定正確。
+  - 兩頁都是 draft:true。
+  - 頁面 head／footer code 讀回內容一致。
+  - 測試用 style `ltc6-qv` 已刪除。
+- 已驗證（本機預覽，Playwright）：1440×900 與 390×844 的分區截圖目視檢查通過，包括 logo、兩行標題、bento、市佔環、跑馬燈、表單。沙箱擋 Poppins 字型主機，截圖用的是替代字型。
+- 未驗證：
+  - Designer 畫面與四個斷點：Designer 未連線，元素快照失敗。
+  - select 的選項：API 讀不到也寫不了 option，需要在 Designer 確認。
+  - 輸入框 placeholder：`placeholder` 是保留屬性，API 不能設定，目前沒有 placeholder。
+  - 頁面 script 在 Webflow 預覽中的實際行為，包括分頁、帶入、sticky、數字跳動。
+  - 沒有發布，所以 staging 與 production 都沒有測。
+- Designer 畫布不會執行頁面 head code，所以 `[data-reveal]` 的隱藏只在預覽與正式頁生效，畫布上會全部顯示。機構分頁在畫布上只顯示 pane 0，其他 pane 預設是 `display:none`。
+
+## 待確認的內容
+
+- 機構數：v6 用 2,800+（正式站首頁），v4 用 2,700（Playbook），需要統一。
+- 「交班 +50%」「改善報告 −90%」：投放廣告前需要 PM 提供量測依據。
+- 市佔註腳「使用比例與機構數依智齡 2026 年統計，數字四捨五入」的寫法。
+- 顧問張麗君的姓名與經歷放上廣告頁，需要本人同意。
+- 創辦人引言原句有逗號，改成兩行後的斷句需要確認。
+- 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（文字中沒有連結），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
+- 系統截圖 System-UI-02 是正式站首頁已公開的素材。舊 v4 的 System UI 截圖已不再使用。

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>通用組落地頁 v6 預覽（審稿用）</title>
+<!-- 正式站 shared CSS：Variables、section_tag、cta-button、padding-global、container-large、gradient-headline 等 Tier A 樣式 -->
+<link href="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/css/jubo-health.webflow.shared.8c36733d2.min.css" rel="stylesheet">
+<style>
+/* ============================================================
+   A. Webflow class 樣式（本頁新 class，前綴 ltc6）
+   這一段原封不動貼進 Webflow（data_whtml_builder 的 css）。規則：每個元素一個基礎 class，
+   變化只用 is-* combo；不用後代選擇器、偽元素與 -webkit-；inset／grid-column／flex 寫成 longhand。
+   ============================================================ */
+.section_ltc6-products{position:relative;z-index:0;overflow:clip}
+.section_ltc6-types{position:relative;z-index:0;overflow:clip}
+.section_ltc6-consultants{position:relative;z-index:0;overflow:clip}
+.section_ltc6-services{position:relative;z-index:0;overflow:clip}
+.section_ltc6-book{position:relative;z-index:0;overflow:clip}
+.ltc6-product_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:1rem;grid-column-start:span 2;grid-column-end:auto;overflow:hidden;padding:2rem}
+.ltc6-product_proof{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;align-items:stretch;margin-top:1.25rem;padding:0}
+.ltc6-type_pane{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:none;grid-template-columns:1fr 1.08fr;overflow:hidden;padding:0}
+.ltc6-type_share{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);left:1.5rem;right:1.5rem;bottom:1.5rem;display:grid;grid-template-columns:7rem 1fr;grid-column-gap:1.25rem;align-items:center;padding:1rem 1.5rem 1rem 1rem}
+.ltc6-team_profile{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);left:1.25rem;right:1.25rem;bottom:1.25rem;display:flex;flex-direction:column;grid-row-gap:.375rem;padding:1.5rem 1.75rem}
+.ltc6-team_quote{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;justify-content:space-between;grid-row-gap:1.5rem;padding:2rem}
+.ltc6-service_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:.875rem;padding:2rem;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ltc6-service_edu{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:grid;grid-template-columns:1.1fr 1fr;margin-top:1.25rem;overflow:hidden;padding:0}
+.ltc6-book_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:1.25rem;min-width:0;margin-left:-7rem;padding:2.75rem}
+.ltc6-about_caption{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:80rem;background-image:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 30px 60px -36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);border-color:rgba(255,255,255,.16);left:1.25rem;bottom:1.25rem;display:flex;align-items:center;grid-column-gap:.75rem;padding:.75rem 1.25rem;font-size:.9375rem}
+.ltc6-about_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 30px 60px -36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);border-color:rgba(255,255,255,.16);display:flex;flex-direction:column;grid-row-gap:.875rem;padding:2rem 1.75rem}
+.ltc6-product_sphere-a{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(20deg,rgba(59,88,255,.7) 0%,rgba(59,88,255,.26) 45%,rgba(157,248,255,.12) 100%);width:34rem;height:34rem;left:-14rem;top:10rem}
+.ltc6-product_sphere-b{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(200deg,rgba(157,248,255,.15) 10%,rgba(0,178,192,.5) 70%,rgba(0,178,192,.8) 100%);width:26rem;height:26rem;right:-10rem;top:42%}
+.ltc6-type_sphere-a{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(160deg,rgba(157,248,255,.9) 0%,rgba(0,178,192,.35) 60%,rgba(59,88,255,.42) 100%);width:36rem;height:36rem;right:-14rem;top:6rem}
+.ltc6-type_sphere-b{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(140deg,rgba(177,93,255,.32) 0%,rgba(59,88,255,.28) 50%,rgba(157,248,255,.1) 100%);width:22rem;height:22rem;left:-8rem;bottom:4rem}
+.ltc6-team_sphere-a{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(200deg,rgba(157,248,255,.15) 10%,rgba(0,178,192,.5) 70%,rgba(0,178,192,.8) 100%);width:30rem;height:30rem;left:-12rem;top:20%}
+.ltc6-team_sphere-b{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(20deg,rgba(59,88,255,.7) 0%,rgba(59,88,255,.26) 45%,rgba(157,248,255,.12) 100%);width:22rem;height:22rem;right:-8rem;bottom:8rem}
+.ltc6-service_sphere-a{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(160deg,rgba(157,248,255,.9) 0%,rgba(0,178,192,.35) 60%,rgba(59,88,255,.42) 100%);width:32rem;height:32rem;right:-12rem;top:8rem}
+.ltc6-service_sphere-b{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(140deg,rgba(177,93,255,.32) 0%,rgba(59,88,255,.28) 50%,rgba(157,248,255,.1) 100%);width:24rem;height:24rem;left:-10rem;bottom:10rem}
+.ltc6-book_sphere-a{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background-image:linear-gradient(160deg,rgba(157,248,255,.9) 0%,rgba(0,178,192,.35) 60%,rgba(59,88,255,.42) 100%);width:28rem;height:28rem;right:-6rem;top:1rem}
+.ltc6_head{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;grid-column-gap:4rem;align-items:end;margin-bottom:4rem;padding-top:2rem;border-top:1px solid rgba(21,23,23,.1)}
+.ltc6_head.is-dark{border-top-color:rgba(255,255,255,.18)}
+.ltc6_head-main{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:1.75rem}
+.ltc6_index{display:flex;align-items:center;grid-column-gap:.875rem;color:var(--primary--tag-text);font-size:.875rem;letter-spacing:.1em}
+.ltc6_index.is-dark{color:rgba(255,255,255,.66)}
+.ltc6_index-no{color:var(--primary--accent);font-weight:500}
+.ltc6_index-no.is-dark{color:#9df8ff}
+.ltc6_index-line{width:2.5rem;height:1px;background-color:currentColor;opacity:.5}
+.ltc6_h2{margin:0;color:var(--neutral--black);font-size:3.5rem;line-height:1.22;font-weight:300;letter-spacing:.01em;word-break:keep-all}
+.ltc6_h2.is-dark{color:var(--neutral--white)}
+.ltc6_lead{margin:0;padding-bottom:.375rem;color:var(--neutral--black-60);font-size:1.125rem;line-height:1.85}
+.ltc6_lead.is-dark{color:rgba(255,255,255,.74)}
+.ltc6_note{position:relative;z-index:1;margin:1.5rem 0 0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.6}
+.ltc6_chips{display:flex;flex-wrap:wrap;grid-column-gap:.375rem;grid-row-gap:.375rem}
+.ltc6_chip{display:inline-flex;align-items:center;padding:.3125rem .8125rem;border:1px solid rgba(21,23,23,.1);border-radius:80rem;background-color:rgba(255,255,255,.72);color:var(--neutral--black);font-size:.8125rem;line-height:1.4;white-space:nowrap}
+.ltc6_chip.is-light{border-color:rgba(255,255,255,.4);background-color:rgba(255,255,255,.14);color:var(--neutral--white)}
+.ltc6_btn-wrap{display:flex;flex-grow:0;flex-shrink:0;flex-basis:auto}
+.section_ltc6-hero{position:relative;z-index:0;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;color:var(--neutral--white)}
+.ltc6-hero_wash{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-3;background-color:var(--primary--accent);background-image:linear-gradient(180deg,rgba(0,178,192,0) 0%,rgba(11,111,120,.42) 100%)}
+.ltc6-hero_glow{position:absolute;left:-8%;right:-8%;top:0;bottom:0;z-index:-2;filter:blur(40px);background-image:radial-gradient(36% 42% at 24% 42%,rgba(59,88,255,.55) 0%,rgba(59,88,255,0) 100%),radial-gradient(28% 34% at 78% 30%,rgba(177,93,255,.36) 0%,rgba(177,93,255,0) 100%),radial-gradient(46% 30% at 54% 96%,rgba(157,248,255,.7) 0%,rgba(157,248,255,0) 100%),radial-gradient(36% 34% at 50% 50%,rgba(8,86,98,.9) 0%,rgba(8,86,98,0) 100%)}
+.ltc6-hero_grain{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;background-image:url(https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b1a0bbd5f0ad39742e87521_meetup-hero-grain.webp);background-size:12.5rem}
+.ltc6-hero_bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;padding-bottom:1rem}
+.ltc6-hero_logo{display:block;width:12rem;color:var(--neutral--white);text-decoration:none}
+.ltc6-hero_bar-link{display:flex;align-items:center;padding:.5rem 1.25rem;border:1px solid rgba(255,255,255,.55);border-radius:80rem;background-color:rgba(255,255,255,.12);backdrop-filter:blur(10px);color:var(--neutral--white);font-size:.9375rem;line-height:1.4;text-decoration:none;transition:background-color .3s}
+.ltc6-hero_bar-link:hover{background-color:rgba(255,255,255,.26)}
+.ltc6-hero_stage{position:relative;flex-grow:1;flex-shrink:1;flex-basis:0%;display:flex;align-items:center;justify-content:center;padding:2rem 2rem 2.5rem}
+.ltc6-hero_orbit{position:absolute;left:50%;top:50%;width:50rem;max-width:84svh;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none}
+.ltc6-hero_ring{position:absolute;border-radius:50%}
+.ltc6-hero_ring.is-outer{top:0;right:0;bottom:0;left:0;border:1px solid rgba(255,255,255,.42);background-image:radial-gradient(closest-side,rgba(255,255,255,0) 82%,rgba(255,255,255,.1) 100%)}
+.ltc6-hero_ring.is-inner{top:15%;right:15%;bottom:15%;left:15%;border:1px solid rgba(255,255,255,.34);background-image:radial-gradient(circle at 32% 24%,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.02) 100%);box-shadow:inset 0 0 60px rgba(255,255,255,.12),0 30px 80px -40px rgba(11,111,120,.55)}
+.ltc6-hero_pill{position:absolute;display:flex;align-items:center;grid-column-gap:.75rem;padding:.4375rem 1.375rem .4375rem .4375rem;border:1px solid rgba(255,255,255,.6);border-radius:80rem;background-image:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.12));backdrop-filter:blur(14px);box-shadow:0 16px 36px -18px rgba(11,60,70,.5),inset 0 1px 0 rgba(255,255,255,.7);white-space:nowrap}
+.ltc6-hero_pill.is-1{left:-4%;top:22%;transform:rotate(-8deg)}
+.ltc6-hero_pill.is-2{left:-14%;top:62%;transform:rotate(6deg)}
+.ltc6-hero_pill.is-3{left:76%;top:70%;transform:rotate(-6deg)}
+.ltc6-hero_pill-dot{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2.625rem;height:2.625rem;border:3px solid rgba(255,255,255,.85);border-radius:50%;background-image:linear-gradient(135deg,#9df8ff,#00b2c0 55%,#3b58ff)}
+.ltc6-hero_pill-dot.is-violet{background-image:linear-gradient(135deg,#9df8ff,#3b58ff 55%,#b15dff)}
+.ltc6-hero_pill-dot.is-light{background-image:linear-gradient(135deg,#ffffff,#9df8ff)}
+.ltc6-hero_pill-text{display:flex;flex-direction:column}
+.ltc6-hero_pill-num{font-size:1.375rem;line-height:1.1;font-weight:500}
+.ltc6-hero_pill-label{font-size:.8125rem;line-height:1.3;opacity:.92}
+.ltc6-hero_tile{position:absolute;display:flex;align-items:center;justify-content:center;width:4.75rem;height:4.75rem;border:1px solid rgba(255,255,255,.55);border-radius:1.375rem;background-image:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.1));backdrop-filter:blur(14px)}
+.ltc6-hero_tile.is-1{left:22%;top:1%}
+.ltc6-hero_tile.is-2{left:88%;top:22%}
+.ltc6-hero_tile.is-3{left:12%;top:84%}
+.ltc6-hero_tile-in{display:flex;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;border-radius:.875rem;background-image:linear-gradient(160deg,#ffffff,#e6f7f9);color:var(--neutral--black);font-size:.9375rem;font-weight:500;box-shadow:0 6px 14px -6px rgba(11,60,70,.45)}
+.ltc6-hero_content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:44rem;text-align:center;grid-row-gap:1.5rem}
+.ltc6-hero_tag{padding:.375rem 1.125rem;border:1px solid rgba(255,255,255,.5);border-radius:80rem;background-color:rgba(8,80,92,.32);backdrop-filter:blur(10px);font-size:.9375rem;letter-spacing:.06em}
+.ltc6-hero_h1{margin:0;color:var(--neutral--white);font-size:5.5rem;line-height:1.14;font-weight:400;letter-spacing:.06em;text-shadow:0 2px 30px rgba(11,80,90,.25)}
+.ltc6-hero_sub{margin:0;max-width:36rem;color:var(--neutral--white);font-size:1.1875rem;line-height:1.85;letter-spacing:.03em;text-shadow:0 1px 16px rgba(11,80,90,.35)}
+.ltc6-hero_sub-line{display:block}
+.ltc6-hero_cta{display:flex;align-items:center;grid-column-gap:1.25rem;margin-top:.5rem;padding:.5rem .5rem .5rem 1.5rem;border:1px solid rgba(255,255,255,.9);border-radius:80rem;background-image:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.85));backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(11,60,70,.55)}
+.ltc6-hero_cta-text{color:var(--neutral--black);font-size:1rem;white-space:nowrap}
+.ltc6-hero_rail{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:82rem;margin:0 auto;border:1px solid rgba(255,255,255,.42);border-radius:1.25rem;background-image:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));backdrop-filter:blur(18px);box-shadow:0 24px 50px -30px rgba(8,60,70,.6)}
+.ltc6-hero_rail-wrap{position:relative;z-index:3;padding-bottom:2rem}
+.ltc6-hero_service{display:flex;align-items:center;grid-column-gap:.875rem;padding:1.125rem 1.5rem;border-left:1px solid rgba(255,255,255,.22)}
+.ltc6-hero_service.is-first{border-left-style:none}
+.ltc6-hero_service-no{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:2.5rem;height:2.5rem;border:1px solid rgba(255,255,255,.4);border-radius:50%;background-color:rgba(255,255,255,.14);font-size:.8125rem;letter-spacing:.04em}
+.ltc6-hero_service-text{display:flex;flex-direction:column}
+.ltc6-hero_service-name{font-size:1rem;line-height:1.4;font-weight:500}
+.ltc6-hero_service-sub{font-size:.8125rem;line-height:1.4;opacity:.82}
+.ltc6-product_bento{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem}
+.ltc6-product_card.is-main{flex-direction:row;grid-column-start:span 4;grid-column-end:auto;padding:0}
+.ltc6-product_card.is-ai{border-color:rgba(255,255,255,.5);background-image:linear-gradient(150deg,#00b2c0 0%,#1a8fc4 55%,#3b58ff 120%);color:var(--neutral--white);box-shadow:0 30px 60px -30px rgba(0,120,160,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+.ltc6-product_body{display:flex;flex-direction:column;justify-content:center;grid-row-gap:1.125rem;flex-grow:0;flex-shrink:0;flex-basis:46%;padding:2.75rem}
+.ltc6-product_shot{position:relative;flex-grow:1;flex-shrink:1;flex-basis:0%;min-height:24rem;overflow:hidden;background-image:linear-gradient(160deg,rgba(157,248,255,.5),rgba(0,178,192,.16) 60%,rgba(59,88,255,.18))}
+.ltc6-product_shot-img{position:absolute;left:2.25rem;top:2.75rem;width:42rem;max-width:none;border:1px solid rgba(255,255,255,.95);border-radius:.875rem;box-shadow:0 30px 60px -30px rgba(20,33,61,.45)}
+.ltc6-product_kicker{color:var(--primary--accent);font-size:.875rem;font-weight:500;letter-spacing:.08em}
+.ltc6-product_kicker.is-light{color:#c9fbff}
+.ltc6-product_title{margin:0;font-size:1.875rem;line-height:1.35;font-weight:400}
+.ltc6-product_title.is-small{font-size:1.5rem}
+.ltc6-product_text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-product_text.is-light{color:rgba(255,255,255,.86)}
+.ltc6-product_orb{display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border:3px solid rgba(255,255,255,.9);border-radius:50%;background-image:linear-gradient(135deg,#9df8ff,#00b2c0 55%,#3b58ff);box-shadow:0 12px 24px -12px rgba(0,120,140,.8);color:var(--neutral--white);font-size:.875rem;font-weight:600;letter-spacing:.02em}
+.ltc6-product_orb.is-violet{background-image:linear-gradient(135deg,#9df8ff,#3b58ff 55%,#b15dff)}
+.ltc6-product_orb.is-light{background-image:linear-gradient(135deg,#e9fdff,#4fd6e0);color:var(--primary--ocean)}
+.ltc6-product_orb.is-glass{border-color:rgba(255,255,255,.6);background-image:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12))}
+.ltc6-product_proof-head{display:flex;flex-direction:column;justify-content:center;grid-row-gap:.625rem;padding:2.25rem 2.5rem}
+.ltc6-product_proof-title{margin:0;font-size:1.625rem;line-height:1.4;font-weight:400}
+.ltc6-product_proof-text{margin:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.6}
+.ltc6-product_stat{display:flex;flex-direction:column;justify-content:center;grid-row-gap:.5rem;padding:2.25rem 2rem;border-left:1px solid rgba(21,23,23,.08)}
+.ltc6-product_stat-num{color:var(--neutral--black);font-size:3.25rem;line-height:1;font-weight:300;letter-spacing:-.01em;white-space:nowrap}
+.ltc6-product_stat-unit{margin-left:.125rem;font-size:1.5rem}
+.ltc6-product_stat-label{font-size:1rem;line-height:1.5}
+.ltc6-product_stat-src{color:var(--primary--tag-text);font-size:.8125rem;line-height:1.5}
+.ltc6-product_iot{position:relative;z-index:1;display:flex;flex-direction:column;grid-row-gap:.875rem;margin-top:4rem}
+.ltc6-product_iot-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.5rem}
+.ltc6-product_iot-title{margin:0;font-size:1.25rem;line-height:1.4;font-weight:500}
+.ltc6-product_iot-src{color:var(--primary--tag-text);font-size:.8125rem}
+.ltc6-product_marquee{display:flex;flex-direction:column;grid-row-gap:.75rem;margin-left:-3rem;margin-right:-3rem;padding-top:.5rem;padding-bottom:1rem;overflow:hidden}
+.ltc6-product_row{display:flex;width:max-content;grid-column-gap:.75rem}
+.ltc6-product_row.is-rev{flex-direction:row}
+.ltc6-product_chip{display:flex;align-items:center;grid-column-gap:.625rem;padding:.5625rem 1.125rem .5625rem .5625rem;border:1px solid rgba(255,255,255,.95);border-radius:80rem;background-image:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.62));box-shadow:0 10px 24px -16px rgba(20,33,61,.35);font-size:.9375rem;white-space:nowrap}
+.ltc6-product_chip-dot{flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.625rem;height:1.625rem;border:2px solid var(--neutral--white);border-radius:50%;background-image:linear-gradient(135deg,#9df8ff,#00b2c0)}
+.ltc6-product_chip-dot.is-b{background-image:linear-gradient(135deg,#9df8ff,#3b58ff)}
+.ltc6-product_chip-dot.is-c{background-image:linear-gradient(135deg,#e6fbff,#4fd6e0)}
+.ltc6-product_chip-dot.is-d{background-image:linear-gradient(135deg,#d9c8ff,#3b58ff)}
+.ltc6-type_tabs{position:relative;z-index:1}
+.ltc6-type_menu{display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1rem;margin-bottom:1.25rem}
+.ltc6-type_tab{display:flex;align-items:center;grid-column-gap:1rem;width:100%;padding:.625rem 1.25rem .625rem .625rem;border:1px solid rgba(255,255,255,.95);border-radius:80rem;background-color:rgba(255,255,255,.6);backdrop-filter:blur(14px);color:var(--neutral--black);font-size:1rem;text-align:left;cursor:pointer;transition:background-color .4s,color .4s,box-shadow .4s}
+.ltc6-type_tab:hover{background-color:rgba(255,255,255,.9)}
+.ltc6-type_tab.is-ltc-on{border-color:rgba(255,255,255,.4);background-color:var(--primary--accent);background-image:linear-gradient(120deg,#00b2c0 0%,#1a8fc4 70%,#3b58ff 130%);color:var(--neutral--white);box-shadow:0 18px 36px -18px rgba(0,120,160,.8)}
+.ltc6-type_tab-img{flex-grow:0;flex-shrink:0;flex-basis:auto;width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover}
+.ltc6-type_tab-text{display:flex;flex-direction:column}
+.ltc6-type_tab-name{font-size:1.125rem;line-height:1.35;font-weight:500}
+.ltc6-type_tab-sub{font-size:.8125rem;line-height:1.4;opacity:.72}
+.ltc6-type_panes{display:grid}
+.ltc6-type_pane.is-ltc-on{display:grid}
+.ltc6-type_visual{position:relative;min-height:34rem}
+.ltc6-type_photo{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-type_share-copy{display:flex;flex-direction:column;grid-row-gap:.25rem}
+.ltc6-type_share-title{margin:0;font-size:1.125rem;line-height:1.4;font-weight:500}
+.ltc6-type_share-text{margin:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.5}
+.ltc6-type_info{display:flex;flex-direction:column;justify-content:center;grid-row-gap:1.5rem;padding:3rem 3.25rem}
+.ltc6-type_title{margin:0;font-size:2.25rem;line-height:1.32;font-weight:400}
+.ltc6-type_list{display:flex;flex-direction:column;grid-row-gap:1rem;margin:0;padding:0;list-style:none}
+.ltc6-type_item{display:flex;align-items:flex-start;grid-column-gap:.875rem;font-size:1.0625rem;line-height:1.7}
+.ltc6-type_check{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.625rem;height:1.625rem;margin-top:.125rem;border-radius:50%;background-image:linear-gradient(135deg,#9df8ff,#00b2c0 60%,#3b58ff 140%);color:var(--neutral--white);font-size:.75rem}
+.ltc6-type_mods{display:flex;flex-direction:column;grid-row-gap:.625rem;padding-top:1.25rem;border-top:1px solid rgba(21,23,23,.08)}
+.ltc6-type_mods-label{color:var(--primary--tag-text);font-size:.8125rem;letter-spacing:.06em}
+.ltc6_ring{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;background-color:rgba(255,255,255,.85);box-shadow:0 12px 28px -16px rgba(0,178,192,.75)}
+.ltc6_ring-core{position:absolute;top:12%;right:12%;bottom:12%;left:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.95);border-radius:50%;background-image:radial-gradient(circle at 35% 25%,rgba(255,255,255,.98),rgba(255,255,255,.72));box-shadow:0 10px 24px -14px rgba(20,33,61,.35)}
+.ltc6_ring-num{color:var(--neutral--black);font-size:1.5rem;line-height:1;font-weight:500}
+.ltc6_ring-unit{font-size:.875rem;font-weight:400}
+.section_ltc6-about{position:relative;z-index:0;overflow:hidden;background-color:#0c3a40;color:var(--neutral--white)}
+.ltc6-about_bg{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;background-image:radial-gradient(46% 36% at 12% 8%,rgba(0,178,192,.5) 0%,rgba(0,178,192,0) 100%),radial-gradient(40% 36% at 92% 34%,rgba(59,88,255,.36) 0%,rgba(59,88,255,0) 100%),radial-gradient(50% 30% at 50% 100%,rgba(157,248,255,.22) 0%,rgba(157,248,255,0) 100%),linear-gradient(180deg,#0b3439 0%,#104a50 55%,#0b3439 100%)}
+.ltc6-about_grain{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;opacity:.5;pointer-events:none;background-image:url(https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b1a0bbd5f0ad39742e87521_meetup-hero-grain.webp);background-size:12.5rem}
+.ltc6-about_grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;grid-column-gap:3rem;align-items:stretch}
+.ltc6-about_photo{position:relative;min-height:30rem;overflow:hidden;border-radius:1.5rem}
+.ltc6-about_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-about_caption-dot{width:.625rem;height:.625rem;border-radius:50%;background-color:#9df8ff;box-shadow:0 0 0 4px rgba(157,248,255,.25)}
+.ltc6-about_side{display:flex;flex-direction:column;justify-content:space-between;grid-row-gap:2rem}
+.ltc6-about_text{margin:0;color:rgba(255,255,255,.82);font-size:1.0625rem;line-height:1.85}
+.ltc6-about_stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.16)}
+.ltc6-about_stat{display:flex;flex-direction:column;grid-row-gap:.5rem;padding:1.75rem 0 1.75rem 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.ltc6-about_stat.is-right{padding-left:2rem;border-left:1px solid rgba(255,255,255,.16)}
+.ltc6-about_num{font-size:3.25rem;line-height:1;font-weight:300;letter-spacing:-.01em}
+.ltc6-about_num-unit{margin-left:.125rem;font-size:1.5rem}
+.ltc6-about_label{color:rgba(255,255,255,.7);font-size:.9375rem}
+.ltc6-about_partners{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;color:rgba(255,255,255,.7);font-size:.875rem}
+.ltc6-about_strengths{position:relative;z-index:1;margin-top:5rem}
+.ltc6-about_strengths-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:2rem;grid-row-gap:.5rem;margin-bottom:1.5rem}
+.ltc6-about_h3{margin:0;color:var(--neutral--white);font-size:1.75rem;line-height:1.4;font-weight:400}
+.ltc6-about_strengths-sub{color:rgba(255,255,255,.66);font-size:.9375rem}
+.ltc6-about_cards{display:grid;grid-template-columns:repeat(4,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem}
+.ltc6-about_card-no{color:#9df8ff;font-size:.875rem;letter-spacing:.1em}
+.ltc6-about_card-title{margin:0;color:var(--neutral--white);font-size:1.375rem;line-height:1.4;font-weight:500}
+.ltc6-about_card-text{margin:0;color:rgba(255,255,255,.74);font-size:.9375rem;line-height:1.75}
+.ltc6-about_quote{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;grid-column-gap:4rem;align-items:center;margin-top:5rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,.16)}
+.ltc6-about_logo{width:13rem;color:var(--neutral--white)}
+.ltc6-about_quote-body{display:flex;flex-direction:column;grid-row-gap:1rem}
+.ltc6-about_quote-text{margin:0;color:var(--neutral--white);font-size:2.25rem;line-height:1.5;font-weight:300;letter-spacing:.02em}
+.ltc6-about_quote-who{color:rgba(255,255,255,.66);font-size:.9375rem}
+.ltc6-team_grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;grid-column-gap:4.5rem;align-items:center}
+.ltc6-team_photo{position:relative;overflow:hidden;aspect-ratio:4/4.4;border-radius:1.5rem}
+.ltc6-team_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-team_profile-role{color:var(--primary--accent);font-size:.8125rem;letter-spacing:.08em}
+.ltc6-team_profile-name{margin:0;font-size:1.375rem;line-height:1.4;font-weight:500}
+.ltc6-team_profile-text{margin:0;color:var(--neutral--black-60);font-size:.9375rem;line-height:1.65}
+.ltc6-team_journey{display:flex;flex-direction:column}
+.ltc6-team_step{position:relative;display:grid;grid-template-columns:3.5rem 1fr;grid-column-gap:1.5rem;padding-bottom:2.5rem}
+.ltc6-team_step.is-last{padding-bottom:0}
+.ltc6-team_line{position:absolute;left:1.75rem;top:3.75rem;bottom:.25rem;width:1px;background-image:linear-gradient(180deg,rgba(0,178,192,.6),rgba(59,88,255,.15))}
+.ltc6-team_dot{position:relative;display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border:3px solid rgba(255,255,255,.95);border-radius:50%;background-image:linear-gradient(135deg,#9df8ff,#00b2c0 55%,#3b58ff);box-shadow:0 12px 24px -12px rgba(0,120,140,.8);color:var(--neutral--white);font-size:.875rem;font-weight:500}
+.ltc6-team_step-body{display:flex;flex-direction:column;grid-row-gap:.5rem;padding-top:.25rem}
+.ltc6-team_phase{color:var(--primary--accent);font-size:.8125rem;letter-spacing:.1em}
+.ltc6-team_step-title{margin:0;font-size:1.5rem;line-height:1.4;font-weight:500}
+.ltc6-team_step-text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-team_quotes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem;margin-top:4.5rem}
+.ltc6-team_quote-mark{color:var(--primary--accent);font-family:Georgia,serif;font-size:3.5rem;line-height:.6;height:1.5rem}
+.ltc6-team_quote-text{margin:0;font-size:1.125rem;line-height:1.75}
+.ltc6-team_quote-who{display:flex;flex-direction:column;padding-top:1rem;border-top:1px solid rgba(21,23,23,.08);color:var(--neutral--black-60);font-size:.875rem;line-height:1.5}
+.ltc6-team_quote-org{color:var(--neutral--black);font-weight:500}
+.ltc6-service_grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem}
+.ltc6-service_card:hover{transform:translateY(-4px);box-shadow:0 36px 60px -30px rgba(20,33,61,.4),inset 0 1px 0 rgba(255,255,255,.95)}
+.ltc6-service_no{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;margin-bottom:.5rem;border-radius:1rem;background-image:linear-gradient(135deg,#9df8ff,#00b2c0 60%,#3b58ff 140%);box-shadow:0 10px 20px -10px rgba(0,120,140,.8);color:var(--neutral--white);font-size:.9375rem;font-weight:500}
+.ltc6-service_title{margin:0;font-size:1.375rem;line-height:1.4;font-weight:500}
+.ltc6-service_text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-service_edu-photo{position:relative;min-height:24rem}
+.ltc6-service_edu-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-service_edu-body{display:flex;flex-direction:column;justify-content:center;grid-row-gap:1.5rem;padding:2.75rem 3rem}
+.ltc6-service_edu-title{margin:0;font-size:1.875rem;line-height:1.4;font-weight:400}
+.ltc6-service_edu-text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-service_edu-stats{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:2rem;grid-row-gap:1.5rem}
+.ltc6-service_edu-stat{display:flex;flex-direction:column;grid-row-gap:.375rem}
+.ltc6-service_edu-num{font-size:2.5rem;line-height:1;font-weight:300}
+.ltc6-service_edu-unit{margin-left:.125rem;font-size:1.125rem}
+.ltc6-service_edu-label{color:var(--neutral--black-60);font-size:.875rem}
+.ltc6-book_grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;align-items:center}
+.ltc6-book_photo{position:relative;min-width:0;overflow:hidden;aspect-ratio:5/5.8;border-radius:1.5rem}
+.ltc6-book_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-book_h2{margin:0;font-size:2.625rem;line-height:1.3;font-weight:300;word-break:keep-all}
+.ltc6-book_steps{display:flex;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;margin:0;padding:0;list-style:none}
+.ltc6-book_step{display:flex;align-items:center;grid-column-gap:.5rem;padding:.3125rem .875rem .3125rem .375rem;border-radius:80rem;background-color:rgba(157,248,255,.28);font-size:.875rem}
+.ltc6-book_step-no{display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background-color:var(--primary--accent);color:var(--neutral--white);font-size:.75rem;font-weight:500}
+.ltc6-book_form{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:.875rem;grid-row-gap:.875rem}
+.ltc6-book_trust{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.75rem;grid-row-gap:.5rem;padding-top:1.25rem;border-top:1px solid rgba(21,23,23,.08);color:var(--neutral--black-60);font-size:.8125rem}
+.ltc6-book_badge{width:auto;height:2.25rem}
+.ltc6-foot{position:relative;padding-top:3rem;padding-bottom:3rem;background-color:#0b3439;color:rgba(255,255,255,.7)}
+.ltc6-foot_row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;grid-column-gap:2rem;grid-row-gap:1.25rem}
+.ltc6-foot_brand{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.75rem}
+.ltc6-foot_logo{display:block;width:10.5rem;color:var(--neutral--white);text-decoration:none}
+.ltc6-foot_tagline{font-size:.875rem}
+.ltc6-foot_links{display:flex;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.5rem;font-size:.8125rem}
+.ltc6-foot_link{color:rgba(255,255,255,.8);text-decoration:none}
+.ltc6-foot_link:hover{color:var(--neutral--white)}
+.ltc6-sticky{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;display:none;align-items:center;justify-content:space-between;grid-column-gap:.75rem;padding:.5rem .5rem .5rem 1.125rem;border:1px solid rgba(255,255,255,.95);border-radius:80rem;background-color:rgba(255,255,255,.88);backdrop-filter:blur(18px);box-shadow:0 18px 40px -18px rgba(20,33,61,.45);transition:transform .4s,opacity .4s}
+.ltc6-sticky.is-hidden{transform:translateY(140%);opacity:0}
+.ltc6-sticky_text{font-size:.875rem}
+.ltc6_ring.is-violet{box-shadow:0 12px 28px -16px rgba(59,88,255,.75)}
+.ltc6_ring.is-ocean{box-shadow:0 12px 28px -16px rgba(23,94,94,.75)}
+.ltc6-product_title.is-ai{font-size:1.5rem;color:var(--neutral--white)}
+.ltc6_h2-accent{color:#9df8ff}
+.ltc6-book_form-wrap{margin-bottom:0}
+.ltc6-book_field{display:flex;flex-direction:column;grid-row-gap:.375rem;min-width:0}
+.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_label{margin-bottom:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.4;font-weight:400}
+.ltc6-book_input{width:100%;min-width:0;height:3rem;margin-bottom:0;padding:0 1rem;border:1px solid rgba(21,23,23,.12);border-radius:.75rem;background-color:rgba(255,255,255,.9);color:var(--neutral--black);font-size:1rem;line-height:1.4}
+.ltc6-book_input:focus{border-color:var(--primary--accent);outline:2px solid rgba(0,178,192,.35);outline-offset:0}
+.ltc6-book_consent{display:flex;align-items:flex-start;grid-column-start:1;grid-column-end:-1;grid-column-gap:.5rem;margin-bottom:0;padding-left:0}
+.ltc6-book_check{flex-grow:0;flex-shrink:0;flex-basis:auto;margin:.2rem 0 0 0}
+.ltc6-book_consent-text{margin-bottom:0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5;font-weight:400}
+.ltc6-book_submit{grid-column-start:1;grid-column-end:-1;width:100%;padding:1rem 1.75rem;border-radius:80rem;background-color:var(--primary--accent);color:var(--neutral--white);font-size:1rem;line-height:1;text-align:center;transition:background-color .3s}
+.ltc6-book_submit:hover{background-color:var(--primary--ocean)}
+.ltc6-book_done{padding:1.5rem;border-radius:1rem;background-color:rgba(157,248,255,.28);color:var(--neutral--black);text-align:left}
+.ltc6-book_fail{margin-top:.75rem;padding:.75rem 1rem;border-radius:.75rem;background-color:#ffe9e4;color:#9b2c0e;font-size:.875rem}
+@media screen and (max-width:991px){
+.ltc6-hero_stage{flex-direction:column;justify-content:flex-start;padding:2.5rem 2rem 2rem}
+.ltc6-hero_orbit{position:relative;left:auto;top:auto;transform:none;width:30rem;max-width:88vw;margin-top:2.5rem;flex-grow:0;flex-shrink:0;flex-basis:auto;order:2}
+.ltc6-hero_content{order:1}
+.ltc6-hero_glow{left:-30%;right:-30%;background-image:radial-gradient(40% 22% at 50% 24%,rgba(8,88,100,.85) 0%,rgba(8,88,100,0) 100%),radial-gradient(40% 30% at 22% 34%,rgba(59,88,255,.5) 0%,rgba(59,88,255,0) 100%),radial-gradient(30% 24% at 80% 62%,rgba(177,93,255,.35) 0%,rgba(177,93,255,0) 100%),radial-gradient(50% 26% at 50% 94%,rgba(157,248,255,.7) 0%,rgba(157,248,255,0) 100%)}
+.ltc6-hero_pill.is-1{left:6%;top:20%}
+.ltc6-hero_pill.is-2{left:40%;top:46%}
+.ltc6-hero_pill.is-3{left:10%;top:72%}
+.ltc6-hero_tile.is-1{left:72%;top:8%}
+.ltc6-hero_tile.is-2{left:6%;top:44%}
+.ltc6-hero_tile.is-3{left:76%;top:80%}
+.ltc6-hero_h1{font-size:4.5rem}
+.ltc6-hero_rail{grid-template-columns:1fr 1fr}
+.ltc6-hero_service.is-3{border-left-style:none;border-top:1px solid rgba(255,255,255,.22)}
+.ltc6-hero_service.is-4{border-top:1px solid rgba(255,255,255,.22)}
+.ltc6_head{grid-template-columns:1fr;grid-row-gap:1.5rem;margin-bottom:3rem}
+.ltc6_h2{font-size:2.75rem}
+.ltc6-product_card.is-main{flex-direction:column;grid-column-start:span 6;grid-column-end:auto}
+.ltc6-product_card{grid-column-start:span 3;grid-column-end:auto}
+.ltc6-product_card.is-ai{grid-column-start:span 3;grid-column-end:auto}
+.ltc6-product_card.is-iot{grid-column-start:span 6;grid-column-end:auto}
+.ltc6-product_shot{min-height:20rem}
+.ltc6-product_proof{grid-template-columns:1fr 1fr 1fr}
+.ltc6-product_proof-head{grid-column-start:1;grid-column-end:-1;padding-bottom:0}
+.ltc6-product_stat.is-first{border-left-style:none}
+.ltc6-product_marquee{margin-left:-2rem;margin-right:-2rem}
+.ltc6-type_tab{flex-direction:column;justify-content:center;grid-row-gap:.5rem;padding:1rem .75rem;border-radius:1.25rem;text-align:center}
+.ltc6-type_tab-text{align-items:center}
+.ltc6-type_pane{grid-template-columns:1fr}
+.ltc6-type_visual{min-height:22rem}
+.ltc6-type_info{padding:2.5rem}
+.ltc6-about_grid{grid-template-columns:1fr;grid-row-gap:2.5rem}
+.ltc6-about_photo{min-height:24rem}
+.ltc6-about_cards{grid-template-columns:1fr 1fr}
+.ltc6-about_quote{grid-template-columns:1fr;grid-row-gap:2rem}
+.ltc6-team_grid{grid-template-columns:1fr;grid-row-gap:3rem}
+.ltc6-team_photo{aspect-ratio:16/11}
+.ltc6-team_quotes{grid-template-columns:1fr}
+.ltc6-service_grid{grid-template-columns:1fr 1fr}
+.ltc6-service_edu{grid-template-columns:1fr}
+.ltc6-service_edu-photo{min-height:18rem}
+.ltc6-book_grid{grid-template-columns:1fr}
+.ltc6-book_photo{aspect-ratio:16/10}
+.ltc6-book_card{margin:-5rem 1.25rem 0}
+}
+@media screen and (max-width:767px){
+.ltc6-hero_bar{padding-top:1.25rem}
+.ltc6-hero_logo{width:9.5rem}
+.ltc6-hero_bar-link{padding:.375rem .875rem;font-size:.8125rem}
+.ltc6-hero_stage{padding:2rem 1.25rem 1.5rem}
+.ltc6-hero_orbit{width:23rem;max-width:92vw;margin-top:1.75rem}
+.ltc6-hero_content{grid-row-gap:1.125rem}
+.ltc6-hero_tag{font-size:.8125rem}
+.ltc6-hero_h1{font-size:3.5rem}
+.ltc6-hero_sub{font-size:1rem}
+.ltc6-hero_sub-line{display:inline}
+.ltc6-hero_cta{flex-direction:column;align-items:stretch;grid-row-gap:.75rem;width:100%;max-width:21rem;padding:1rem 1rem .75rem;border-radius:1.5rem;text-align:center}
+.ltc6-hero_pill{padding:.3125rem 1rem .3125rem .3125rem;grid-column-gap:.5rem}
+.ltc6-hero_pill-dot{width:1.875rem;height:1.875rem;border-width:2px}
+.ltc6-hero_pill-num{font-size:1rem}
+.ltc6-hero_pill-label{font-size:.6875rem}
+.ltc6-hero_tile{width:3.25rem;height:3.25rem;border-radius:1rem}
+.ltc6-hero_tile-in{width:2.25rem;height:2.25rem;border-radius:.625rem;font-size:.75rem}
+.ltc6-hero_service{flex-direction:column;align-items:flex-start;grid-row-gap:.5rem;padding:1rem}
+.ltc6-hero_service-no{width:2rem;height:2rem;font-size:.75rem}
+.ltc6-hero_service-name{font-size:.9375rem}
+.ltc6-hero_service-sub{font-size:.75rem}
+.ltc6_head{margin-bottom:2.25rem;padding-top:1.5rem}
+.ltc6_h2{font-size:2.125rem;line-height:1.3}
+.ltc6_lead{font-size:1rem}
+.ltc6-product_card{border-radius:1.25rem;grid-column-start:span 6;grid-column-end:auto;padding:1.5rem}
+.ltc6-product_proof{border-radius:1.25rem;grid-template-columns:1fr}
+.ltc6-type_pane{border-radius:1.25rem}
+.ltc6-type_share{border-radius:1.25rem;left:.75rem;right:.75rem;bottom:.75rem;grid-template-columns:5rem 1fr;grid-column-gap:.875rem;padding:.75rem 1rem .75rem .75rem}
+.ltc6-team_profile{border-radius:1.25rem;left:.75rem;right:.75rem;bottom:.75rem;padding:1.25rem}
+.ltc6-team_quote{border-radius:1.25rem;padding:1.5rem}
+.ltc6-service_card{border-radius:1.25rem;padding:1.5rem}
+.ltc6-service_edu{border-radius:1.25rem}
+.ltc6-book_card{border-radius:1.25rem;margin:-3rem .5rem 0;padding:1.75rem 1.25rem}
+.ltc6-about_caption{border-radius:1.25rem;left:.75rem;bottom:.75rem;font-size:.8125rem}
+.ltc6-about_card{border-radius:1.25rem;padding:1.5rem}
+.ltc6-product_sphere-a{opacity:.55}
+.ltc6-product_sphere-b{opacity:.55}
+.ltc6-type_sphere-a{opacity:.55}
+.ltc6-type_sphere-b{opacity:.55}
+.ltc6-team_sphere-a{opacity:.55}
+.ltc6-team_sphere-b{opacity:.55}
+.ltc6-service_sphere-a{opacity:.55}
+.ltc6-service_sphere-b{opacity:.55}
+.ltc6-book_sphere-a{opacity:.55}
+.ltc6-product_card.is-ai{grid-column-start:span 6;grid-column-end:auto;padding:1.5rem}
+.ltc6-product_card.is-main{padding:0}
+.ltc6-product_body{padding:1.75rem 1.5rem}
+.ltc6-product_title{font-size:1.5rem}
+.ltc6-product_shot{min-height:14rem}
+.ltc6-product_shot-img{left:1.25rem;top:1.5rem;width:30rem}
+.ltc6-product_proof-head{padding:1.75rem 1.5rem 0}
+.ltc6-product_stat{flex-direction:row;flex-wrap:wrap;align-items:baseline;grid-column-gap:1rem;padding:1.25rem 1.5rem;border-left-style:none;border-top:1px solid rgba(21,23,23,.08)}
+.ltc6-product_stat.is-first{flex-direction:row;flex-wrap:wrap;align-items:baseline;grid-column-gap:1rem;padding:1.25rem 1.5rem;border-left-style:none;border-top:1px solid rgba(21,23,23,.08)}
+.ltc6-product_stat-num{font-size:2.5rem}
+.ltc6-product_marquee{margin-left:-1.25rem;margin-right:-1.25rem}
+.ltc6-product_chip{font-size:.875rem}
+.ltc6-type_menu{grid-column-gap:.5rem}
+.ltc6-type_tab{padding:.75rem .375rem}
+.ltc6-type_tab-img{width:2.75rem;height:2.75rem}
+.ltc6-type_tab-name{font-size:.9375rem}
+.ltc6-type_tab-sub{display:none}
+.ltc6-type_visual{min-height:17rem}
+.ltc6-type_share-title{font-size:1rem}
+.ltc6-type_share-text{font-size:.8125rem}
+.ltc6_ring-num{font-size:1.125rem}
+.ltc6-type_info{padding:1.75rem 1.5rem}
+.ltc6-type_title{font-size:1.75rem}
+.ltc6-type_item{font-size:1rem}
+.ltc6-about_photo{min-height:16rem}
+.ltc6-about_num{font-size:2.5rem}
+.ltc6-about_stat.is-right{padding-left:1.25rem}
+.ltc6-about_strengths{margin-top:3.5rem}
+.ltc6-about_cards{grid-template-columns:1fr}
+.ltc6-about_quote{margin-top:3.5rem}
+.ltc6-about_logo{width:10rem}
+.ltc6-about_quote-text{font-size:1.625rem}
+.ltc6-team_photo{aspect-ratio:4/4.2}
+.ltc6-team_step{grid-template-columns:2.75rem 1fr;grid-column-gap:1rem;padding-bottom:2rem}
+.ltc6-team_line{left:1.375rem;top:3rem}
+.ltc6-team_dot{width:2.75rem;height:2.75rem;border-width:2px;font-size:.75rem}
+.ltc6-team_step-title{font-size:1.25rem}
+.ltc6-team_quotes{margin-top:3rem}
+.ltc6-team_quote-text{font-size:1rem}
+.ltc6-service_grid{grid-template-columns:1fr}
+.ltc6-service_edu-body{padding:1.75rem 1.5rem}
+.ltc6-service_edu-title{font-size:1.5rem}
+.ltc6-service_edu-num{font-size:2rem}
+.ltc6-book_h2{font-size:1.875rem}
+.ltc6-book_form{grid-template-columns:1fr}
+.ltc6-foot{padding-bottom:6.5rem}
+.ltc6-sticky{display:flex}
+.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_field{grid-column-start:1;grid-column-end:-1}
+}
+@media screen and (max-width:479px){
+.ltc6-hero_h1{font-size:3rem}
+.ltc6_h2{font-size:1.875rem}
+.ltc6-hero_pill.is-2{left:34%}
+}
+</style>
+
+<style>
+/* B. Webflow 頁面自訂程式碼（Head）原文 */
+/* 智齡 v6 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
+html{scroll-behavior:smooth}
+[data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].is-in{opacity:1;transform:none}
+.ltc6-hero_logo svg,.ltc6-about_logo svg,.ltc6-foot_logo svg{display:block;width:100%;height:auto}
+@property --ltc6-p{syntax:'<number>';inherits:false;initial-value:0}
+.ltc6_ring{--ltc6-a:#9df8ff;--ltc6-b:#00b2c0;--ltc6-c:#3b58ff;background-image:conic-gradient(var(--ltc6-a) 0%,var(--ltc6-b) calc(var(--ltc6-p)*.55%),var(--ltc6-c) calc(var(--ltc6-p)*1%),transparent calc(var(--ltc6-p)*1%));transition:--ltc6-p 1.8s cubic-bezier(.3,.8,.2,1)}
+.ltc6_ring.is-violet{--ltc6-b:#3b58ff;--ltc6-c:#b15dff}
+.ltc6_ring.is-ocean{--ltc6-c:#175e5e}
+.ltc6_ring::before{content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;z-index:-1;border-radius:50%;background-image:inherit;filter:blur(7px);opacity:.6}
+[data-ltc-tab]:focus-visible{outline:2px solid #00b2c0;outline-offset:3px}
+.ltc6-product_marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+@keyframes ltc6Float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes ltc6Pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes ltc6Rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ltc6Fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ltc6Marq{to{transform:translateX(-50%)}}
+.is-motion .ltc6-hero_ring.is-outer{animation:ltc6Pop 1.2s cubic-bezier(.2,.8,.2,1) both}
+.is-motion .ltc6-hero_ring.is-inner{animation:ltc6Pop 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
+.is-motion .ltc6-hero_pill,.is-motion .ltc6-hero_tile{animation:ltc6Pop .9s cubic-bezier(.3,1.4,.5,1) both,ltc6Float 6s ease-in-out infinite}
+.is-motion .ltc6-hero_pill.is-1{animation-delay:1s,2s}.is-motion .ltc6-hero_pill.is-2{animation-delay:1.14s,2.6s}.is-motion .ltc6-hero_pill.is-3{animation-delay:1.28s,3.1s}
+.is-motion .ltc6-hero_tile.is-1{animation-delay:1.4s,2.2s}.is-motion .ltc6-hero_tile.is-2{animation-delay:1.5s,3.3s}.is-motion .ltc6-hero_tile.is-3{animation-delay:1.6s,2.7s}
+.is-motion .ltc6-hero_content>*,.is-motion .ltc6-hero_rail{animation:ltc6Rise 1s cubic-bezier(.2,.7,.2,1) both}
+.is-motion .ltc6-hero_content>*:nth-child(2){animation-delay:.12s}.is-motion .ltc6-hero_content>*:nth-child(3){animation-delay:.28s}.is-motion .ltc6-hero_content>*:nth-child(4){animation-delay:.42s}.is-motion .ltc6-hero_rail{animation-delay:.6s}
+.is-motion .ltc6-type_pane.is-ltc-on{animation:ltc6Fade .6s cubic-bezier(.2,.7,.2,1) both}
+.is-motion .ltc6-product_row{animation:ltc6Marq 60s linear infinite}
+.is-motion .ltc6-product_row.is-rev{animation-direction:reverse;animation-duration:72s}
+.ltc6-product_marquee:hover .ltc6-product_row{animation-play-state:paused}
+@media screen and (min-width:992px) and (max-height:820px){
+.ltc6-hero_h1{font-size:4.25rem}
+.ltc6-hero_sub{font-size:1.0625rem;line-height:1.75}
+.ltc6-hero_content{grid-row-gap:1.125rem}
+.ltc6-hero_stage{padding-top:1rem;padding-bottom:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-reveal]{opacity:1;transform:none}
+}
+body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
+.ltc-review{max-width:64rem;margin:4rem auto;overflow-x:auto;padding:2rem 2.25rem;border:1px dashed rgba(111,127,156,.6);border-radius:1rem;background-color:#fff;font-size:.875rem;line-height:1.7}
+.ltc-review h2{margin:0 0 .75rem;font-size:1.25rem;font-weight:500}
+.ltc-review table{width:100%;border-collapse:collapse}
+.ltc-review th,.ltc-review td{padding:.5rem;border-bottom:1px solid var(--neutral--line);text-align:left;vertical-align:top}
+.ltc-review .is-warn{color:#b4540a;font-weight:500}
+@media screen and (max-width:767px){.ltc-review{margin:3rem 1rem;padding:1.25rem}}
+</style>
+</head>
+<body>
+<div class="page-wrapper"><main class="main-wrapper">
+
+<!-- ============ 首屏：我們是誰、做什麼、服務誰 ============ -->
+<section id="top" class="section_ltc6-hero" data-ltc-hide-sticky>
+  <div class="ltc6-hero_wash"></div>
+  <div class="ltc6-hero_glow" aria-hidden="true"></div>
+  <div class="ltc6-hero_grain" aria-hidden="true"></div>
+  <div class="padding-global"><div class="container-large">
+    <div class="ltc6-hero_bar">
+      <a href="#top" class="ltc6-hero_logo" aria-label="智齡科技 Jubo"><svg width="100%" height="100%" viewBox="0 0 211 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/><path d="M128.2 18.9C127.6 18.5 126.3 17.5 125.4 16.9C124.7 18 123.5 19 121.6 19.9C121.3 19.5 120.8 18.9 120.4 18.6C122.7 17.8 123.7 16.6 124.2 15.5H120.6V14H122C121.6 13.8 120.9 13.4 120.6 13.2C121.5 12.2 122.3 10.8 122.7 9.3L124.4 9.6C124.2 10.1 124.1 10.5 123.9 10.9H129V12.4H126.3V13.4C126.3 13.6 126.3 13.8 126.3 14H128.7V15.5H126L126 15.7C126.8 16.1 128.9 17.4 129.5 17.7L128.2 18.9L128.2 18.9ZM124.6 14C124.6 13.8 124.6 13.6 124.6 13.4V12.4H123.2C122.9 13 122.5 13.6 122 14H124.6H124.6ZM123.4 19.4H135.8V27.5H133.9V26.8H125.2V27.5H123.4V19.4H123.4ZM125.2 20.8V22.4H133.9V20.8H125.2ZM133.9 25.4V23.8H125.2V25.4H133.9ZM137.4 14.6C137.4 16.8 135.7 18.5 133.5 18.5H133.4C131.2 18.5 129.5 16.8 129.5 14.6C129.5 12.4 131.2 10.7 133.4 10.7H133.5C135.7 10.7 137.4 12.4 137.4 14.6ZM133.5 12.2C132.2 12.2 131.2 13.2 131.2 14.4V14.7C131.2 16 132.2 17 133.5 17C134.8 17 135.8 16 135.8 14.7V14.4C135.8 13.2 134.8 12.2 133.5 12.2Z" fill="currentColor"/><path d="M153.3 13.7H149.7V12.4H152.7V11H149.7V9.4H148.2V13.7H146.9V10.5H145.5V13.7H144.2V15.1H153.3V13.7Z" fill="currentColor"/><path d="M151.5 15.7V19.5H146.1V15.7H144.8V26.5H152.8V15.7H151.5ZM151.5 23.4V25.1H146.1V20.9H151.5V23.4Z" fill="currentColor"/><path d="M160.5 18.6H154V20.2H159.7C159 21.4 158.1 22.7 157.3 23.6C156.8 23.1 156.2 22.6 155.8 22.2L154.7 23.2C156.1 24.5 157.9 26.5 158.8 27.6L160 26.4C159.5 25.9 159 25.3 158.4 24.7C159.6 23.3 160.9 21.5 161.8 19.7L160.5 18.6Z" fill="currentColor"/><path d="M155.5 15.7V16.9H159.8V15.6C160.3 16.3 160.8 16.9 161.4 17.4C161.6 16.9 162.1 16.3 162.5 15.9C161 14.8 159.3 12.8 158.3 10.8C158.4 10.5 158.4 10.2 158.6 10L156.9 9.3C156.1 11.7 154.7 14.5 152.9 16.2C153.2 16.5 153.8 17.2 154 17.5C154.5 17 155 16.4 155.5 15.7ZM157.6 12.3C158.2 13.4 158.8 14.4 159.5 15.3H155.8C156.5 14.4 157.1 13.4 157.6 12.3H157.6Z" fill="currentColor"/><path d="M174.5 21.5C174.2 20.9 173.6 19.8 173 18.9V27.5H171.2V19.5C170.5 21.3 169.6 23 168.7 24.1C168.5 23.6 168 22.9 167.8 22.4C168.9 21.1 170.2 18.7 170.9 16.6H168V14.9H171.2V12.3C170.3 12.4 169.5 12.5 168.7 12.7C168.7 12.3 168.6 12.1 168.5 11.8C168.4 11.5 168.3 11.3 168.1 10.9C168.1 10.8 169.5 10.6 169.7 10.6C170.2 10.5 170.8 10.5 171.3 10.4C172.4 10.2 173.4 9.9 174.5 9.6L175.5 11.1C174.8 11.4 173.9 11.7 173 11.9V14.9H175.8V16.6H173V16.9C173.6 17.5 175.3 19.6 175.6 20.1L174.5 21.5V21.5ZM183.8 22.5V27.5H182V22.8L175.8 23.8L175.5 22.1L182 21V9.4H183.8V20.7L186 20.3L186.2 22.1L183.8 22.5ZM179.5 19.8C178.8 18.9 177.4 17.7 176.2 16.8L177.4 15.8C178.5 16.6 180 17.8 180.7 18.6L179.5 19.8V19.8ZM180 14.6C179.4 13.8 178 12.6 176.9 11.7L178.1 10.7C179.3 11.4 180.6 12.6 181.3 13.4L180 14.6V14.6Z" fill="currentColor"/><path d="M198.4 19.6C197.7 19.8 196.9 20 196.2 20.2V25.4C196.2 26.4 196 26.9 195.4 27.2C194.8 27.4 193.9 27.5 192.6 27.5C192.5 27 192.3 26.3 192 25.8C192.9 25.8 193.7 25.8 194 25.8C194.3 25.8 194.4 25.7 194.4 25.4V20.7C193.6 21 192.9 21.2 192.2 21.3L191.7 19.6C192.5 19.4 193.4 19.2 194.4 18.9V15H191.9V13.3H194.4V9.4H196.2V13.2H198.2V15H196.2V18.4L198.2 17.9L198.4 19.6V19.6ZM198.9 18.4V16.8H202.9V14H198.5V12.4H202.9V9.4H204.8V12.4H209.3V14H204.8V16.8H207.6L209.2 17.6C208.4 20.3 207 22.1 205.2 23.7C206.6 24.7 208.2 25.5 210.1 26C209.7 26.4 209.2 27.1 208.9 27.6C206.9 27 205.2 26.1 203.8 24.9C202.2 26.1 200.3 27 198.4 27.5C198.2 27.1 197.7 26.3 197.4 25.9C199.2 25.4 200.9 24.7 202.5 23.6C201.2 22.2 200.1 21.1 198.9 18.4M201.2 18.4C201.8 20 202.7 21.3 203.9 22.5C205.1 21.4 206.1 20 206.7 18.4H201.2Z" fill="currentColor"/><path d="M149.4 16.6C149.6 16 149.7 15.4 149.8 14.8L148.3 14.6C148.1 15.9 147.7 17.1 146.9 17.9C146.9 17.9 146.5 18.4 146.3 18.6C146.7 18.8 147.2 19.2 147.3 19.4C147.9 19 148.4 18.4 148.8 17.8C149.4 18.4 149.9 19 150.2 19.4L151.3 18.5V18.4C150.8 17.9 150.1 17.2 149.4 16.6Z" fill="currentColor"/><path d="M149.4 22.1C149.6 21.6 149.7 21 149.8 20.4L148.3 20.2C148.1 21.5 147.7 22.6 146.9 23.5C146.9 23.5 146.5 24 146.3 24.1C146.7 24.4 147.2 24.8 147.3 25C147.9 24.6 148.4 24 148.8 23.3C149.4 23.9 149.9 24.6 150.2 25L151.3 24.1V24C150.8 23.5 150.1 22.8 149.4 22.1Z" fill="currentColor"/></svg></a>
+      <a href="#book-demo" class="ltc6-hero_bar-link">預約系統展示</a>
+    </div>
+  </div></div>
+  <div class="ltc6-hero_stage">
+    <div class="ltc6-hero_orbit" aria-hidden="true">
+      <div class="ltc6-hero_ring is-outer"></div>
+      <div class="ltc6-hero_ring is-inner"></div>
+      <div class="ltc6-hero_pill is-1"><div class="ltc6-hero_pill-dot"></div><div class="ltc6-hero_pill-text"><div class="ltc6-hero_pill-num">2,800+</div><div class="ltc6-hero_pill-label">家長照機構使用</div></div></div>
+      <div class="ltc6-hero_pill is-2"><div class="ltc6-hero_pill-dot is-light"></div><div class="ltc6-hero_pill-text"><div class="ltc6-hero_pill-num">33 萬+</div><div class="ltc6-hero_pill-label">位專業使用者</div></div></div>
+      <div class="ltc6-hero_pill is-3"><div class="ltc6-hero_pill-dot is-violet"></div><div class="ltc6-hero_pill-text"><div class="ltc6-hero_pill-num">30 億+</div><div class="ltc6-hero_pill-label">筆照護資料</div></div></div>
+      <div class="ltc6-hero_tile is-1"><div class="ltc6-hero_tile-in">住宿</div></div>
+      <div class="ltc6-hero_tile is-2"><div class="ltc6-hero_tile-in">日照</div></div>
+      <div class="ltc6-hero_tile is-3"><div class="ltc6-hero_tile-in">居服</div></div>
+    </div>
+    <div class="ltc6-hero_content">
+      <div class="ltc6-hero_tag">長照機構的數位夥伴</div>
+      <h1 class="ltc6-hero_h1">把時間<br>還給照顧</h1>
+      <p class="ltc6-hero_sub"><span class="ltc6-hero_sub-line">智齡科技 Jubo 為住宿機構、日間照顧與居家服務單位</span><span class="ltc6-hero_sub-line">打造照護管理平台，紀錄、交班、核銷到評鑑一次串起。</span></p>
+      <div class="ltc6-hero_cta"><div class="ltc6-hero_cta-text">看看智齡怎麼用在你的機構</div><div class="ltc6_btn-wrap"><a data-button-animate href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars class="btn-animate-chars__text">預約展示</span></a></div></div>
+    </div>
+  </div>
+  <div class="ltc6-hero_rail-wrap"><div class="padding-global">
+    <div class="ltc6-hero_rail" aria-label="智齡的主要服務">
+      <div class="ltc6-hero_service is-first"><div class="ltc6-hero_service-no">01</div><div class="ltc6-hero_service-text"><div class="ltc6-hero_service-name">照護管理系統</div><div class="ltc6-hero_service-sub">住宿・日照・居服</div></div></div>
+      <div class="ltc6-hero_service"><div class="ltc6-hero_service-no">02</div><div class="ltc6-hero_service-text"><div class="ltc6-hero_service-name">Jubo AI</div><div class="ltc6-hero_service-sub">交班與紀錄自動整理</div></div></div>
+      <div class="ltc6-hero_service is-3"><div class="ltc6-hero_service-no">03</div><div class="ltc6-hero_service-text"><div class="ltc6-hero_service-name">IoT 設備整合</div><div class="ltc6-hero_service-sub">40+ 家廠商已串接</div></div></div>
+      <div class="ltc6-hero_service is-4"><div class="ltc6-hero_service-no">04</div><div class="ltc6-hero_service-text"><div class="ltc6-hero_service-name">顧問陪跑服務</div><div class="ltc6-hero_service-sub">導入・教學・客服</div></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 01 我們的產品 ============ -->
+<section id="products" class="section_ltc6-products">
+  <div class="ltc6-product_sphere-a" aria-hidden="true"></div>
+  <div class="ltc6-product_sphere-b" aria-hidden="true"></div>
+  <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="ltc6_head" data-reveal>
+      <div class="ltc6_head-main">
+        <div class="ltc6_index"><div class="ltc6_index-no">01</div><div class="ltc6_index-line"></div><div>我們的產品</div></div>
+        <h2 class="ltc6_h2">一個平台<br><span class="gradient-headline">串起每天的照護</span></h2>
+      </div>
+      <p class="ltc6_lead">電腦、手機、量測設備到家屬的 LINE，都接在同一個平台。資料只要記一次，護理、社工、照服員與主管看到的都是同一份最新紀錄。</p>
+    </div>
+    <div class="ltc6-product_bento">
+      <article class="ltc6-product_card is-main" data-reveal>
+        <div class="ltc6-product_body">
+          <div class="ltc6-product_kicker">照護管理系統</div>
+          <h3 class="ltc6-product_title">住宿・日照・居服<br>三套專屬系統</h3>
+          <p class="ltc6-product_text">評估、照顧計畫、每日紀錄、核銷申報到評鑑資料集中管理。日常把紀錄做完，評鑑要的資料也一起累積好。</p>
+          <div class="ltc6_chips"><div class="ltc6_chip">住民與個案管理</div><div class="ltc6_chip">護理與照顧紀錄</div><div class="ltc6_chip">核銷申報</div><div class="ltc6_chip">評鑑資料</div></div>
+        </div>
+        <div class="ltc6-product_shot"><img class="ltc6-product_shot-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bdbc83e3f7b26e1acb3d_System-UI-02.webp" alt="照護管理系統畫面：日常紀錄、生命徵象、接送紀錄與異常紀錄統計" loading="lazy"></div>
+      </article>
+      <article class="ltc6-product_card is-ai" data-reveal>
+        <div class="ltc6-product_orb is-glass">AI</div>
+        <div class="ltc6-product_kicker is-light">Jubo AI</div>
+        <h3 class="ltc6-product_title is-ai">交班重點<br>AI 幫你整理好</h3>
+        <p class="ltc6-product_text is-light">智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+        <div class="ltc6_chips"><div class="ltc6_chip is-light">智慧交班 AI</div><div class="ltc6_chip is-light">家庭聯絡簿 AI</div><div class="ltc6_chip is-light">Amy 透鏡</div></div>
+      </article>
+      <article class="ltc6-product_card" data-reveal>
+        <div class="ltc6-product_orb">App</div>
+        <div class="ltc6-product_kicker">行動 App</div>
+        <h3 class="ltc6-product_title is-small">走到哪裡<br>紀錄就做到哪裡</h3>
+        <p class="ltc6-product_text">智慧照護助理 APP 隨時查看住民動態、收到異常推播；Hi 居服 APP 讓居服員在手機上簽到退、回傳服務紀錄。</p>
+      </article>
+      <article class="ltc6-product_card" data-reveal>
+        <div class="ltc6-product_orb is-light">LINE</div>
+        <div class="ltc6-product_kicker">智齡安心寶</div>
+        <h3 class="ltc6-product_title is-small">家屬溝通<br>在 LINE 就完成</h3>
+        <p class="ltc6-product_text">健康數據、活動照片、聯絡簿、帳單與接送通知，家屬加入 LINE 就看得到，不用一通一通打電話。</p>
+      </article>
+      <article class="ltc6-product_card is-iot" data-reveal>
+        <div class="ltc6-product_orb is-violet">IoT</div>
+        <div class="ltc6-product_kicker">IoT 與智慧照護推車</div>
+        <h3 class="ltc6-product_title is-small">量完就上傳<br>不必再抄寫</h3>
+        <p class="ltc6-product_text">血壓、血氧、額溫、血糖量完自動上傳系統，網路中斷也能先暫存。已串接 40+ 家 IoT 設備廠商。</p>
+      </article>
+    </div>
+    <div class="ltc6-product_proof" data-reveal>
+      <div class="ltc6-product_proof-head"><h3 class="ltc6-product_proof-title">導入之後<br>時間省在這裡</h3><p class="ltc6-product_proof-text">來自使用智齡的機構分享與產品功能說明</p></div>
+      <div class="ltc6-product_stat is-first"><div class="ltc6-product_stat-num"><span data-count="1">1</span><span class="ltc6-product_stat-unit">天</span></div><div class="ltc6-product_stat-label">每月核銷從 2–3 天縮短到 1 天</div><div class="ltc6-product_stat-src">宜蘭松柏日照中心</div></div>
+      <div class="ltc6-product_stat"><div class="ltc6-product_stat-num"><span data-count="50">50</span><span class="ltc6-product_stat-unit">%</span></div><div class="ltc6-product_stat-label">交班效率提升</div><div class="ltc6-product_stat-src">智慧照護助理 APP</div></div>
+      <div class="ltc6-product_stat"><div class="ltc6-product_stat-num"><span data-count="90">90</span><span class="ltc6-product_stat-unit">%</span></div><div class="ltc6-product_stat-label">改善報告撰寫時間縮短</div><div class="ltc6-product_stat-src">品質監測功能</div></div>
+    </div>
+    <p class="ltc6_note">個別機構經驗與產品功能說明，實際成效依機構流程與使用方式而異。</p>
+    <div class="ltc6-product_iot" data-reveal>
+      <div class="ltc6-product_iot-head"><h3 class="ltc6-product_iot-title">已串接的 IoT 設備</h3><div class="ltc6-product_iot-src">依智齡 IoT 設備列表，實際可串接設備以合作廠商與機構授權為準</div></div>
+      <div class="ltc6-product_marquee" aria-label="可串接的 IoT 設備類型">
+        <div class="ltc6-product_row" data-dup>
+          <div class="ltc6-product_chip"><div class="ltc6-product_chip-dot"></div>智慧量測推車</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-b"></div>多參數生理監視器</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-c"></div>智慧床墊</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-d"></div>跌倒偵測</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot"></div>離床照護系統</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-b"></div>智慧手環生理監測</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-c"></div>自動巡房系統</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-d"></div>人臉辨識走失預警</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot"></div>門禁系統</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-b"></div>人員與資產定位</div>
+        </div>
+        <div class="ltc6-product_row is-rev" data-dup>
+          <div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-c"></div>緊急求助鈴</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-d"></div>翻身久臥管理</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot"></div>毫米波久臥監測</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-b"></div>握力評估</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-c"></div>智慧復健走道</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-d"></div>步態訓練設備</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot"></div>尿袋液面感測</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-b"></div>尿滿監測器</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-c"></div>排泄處理機器人</div><div class="ltc6-product_chip"><div class="ltc6-product_chip-dot is-d"></div>肌力訓練設備</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 02 選擇機構類型 ============ -->
+<section id="types" class="section_ltc6-types">
+  <div class="ltc6-type_sphere-a" aria-hidden="true"></div>
+  <div class="ltc6-type_sphere-b" aria-hidden="true"></div>
+  <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="ltc6_head" data-reveal>
+      <div class="ltc6_head-main">
+        <div class="ltc6_index"><div class="ltc6_index-no">02</div><div class="ltc6_index-line"></div><div>你的機構類型</div></div>
+        <h2 class="ltc6_h2">選擇你的機構類型<br><span class="gradient-headline">看看日常怎麼變輕鬆</span></h2>
+      </div>
+      <p class="ltc6_lead">三種服務型態，三套專屬系統。點選你的機構類型，看看導入智齡之後，每天的工作會有哪些不同。</p>
+    </div>
+    <div class="ltc6-type_tabs" data-ltc-tabs data-reveal>
+      <div class="ltc6-type_menu" role="tablist" aria-label="機構類型">
+        <div class="ltc6-type_tab is-ltc-on" role="tab" tabindex="0" aria-selected="true" aria-controls="ltc6-pane-0" data-ltc-tab="0"><img class="ltc6-type_tab-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="" loading="lazy"><div class="ltc6-type_tab-text"><div class="ltc6-type_tab-name">住宿型機構</div><div class="ltc6-type_tab-sub">護理之家・養護・安養</div></div></div>
+        <div class="ltc6-type_tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="ltc6-pane-1" data-ltc-tab="1"><img class="ltc6-type_tab-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="" loading="lazy"><div class="ltc6-type_tab-text"><div class="ltc6-type_tab-name">日間照顧中心</div><div class="ltc6-type_tab-sub">日照・接送・家屬聯絡</div></div></div>
+        <div class="ltc6-type_tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="ltc6-pane-2" data-ltc-tab="2"><img class="ltc6-type_tab-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="" loading="lazy"><div class="ltc6-type_tab-text"><div class="ltc6-type_tab-name">居家服務單位</div><div class="ltc6-type_tab-sub">派班・居服員・督導</div></div></div>
+      </div>
+      <div class="ltc6-type_panes">
+        <div id="ltc6-pane-0" class="ltc6-type_pane is-ltc-on" role="tabpanel" data-ltc-pane="0">
+          <div class="ltc6-type_visual">
+            <img class="ltc6-type_photo" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="住宿型機構照護現場" loading="lazy">
+            <div class="ltc6-type_share">
+              <div class="ltc6_ring" data-ring="44"><div class="ltc6_ring-core"><div class="ltc6_ring-num"><span data-count="44">44</span><span class="ltc6_ring-unit">%</span></div></div></div>
+              <div class="ltc6-type_share-copy"><p class="ltc6-type_share-title">700+ 家住宿型機構</p><p class="ltc6-type_share-text">全台住宿型機構約 44% 使用智齡</p></div>
+            </div>
+          </div>
+          <div class="ltc6-type_info">
+            <h3 class="ltc6-type_title">評鑑資料<br>在日常就累積好</h3>
+            <ul class="ltc6-type_list">
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>評估、照顧計畫與紀錄集中管理，日常完成紀錄，評鑑資料也一起累積</div></li>
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>交班重點、異常事件與待辦事項清楚留下紀錄，AI 協助統整交班</div></li>
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>智慧照護推車量完生命徵象自動上傳，不用再抄寫與重打</div></li>
+            </ul>
+            <div class="ltc6-type_mods"><div class="ltc6-type_mods-label">常用模組</div><div class="ltc6_chips"><div class="ltc6_chip">住民管理</div><div class="ltc6_chip">護理紀錄</div><div class="ltc6_chip">照顧計畫</div><div class="ltc6_chip">智慧交班</div><div class="ltc6_chip">評鑑資料</div><div class="ltc6_chip">帳務管理</div></div></div>
+            <div class="ltc6_btn-wrap" data-ltc-org="住宿型機構"><a data-button-animate href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars class="btn-animate-chars__text">預約住宿型系統展示</span></a></div>
+          </div>
+        </div>
+        <div id="ltc6-pane-1" class="ltc6-type_pane" role="tabpanel" data-ltc-pane="1">
+          <div class="ltc6-type_visual">
+            <img class="ltc6-type_photo" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="日間照顧中心活動現場" loading="lazy">
+            <div class="ltc6-type_share">
+              <div class="ltc6_ring is-violet" data-ring="46"><div class="ltc6_ring-core"><div class="ltc6_ring-num"><span data-count="46">46</span><span class="ltc6_ring-unit">%</span></div></div></div>
+              <div class="ltc6-type_share-copy"><p class="ltc6-type_share-title">500+ 家日照中心</p><p class="ltc6-type_share-text">全台日間照顧中心約 46% 使用智齡</p></div>
+            </div>
+          </div>
+          <div class="ltc6-type_info">
+            <h3 class="ltc6-type_title">一件事情<br>不必做兩次工</h3>
+            <ul class="ltc6-type_list">
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>簽到退、交通接送、照顧日誌與家庭聯絡簿一次記錄，資料自動帶到下一步</div></li>
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>核銷申報前自動檢核，宜蘭松柏日照的每月核銷從 2–3 天縮短到 1 天</div></li>
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>智齡安心寶用 LINE 回報長輩當天的狀況與活動照片，家屬更放心</div></li>
+            </ul>
+            <div class="ltc6-type_mods"><div class="ltc6-type_mods-label">常用模組</div><div class="ltc6_chips"><div class="ltc6_chip">簽到退</div><div class="ltc6_chip">交通接送</div><div class="ltc6_chip">照顧日誌</div><div class="ltc6_chip">家庭聯絡簿</div><div class="ltc6_chip">核銷申報</div><div class="ltc6_chip">智齡安心寶</div></div></div>
+            <div class="ltc6_btn-wrap" data-ltc-org="日間照顧中心"><a data-button-animate href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars class="btn-animate-chars__text">預約日照系統展示</span></a></div>
+          </div>
+        </div>
+        <div id="ltc6-pane-2" class="ltc6-type_pane" role="tabpanel" data-ltc-pane="2">
+          <div class="ltc6-type_visual">
+            <img class="ltc6-type_photo" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="居家服務照護現場" loading="lazy">
+            <div class="ltc6-type_share">
+              <div class="ltc6_ring is-ocean" data-ring="65"><div class="ltc6_ring-core"><div class="ltc6_ring-num"><span data-count="65">65</span><span class="ltc6_ring-unit">%</span></div></div></div>
+              <div class="ltc6-type_share-copy"><p class="ltc6-type_share-title">1,400+ 家居服單位</p><p class="ltc6-type_share-text">全台居家服務單位約 65% 使用智齡</p></div>
+            </div>
+          </div>
+          <div class="ltc6-type_info">
+            <h3 class="ltc6-type_title">派班到核銷<br>一條線串起來</h3>
+            <ul class="ltc6-type_list">
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>班表、派班與居服員回報集中管理，督導隨時掌握每個服務的狀況</div></li>
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>居服員用 Hi 居服 APP 簽到退、回傳服務紀錄，不必再收紙本</div></li>
+              <li class="ltc6-type_item"><div class="ltc6-type_check">✓</div><div>核銷申報與薪資試算接在一起，月底對帳更省事</div></li>
+            </ul>
+            <div class="ltc6-type_mods"><div class="ltc6-type_mods-label">常用模組</div><div class="ltc6_chips"><div class="ltc6_chip">個案管理</div><div class="ltc6_chip">班表派班</div><div class="ltc6_chip">Hi 居服 APP</div><div class="ltc6_chip">核銷申報</div><div class="ltc6_chip">薪資試算</div></div></div>
+            <div class="ltc6_btn-wrap" data-ltc-org="居家服務單位"><a data-button-animate href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars class="btn-animate-chars__text">預約居服系統展示</span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="ltc6_note">＊使用比例與機構數依智齡 2026 年統計，數字四捨五入。</p>
+  </div></div>
+</section>
+
+<!-- ============ 03 認識智齡科技（深色） ============ -->
+<section id="about" class="section_ltc6-about">
+  <div class="ltc6-about_bg" aria-hidden="true"></div>
+  <div class="ltc6-about_grain" aria-hidden="true"></div>
+  <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="ltc6_head is-dark" data-reveal>
+      <div class="ltc6_head-main">
+        <div class="ltc6_index is-dark"><div class="ltc6_index-no is-dark">03</div><div class="ltc6_index-line"></div><div>認識智齡科技</div></div>
+        <h2 class="ltc6_h2 is-dark">從台大研究室出發<br><span class="ltc6_h2-accent">走進全台長照現場</span></h2>
+      </div>
+      <p class="ltc6_lead is-dark">智齡科技起源於 2009 年的台大智齡聯盟，由史丹佛博士、前台大副教務長康仕仲帶領，2018 年正式成立。我們想做的，是把研究變成真正能減輕照護現場負擔的工具。</p>
+    </div>
+    <div class="ltc6-about_grid">
+      <div class="ltc6-about_photo" data-reveal>
+        <img class="ltc6-about_photo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a2e51ce3c296e09310167da_DSC_1512%201.webp" alt="智齡科技團隊在客戶見面會攤位前合影" loading="lazy">
+        <div class="ltc6-about_caption"><div class="ltc6-about_caption-dot"></div>智齡團隊在客戶見面會</div>
+      </div>
+      <div class="ltc6-about_side" data-reveal>
+        <p class="ltc6-about_text">110+ 位夥伴橫跨 AI、軟體工程、護理、社工與公共衛生，在台灣與北美一起打造長照科技。我們每天和機構一起工作，把現場的需要做進產品裡。</p>
+        <div class="ltc6-about_stats">
+          <div class="ltc6-about_stat"><div class="ltc6-about_num">2018</div><div class="ltc6-about_label">正式成立</div></div>
+          <div class="ltc6-about_stat is-right"><div class="ltc6-about_num"><span data-count="110">110</span><span class="ltc6-about_num-unit">+</span></div><div class="ltc6-about_label">位團隊夥伴</div></div>
+          <div class="ltc6-about_stat"><div class="ltc6-about_num"><span data-count="2800">2,800</span><span class="ltc6-about_num-unit">+</span></div><div class="ltc6-about_label">家長照機構客戶</div></div>
+          <div class="ltc6-about_stat is-right"><div class="ltc6-about_num"><span data-count="33">33</span><span class="ltc6-about_num-unit">萬+</span></div><div class="ltc6-about_label">位專業使用者</div></div>
+        </div>
+        <div class="ltc6-about_partners"><div>國際夥伴</div><div class="ltc6_chip is-light">北美 PointClickCare</div><div class="ltc6_chip is-light">日本 MDX</div></div>
+      </div>
+    </div>
+    <div class="ltc6-about_strengths">
+      <div class="ltc6-about_strengths-head" data-reveal><h3 class="ltc6-about_h3">我們的強項</h3><div class="ltc6-about_strengths-sub">四件我們一直堅持在做的事</div></div>
+      <div class="ltc6-about_cards">
+        <div class="ltc6-about_card" data-reveal><div class="ltc6-about_card-no">01</div><h4 class="ltc6-about_card-title">懂長照現場</h4><p class="ltc6-about_card-text">團隊裡有護理、社工與照護實務背景的夥伴，產品從機構每天的流程長出來。</p></div>
+        <div class="ltc6-about_card" data-reveal><div class="ltc6-about_card-no">02</div><h4 class="ltc6-about_card-title">AI 與照護資料</h4><p class="ltc6-about_card-text">從台大研究起步，把 AI 用在交班、紀錄與家屬溝通，累積 30 億+ 筆照護資料。</p></div>
+        <div class="ltc6-about_card" data-reveal><div class="ltc6-about_card-no">03</div><h4 class="ltc6-about_card-title">一個平台整合</h4><p class="ltc6-about_card-text">住宿、日照、居服、行動 App、IoT 與家屬端都在同一個平台，不必多套系統來回切換。</p></div>
+        <div class="ltc6-about_card" data-reveal><div class="ltc6-about_card-no">04</div><h4 class="ltc6-about_card-title">資安國際驗證</h4><p class="ltc6-about_card-text">通過 ISO 27001、27701 與 29191 三項國際驗證，照護資料與個資都有完整保護。</p></div>
+      </div>
+    </div>
+    <div class="ltc6-about_quote" data-reveal>
+      <div class="ltc6-about_logo"><svg width="100%" height="100%" viewBox="0 0 211 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/><path d="M128.2 18.9C127.6 18.5 126.3 17.5 125.4 16.9C124.7 18 123.5 19 121.6 19.9C121.3 19.5 120.8 18.9 120.4 18.6C122.7 17.8 123.7 16.6 124.2 15.5H120.6V14H122C121.6 13.8 120.9 13.4 120.6 13.2C121.5 12.2 122.3 10.8 122.7 9.3L124.4 9.6C124.2 10.1 124.1 10.5 123.9 10.9H129V12.4H126.3V13.4C126.3 13.6 126.3 13.8 126.3 14H128.7V15.5H126L126 15.7C126.8 16.1 128.9 17.4 129.5 17.7L128.2 18.9L128.2 18.9ZM124.6 14C124.6 13.8 124.6 13.6 124.6 13.4V12.4H123.2C122.9 13 122.5 13.6 122 14H124.6H124.6ZM123.4 19.4H135.8V27.5H133.9V26.8H125.2V27.5H123.4V19.4H123.4ZM125.2 20.8V22.4H133.9V20.8H125.2ZM133.9 25.4V23.8H125.2V25.4H133.9ZM137.4 14.6C137.4 16.8 135.7 18.5 133.5 18.5H133.4C131.2 18.5 129.5 16.8 129.5 14.6C129.5 12.4 131.2 10.7 133.4 10.7H133.5C135.7 10.7 137.4 12.4 137.4 14.6ZM133.5 12.2C132.2 12.2 131.2 13.2 131.2 14.4V14.7C131.2 16 132.2 17 133.5 17C134.8 17 135.8 16 135.8 14.7V14.4C135.8 13.2 134.8 12.2 133.5 12.2Z" fill="currentColor"/><path d="M153.3 13.7H149.7V12.4H152.7V11H149.7V9.4H148.2V13.7H146.9V10.5H145.5V13.7H144.2V15.1H153.3V13.7Z" fill="currentColor"/><path d="M151.5 15.7V19.5H146.1V15.7H144.8V26.5H152.8V15.7H151.5ZM151.5 23.4V25.1H146.1V20.9H151.5V23.4Z" fill="currentColor"/><path d="M160.5 18.6H154V20.2H159.7C159 21.4 158.1 22.7 157.3 23.6C156.8 23.1 156.2 22.6 155.8 22.2L154.7 23.2C156.1 24.5 157.9 26.5 158.8 27.6L160 26.4C159.5 25.9 159 25.3 158.4 24.7C159.6 23.3 160.9 21.5 161.8 19.7L160.5 18.6Z" fill="currentColor"/><path d="M155.5 15.7V16.9H159.8V15.6C160.3 16.3 160.8 16.9 161.4 17.4C161.6 16.9 162.1 16.3 162.5 15.9C161 14.8 159.3 12.8 158.3 10.8C158.4 10.5 158.4 10.2 158.6 10L156.9 9.3C156.1 11.7 154.7 14.5 152.9 16.2C153.2 16.5 153.8 17.2 154 17.5C154.5 17 155 16.4 155.5 15.7ZM157.6 12.3C158.2 13.4 158.8 14.4 159.5 15.3H155.8C156.5 14.4 157.1 13.4 157.6 12.3H157.6Z" fill="currentColor"/><path d="M174.5 21.5C174.2 20.9 173.6 19.8 173 18.9V27.5H171.2V19.5C170.5 21.3 169.6 23 168.7 24.1C168.5 23.6 168 22.9 167.8 22.4C168.9 21.1 170.2 18.7 170.9 16.6H168V14.9H171.2V12.3C170.3 12.4 169.5 12.5 168.7 12.7C168.7 12.3 168.6 12.1 168.5 11.8C168.4 11.5 168.3 11.3 168.1 10.9C168.1 10.8 169.5 10.6 169.7 10.6C170.2 10.5 170.8 10.5 171.3 10.4C172.4 10.2 173.4 9.9 174.5 9.6L175.5 11.1C174.8 11.4 173.9 11.7 173 11.9V14.9H175.8V16.6H173V16.9C173.6 17.5 175.3 19.6 175.6 20.1L174.5 21.5V21.5ZM183.8 22.5V27.5H182V22.8L175.8 23.8L175.5 22.1L182 21V9.4H183.8V20.7L186 20.3L186.2 22.1L183.8 22.5ZM179.5 19.8C178.8 18.9 177.4 17.7 176.2 16.8L177.4 15.8C178.5 16.6 180 17.8 180.7 18.6L179.5 19.8V19.8ZM180 14.6C179.4 13.8 178 12.6 176.9 11.7L178.1 10.7C179.3 11.4 180.6 12.6 181.3 13.4L180 14.6V14.6Z" fill="currentColor"/><path d="M198.4 19.6C197.7 19.8 196.9 20 196.2 20.2V25.4C196.2 26.4 196 26.9 195.4 27.2C194.8 27.4 193.9 27.5 192.6 27.5C192.5 27 192.3 26.3 192 25.8C192.9 25.8 193.7 25.8 194 25.8C194.3 25.8 194.4 25.7 194.4 25.4V20.7C193.6 21 192.9 21.2 192.2 21.3L191.7 19.6C192.5 19.4 193.4 19.2 194.4 18.9V15H191.9V13.3H194.4V9.4H196.2V13.2H198.2V15H196.2V18.4L198.2 17.9L198.4 19.6V19.6ZM198.9 18.4V16.8H202.9V14H198.5V12.4H202.9V9.4H204.8V12.4H209.3V14H204.8V16.8H207.6L209.2 17.6C208.4 20.3 207 22.1 205.2 23.7C206.6 24.7 208.2 25.5 210.1 26C209.7 26.4 209.2 27.1 208.9 27.6C206.9 27 205.2 26.1 203.8 24.9C202.2 26.1 200.3 27 198.4 27.5C198.2 27.1 197.7 26.3 197.4 25.9C199.2 25.4 200.9 24.7 202.5 23.6C201.2 22.2 200.1 21.1 198.9 18.4M201.2 18.4C201.8 20 202.7 21.3 203.9 22.5C205.1 21.4 206.1 20 206.7 18.4H201.2Z" fill="currentColor"/><path d="M149.4 16.6C149.6 16 149.7 15.4 149.8 14.8L148.3 14.6C148.1 15.9 147.7 17.1 146.9 17.9C146.9 17.9 146.5 18.4 146.3 18.6C146.7 18.8 147.2 19.2 147.3 19.4C147.9 19 148.4 18.4 148.8 17.8C149.4 18.4 149.9 19 150.2 19.4L151.3 18.5V18.4C150.8 17.9 150.1 17.2 149.4 16.6Z" fill="currentColor"/><path d="M149.4 22.1C149.6 21.6 149.7 21 149.8 20.4L148.3 20.2C148.1 21.5 147.7 22.6 146.9 23.5C146.9 23.5 146.5 24 146.3 24.1C146.7 24.4 147.2 24.8 147.3 25C147.9 24.6 148.4 24 148.8 23.3C149.4 23.9 149.9 24.6 150.2 25L151.3 24.1V24C150.8 23.5 150.1 22.8 149.4 22.1Z" fill="currentColor"/></svg></div>
+      <div class="ltc6-about_quote-body">
+        <p class="ltc6-about_quote-text">科技不是為了取代人<br>而是把「時間」還給人</p>
+        <div class="ltc6-about_quote-who">智齡科技創辦人　康仕仲 博士</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 04 顧問團隊 ============ -->
+<section id="consultants" class="section_ltc6-consultants">
+  <div class="ltc6-team_sphere-a" aria-hidden="true"></div>
+  <div class="ltc6-team_sphere-b" aria-hidden="true"></div>
+  <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="ltc6_head" data-reveal>
+      <div class="ltc6_head-main">
+        <div class="ltc6_index"><div class="ltc6_index-no">04</div><div class="ltc6_index-line"></div><div>顧問團隊</div></div>
+        <h2 class="ltc6_h2">導入那天開始<br><span class="gradient-headline">顧問一路陪著你</span></h2>
+      </div>
+      <p class="ltc6_lead">智齡的客戶成功顧問多具備長照相關背景，理解機構現場的實際需求。從導入、教學到日常使用，都有人陪你把系統用順。</p>
+    </div>
+    <div class="ltc6-team_grid">
+      <div class="ltc6-team_photo" data-reveal>
+        <img class="ltc6-team_photo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a2e51ceea05edc6fce71645_DSC_1544%201.webp" alt="智齡顧問以平板向機構夥伴說明系統操作" loading="lazy">
+        <div class="ltc6-team_profile">
+          <div class="ltc6-team_profile-role">客戶成功顧問</div>
+          <p class="ltc6-team_profile-name">張麗君</p>
+          <p class="ltc6-team_profile-text">曾任高雄市淨覺老人養護中心主任 9 年，也是鎧琳系統（智齡住宿系統前身）創辦人之一。</p>
+        </div>
+      </div>
+      <div class="ltc6-team_journey" data-reveal>
+        <div class="ltc6-team_step"><div class="ltc6-team_line"></div><div class="ltc6-team_dot">01</div><div class="ltc6-team_step-body"><div class="ltc6-team_phase">導入前</div><h3 class="ltc6-team_step-title">先懂你的流程</h3><p class="ltc6-team_step-text">專人到機構說明，了解你的服務型態與每天的工作流程，再一起規劃導入方式。</p></div></div>
+        <div class="ltc6-team_step"><div class="ltc6-team_line"></div><div class="ltc6-team_dot">02</div><div class="ltc6-team_step-body"><div class="ltc6-team_phase">導入時</div><h3 class="ltc6-team_step-title">資料搬好再上線</h3><p class="ltc6-team_step-text">協助建置基本資料，舊系統的個案資料也能協助匯出轉檔；顧問線上帶課，從功能介紹教到實際操作。</p></div></div>
+        <div class="ltc6-team_step is-last"><div class="ltc6-team_dot">03</div><div class="ltc6-team_step-body"><div class="ltc6-team_phase">上線後</div><h3 class="ltc6-team_step-title">有問題直接問</h3><p class="ltc6-team_step-text">日常遇到問題，直接在顧問群組提出，會有專人協助解答；新人報到也能參加每月循環開設的系統課程。</p></div></div>
+      </div>
+    </div>
+    <div class="ltc6-team_quotes">
+      <div class="ltc6-team_quote" data-reveal><div><div class="ltc6-team_quote-mark">“</div><p class="ltc6-team_quote-text">從試用到正式導入，智齡給足緩衝，也讓我們每一位督導都能先上手再決定。</p></div><div class="ltc6-team_quote-who"><div class="ltc6-team_quote-org">秉心居家長照機構</div><div>主任</div></div></div>
+      <div class="ltc6-team_quote" data-reveal><div><div class="ltc6-team_quote-mark">“</div><p class="ltc6-team_quote-text">中間轉換時，智齡有協助我們匯出個案資料並轉檔上傳，讓我們不用自己煩惱怎麼搬。</p></div><div class="ltc6-team_quote-who"><div class="ltc6-team_quote-org">秉心居家長照機構</div><div>督導</div></div></div>
+      <div class="ltc6-team_quote" data-reveal><div><div class="ltc6-team_quote-mark">“</div><p class="ltc6-team_quote-text">我最喜歡的是他們回應非常快。即使還要查資料，也會馬上回覆我們：目前查詢中，預計多久會再回電。</p></div><div class="ltc6-team_quote-who"><div class="ltc6-team_quote-org">秉心居家長照機構</div><div>業務負責人</div></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 05 我們的服務 ============ -->
+<section id="services" class="section_ltc6-services">
+  <div class="ltc6-service_sphere-a" aria-hidden="true"></div>
+  <div class="ltc6-service_sphere-b" aria-hidden="true"></div>
+  <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="ltc6_head" data-reveal>
+      <div class="ltc6_head-main">
+        <div class="ltc6_index"><div class="ltc6_index-no">05</div><div class="ltc6_index-line"></div><div>我們的服務</div></div>
+        <h2 class="ltc6_h2">不只一套系統<br><span class="gradient-headline">還有一整套服務</span></h2>
+      </div>
+      <p class="ltc6_lead">雲端訂閱，打開瀏覽器就能使用，不必自己架伺服器。從導入、教學、客服到同仁進修，智齡都幫你準備好了。</p>
+    </div>
+    <div class="ltc6-service_grid">
+      <div class="ltc6-service_card" data-reveal><div class="ltc6-service_no">01</div><h3 class="ltc6-service_title">系統教學循環開課</h3><p class="ltc6-service_text">顧問線上帶課，功能介紹加實際操作。住宿、日照、居服課程每月開設，新人報到也跟得上。</p></div>
+      <div class="ltc6-service_card" data-reveal><div class="ltc6-service_no">02</div><h3 class="ltc6-service_title">真人專屬顧問</h3><p class="ltc6-service_text">遇到問題直接在顧問群組提出，會有專人協助解答，不用自己摸索。</p></div>
+      <div class="ltc6-service_card" data-reveal><div class="ltc6-service_no">03</div><h3 class="ltc6-service_title">生理量測自動上傳</h3><p class="ltc6-service_text">智慧照護推車與 IoT 設備量完就上傳系統，省下抄寫與重打的時間。</p></div>
+      <div class="ltc6-service_card" data-reveal><div class="ltc6-service_no">04</div><h3 class="ltc6-service_title">每月線上講座</h3><p class="ltc6-service_text">三三分享會每月第三個星期三 YouTube 直播，分享評鑑實務與長照新知。</p></div>
+      <div class="ltc6-service_card" data-reveal><div class="ltc6-service_no">05</div><h3 class="ltc6-service_title">實體客戶見面會</h3><p class="ltc6-service_text">定期舉辦實體活動，和各地機構交流經驗，第一手看到新功能。</p></div>
+      <div class="ltc6-service_card" data-reveal><div class="ltc6-service_no">06</div><h3 class="ltc6-service_title">雲端訂閱制</h3><p class="ltc6-service_text">不必採購伺服器，開瀏覽器就能用。一次性導入費加月費，預算好掌握。</p></div>
+    </div>
+    <div class="ltc6-service_edu" data-reveal>
+      <div class="ltc6-service_edu-photo"><img class="ltc6-service_edu-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a2e51cdb835d8b66975cee0_DSC_1222%201.webp" alt="智齡舉辦的長照實務講座現場" loading="lazy"></div>
+      <div class="ltc6-service_edu-body">
+        <div class="ltc6-product_kicker">卓越教育平台</div>
+        <h3 class="ltc6-service_edu-title">同仁的換照積分<br>也一起照顧到</h3>
+        <p class="ltc6-service_edu-text">提供長照與醫事人員繼續教育課程，協助完成換照積分、評鑑必修與機構培訓，也有外籍照服員可用的外語課程。</p>
+        <div class="ltc6-service_edu-stats">
+          <div class="ltc6-service_edu-stat"><div class="ltc6-service_edu-num">70<span class="ltc6-service_edu-unit">+</span></div><div class="ltc6-service_edu-label">位專業講師</div></div>
+          <div class="ltc6-service_edu-stat"><div class="ltc6-service_edu-num">100<span class="ltc6-service_edu-unit">+</span></div><div class="ltc6-service_edu-label">堂每年更新積分課程</div></div>
+          <div class="ltc6-service_edu-stat"><div class="ltc6-service_edu-num">6.3<span class="ltc6-service_edu-unit">千</span></div><div class="ltc6-service_edu-label">位累積學員</div></div>
+          <div class="ltc6-service_edu-stat"><div class="ltc6-service_edu-num">4.6<span class="ltc6-service_edu-unit">萬</span></div><div class="ltc6-service_edu-label">堂已送出完課證明</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 06 預約展示 ============ -->
+<section id="book-demo" class="section_ltc6-book" data-ltc-hide-sticky>
+  <div class="ltc6-book_sphere-a" aria-hidden="true"></div>
+  <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="ltc6-book_grid">
+      <div class="ltc6-book_photo" data-reveal><img class="ltc6-book_photo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f11_%E5%A4%A7%E5%9E%8B%E6%95%B4%E5%90%88.webp" alt="智齡顧問與機構主管一起討論導入規劃" loading="lazy"></div>
+      <div class="ltc6-book_card" data-reveal>
+        <div class="ltc6_index"><div class="ltc6_index-no">06</div><div class="ltc6_index-line"></div><div>預約展示</div></div>
+        <h2 class="ltc6-book_h2">預約一場展示<br><span class="gradient-headline">看看能省下多少時間</span></h2>
+        <ol class="ltc6-book_steps"><li class="ltc6-book_step"><div class="ltc6-book_step-no">1</div>留下資料</li><li class="ltc6-book_step"><div class="ltc6-book_step-no">2</div>顧問了解機構流程</li><li class="ltc6-book_step"><div class="ltc6-book_step-no">3</div>安排系統展示</li></ol>
+        <!--WF:FORM--><div class="ltc6-book_form-wrap w-form"><form id="ltc-demo-form" class="ltc6-book_form" onsubmit="return false">
+          <div class="ltc6-book_field is-full"><label for="org-type" class="ltc6-book_label">機構類型</label><select id="org-type" name="機構類型" required class="ltc6-book_input w-select"><option value="">請選擇機構類型</option><option value="住宿型機構">住宿型機構</option><option value="日間照顧中心">日間照顧中心</option><option value="居家服務單位">居家服務單位</option><option value="其他">其他</option></select></div>
+          <div class="ltc6-book_field is-full"><label for="org-name" class="ltc6-book_label">機構名稱</label><input id="org-name" class="ltc6-book_input w-input" placeholder="例：○○護理之家" required></div>
+          <div class="ltc6-book_field"><label for="contact-name" class="ltc6-book_label">聯絡人</label><input id="contact-name" class="ltc6-book_input w-input" placeholder="你的稱呼" required></div>
+          <div class="ltc6-book_field"><label for="contact-phone" class="ltc6-book_label">聯絡電話</label><input id="contact-phone" class="ltc6-book_input w-input" type="tel" placeholder="手機或市話" required></div>
+          <label class="ltc6-book_consent w-checkbox"><input id="privacy-consent" type="checkbox" required class="ltc6-book_check w-checkbox-input"><span class="ltc6-book_consent-text w-form-label">我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。</span></label>
+          <input type="submit" class="ltc6-book_submit w-button" value="送出預約">
+        </form></div><!--/WF:FORM-->
+        <div class="ltc6-book_trust"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6ab0cdb6ca5f528a582cf986_jubo-cert-iso-27001-slate-v3.webp" alt="ISO/IEC 27001"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6ab0cdb6fce834217f61d177_jubo-cert-iso-27701-slate-v3.webp" alt="ISO/IEC 27701"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6af471398e5b13707f905cc1_jubo-cert-iso-29191-slate-v3.webp" alt="ISO/IEC 29191"><div>資訊安全與個資管理通過國際驗證</div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<footer class="ltc6-foot">
+  <div class="padding-global"><div class="container-large">
+    <div class="ltc6-foot_row">
+      <div class="ltc6-foot_brand"><a href="#top" class="ltc6-foot_logo" aria-label="回到頁首"><svg width="100%" height="100%" viewBox="0 0 211 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/><path d="M128.2 18.9C127.6 18.5 126.3 17.5 125.4 16.9C124.7 18 123.5 19 121.6 19.9C121.3 19.5 120.8 18.9 120.4 18.6C122.7 17.8 123.7 16.6 124.2 15.5H120.6V14H122C121.6 13.8 120.9 13.4 120.6 13.2C121.5 12.2 122.3 10.8 122.7 9.3L124.4 9.6C124.2 10.1 124.1 10.5 123.9 10.9H129V12.4H126.3V13.4C126.3 13.6 126.3 13.8 126.3 14H128.7V15.5H126L126 15.7C126.8 16.1 128.9 17.4 129.5 17.7L128.2 18.9L128.2 18.9ZM124.6 14C124.6 13.8 124.6 13.6 124.6 13.4V12.4H123.2C122.9 13 122.5 13.6 122 14H124.6H124.6ZM123.4 19.4H135.8V27.5H133.9V26.8H125.2V27.5H123.4V19.4H123.4ZM125.2 20.8V22.4H133.9V20.8H125.2ZM133.9 25.4V23.8H125.2V25.4H133.9ZM137.4 14.6C137.4 16.8 135.7 18.5 133.5 18.5H133.4C131.2 18.5 129.5 16.8 129.5 14.6C129.5 12.4 131.2 10.7 133.4 10.7H133.5C135.7 10.7 137.4 12.4 137.4 14.6ZM133.5 12.2C132.2 12.2 131.2 13.2 131.2 14.4V14.7C131.2 16 132.2 17 133.5 17C134.8 17 135.8 16 135.8 14.7V14.4C135.8 13.2 134.8 12.2 133.5 12.2Z" fill="currentColor"/><path d="M153.3 13.7H149.7V12.4H152.7V11H149.7V9.4H148.2V13.7H146.9V10.5H145.5V13.7H144.2V15.1H153.3V13.7Z" fill="currentColor"/><path d="M151.5 15.7V19.5H146.1V15.7H144.8V26.5H152.8V15.7H151.5ZM151.5 23.4V25.1H146.1V20.9H151.5V23.4Z" fill="currentColor"/><path d="M160.5 18.6H154V20.2H159.7C159 21.4 158.1 22.7 157.3 23.6C156.8 23.1 156.2 22.6 155.8 22.2L154.7 23.2C156.1 24.5 157.9 26.5 158.8 27.6L160 26.4C159.5 25.9 159 25.3 158.4 24.7C159.6 23.3 160.9 21.5 161.8 19.7L160.5 18.6Z" fill="currentColor"/><path d="M155.5 15.7V16.9H159.8V15.6C160.3 16.3 160.8 16.9 161.4 17.4C161.6 16.9 162.1 16.3 162.5 15.9C161 14.8 159.3 12.8 158.3 10.8C158.4 10.5 158.4 10.2 158.6 10L156.9 9.3C156.1 11.7 154.7 14.5 152.9 16.2C153.2 16.5 153.8 17.2 154 17.5C154.5 17 155 16.4 155.5 15.7ZM157.6 12.3C158.2 13.4 158.8 14.4 159.5 15.3H155.8C156.5 14.4 157.1 13.4 157.6 12.3H157.6Z" fill="currentColor"/><path d="M174.5 21.5C174.2 20.9 173.6 19.8 173 18.9V27.5H171.2V19.5C170.5 21.3 169.6 23 168.7 24.1C168.5 23.6 168 22.9 167.8 22.4C168.9 21.1 170.2 18.7 170.9 16.6H168V14.9H171.2V12.3C170.3 12.4 169.5 12.5 168.7 12.7C168.7 12.3 168.6 12.1 168.5 11.8C168.4 11.5 168.3 11.3 168.1 10.9C168.1 10.8 169.5 10.6 169.7 10.6C170.2 10.5 170.8 10.5 171.3 10.4C172.4 10.2 173.4 9.9 174.5 9.6L175.5 11.1C174.8 11.4 173.9 11.7 173 11.9V14.9H175.8V16.6H173V16.9C173.6 17.5 175.3 19.6 175.6 20.1L174.5 21.5V21.5ZM183.8 22.5V27.5H182V22.8L175.8 23.8L175.5 22.1L182 21V9.4H183.8V20.7L186 20.3L186.2 22.1L183.8 22.5ZM179.5 19.8C178.8 18.9 177.4 17.7 176.2 16.8L177.4 15.8C178.5 16.6 180 17.8 180.7 18.6L179.5 19.8V19.8ZM180 14.6C179.4 13.8 178 12.6 176.9 11.7L178.1 10.7C179.3 11.4 180.6 12.6 181.3 13.4L180 14.6V14.6Z" fill="currentColor"/><path d="M198.4 19.6C197.7 19.8 196.9 20 196.2 20.2V25.4C196.2 26.4 196 26.9 195.4 27.2C194.8 27.4 193.9 27.5 192.6 27.5C192.5 27 192.3 26.3 192 25.8C192.9 25.8 193.7 25.8 194 25.8C194.3 25.8 194.4 25.7 194.4 25.4V20.7C193.6 21 192.9 21.2 192.2 21.3L191.7 19.6C192.5 19.4 193.4 19.2 194.4 18.9V15H191.9V13.3H194.4V9.4H196.2V13.2H198.2V15H196.2V18.4L198.2 17.9L198.4 19.6V19.6ZM198.9 18.4V16.8H202.9V14H198.5V12.4H202.9V9.4H204.8V12.4H209.3V14H204.8V16.8H207.6L209.2 17.6C208.4 20.3 207 22.1 205.2 23.7C206.6 24.7 208.2 25.5 210.1 26C209.7 26.4 209.2 27.1 208.9 27.6C206.9 27 205.2 26.1 203.8 24.9C202.2 26.1 200.3 27 198.4 27.5C198.2 27.1 197.7 26.3 197.4 25.9C199.2 25.4 200.9 24.7 202.5 23.6C201.2 22.2 200.1 21.1 198.9 18.4M201.2 18.4C201.8 20 202.7 21.3 203.9 22.5C205.1 21.4 206.1 20 206.7 18.4H201.2Z" fill="currentColor"/><path d="M149.4 16.6C149.6 16 149.7 15.4 149.8 14.8L148.3 14.6C148.1 15.9 147.7 17.1 146.9 17.9C146.9 17.9 146.5 18.4 146.3 18.6C146.7 18.8 147.2 19.2 147.3 19.4C147.9 19 148.4 18.4 148.8 17.8C149.4 18.4 149.9 19 150.2 19.4L151.3 18.5V18.4C150.8 17.9 150.1 17.2 149.4 16.6Z" fill="currentColor"/><path d="M149.4 22.1C149.6 21.6 149.7 21 149.8 20.4L148.3 20.2C148.1 21.5 147.7 22.6 146.9 23.5C146.9 23.5 146.5 24 146.3 24.1C146.7 24.4 147.2 24.8 147.3 25C147.9 24.6 148.4 24 148.8 23.3C149.4 23.9 149.9 24.6 150.2 25L151.3 24.1V24C150.8 23.5 150.1 22.8 149.4 22.1Z" fill="currentColor"/></svg></a><div class="ltc6-foot_tagline">長照機構的數位夥伴</div></div>
+      <div class="ltc6-foot_links"><a class="ltc6-foot_link" href="https://www.jubo-health.com/privacy">隱私權政策</a><div>© 智齡科技 Jubo</div></div>
+    </div>
+  </div></div>
+</footer>
+
+<!-- 審稿附註：不放上正式頁 -->
+<aside class="ltc-review">
+  <h2>審稿附註（不上正式頁）</h2>
+  <table>
+    <tr><th>項目</th><th>位置</th><th>來源（2026-12-10 讀取）</th><th>狀態</th></tr>
+    <tr><td>2,800+ 機構、33 萬+ 使用者、30 億+ 筆資料</td><td>首屏、03</td><td>正式站首頁統計卡</td><td class="is-warn">v4 用 2,700（2026-06 Playbook），需確認統一用 2,800+</td></tr>
+    <tr><td>2009 台大智齡聯盟、2018 成立、110+ 位夥伴、康仕仲博士經歷、PointClickCare／MDX</td><td>03</td><td>/company</td><td>已公開</td></tr>
+    <tr><td>創辦人引言</td><td>03</td><td>/company（原句有逗號，標題化後改為兩行）</td><td>引言斷行方式待確認</td></tr>
+    <tr><td>核銷 2–3 天 → 1 天</td><td>01、02</td><td>客戶故事：宜蘭松柏日照</td><td>單一機構經驗，已公開</td></tr>
+    <tr><td>交班效率提升 50%、改善報告時間縮短 90%</td><td>01</td><td>產品頁與功能頁既有說法</td><td class="is-warn">投放廣告前需 PM 提供量測依據</td></tr>
+    <tr><td>居服 65%、日照 46%、住宿 44%；1,400／500／700 家</td><td>02</td><td>三個 /solutions 頁</td><td class="is-warn">註腳文字待確認</td></tr>
+    <tr><td>顧問張麗君姓名與經歷</td><td>04</td><td>/resources/education 作者介紹</td><td class="is-warn">放上廣告頁前需本人同意</td></tr>
+    <tr><td>秉心居家長照機構三則引言</td><td>04</td><td>客戶故事：居服系統安心轉換（2025-02）</td><td>已公開；只放職稱</td></tr>
+    <tr><td>教育平台 70+／100+／6.3 千／4.6 萬</td><td>05</td><td>/resources/education</td><td>數字會隨時間更新</td></tr>
+    <tr><td>系統畫面 System-UI-02</td><td>01</td><td>正式站首頁既有素材</td><td>已公開</td></tr>
+  </table>
+</aside>
+
+</main></div>
+
+<div class="ltc6-sticky is-hidden" data-ltc-sticky><div class="ltc6-sticky_text">看看智齡怎麼用在你的機構</div><div class="ltc6_btn-wrap"><a data-button-animate href="#book-demo" class="cta-button w-inline-block"><div class="cta-button_bg"></div><span data-button-animate-chars class="btn-animate-chars__text">預約展示</span></a></div></div>
+
+<script>
+/* C. Webflow 頁面自訂程式碼（Footer）原文 */
+/* 智齡 v6 通用落地頁：進場、數字、環圖、機構類型分頁、表單帶入、手機 sticky */
+(function(){
+var d=document,W=window;
+var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function qa(s,c){return [].slice.call((c||d).querySelectorAll(s))}
+if(!RM)d.documentElement.classList.add('is-motion');
+
+/* 跑馬燈：複製一份內容，translateX(-50%) 無縫循環 */
+qa('[data-dup]').forEach(function(r){var n=r.children.length;r.innerHTML+=r.innerHTML;[].slice.call(r.children,n).forEach(function(c){c.setAttribute('aria-hidden','true')})});
+
+/* 數字跳動 */
+function countUp(el){
+  if(el.getAttribute('data-done'))return;el.setAttribute('data-done','1');
+  var end=+el.getAttribute('data-count'),t0=null,dur=1600;
+  if(RM||end<10){el.textContent=end.toLocaleString('en-US');return}
+  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+/* 環圖：--ltc6-p 由 0 轉到百分比（下一個畫格才設定，切換分頁時也會重播） */
+function fill(scope){qa('[data-ring]',scope).forEach(function(r){var v=r.getAttribute('data-ring');if(RM){r.style.setProperty('--ltc6-p',v);return}r.style.setProperty('--ltc6-p',0);requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.setProperty('--ltc6-p',v)})})})}
+function play(el){qa('[data-count]',el).forEach(countUp);fill(el)}
+
+/* 進場：加 .is-in */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('is-in');if(el.matches('[data-ltc-tabs]'))play(el.querySelector('[data-ltc-pane].is-ltc-on')||el);else play(el);io.unobserve(el)})},{threshold:.2});
+qa('[data-reveal]').forEach(function(el){io.observe(el)});
+
+/* 機構類型分頁：點選、Enter／空白鍵、方向鍵切換 */
+qa('[data-ltc-tabs]').forEach(function(root){
+  var tabs=qa('[data-ltc-tab]',root),panes=qa('[data-ltc-pane]',root);
+  function set(k,focus){
+    tabs.forEach(function(t){var on=t.getAttribute('data-ltc-tab')===String(k);t.classList.toggle('is-ltc-on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+    panes.forEach(function(p){var on=p.getAttribute('data-ltc-pane')===String(k);p.classList.toggle('is-ltc-on',on);p.setAttribute('aria-hidden',!on);if(on&&root.classList.contains('is-in'))play(p)});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){set(i)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();set(i)}
+      else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length,true)}
+    });
+  });
+  set(0);
+});
+
+/* 分頁裡的預約按鈕：自動帶入表單的機構類型 */
+qa('[data-ltc-org]').forEach(function(w){w.addEventListener('click',function(){var s=d.getElementById('org-type'),v=w.getAttribute('data-ltc-org');if(!s)return;qa('option',s).forEach(function(o){if((o.value||o.textContent).trim()===v)s.value=o.value||o.textContent})})});
+
+/* 手機 sticky：首屏與表單可見、輸入聚焦或 Cookie 橫幅顯示時隱藏 */
+var sticky=d.querySelector('[data-ltc-sticky]'),vis={},focus=false;
+if(sticky){
+  var cb=function(){var b=d.querySelector('.fs-cc-banner_component');return !!(b&&b.offsetParent!==null&&getComputedStyle(b).display!=='none')};
+  var upd=function(){var hide=focus||cb()||Object.keys(vis).some(function(k){return vis[k]});sticky.classList.toggle('is-hidden',hide)};
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});upd()},{threshold:0});
+  qa('[data-ltc-hide-sticky]').forEach(function(s){so.observe(s)});
+  d.addEventListener('focusin',function(e){if(e.target.matches('input,select,textarea')){focus=true;upd()}});
+  d.addEventListener('focusout',function(){focus=false;upd()});
+  W.addEventListener('scroll',function(){if(!sticky._t){sticky._t=requestAnimationFrame(function(){sticky._t=0;upd()})}},{passive:true});
+}
+})();
+</script>
+</body>
+</html>
