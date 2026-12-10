@@ -7,7 +7,7 @@
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| v6（現行） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true，未發布 |
+| v6（現行） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；staging 已發布（2026-12-10），production 未發布 |
 | v4（待刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | draft:true，未發布；元素未動 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
@@ -20,9 +20,9 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 | 區塊 | 元素 ID | 備註 |
 |---|---|---|
 | 首屏 `section_ltc6-hero` | `fec28d08-…fe4f` | DOM id `top`、`data-ltc-hide-sticky`；白色 logo 連結 `…fdf4` |
-| 01 產品 | `ae2a7265-11d6-5850-51ab-6dc127d532f6` | 深色區，標題用 `is-dark` combo |
+| 01 產品 | `ae2a7265-11d6-5850-51ab-6dc127d532f6` | bento、導入後數字、IoT 跑馬燈 |
 | 02 機構類型 | `7bc21c71-e9b2-f7ec-19b0-70e9f3d43527` | `data-ltc-tabs`；pane 0 預設 `is-ltc-on` |
-| 03 認識智齡 | `77f5da4a-9cdc-ec24-a181-20a53fc1dc8d` | logo `…dc82` |
+| 03 認識智齡 | `77f5da4a-9cdc-ec24-a181-20a53fc1dc8d` | 深色區，標題用 `is-dark` combo；logo `…dc82` |
 | 04 顧問團隊 | `144cec2f-59cb-6c8a-5f84-af1c2f5c0e98` | |
 | 05 服務 | `bce32c28-1d4e-2ef1-16b0-86632099a7a0` | |
 | 06 預約 | `dc3a4be8-a477-ab7a-2919-9f5b4f1ad502` | DOM id `book-demo`、`data-ltc-hide-sticky` |
@@ -42,6 +42,18 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - head：reduced-motion 判斷加 `is-motion`，以及約 3.5 KB 的 `<style>`。內容包括環圈 conic-gradient、`[data-reveal]` 進場、跑馬燈、分頁淡入。
   - footer：約 4.2 KB 的 `<script>`。原始碼在 v6 預覽內，用途見[部署](deployment.md)。
 
+## Staging（2026-12-10）
+
+- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 授權發布 staging 以錄製影片；只發布 Webflow 子網域，兩個正式網域沒有動。
+- 發布後新頁已恢復 Draft，避免之後有人發布 production 時把未核可的頁面一起上線。staging 頁會保留到下次 staging 發布。
+- staging 實測（Playwright，1440×900 與 iPhone 13）：
+  - 頁面 script 沒有錯誤；JuboFont 正常載入。
+  - 唯一失敗的請求是表單的 Cloudflare Turnstile，被沙箱網路擋下，與畫面無關。
+  - 頁高：桌機 9,858px，手機 14,354px。
+  - 手機 sticky 在捲過首屏後出現；分頁切換、市佔環、數字跳動待完整錄影檢查。
+- 錄製影片：桌機與手機慢速捲動影片，交給 Terris 看整體設計，不放進 repo。錄製時擋掉 GTM 等分析請求，避免灌入假流量。Cookie 橫幅只用 CSS 藏起來，沒有按同意。
+- 站台共用的 Page Gradient BG（`home-gradient-bg`，blur 50px 加 3 個循環動畫）會從多數區塊透出來，是頁面外觀的一部分。在沒有 GPU 的瀏覽器裡它讓畫面只有約 10fps，所以影片改成逐格錄製。
+
 ## 驗證
 
 - 已驗證（2026-12-10，Webflow MCP Data API 讀回）：
@@ -58,8 +70,8 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - Designer 畫面與四個斷點：Designer 未連線，元素快照失敗。
   - select 的選項：API 讀不到也寫不了 option，需要在 Designer 確認。
   - 輸入框 placeholder：`placeholder` 是保留屬性，API 不能設定，目前沒有 placeholder。
-  - 頁面 script 在 Webflow 預覽中的實際行為，包括分頁、帶入、sticky、數字跳動。
-  - 沒有發布，所以 staging 與 production 都沒有測。
+  - 表單實際送出：沒有在 staging 送出測試資料。
+  - production：沒有發布。
 - Designer 畫布不會執行頁面 head code，所以 `[data-reveal]` 的隱藏只在預覽與正式頁生效，畫布上會全部顯示。機構分頁在畫布上只顯示 pane 0，其他 pane 預設是 `display:none`。
 
 ## 待確認的內容

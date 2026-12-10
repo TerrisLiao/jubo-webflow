@@ -3,9 +3,9 @@
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
 | Git commit／PR | v6 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`，commit `05fe42e`（v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0`） |
-| Webflow Designer | v6 建在新 Draft 頁，draft:true，未發布；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 新頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；Data API 讀回 |
-| staging | 未發布 | — | 未授權發布 |
-| production | 未發布 | — | 未授權發布 |
+| Webflow Designer | v6 建在新頁，目前 draft:true（為了發布 staging 曾暫時取消 Draft，發布後已恢復）；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 新頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；Data API 讀回 |
+| staging | 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 06:41 UTC | Terris 授權發布 staging（用來錄製桌機／手機捲動影片）。做法：新頁取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 07:04 UTC 恢復 Draft。恢復 Draft 不會撤下已發布的 staging 頁，下次有人發布 staging 時才會消失。06:54 UTC 另有一次 staging 發布（不是這次工作），頁面同樣在內。curl：staging 200 |
+| production | 未發布 | — | 未授權發布。staging 發布後讀回兩個正式網域的 lastPublished 仍是 2026-12-09 09:01 UTC；`https://www.jubo-health.com/weconnectcare` 回 404 |
 
 ## 新頁客製程式碼（只在本頁）
 

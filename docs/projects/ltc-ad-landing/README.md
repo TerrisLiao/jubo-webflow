@@ -31,9 +31,9 @@ Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。�
 | # | 區塊（H1／H2） | 回答的問題 | Mobbin 參考 | Webflow 做法 |
 |---|---|---|---|---|
 | 首屏 | 「把時間／還給照顧」：白色 logo、說明、CTA、四項服務軌道、玻璃數字膠囊 | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊 | `section_ltc6-hero`；CTA Button 實例；環圈用 conic-gradient（寫在頁面 head code） |
-| 01 | 產品「一個平台／串起每天的照護」：系統、Jubo AI、行動 App、智齡安心寶、IoT 五格 bento，加上導入後數字與 IoT 設備跑馬燈 | 有哪些產品 | Slash、Superhuman 的 bento | 深色區；`ltc6-bento_*`；產品截圖綁 asset |
+| 01 | 產品「一個平台／串起每天的照護」：系統、Jubo AI、行動 App、智齡安心寶、IoT 五格 bento，加上導入後數字與 IoT 設備跑馬燈 | 有哪些產品 | Slash、Superhuman 的 bento | `ltc6-bento_*`；產品截圖綁 asset |
 | 02 | 機構類型「選擇你的機構類型／看看日常怎麼變輕鬆」：住宿、日照、居服 | 適不適合我 | Headspace、Beside 的客群分流 | 原生 div 加 `data-ltc-tab`／`data-ltc-pane` 屬性，由頁面 footer script 切換 `is-ltc-on`，不用 Webflow Tabs 元件；三個 pane 各有市佔環、三項好處、常用模組、CTA；CTA 外層 `data-ltc-org` 會把機構類型帶入表單 |
-| 03 | 認識智齡「從台大研究室出發／走進全台長照現場」：起源、團隊、數字、國際夥伴、四項強項、創辦人引言 | 團隊是誰、強項是什麼 | Customer.io、Mistral 的 about 加數字 | 團隊照片綁 asset；強項四格；logo |
+| 03 | 認識智齡「從台大研究室出發／走進全台長照現場」：起源、團隊、數字、國際夥伴、四項強項、創辦人引言 | 團隊是誰、強項是什麼 | Customer.io、Mistral 的 about 加數字 | 深色區，標題用 `is-dark` combo；團隊照片綁 asset；強項四格；logo |
 | 04 | 顧問團隊「導入那天開始／顧問一路陪著你」：顧問介紹、導入三階段、秉心三則引言 | 導入後有沒有人幫忙 | Intercom、Cake 的支援區 | 引言卡三欄 |
 | 05 | 服務「不只一套系統／還有一整套服務」：六項服務、卓越教育平台數字 | 除了系統還有什麼 | Slash 的功能格 | 六格加教育平台卡 |
 | 06 | 預約「預約一場展示／看看能省下多少時間」：三步驟、表單、ISO 認證 | 下一步怎麼做 | Contractbook、Customer.io 的 demo 表單 | 沿用 v4 原有 Form（表單名稱不變），新增機構類型下拉 |

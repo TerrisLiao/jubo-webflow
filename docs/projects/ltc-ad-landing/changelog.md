@@ -15,3 +15,6 @@
   - 表單：v4 原有 Form 移入預約卡，換成 `ltc6-book_*` 外觀，並重建機構類型下拉（`org-type`）、送出鈕、成功與失敗訊息。頁面 head／footer 加上 v6 自訂碼。
   - 舊頁 `6b175d6e…` 原本已被改名為 slug `weconnectcare`。現在改成「【待刪除】…（v4 舊版）」，slug `weconnectcare-v4-old`，原標題與 slug 移給新頁。Data API 不能刪頁，待手動刪除。
   - 驗證：Data API 讀回元素樹、combo、狀態、圖片、CTA 連結、表單設定、頁面 metadata（兩頁皆 draft:true）與自訂碼；本機 1440／390 截圖目視通過。Designer 未連線，沒有快照；select 選項與 script 在 Webflow 中的行為未驗證。
+- 2026-12-10：依 Terris 授權發布 staging，並錄製桌機與手機的慢速捲動影片。
+  - 發布：新頁取消 Draft，只發布 `jubo-health.webflow.io`，之後恢復 Draft。兩個正式網域的 lastPublished 沒變（2026-12-09 09:01 UTC），正式網址仍是 404。
+  - 錄影：桌機 1440×900 與 iPhone 13（輸出 780×1328），30fps 逐格錄製；逐段停留，機構類型分頁依序點日照、居服。錄製時擋掉分析請求，Cookie 橫幅只藏起來不按同意。影片檔不進 repo。

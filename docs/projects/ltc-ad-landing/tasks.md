@@ -12,9 +12,12 @@
 | P0 | 取得顧問張麗君同意，在廣告頁放上姓名與經歷 | 本人同意，或改為不具名 | 待確認 |
 | P0 | 確認創辦人引言改成兩行後的斷句 | 負責人確認 | 待確認 |
 | P0 | 確認個資同意文案與隱私權政策連結 | 有負責人確認 | 待確認 |
-| P0 | 發布 staging／production | Terris 明確授權後才發布 | 未授權，未發布 |
+| P0 | Terris 看桌機／手機錄影，回覆整體設計意見 | 回覆核可或修改意見 | 錄製中（2026-12-10，staging） |
+| P0 | 發布 production | Terris 明確授權後才發布；發布前需先取消 Draft、改掉 SEO title 的「草稿，請勿發布」 | 未授權，未發布 |
+| — | 發布 staging | Terris 授權 | 已完成（2026-12-10，僅 webflow.io；頁面已恢復 Draft） |
 | P1 | （選做）在 Designer 為輸入框加 placeholder：例：○○護理之家／你的稱呼／手機或市話 | Designer 中可見 | API 不能設定 `placeholder` |
-| P1 | 在 Webflow 預覽中測試頁面 script：分頁切換與鍵盤操作、CTA 帶入機構類型、數字跳動、市佔環、跑馬燈、sticky 隱藏 | 預覽與 staging 截圖正常，console 沒有頁面 script 錯誤 | 未測；只在本機預覽驗證 |
+| P1 | 在 staging 測試頁面 script：分頁切換與鍵盤操作、CTA 帶入機構類型、數字跳動、市佔環、跑馬燈、sticky 隱藏 | staging 截圖正常，console 沒有頁面 script 錯誤 | 進行中（2026-12-10）：staging 桌機與手機都沒有 script 錯誤，手機 sticky 正常；其餘待完整錄影檢查；鍵盤操作與 CTA 帶入未測 |
+| P1 | 在 staging 實際送出一次表單 | 送出成功，Webflow 表單後台收到；通知信正常 | 未測；需決定用哪組測試資料 |
 | P1 | v6 依 Terris 指定的 Section Flow 在新 Draft 頁建置 | Data API 讀回一致；仍為 Draft | 已完成（2026-12-10，Data API 讀回） |
 | P1 | 表單：機構類型選項、送出鈕 | 不使用 /contact | 已完成（2026-12-10）；選項待 Designer 目視 |
 | P2 | Designer「Clean up」未使用的 class：舊頁刪除後 v4 的 `ltc-demo*`、`ltc-hero2*`、`ltc-pick*` 等，以及 v4 之前的 `ltc-demo-old_*` | 未使用 class 已清除；資安頁 `is-current` 不受影響 | 待舊頁刪除 |
