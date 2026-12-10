@@ -10,6 +10,7 @@
 - [CMS 文章閱讀表面](cms-article/README.md)
 - [新聞中心與內容治理](news/README.md)
 - [系統登入頁](login/README.md)
+- [IoT 設備列表頁](iot-partners/README.md)
 - [設計系統維護](design-system/README.md)
 
 - [共用導覽](navigation/README.md)
