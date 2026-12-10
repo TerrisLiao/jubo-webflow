@@ -2,7 +2,7 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | v6 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`，commit `COMMIT_V6`（v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0`） |
+| Git commit／PR | v6 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`，commit `05fe42e`（v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0`） |
 | Webflow Designer | v6 建在新 Draft 頁，draft:true，未發布；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 新頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；Data API 讀回 |
 | staging | 未發布 | — | 未授權發布 |
 | production | 未發布 | — | 未授權發布 |
