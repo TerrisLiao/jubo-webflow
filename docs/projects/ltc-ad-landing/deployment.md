@@ -2,18 +2,18 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | v8 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`。v8 預覽 commit `26f39f7`，v8 文件在其後的 commit；v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
-| Webflow Designer | v8 已套用到現行頁，draft:true；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
-| staging | v8 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 10:58:42 UTC（v8）；先前 09:08:37 UTC（v7.1）、06:41 UTC（v6） | 三次都由 Terris 授權（v8：「go staging and give me links」；v7.1：「可以，發布到 staging 然後錄影片給我看」）。v8 這次取消 Draft 到恢復 Draft 約 8 秒，curl 讀回 HTML 含 `ltc6-hero_rings`、5 個 `ltc6-product_visual`。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 立刻恢復 Draft（v7.1 這次約 5 秒後）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
+| Git commit／PR | v8.1 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`。v8.1 預覽 commit `cf89ea1`（覆蓋 `preview/v8-preview.html`），v8.1 文件在其後的 commit；v8 預覽 commit `26f39f7`；v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
+| Webflow Designer | v8.1 已套用到現行頁，draft:true；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
+| staging | v8 已發布，僅 `jubo-health.webflow.io`；v8.1 還沒發布（這一輪沒有授權）；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-10 10:58:42 UTC（v8）；先前 09:08:37 UTC（v7.1）、06:41 UTC（v6） | 三次都由 Terris 授權（v8：「go staging and give me links」；v7.1：「可以，發布到 staging 然後錄影片給我看」）。v8 這次取消 Draft 到恢復 Draft 約 8 秒，curl 讀回 HTML 含 `ltc6-hero_rings`、5 個 `ltc6-product_visual`。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ 立刻恢復 Draft（v7.1 這次約 5 秒後）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
 | production | 未發布本頁 | — | 未授權發布。兩個正式網域的 lastPublished 在 2026-12-10 08:25:06 UTC 有一次更新，不是這次工作，當時本頁是 Draft；v7.1 staging 發布後讀回仍是 08:25:06 UTC。之後在 09:38:59 UTC 又有一次正式網域發布，也不是這次工作，當時本頁是 Draft；v8 staging 發布後讀回仍是 09:38:59 UTC。`https://www.jubo-health.com/weconnectcare` 回 404 |
 
-## 新頁客製程式碼（只在本頁，v8）
+## 新頁客製程式碼（只在本頁，v8.1）
 
-- head freeform code（約 4.9 KB）：
+- head freeform code（約 4.8 KB）：v8.1 把 `html` 的 smooth 捲動改成只在 Lenis 沒啟用時生效，加上 `.home-gradient-bg{display:none}`（只在本頁隱藏共用漸層背景），拿掉 IoT 跑馬燈與首屏服務列的 CSS，手機滑動對齊加上 IoT 設備卡。其餘如下：
   - 一行 script：沒有 reduced-motion 時在 `<html>` 加 `is-motion`。
-  - `<style>`：環圈 conic-gradient（`--ltc6-p`，機構分頁市佔環）、`[data-reveal]` 進場、產品與見證跑馬燈、分頁淡入、`ltc6Flow` 流動（首屏膠囊圓點、顧問區圓點、v8 的 Jubo AI 提問框；v8 拿掉產品圓點）、v8 首屏雙環進場放大（`ltc6Pop`）與產品卡游標浮動（`ltc6Float`）、N.Copilot SVG 尺寸、手機 bento 與強項卡的滑動對齊。只有在 `is-motion` 時才隱藏進場元素；reduced-motion 時停掉全部動畫。
+  - `<style>`：環圈 conic-gradient（`--ltc6-p`，機構分頁市佔環）、`[data-reveal]` 進場、見證跑馬燈（v8.1 拿掉產品區的 IoT 跑馬燈）、分頁淡入、`ltc6Flow` 流動（首屏膠囊圓點、顧問區圓點、v8 的 Jubo AI 提問框；v8 拿掉產品圓點）、v8 首屏雙環進場放大（`ltc6Pop`）與產品卡游標浮動（`ltc6Float`）、N.Copilot SVG 尺寸、手機 bento 與強項卡的滑動對齊。只有在 `is-motion` 時才隱藏進場元素；reduced-motion 時停掉全部動畫。
 - footer freeform code（約 4.2 KB `<script>`，v8 沒有改，原始碼同 v7／v8 預覽）：
-  - 跑馬燈複製一份內容（`[data-dup]`），產品與見證共用。
+  - 跑馬燈複製一份內容（`[data-dup]`）；v8.1 起只剩見證跑馬燈使用。
   - 數字跳動（`[data-count]`）與市佔環填色（`[data-ring]`）。
   - `[data-reveal]` 進場時加 `is-in`。
   - 機構類型分頁（`data-ltc-tabs`／`-tab`／`-pane`），支援點選、Enter、空白鍵、左右方向鍵。

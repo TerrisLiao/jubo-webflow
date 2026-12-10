@@ -41,3 +41,9 @@
 - 2026-12-10：依 Terris 授權把 v8 發布到 staging，交付連結（這次沒有錄影）。
   - 發布：10:58:42 UTC，只發布 `jubo-health.webflow.io`；頁面取消 Draft 約 8 秒後恢復 Draft。兩個正式網域的 lastPublished 仍是 09:38:59 UTC（那次不是這次工作），正式網址仍是 404。
   - staging 讀回（Playwright，1440×900 與 iPhone 13）：頁面 script 沒有錯誤；首屏雙環、01 的 5 張卡與 3 張產品畫面都正常載入，沒有橫向溢出；首屏與 01 截圖和本機預覽一致。
+- 2026-12-10：依 Terris 看 v8 staging 的回饋做 v8.1，先改本機預覽（commit `cf89ea1`），再套用到同一個 Draft 頁。沒有發布，staging 仍是 v8。
+  - 捲動延遲：找到兩個原因並修正，都只改本頁的 head code。一是本頁 head code 的 `html{scroll-behavior:smooth}` 和全站 Lenis 打架，滾動後畫面約 1.2 秒才跟上，改成只在 Lenis 沒啟用時才用 smooth。二是站台共用的 Page Gradient BG 整頁模糊動畫，讓沙箱裡每格約 91ms，本頁看不到它，所以在本頁隱藏（約 17ms）。另外拿掉三個純色背景卡片的 backdrop-filter。
+  - 首屏：拿掉下方資訊列（桌機四項服務列；平板、手機的數字列）。桌機環上的數字膠囊與機構小卡保留。
+  - IoT：跑馬燈換成四類設備卡（照護支援、行動感知、移動支援、排泄支援），每類列 4 項廠商與產品名稱，取自官網 `/resources/iot-partners`；卡片上方用站內 gradient，和功能卡一致；手機左右滑。IoT 量測面板底部改寫「Jubo 智慧行動量測推車」。
+  - Webflow：刪除首屏服務列與 IoT 跑馬燈；WHTML 插入設備卡與出處註記（新 class `ltc6-iot_*`），補平板與手機樣式；首屏軌道平板以下隱藏；head code 換成 v8.1；刪除 18 個不再使用的 class。
+  - 驗證：MCP 讀回元素、樣式與 head code 一致；本機 1440／820／390 截圖目視通過。v8.1 還沒在 staging 實測，Designer 快照仍失敗。

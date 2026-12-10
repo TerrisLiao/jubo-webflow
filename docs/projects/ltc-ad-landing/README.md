@@ -1,10 +1,10 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v8 已套用到 Webflow Draft 頁並發布到 staging（僅 webflow.io），production 未發布，待 Terris 確認**。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
+狀態：**v8.1 已套用到 Webflow Draft 頁，未發布，待 Terris 確認**。staging（僅 webflow.io）是 v8，production 未發布。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
 
-- Webflow 頁面（v8）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
+- Webflow 頁面（v8.1）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
 - 舊頁（v4，待刪除）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，slug `weconnectcare-v4-old`，Page ID `6b175d6e6a9881cbf650f486`，Draft。
-- v8 預覽：[preview/v8-preview.html](preview/v8-preview.html)。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
+- v8.1 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 與 v8.1 共用同一個檔案，v8 版本在 commit `26f39f7`）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
 - 舊預覽：[v7](preview/v7-preview.html)（v7.1）、[v6](preview/v6-preview.html)、[v5](preview/v5-preview.html)（未建置）、[v4](preview/mobile-preview.html)（舊 Draft 頁的依據）。
 - 數字出處：[reference/v5-數據來源.md](reference/v5-數據來源.md)；v6 之後新增的出處列在 v8 預覽的「審稿附註」與[現況](current-state.md)。
 - [現況](current-state.md)｜[待辦](tasks.md)｜[決策](decisions.md)｜[歷程](changelog.md)｜[部署](deployment.md)
@@ -34,16 +34,18 @@ v7 視覺規則（Terris，2026-12-10）：
 v8 視覺規則（Terris，2026-12-10）：
 - 首屏的環型設計用回來（v6 的雙環），配合淺色底改成淺色玻璃環。
 - 首屏顏色和其他區塊稍微不同：青綠 → 長春花藍 → 淡紫的淺色漸層，底部漸隱到頁面底色。
+- （v8.1）首屏資訊要少：拿掉首屏下方那一排資訊，桌機是四項服務列，平板與手機是數字列。桌機的數字膠囊與機構小卡留在環上。
+- （v8.1）串接的 IoT 要寫出明確的廠商與產品名稱，不用跑馬燈。
 - 01 產品的每張功能卡都是白卡：上方是漸層底的畫面，下方是標題與說明。畫面放真實產品畫面（照護管理系統、Hi 居服 App、家屬 LINE）或 HTML 小畫面（N.Copilot 提問框、IoT 量測面板），不再用漸層小圓點。參考 Terris 提供的兩張功能卡圖。
 
-## Section Flow 與元件對照（v8）
+## Section Flow 與元件對照（v8.1）
 
 Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。依[設計權威分層](../../standards/設計權威分層與頁面選擇矩陣.md) §1，這份指示就是 Section Flow 的確認依據。版型參考 Mobbin。
 
 | # | 區塊（H1／H2） | 回答的問題 | Mobbin 參考 | Webflow 做法 |
 |---|---|---|---|---|
-| 首屏 | 「把時間／還給照顧」：淺色品牌漸層底、淺色玻璃雙環、青綠 logo、說明、CTA、四項服務軌道、數字膠囊 | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊 | `section_ltc6-hero`；第二行用 `gradient-headline`；雙環 `ltc6-hero_rings`（進場放大寫在頁面 head code）；CTA Button 實例 |
-| 01 | 產品「一個平台／串起每天的照護」：五張上方畫面卡，照護管理系統（主卡：系統畫面加護理師／社工／照服員游標）、Jubo AI（N.Copilot 標誌加提問框）、行動 App（Hi 居服 App 畫面）、智齡安心寶（家屬 LINE 血壓趨勢）、IoT（量測面板）；加上導入後數字與 IoT 設備跑馬燈 | 有哪些產品 | Slash、Superhuman 的 bento；Terris 提供的功能卡圖 | `ltc6-product_*`；畫面底色用站內 `gradient-bg` 色 combo；產品畫面綁 asset；提問框流動與游標浮動寫在頁面 head code |
+| 首屏 | 「把時間／還給照顧」：淺色品牌漸層底、淺色玻璃雙環、青綠 logo、說明、CTA；桌機環上有數字膠囊與機構小卡（v8.1 拿掉下方四項服務列；平板、手機不放數字列） | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊 | `section_ltc6-hero`；第二行用 `gradient-headline`；雙環 `ltc6-hero_rings`（進場放大寫在頁面 head code）；CTA Button 實例 |
+| 01 | 產品「一個平台／串起每天的照護」：五張上方畫面卡，照護管理系統（主卡：系統畫面加護理師／社工／照服員游標）、Jubo AI（N.Copilot 標誌加提問框）、行動 App（Hi 居服 App 畫面）、智齡安心寶（家屬 LINE 血壓趨勢）、IoT（量測面板，標明 Jubo 智慧行動量測推車）；加上導入後數字，以及「已串接的 IoT 設備」四類設備卡（照護支援、行動感知、移動支援、排泄支援，每類 4 項廠商與產品名稱） | 有哪些產品 | Slash、Superhuman 的 bento；Terris 提供的功能卡圖 | `ltc6-product_*`；畫面底色用站內 `gradient-bg` 色 combo；產品畫面綁 asset；提問框流動與游標浮動寫在頁面 head code；IoT 設備卡 `ltc6-iot_*`（手機左右滑） |
 | 02 | 機構類型「選擇你的機構類型／看看日常怎麼變輕鬆」：住宿、日照、居服 | 適不適合我 | Headspace、Beside 的客群分流 | 原生 div 加 `data-ltc-tab`／`data-ltc-pane` 屬性，由頁面 footer script 切換 `is-ltc-on`，不用 Webflow Tabs 元件；三個 pane 各有市佔環、三項好處、常用模組、CTA；CTA 外層 `data-ltc-org` 會把機構類型帶入表單 |
 | 03 | 認識智齡「從台大研究室出發／走進全台長照現場」：起源、辦公室照片、數字、國際夥伴、四項強項、創辦人引言 | 團隊是誰、強項是什麼 | Customer.io、Mistral 的 about 加數字 | 淺色區；照片綁 asset；強項四格（手機左右滑） |
 | 04 | 顧問團隊「導入那天開始／顧問一路陪著你」：顧問照片、導入三階段、機構夥伴怎麼說（7 則見證跑馬燈） | 導入後有沒有人幫忙、別人用得怎樣 | Intercom、Cake 的支援區 | 見證卡跑馬燈（`[data-dup]` 複製，滑過暫停） |
@@ -54,15 +56,16 @@ Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。�
 新 class 前綴：`section_ltc6-*`、`ltc6-*`、`ltc6_*`。
 
 動畫分兩處：
-- 頁面 head code 依 reduced-motion 決定是否加 `is-motion`。
+- 頁面 head code 依 reduced-motion 決定是否加 `is-motion`。v8.1 起，`html` 的 smooth 捲動只在全站 Lenis 沒啟用時生效，並在本頁隱藏 Page Gradient BG，避免捲動延遲（見[決策](decisions.md)）。
 - 頁面 footer script（約 4.2 KB）負責 `[data-reveal]` 進場、數字跳動、市佔環、跑馬燈複製、機構類型分頁、表單帶入與手機 sticky。
 
 v6 之後都不用舊頁的三個 IX3，它們只套用在舊頁。
 
-落地頁不放 Navbar、Footer、Announce Bar，保留 Global Style、Cookies、page-wrapper、main-wrapper、Page Gradient BG。
+落地頁不放 Navbar、Footer、Announce Bar，保留 Global Style、Cookies、page-wrapper、main-wrapper、Page Gradient BG。Page Gradient BG 元素保留，但 v8.1 起本頁用 head code 隱藏：各區塊都有底色，這一層本來就看不到，它的整頁模糊動畫會拖慢捲動。
 
 ## 舊版
 
+- v8（2026-12-10，同一個 Draft 頁，目前在 staging）：首屏下方有四項服務列，平板與手機首屏有數字列；IoT 是設備類型的跑馬燈。Terris 看 staging 後反映捲動嚴重延遲、首屏資訊太多、IoT 沒有明確名稱且不好看，改成 v8.1。
 - v7.1（2026-12-10，同一個 Draft 頁，曾發布到 staging）：淺色版面、首屏沒有環圈、01 功能卡用漸層小圓點與 N.Copilot 標誌，主卡左右排版。v8 依 Terris 回饋把環圈用回來，功能卡改成上方畫面。
 - v6（2026-12-10，同一個 Draft 頁，曾發布到 staging）：深色首屏與白色 logo、背景漸層球、03 深色區、張麗君名片與秉心三則引言、六格服務。v7 依 Terris 回饋改成淺色、簡化、真實照片。
 - v5（2026-12-10，只在 Git）：見面會風格首屏，加上省時數據、模組循環、三層平台、IoT、市佔環圖。v6 保留它的視覺語彙與數字，Section Flow 改依 Terris 的新指示。

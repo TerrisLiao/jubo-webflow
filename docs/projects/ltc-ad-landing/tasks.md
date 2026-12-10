@@ -2,7 +2,11 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 審 v8（`weconnectcare`，Page ID `6b1a402d…`）：首屏雙環用回來、首屏淺色品牌漸層、01 功能卡改成上方畫面 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；staging 連結已交付；Designer 快照失敗 |
+| P0 | Terris 審 v8.1：捲動延遲修正、首屏拿掉下方資訊列、IoT 改成四類設備卡並寫出廠商與產品名稱 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-10，MCP 讀回）；本機預覽截圖已交付；Designer 快照失敗 |
+| P0 | 發布 v8.1 到 staging，確認捲動不再延遲 | Terris 明確授權；staging 上滾輪捲動畫面即時跟上 | 未授權；staging 仍是 v8 |
+| P0 | 確認 IoT 設備卡列出的 16 項廠商與產品 | 負責人確認挑選合適，廠商同意在廣告頁露出名稱 | 待確認；清單見 current-state |
+| P1 | 評估全站 Page Gradient BG 的捲動成本（其他頁面） | 決定是否改成靜態或較輕的做法 | 建議；不在本專案範圍。本頁量測：v8 每格約 91ms，隱藏後約 17ms；首頁約 105ms → 20ms（沙箱無 GPU） |
+| — | Terris 審 v8：首屏雙環用回來、首屏淺色品牌漸層、01 功能卡改成上方畫面 | 回覆核可或修改意見 | 已完成（2026-12-10）：Terris 反映捲動嚴重延遲、首屏資訊太多、IoT 要有明確名稱，做 v8.1 |
 | — | 發布 v8 到 staging 並給 Terris 連結 | Terris 明確授權 | 已完成（2026-12-10）：10:58 UTC 發布，僅 webflow.io，頁面已恢復 Draft；這次沒有錄影 |
 | P0 | 確認 01 的示意內容：IoT 量測面板數值、Jubo AI 提問框文字、主卡游標名牌 | 負責人確認可以這樣呈現，或換成真實產品畫面 | 待確認 |
 | — | Terris 審 v7.1：淺色版面、見證卡、手機單一按鈕、N.Copilot 標誌、服務 bento、照片 | 回覆核可或修改意見 | 已完成（2026-12-10）：Terris 要求環圈用回來、首屏換色、功能卡改上方畫面，做 v8 |
@@ -29,7 +33,8 @@
 | P1 | v6 依 Terris 指定的 Section Flow 在新 Draft 頁建置 | Data API 讀回一致；仍為 Draft | 已完成（2026-12-10，Data API 讀回） |
 | P1 | v7／v7.1 套用到同一個 Draft 頁：樣式、元素、圖片、CTA 文字、頁面自訂碼，刪除不再使用的 v6 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
 | P1 | v8 套用到同一個 Draft 頁：首屏雙環與漸層、01 的 5 張功能卡、產品畫面 asset 與替代文字、head code，刪除不再使用的 8 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
-| P1 | 在 Designer 目視 v8 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer；元素快照一直失敗 |
+| P1 | v8.1 套用到同一個 Draft 頁：刪除首屏服務列與 IoT 跑馬燈、插入 IoT 設備卡、斷點樣式、head code、刪除 18 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
+| P1 | 在 Designer 目視 v8.1 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer；元素快照一直失敗 |
 | P1 | 表單：機構類型選項、送出鈕 | 不使用 /contact | 已完成（2026-12-10）；選項待 Designer 目視 |
 | P2 | Designer「Clean up」未使用的 class：舊頁刪除後 v4 的 `ltc-demo*`、`ltc-hero2*`、`ltc-pick*` 等，以及 v4 之前的 `ltc-demo-old_*` | 未使用 class 已清除；資安頁 `is-current` 不受影響 | 待舊頁刪除 |
 | — | v5 審核、v5 在 Webflow 重建 | — | 被 v6 取代 |
