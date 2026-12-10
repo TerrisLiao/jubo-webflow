@@ -1,6 +1,10 @@
 # 現況
 
-- 文件更新日期：2026-12-09
+- 文件更新日期：2026-12-10
+- v5（2026-12-10）：重新構想的本機預覽 [preview/v5-preview.html](preview/v5-preview.html)，**只在 Git，Webflow 未改**，待 Terris 確認方向與數字。內容與元件對照見 [README](README.md)，數字出處見 [reference/v5-數據來源.md](reference/v5-數據來源.md)。
+  - 已驗證（本機 Playwright，套正式站 shared CSS）：1920／1440／1280×720／991／768／390／360／320 寬皆無頁面 script 錯誤、頁面無橫向捲動（320 寬只有「審稿附註」表格超出，已放在可橫向捲動的框內，不上正式頁）；1440／768／390 全頁與 1280×720、768×1024、390×844、360×740 首屏截圖目視檢查；reduced-motion 下不加 `is-motion`、所有區塊可見。首屏白字對比：桌機副標 4.83:1、H1 4.17:1（大字）；手機副標 4.64:1、標籤 4.86:1。
+  - 未驗證：沙箱擋 Poppins 字型主機，截圖中文字型為替代字型；未在 Webflow Designer 建置或截圖；環圖、循環環、跑馬燈在 IX3 的可行性待 Designer 實測。
+- 以下為 Webflow Draft 頁現況（v4）。
 - Webflow 驗證日期與方式：2026-12-09 以 Webflow MCP（Data API）讀回元素樹、樣式、IX3、頁尾 code、頁面 metadata，並查詢新 class 沒有 `-1` 重複。Designer 未連線，未取得元素快照。
 - 頁面 slug／Page ID：`ltc-system-demo`／`6b175d6e6a9881cbf650f486`（draft:true，SEO title 標註「草稿，請勿發布」）
 - 採用版本與範圍：v4。

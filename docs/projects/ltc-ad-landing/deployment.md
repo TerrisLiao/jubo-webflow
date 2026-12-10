@@ -2,8 +2,8 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | 文件與預覽已提交，無 PR | 2026-12-09 | 分支 `claude/relaxed-euler-hmfbm0` |
-| Webflow Designer | Draft 頁已依 v4 重建，draft:true | 2026-12-09 | Page `6b175d6e6a9881cbf650f486`；Data API 讀回 |
+| Git commit／PR | v5 預覽與文件已提交，無 PR | 2026-12-10 | 分支 `claude/exciting-bohr-1id5px`（v4 紀錄在 `claude/relaxed-euler-hmfbm0`） |
+| Webflow Designer | Draft 頁仍是 v4，draft:true；v5 未建置 | 2026-12-09（2026-12-10 未變更） | Page `6b175d6e6a9881cbf650f486`；Data API 讀回 |
 | staging | 未發布 | — | 未授權發布 |
 | production | 未發布 | — | 未授權發布 |
 
