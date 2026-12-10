@@ -6,7 +6,8 @@
 - 2026-12-10 起頁面已取消 Draft（使用者授權上正式站）、仍排除 sitemap（Webflow 因此自動輸出 `robots: noindex`）。staging 與 production 已發布讀回（production 2026-12-10 08:25:06 GMT，使用者確認整站發布；見 deployment）。
 - 沒有修改共用 Component、utility、Variables、Slater 或 GA4 hooks；共用 class 只加本頁 combo。`data-meetup-line-slot` 保留在 `meetup_cta-wrap`。
 - 頁面設定 Before `</body>` 有一段開場鎖捲動程式（[原始碼](../../../custom-code/meetup/intro-scroll-lock.html)，2026-12-10 新增，讀回與 repo 一致）：IX3 做不到暫停 Lenis，所以用頁面層 JS；以最後一片花瓣的 `data-meetup-intro="last"` 為鉤子。花瓣放慢後，保底上限由 4.5 秒改 6 秒（同日最後一輪，讀回一致）；05 玻璃花這輪依使用者要求改成最多鎖 3 秒（從程式執行、頁面出現時起算），慢速網路下動畫還沒播完也會放開、動畫繼續播（讀回與 repo 一致）。
-- 使用者要求：不要 header、不要 footer，最底只放和 JP 頁一樣的回到頂端箭頭。
+- 使用者要求：不要 header，最底放和 JP 頁一樣的回到頂端箭頭。2026-12-10 使用者改為要加 Footer（「至少讓他們有個地方可以離開」），Header 仍不加，讓 Hero 乾淨。
+- 2026-12-10（Designer 已改、未發布）：共用 Footer 實例 `7d1820e9-c27b-ae06-0e9b-e90243ad4e26` 放在 `main-wrapper` 內、內容包 `d7e20acb-…ed09` 之後（同 `/resources/jubo-33-live-stream` 的位置），回頂箭頭留在 Footer 上方。全站 Navbar「資源」大選單（第五項＋圖卡）、手機選單與 Footer「資源」都加了「客戶見面會」，細節見 [導覽現況](../navigation/current-state.md)。
 
 ## Section Flow
 
@@ -18,6 +19,7 @@
 | 04 | `section_meetup-photos` | Section Tag「活動回顧」、H2「與智齡夥伴相聚的**每一刻**」、說明「一起學習、交流、分享，回顧歷屆客戶見面會的精彩時刻。」；六張照片便當格 |
 | 05 | `section_meetup-next`（`#next`） | 邀請區 `meetup_invite`：品牌色漸層 `meetup_invite-gradient`＋顆粒，六張裁切的玻璃卡片 `meetup_invite-tile` 分前後兩層，中間白色玻璃卡：Section Tag「最新活動資訊」、H2「一起**共襄盛舉**」、兩段說明「每年春秋，從北到南，期待與你相聚。」「關注智齡官方 LINE，掌握下一場見面會消息。」、CTA Button「加入智齡 LINE 官方帳號」（LINE https://lin.ee/Clf7lXr，新分頁） |
 | — | `section_meetup-to-top` | JP 頁同款玻璃箭頭，連 `#page-top` |
+| — | Footer（共用元件） | 2026-12-10 加入（Designer 已改、未發布），在內容包之後；深色底是 Footer 本身，頁面區塊仍無深色底 |
 
 已刪除：masthead（Logo＋回到官網）、Hero 照片與 CTA、事實卡、團隊角色卡、底部公告管道與署名、空的 `section_meetup-welcome`；2026-12-10 再刪拼貼 Hero 的三片玻璃板、長條 2–5、「jubo.」文字、直書小字、Purpose 第三段 `is-emphasis`、第五張卡；同日改花瓣 Hero 時再刪五道拱形、長條 `is-1`、光暈 `is-2`／`is-3`、SVG 顆粒 HtmlEmbed（顆粒的 soft-light 混色會在毛玻璃花瓣上切出一條直線接縫）；改 B 版時刪除整個 `product-scroll-card_list`（四張瑞士切卡的外殼、漸層帶 `meetup_stack-cut`、卡片內 01–04 Section Tag 實例），照片、H3、說明移進新列。
 
