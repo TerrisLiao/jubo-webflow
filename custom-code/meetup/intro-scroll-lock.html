@@ -1,7 +1,7 @@
 <script>
 /* /meetup 開場鎖捲動：Hero 開場動畫（IX3 i-2e3e2c6e）播放時暫停滾輪與觸控捲動，最後一片花瓣出現後放開。
    原始碼：custom-code/meetup/intro-scroll-lock.html（部署在 /meetup 頁面設定 Before </body>）。
-   鍵盤捲動不擋；reduced-motion、網址帶 #、上一頁返回、已不在頁首時不鎖；最多 4.5 秒。 */
+   鍵盤捲動不擋；reduced-motion、網址帶 #、上一頁返回、已不在頁首時不鎖；最多 6 秒。 */
 (function () {
   var last = document.querySelector('[data-meetup-intro="last"]');
   if (!last) return;
@@ -31,7 +31,7 @@
     var t = Date.now() - t0;
     if (o < 0.5) started = true;
     if (started && o > 0.99) return setTimeout(release, 400);
-    if (t > 4500 || (!started && t > 2000)) return release();
+    if (t > 6000 || (!started && t > 2000)) return release();
     requestAnimationFrame(watch);
   })();
 })();

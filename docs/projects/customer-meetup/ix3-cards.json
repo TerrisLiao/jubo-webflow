@@ -1,10 +1,10 @@
 {
-  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card) + bento gallery. Read back from Webflow update/create results. All 13 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. Petal mark leaves are meetup_petal-mark-leaf is-1..is-5 (-60, -30, 0, 30, 60 deg). The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses.",
+  "note": "2026-12-10 petal fan hero (crystal option 04, panel now Jubo primary/accent #00b2c0) + user copy v3 + lower layout B (photo and glass card side by side; 03 as four alternating rows; small petal line marks above the 02 header and the 05 card) + bento gallery. Read back from Webflow update/create results. All 13 meetup interactions are page-scoped. Eases: 0 = none, 8 = power3.out, 9 = power3.inOut, 14 = back.out, 26 = expo.out, 30 = sine.inOut. Hero is full-bleed and full-viewport (100svh) since the later 2026-12-10 round; its glow is a grainy brand-color mesh since the last 2026-12-10 round. Petal targets are meetup_hero-petal is-1..is-7 in order; fan = meetup_hero-fan. Petal mark leaves are meetup_petal-mark-leaf is-1..is-5 (-60, -30, 0, 30, 60 deg). The old Swiss-cut card scrubs were deleted with the stacked cards; custom-code/jubo-motion.css still targets .product-scroll-card_item site-wide, which this page no longer uses.",
   "page_id": "6b17af538b547212ee505c1b",
   "interactions": [
     {
       "id": "i-2e3e2c6e",
-      "name": "Meetup • full-screen hero intro (wash, pop, petal flip)",
+      "name": "Meetup • full-screen hero intro (wash, grain, brand glow, slow petal flip)",
       "trigger": "wf:load",
       "timeline": "t-748194e9",
       "reduced_motion": "skip-to-end",
@@ -25,6 +25,21 @@
           }
         },
         {
+          "id": "grain",
+          "targets": [
+            "a0b1f06e-819d-b61d-c795-e92ee6f9dd4c"
+          ],
+          "position": 0.75,
+          "duration": 0.9,
+          "ease": 8,
+          "transform": {
+            "opacity": [
+              "0%",
+              "100%"
+            ]
+          }
+        },
+        {
           "id": "glow",
           "targets": [
             "9aea00a7-31bf-7104-3657-33f27169b9cf"
@@ -34,7 +49,7 @@
           "ease": 26,
           "transform": {
             "scale": [
-              0.5,
+              0.6,
               1
             ],
             "opacity": [
@@ -114,7 +129,7 @@
             "41901193-e8eb-bba0-d464-f418752294c4"
           ],
           "position": 1.55,
-          "duration": 0.95,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -136,8 +151,8 @@
           "targets": [
             "4d1ff436-3204-919a-4dff-0eabf313a047"
           ],
-          "position": 1.64,
-          "duration": 0.95,
+          "position": 1.71,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -159,8 +174,8 @@
           "targets": [
             "7974cb8a-267b-b0e2-6f11-8492c1c50052"
           ],
-          "position": 1.73,
-          "duration": 0.95,
+          "position": 1.87,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -182,8 +197,8 @@
           "targets": [
             "2fa2c063-c926-4659-0f9e-d653c735ebdd"
           ],
-          "position": 1.82,
-          "duration": 0.95,
+          "position": 2.03,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -205,8 +220,8 @@
           "targets": [
             "9cd2c715-3f8e-798d-6004-123b0afab686"
           ],
-          "position": 1.91,
-          "duration": 0.95,
+          "position": 2.19,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -228,8 +243,8 @@
           "targets": [
             "5e8d9ea6-87c8-b6f4-68e5-99f2847e941e"
           ],
-          "position": 2.0,
-          "duration": 0.95,
+          "position": 2.35,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -251,8 +266,8 @@
           "targets": [
             "399e7442-71ce-c0fc-ab0d-874c89b24b09"
           ],
-          "position": 2.09,
-          "duration": 0.95,
+          "position": 2.51,
+          "duration": 1.4,
           "ease": 14,
           "transform": {
             "opacity": [
@@ -275,7 +290,7 @@
             "ad0581dd-2daa-739c-76cc-2807e2f042b4"
           ],
           "position": 1.5,
-          "duration": 3.5,
+          "duration": 4.5,
           "ease": 30,
           "transform": {
             "rotation": [
@@ -285,7 +300,7 @@
           }
         }
       ],
-      "note": "2026-12-10 full-screen hero. Wash = meetup_hero-wash (teal layer, first child of the panel). Petals keep their CSS rotate angle (combo is-1..is-7) and flip up around their bottom edge, left to right. Petal 7 carries data-meetup-intro=\"last\"; the page footer script custom-code/meetup/intro-scroll-lock.html stops Lenis and blocks wheel/touch until its opacity reaches 1 (+400 ms, max 4.5 s)."
+      "note": "2026-12-10 full-screen hero; later the same day the glow became a grainy Jubo brand-color mesh and the petals were slowed (each flip 0.95 s -> 1.4 s, stagger 0.09 s -> 0.16 s). Wash = meetup_hero-wash (teal layer, first child of the panel). Grain = meetup_hero-grain (WebP noise tile, fades in as the wash finishes so it never shows on the white page). Glow = meetup_hero-glow.is-1 (blue / purple / light-teal / white radial gradients, blur 36px; small 28px); CSS opacity removed, gradient alphas set the strength. Petals keep their CSS rotate angle (combo is-1..is-7) and flip up around their bottom edge, left to right. Petal 7 carries data-meetup-intro=\"last\"; the page footer script custom-code/meetup/intro-scroll-lock.html stops Lenis and blocks wheel/touch until its opacity reaches 1 (+400 ms, max 6 s)."
     },
     {
       "id": "i-bcaa9bcd",

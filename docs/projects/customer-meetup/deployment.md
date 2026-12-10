@@ -88,3 +88,10 @@ QR 建議：`https://www.jubo-health.com/meetup?utm_source=welcome-pack&utm_medi
 - Playwright 讀回結果見 design-review（開場逐格、鎖捲動、九種尺寸）。開場影片與截圖存於本次 session scratchpad（不提交二進位）。
 - 頁面層 custom code 只在發布後的網站執行，Designer 畫布不會鎖捲動。
 - production 未發布、未授權。
+
+## 2026-12-10 品牌色顆粒光＋花瓣放慢 staging 讀回
+
+- Designer：上傳資產 `meetup-hero-grain.webp`（`6b1a0bbd5f0ad39742e87521`，CDN 200）；改 `meetup_hero-glow.is-1`、`meetup_hero-grain`；新增顆粒元素（`meetup_hero-art` 內、光暈之後）；IX3 `i-2e3e2c6e` 整條時間軸替換並讀回。頁面 footer 改寫 [`custom-code/meetup/intro-scroll-lock.html`](../../../custom-code/meetup/intro-scroll-lock.html)（上限 6 秒），`get_page_freeform_code` 讀回與 repo 一致。
+- staging 發布兩次（約 02:20、02:27 GMT，子網域，`customDomains: []`），每次發布前暫時取消 Draft，輪詢到新內容（顆粒資產網址與 `t > 6000`；第二次是共用 CSS 出現 `at 52% 88%`）後改回 Draft；最後讀回 `draft: true`。
+- Playwright 讀回結果見 design-review。開場影片與截圖存於本次 session scratchpad（不提交二進位）。
+- production 未發布、未授權。

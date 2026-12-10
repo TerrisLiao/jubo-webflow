@@ -10,7 +10,7 @@
 | 品牌 SVG | [n-copilot](brand/n-copilot/README.md) | SVG 保留；AI／PDF 來源另見外部索引 |
 | llms.txt | [seo/llms.txt](seo/llms.txt) | 網站根目錄 llms.txt 的維護來源；Webflow MCP 無法寫入，需在 Site settings → SEO → LLMs.txt 手動上傳檔案（UTF-8、100KB 以下） |
 | 首頁現場小紙條 | [home-notes](home-notes/README.md) | 已部署到 Webflow 草稿頁，未發布 |
-| 客戶見面會開場鎖捲動 | [meetup/intro-scroll-lock.html](meetup/intro-scroll-lock.html)、[customer-meetup 專案](../docs/projects/customer-meetup/deployment.md) | `/meetup` 頁面 footer 已寫入並在 staging 讀回；頁面 Draft，production 未發布 |
+| 客戶見面會開場鎖捲動 | [meetup/intro-scroll-lock.html](meetup/intro-scroll-lock.html)、[customer-meetup 專案](../docs/projects/customer-meetup/deployment.md) | `/meetup` 頁面 footer 已寫入並在 staging 讀回（2026-12-10 最後一輪上限改 6 秒）；頁面 Draft，production 未發布 |
 | 追蹤／consent Head | [analytics](analytics/README.md) | 2026-12-09 正式站讀回已上線（179 頁含 `content_cta_click`） |
 | 三三分享會 | [monthly-sharing](monthly-sharing/README.md) | 專區與 CMS 已上線；各輪 QA JSON 為部署證據 |
 | 住宿型安心寶 motion graphic | [familyline-mg](familyline-mg/README.md) | `/products/familyline-residential` 已上線 |

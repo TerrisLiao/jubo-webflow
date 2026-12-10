@@ -1,11 +1,11 @@
 # 現況
 
-**2026-12-10 最新：Hero 改成滿版、剛好一個螢幕高（`100svh`）、內容置中，開場時暫停捲動播完進場動畫（藍底由下往上進來 → Logo 與五字跳出 → 七片玻璃花瓣由左到右一片片翻上來），之後才能往下滑（使用者指定，手機與桌機相同）。Hero 第 04 款「花瓣扇形」底色是 Jubo 主色 #00b2c0；下方 02、03、05 照使用者選的 B 方向「左右交錯＋花瓣細線標記」重排：照片與白色毛玻璃卡左右交錯、卡片壓住照片邊緣，03 四項改成左右輪流的四列，02 標題與 05 卡片上方各一個小花瓣細線標記。已建在 Designer，staging 已發布讀回；production 未發布，頁面維持 Draft。04 便當格不變。**
+**2026-12-10 最新：Hero 改成滿版、剛好一個螢幕高（`100svh`）、內容置中，開場時暫停捲動播完進場動畫（藍底由下往上進來 → Logo 與五字跳出 → 七片玻璃花瓣由左到右一片片翻上來），之後才能往下滑（使用者指定，手機與桌機相同）。同日最後一輪：「客戶見面會」後方的光改成 Jubo 品牌色（藍、紫、淡青）漸層，整個 Hero 疊一層細顆粒，像官網背景那樣有質感；花瓣翻起放慢（每片 1.4 秒、間隔 0.16 秒）。Hero 第 04 款「花瓣扇形」底色是 Jubo 主色 #00b2c0；下方 02、03、05 照使用者選的 B 方向「左右交錯＋花瓣細線標記」重排：照片與白色毛玻璃卡左右交錯、卡片壓住照片邊緣，03 四項改成左右輪流的四列，02 標題與 05 卡片上方各一個小花瓣細線標記。已建在 Designer，staging 已發布讀回；production 未發布，頁面維持 Draft。04 便當格不變。**
 
 - Site ID `69ec2b02daa2e79f1da8772a`；Page ID `6b17af538b547212ee505c1b`；slug `/meetup`。
 - 頁面 Draft、排除 sitemap。staging 已發布讀回（見 deployment）；production 未發布、未授權。
 - 沒有修改共用 Component、utility、Variables、Slater 或 GA4 hooks；共用 class 只加本頁 combo。`data-meetup-line-slot` 保留在 `meetup_cta-wrap`。
-- 頁面設定 Before `</body>` 有一段開場鎖捲動程式（[原始碼](../../../custom-code/meetup/intro-scroll-lock.html)，2026-12-10 新增，讀回與 repo 一致）：IX3 做不到暫停 Lenis，所以用頁面層 JS；以最後一片花瓣的 `data-meetup-intro="last"` 為鉤子。
+- 頁面設定 Before `</body>` 有一段開場鎖捲動程式（[原始碼](../../../custom-code/meetup/intro-scroll-lock.html)，2026-12-10 新增，讀回與 repo 一致）：IX3 做不到暫停 Lenis，所以用頁面層 JS；以最後一片花瓣的 `data-meetup-intro="last"` 為鉤子。花瓣放慢後，保底上限由 4.5 秒改 6 秒（同日最後一輪，讀回一致）。
 - 使用者要求：不要 header、不要 footer，最底只放和 JP 頁一樣的回到頂端箭頭。
 
 ## Section Flow
@@ -29,9 +29,12 @@
 - 滿版：面板沒有圓角、寬 100%、`min-height: 100svh`（手機以瀏覽器工具列展開時的可視高度計），`justify-content: center`；上下內距桌機 2rem／10rem、手機 2rem／6rem，讓文字群比正中略高 2～4rem（視覺中心），花瓣扇才不會壓到副標。
 - 藍底層 `meetup_hero-wash`（`aria-hidden`，面板第一個子元素，absolute 滿版、z-index −1）：變數 `primary/accent`（#00b2c0）＋往下加深的 `rgba(11,111,120,0.32)` 漸層。底色從面板移到這一層，開場動畫才能讓藍底由下往上升起；面板本身透明。
 - 花瓣扇位置：桌機 bottom 由 −30% 改 −42%（高 76% 不變），手機維持 bottom −16%、高 56%。
+- 品牌色漸層光（2026-12-10 最後一輪，使用者覺得原本的光不好看）：`meetup_hero-glow.is-1` 由圓形淡青光暈改成橫跨整個 Hero 的漸層：左上藍 `rgba(59,88,255,0.6)`、右上紫 `rgba(177,93,255,0.5)`（#b15dff）、下方花瓣後面淡青 `rgba(157,248,255,0.75)`（#9df8ff）、頂端一點白光，blur 36px（手機 28px）。位置：桌機 left／right −5%、top 2%、高 80%；手機 left／right −40%、top 18%、高 60%（原本的光在手機上幾乎看不到）。拿掉 CSS 不透明度 0.45，強弱改由漸層 alpha 控制（IX 淡入會把不透明度寫成 1）。顏色取自 Jubo 漸層變數（`gradient/light-teal`、藍、紫、announce bar 紫）；MCP 會吃掉漸層裡的 `var()`，所以寫色碼。
+- 顆粒層 `meetup_hero-grain`（同輪）：放在光暈後面、花瓣扇前面，absolute 滿版、z-index 0、不接收滑鼠；背景是 Webflow 資產 `meetup-hero-grain.webp`（asset `6b1a0bbd5f0ad39742e87521`，200×200 灰階雜訊平鋪，alpha 30，39 KB），每格 12.5rem。沒有混色模式，所以不會再出現之前 soft-light 混色在毛玻璃花瓣上切出直線接縫的問題（staging 放大截圖確認無接縫）；花瓣的 backdrop blur 會把後面的顆粒抹平，花瓣本身是乾淨的。
+- 文字對比（同輪 staging 量測，背景取中位數）：第一版漸層把淡青亮斑放在副標正後方，副標只有約 2.1:1；改把亮斑移到花瓣後面、藍紫加深後，桌機副標約 2.8:1、標題 3.6:1、Logo 3.5:1，手機副標 3.3:1、標題 3.8:1，都比原本純 #00b2c0 底（約 2.6:1）好，但副標仍低於 WCAG AA。
 
 - （滿版前的卡片版，已取代）面板內容靠上、桌機 46rem 高、手機 34rem、圓角卡片；底色後來改 #00b2c0（使用者指定，取代原本的藍色漸層），現在移到 `meetup_hero-wash`。
-- 裝飾層 `meetup_hero-art`（`aria-hidden`）：一個模糊光暈 `meetup_hero-glow.is-1`（變數 `gradient/light-teal` #9df8ff，0.45，寬 60%、left 20%、top −40%，墊在標題後面）；花瓣扇 `meetup_hero-fan`（貼底、桌機高 76%／bottom −30%，手機高 56%／bottom −16%，旋轉中心在底部中央）內含七片 `meetup_hero-petal`（`is-1`～`is-7` 旋轉 −68°、−45°、−22°、0°、22°、45°、68°）。花瓣：橢圓（50% 圓角）、白色 1px 半透明邊、由下往上的白→淡青漸層（`rgba(157,248,255,0.4)`）、`backdrop-filter: blur(6px)`、內陰影；桌機寬 24%、手機寬 40%。
+- 裝飾層 `meetup_hero-art`（`aria-hidden`）：光暈 `meetup_hero-glow.is-1`（現在是上面的品牌色漸層；原本是變數 `gradient/light-teal` #9df8ff、0.45、寬 60%、left 20%、top −40% 的圓形光暈）、顆粒 `meetup_hero-grain`；花瓣扇 `meetup_hero-fan`（貼底、桌機高 76%／bottom −30%，手機高 56%／bottom −16%，旋轉中心在底部中央）內含七片 `meetup_hero-petal`（`is-1`～`is-7` 旋轉 −68°、−45°、−22°、0°、22°、45°、68°）。花瓣：橢圓（50% 圓角）、白色 1px 半透明邊、由下往上的白→淡青漸層（`rgba(157,248,255,0.4)`）、`backdrop-filter: blur(6px)`、內陰影；桌機寬 24%、手機寬 40%。
 - Logo `meetup_hero-logo`：HtmlEmbed 內嵌官網 header Logo 的英文字標部分（Jubo 四個 path，viewBox 0 0 110 29，`fill: currentColor`、`aria-label="Jubo"`），白色變數；改為文件流內、置中在 H1 正上方，下方間距 1.75rem（手機 1.25rem）；寬度桌機 12rem、平板 9.5rem、手機 7rem。
 - H1 `meetup_hero-type`：flex 置中，五個 span `meetup_hero-char`，白色變數、字重 500、桌機 7.5rem、平板 6rem、手機 3.5rem、≤479px 3.25rem；讀取文字仍是「客戶見面會」。
 - 副標 `meetup_hero-note.is-sub`：兩個 `meetup_hero-subline` inline-block span「一期一會，」「專屬智齡夥伴的交流時光。」，桌機一行，360px 在逗號後換行；1.25rem、字距 0.2em（手機 1rem、0.12em）。
@@ -74,11 +77,13 @@
 
 ## Class
 
+2026-12-10 最後一輪（品牌色顆粒光）：修改 `meetup_hero-glow.is-1`（桌機與手機的位置、尺寸、四層 radial-gradient、blur；拿掉圓角、aspect-ratio、底色變數與不透明度）。`meetup_hero-grain` 原本已無元素使用，這輪改成 WebP 顆粒平鋪（z-index 1→0，拿掉 opacity 0.16 與 soft-light 混色）並套到新元素上。新增資產 `meetup-hero-grain.webp`。base `meetup_hero-glow` 不動。
+
 2026-12-10 稍晚滿版 Hero：新增 `meetup_hero-wash`；修改 `meetup_hero-panel`（拿掉圓角與底色、`min-height: 100svh`、置中、內距 2／10rem，手機 2／6rem，刪平板 padding-top 與手機 min-height）、`meetup_hero-fan`（桌機 bottom −42%）。元素：刪除 Hero 外層 `padding-global`／`container-large`／`hero_component`（class 本身不動）；最後一片花瓣加 `data-meetup-intro="last"`。
 
 2026-12-10 B 版新增（本頁專用）：`meetup_glass`（combo `is-purpose`、`is-row`、`is-row.is-flip`、`is-next`）、`meetup_rows`、`meetup_row`（`is-flip`）、`meetup_row-no`、`meetup_row-no-text`、`meetup_row-no-line`、`meetup_petal-mark`（`is-next`）、`meetup_petal-mark-leaf`（`is-1`～`is-5`）、`meetup_purpose-p.is-lead`、`img-mask.is-meetup-next`。修改：`meetup_team-grid`、`img-mask.is-meetup-team`、`img-mask.is-meetup-stack`、`meetup_purpose-p`、`meetup_stack-h3`、`meetup_stack-text`、`meetup_next-grid`（拿掉白底卡片外框）、`meetup_next-title`、`meetup_stack-p`、`meetup_cta-wrap`、`meetup_section-h2`；Hero 的 `meetup_hero-panel`、`meetup_hero-glow.is-1`、`meetup_hero-petal` 改青色。改 B 版後已無元素使用：`meetup_purpose-text`、`meetup_stack`、`meetup_stack-cut`、`meetup_stack-cut-fill`，以及 `product-scroll-card_*` 的 `is-meetup-stack`／`is-stack-2`～`is-stack-4` combo（共用 base class 不動）。
 
-2026-12-10 花瓣 Hero 新增（本頁專用）：`meetup_hero-fan`、`meetup_hero-petal`（`is-1`～`is-7`）。修改：`meetup_hero-panel` 底色改 180° 藍色漸層、內容靠上、上方留白 7／6／5rem；`meetup_hero-logo` 由左上角 absolute 改文件流內置中（刪 left／top，加 margin-bottom）；`meetup_hero-glow.is-1` 改到標題後方。改花瓣後已無元素使用：`meetup_hero-arch`（`is-1`～`is-5`）、`meetup_hero-bar`（全部）、`meetup_hero-glow` `is-2`／`is-3`、`meetup_hero-grain`。
+2026-12-10 花瓣 Hero 新增（本頁專用）：`meetup_hero-fan`、`meetup_hero-petal`（`is-1`～`is-7`）。修改：`meetup_hero-panel` 底色改 180° 藍色漸層、內容靠上、上方留白 7／6／5rem；`meetup_hero-logo` 由左上角 absolute 改文件流內置中（刪 left／top，加 margin-bottom）；`meetup_hero-glow.is-1` 改到標題後方。改花瓣後已無元素使用：`meetup_hero-arch`（`is-1`～`is-5`）、`meetup_hero-bar`（全部）、`meetup_hero-glow` `is-2`／`is-3`、`meetup_hero-grain`（2026-12-10 最後一輪已重新使用）。
 
 2026-12-10 新增（本頁專用）：`meetup_hero-arch`（`is-1`～`is-5`）、`meetup_hero-logo`、`meetup_hero-subline`、`meetup_stack-note`。2026-12-10 修改：`meetup_hero-panel` 由 4×4 grid 改置中 flex＋藍色漸層；`meetup_hero-type` 由 `display: contents` 改 flex；`meetup_hero-char`、`meetup_hero-note` 改白色變數，char 字重 500；char `is-1`～`is-5` 清空格線位置；光暈、長條、顆粒改色；`meetup_stack-p`、`meetup_section-p` 加 `text-wrap: balance`，`meetup_purpose-p` 加 `text-wrap: pretty`（避免手機單字成行）。
 
@@ -94,7 +99,7 @@
 
 | ID | 作用 |
 |---|---|
-| `i-2e3e2c6e`「Meetup • full-screen hero intro (wash, pop, petal flip)」（2026-12-10 稍晚改寫） | 載入：0s 藍底層由下往上升起（1s power3.inOut）；0.8s 光暈淡入放大；0.85s Logo 跳出；0.95s 五字每 0.07s 依序跳上來（back.out，有一點回彈）；1.4s 副標淡入；1.55～2.09s 七片花瓣由左到右每 0.09s 一片，以底邊為軸從平躺 90° 翻起到直立（rotationX，透視 1000px，0.95s back.out），停在各自的扇形角度；1.5s 起花瓣扇由 −3° 緩緩擺正（3.5s）；reduced-motion 直接跳到結尾 |
+| `i-2e3e2c6e`「Meetup • full-screen hero intro (wash, grain, brand glow, slow petal flip)」（2026-12-10 稍晚改寫，最後一輪再改） | 載入：0s 藍底層由下往上升起（1s power3.inOut）；0.75s 顆粒淡入（0.9s，藍底快升完才出現，白色頁面上不會先看到顆粒）；0.8s 品牌色光淡入、由 0.6 倍放大；0.85s Logo 跳出；0.95s 五字每 0.07s 依序跳上來（back.out，有一點回彈）；1.4s 副標淡入；1.55～2.51s 七片花瓣由左到右每 0.16s 一片，以底邊為軸從平躺 90° 翻起到直立（rotationX，透視 1000px，1.4s back.out），停在各自的扇形角度；1.5s 起花瓣扇由 −3° 緩緩擺正（4.5s）；reduced-motion 直接跳到結尾。最後一輪前花瓣是每片 0.95s、間隔 0.09s |
 | `i-bcaa9bcd`「Meetup • petal fan hero parallax」 | Hero 捲出時 scrub 視差：花瓣扇下沉 90px、光暈下移 18%；reduced-motion 不播 |
 | `i-ce239908`（2026-12-10 B 版改寫） | 02 標題進場，同時花瓣細線標記五片由 0° 展開到各自角度 |
 | `i-dcf5972f`（B 版改寫） | 02 團隊照片 1.08→1 淡入，玻璃卡上浮 40px 淡入 |
