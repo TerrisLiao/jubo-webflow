@@ -27,7 +27,7 @@
 | 完成 | 名稱、SEO、meta description、分享標題與 1200×630 縮圖（2026-12-10） | `get_page_metadata` 讀回；staging 新網址 HTML 的 title、description、og、twitter 標籤都是新值 |
 | 完成 | 整站發布到正式站（2026-12-10 08:25:06 GMT） | 使用者確認；正式站四種寬度讀回通過，9 頁和 staging 一致（見 deployment） |
 | 完成 | Footer「資源」、長照專業成長頁按鈕、本頁加 Footer（2026-12-10） | Designer 讀回（Footer 前後樹比對只多新增節點；Navbar 誤加後已還原、讀回和原本完全一致）；使用者授權後整站發布（production 09:38:59 GMT），正式站讀回 Footer 連結、按鈕與本頁頁尾都正確，四種寬度無溢出（見 deployment） |
-| P2 | 決定是否讓本頁進 sitemap／被搜尋收錄 | 已從 Footer 與資源頁連入；目前仍 noindex，要收錄到頁面設定打開 sitemap |
+| 完成 | 決定是否讓本頁進 sitemap／被搜尋收錄 | 2026-12-10 使用者決定不用被搜尋到：維持排除 sitemap（noindex），Footer 與資源頁入口照舊 |
 | P1 | 在 LINE／FB 實際貼一次網址看分享預覽 | 平台會快取舊預覽；正式站 og 標籤已讀回正確，實際卡片外觀要在 App 裡看 |
 | P1 | 使用者確認 02 團隊合照 DSC_3007 沒有已離職同事 | 比對臉看不出有她，但不是百分之百確定。DSC_1340 資產已依使用者同意刪除（Assets 軟刪除）；原檔直接網址仍可開，要完全下架需請 Webflow 支援 |
 | P0 | 使用者用手機實機看開場動畫與鎖捲動 | 特別是 iOS Safari 的花瓣 3D 翻起、毛玻璃與顆粒；鎖住時間（2026-12-10 起最多 3 秒，從頁面出現起算）是否合適 |
