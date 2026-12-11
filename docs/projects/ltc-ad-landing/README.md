@@ -1,6 +1,6 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v8.1 已套用到 Webflow Draft 頁，未發布，待 Terris 確認**。staging（僅 webflow.io）是 v8，production 未發布。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
+狀態：**v8.1 已套用到 Webflow Draft 頁並發布到 staging，待 Terris 確認**。staging（僅 webflow.io）是 v8.1，production 未發布，頁面已恢復 Draft。舊的 v4 Draft 頁已改名「【待刪除】」。Data API 不能刪除頁面，需要手動刪除。
 
 - Webflow 頁面（v8.1）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
 - 舊頁（v4，待刪除）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，slug `weconnectcare-v4-old`，Page ID `6b175d6e6a9881cbf650f486`，Draft。
@@ -56,7 +56,7 @@ Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。�
 新 class 前綴：`section_ltc6-*`、`ltc6-*`、`ltc6_*`。
 
 動畫分兩處：
-- 頁面 head code 依 reduced-motion 決定是否加 `is-motion`。v8.1 起，`html` 的 smooth 捲動只在全站 Lenis 沒啟用時生效，並在本頁隱藏 Page Gradient BG，避免捲動延遲（見[決策](decisions.md)）。
+- 頁面 head code 依 reduced-motion 決定是否加 `is-motion`。v8.1 起不在 `html` 加 `scroll-behavior:smooth`（平滑捲動與錨點交給全站 Lenis），並在本頁隱藏 Page Gradient BG，避免捲動延遲（見[決策](decisions.md)）。
 - 頁面 footer script（約 4.2 KB）負責 `[data-reveal]` 進場、數字跳動、市佔環、跑馬燈複製、機構類型分頁、表單帶入與手機 sticky。
 
 v6 之後都不用舊頁的三個 IX3，它們只套用在舊頁。
@@ -65,7 +65,7 @@ v6 之後都不用舊頁的三個 IX3，它們只套用在舊頁。
 
 ## 舊版
 
-- v8（2026-12-10，同一個 Draft 頁，目前在 staging）：首屏下方有四項服務列，平板與手機首屏有數字列；IoT 是設備類型的跑馬燈。Terris 看 staging 後反映捲動嚴重延遲、首屏資訊太多、IoT 沒有明確名稱且不好看，改成 v8.1。
+- v8（2026-12-10，同一個 Draft 頁，曾發布到 staging）：首屏下方有四項服務列，平板與手機首屏有數字列；IoT 是設備類型的跑馬燈。Terris 看 staging 後反映捲動嚴重延遲、首屏資訊太多、IoT 沒有明確名稱且不好看，改成 v8.1。
 - v7.1（2026-12-10，同一個 Draft 頁，曾發布到 staging）：淺色版面、首屏沒有環圈、01 功能卡用漸層小圓點與 N.Copilot 標誌，主卡左右排版。v8 依 Terris 回饋把環圈用回來，功能卡改成上方畫面。
 - v6（2026-12-10，同一個 Draft 頁，曾發布到 staging）：深色首屏與白色 logo、背景漸層球、03 深色區、張麗君名片與秉心三則引言、六格服務。v7 依 Terris 回饋改成淺色、簡化、真實照片。
 - v5（2026-12-10，只在 Git）：見面會風格首屏，加上省時數據、模組循環、三層平台、IoT、市佔環圖。v6 保留它的視覺語彙與數字，Section Flow 改依 Terris 的新指示。

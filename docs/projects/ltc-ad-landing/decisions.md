@@ -46,9 +46,10 @@
 | 2026-12-10 | v8：首屏環型設計用回來，配合淺色底改成淺色玻璃雙環；首屏底色換成青綠 → 長春花藍 → 淡紫的淺色漸層（#bff3f7 → #d7ecff → #e6e0ff → #f3edff），和其他區塊稍微不同 | 採用（待 Terris 審） | Terris：「我喜歡原來的環型設計 幫我用回去 然後hero的顏色可以稍微不同」 | v7 首屏沒有環圈、淺青綠底 |
 | 2026-12-10 | v8：01 每張功能卡改成白卡，上方漸層畫面、下方標題與說明。畫面放真實產品畫面（照護管理系統、Hi 居服 App、家屬 LINE）或 HTML 小畫面（N.Copilot 提問框、IoT 量測面板），底色用站內 `gradient-bg` 色 combo；桌機主卡跨 4 欄，其餘跨 2 欄 | 採用（待 Terris 審；示意數值待確認） | Terris：「不是小圓點的gradient 每一個feature card 會像是這樣」，附兩張參考圖（上方漸層畫面、下方標題文字的卡片） | v7 漸層小圓點、主卡左右排版與 chips |
 | 2026-12-10 | 刪除 v8 不再使用的 8 個 `ltc6-product` class（圓點、舊截圖、兩個卡片色 combo、小標題 combo） | 採用 | 只為本頁建立；查過兩頁都沒有元素使用，不在 Slater 鎖定清單，沒有 IX3 引用 | 保留未使用 class |
-| 2026-12-10 | v8.1：頁面 head code 的 smooth 捲動改成只在 Lenis 沒啟用時生效（`html:not(.lenis)`） | 採用 | Terris：「scroll會有嚴重delay」。staging 量測：smooth 時頁面約 1.2 秒才跟上 Lenis，改 auto 後即時；錨點 CTA 仍平滑捲動 | v6 起的 `html{scroll-behavior:smooth}` |
+| 2026-12-10 | v8.1：頁面 head code 的 smooth 捲動改成只在 Lenis 沒啟用時生效（`html:not(.lenis)`） | 已被取代（2026-12-11 拿掉 smooth） | Terris：「scroll會有嚴重delay」。staging 量測：smooth 時頁面約 1.2 秒才跟上 Lenis，改 auto 後即時；錨點 CTA 仍平滑捲動 | v6 起的 `html{scroll-behavior:smooth}` |
 | 2026-12-10 | v8.1：本頁用 head code 隱藏站台共用的 Page Gradient BG（元素保留，不改共用元件） | 採用 | 本頁各區塊都有底色，這層看不到；它整頁 blur(50px) 加動畫，沙箱量測每格約 91ms → 17ms | 本頁照常渲染 Page Gradient BG |
 | 2026-12-10 | v8.1：首屏拿掉下方資訊列（桌機四項服務列；平板、手機的數字列） | 採用（待 Terris 審） | Terris：「hero 還是不夠好 資訊太多 下面一排資訊移除」 | v6 起的首屏四項服務列、平板手機數字列 |
 | 2026-12-10 | v8.1：「已串接的 IoT 設備」改成四類設備卡，每類列 4 項廠商與產品名稱（取自官網 IoT 合作夥伴列表），取代設備類型跑馬燈；IoT 量測面板寫明 Jubo 智慧行動量測推車 | 採用（待 Terris 審；16 項挑選與廠商露出待確認） | Terris：「串接的IOT要有明確的名稱然後那樣呈現不好看」 | v6 起的設備類型跑馬燈 |
 | 2026-12-10 | v8.1：拿掉 `ltc6-product_proof`、`ltc6-type_pane`、`ltc6-about_card` 的 backdrop-filter | 採用 | 背後是純色，模糊沒有效果，只增加繪製成本 | 玻璃模糊 |
 | 2026-12-10 | 刪除 v8.1 不再使用的 18 個 class（首屏服務列、IoT 跑馬燈） | 採用 | 只為本頁建立；查過兩頁沒有元素使用，Slater 沒有引用 | 保留未使用 class |
+| 2026-12-11 | v8.1：頁面 head code 完全不設 `html` 的 `scroll-behavior:smooth`，只留註解說明不要加回來；預覽同步 | 採用 | staging 實測 `html:not(.lenis)` 仍延遲（落差 713px）：ScrollTrigger 在 Lenis 加上 class 前就記下 smooth，每次 refresh 都寫回 html inline style。拿掉後落差 0，錨點 CTA 由 Lenis 平滑捲動 | `html:not(.lenis){scroll-behavior:smooth}` |

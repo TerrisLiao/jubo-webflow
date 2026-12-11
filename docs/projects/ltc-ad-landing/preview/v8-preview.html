@@ -389,8 +389,7 @@
 <style>
 /* B. Webflow 頁面自訂程式碼（Head）原文 */
 /* 智齡 v8.1 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
-/* 全站用 Lenis 平滑捲動；它每一格直接設定 scrollTop，若 html 同時是 smooth，畫面會延遲約 1 秒才跟上。所以只在 Lenis 沒啟用時用原生平滑 */
-html:not(.lenis){scroll-behavior:smooth}
+/* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
 .ltc6-hero_logo svg,.ltc6-about_logo svg,.ltc6-foot_logo svg,.ltc6-product_logo svg{display:block;width:100%;height:auto}

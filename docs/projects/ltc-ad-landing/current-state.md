@@ -1,14 +1,14 @@
 # 現況
 
-- 文件更新日期：2026-12-10
-- 採用版本：v8.1，已套用到 v6 建立的同一個 Draft 頁，未發布。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
-- staging 是 v8（2026-12-10 10:58 UTC，Terris 授權：「go staging and give me links」）。v8.1 還沒發布到 staging，這一輪沒有授權。production 沒有發布。
+- 文件更新日期：2026-12-11
+- 採用版本：v8.1，已套用到 v6 建立的同一個 Draft 頁，並發布到 staging。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- staging 是 v8.1（2026-12-11 06:09 UTC，Terris 授權：「go staging and give me links」），頁面已恢復 Draft。production 沒有發布。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 是 v8.1；staging 是 v8；production 未發布 |
+| 現行頁（v8.1） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.1；production 未發布 |
 | v4（待刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | draft:true，未發布；元素未動 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
@@ -57,15 +57,21 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - 欄位依序為：機構類型下拉（name `機構類型`、DOM id `org-type`、必填，選項為請選擇／住宿型機構／日間照顧中心／居家服務單位／其他）、機構名稱、聯絡人、聯絡電話（tel），以及同意勾選。
   - 送出鈕文字「送出預約」，送出中顯示「送出中…」。成功訊息「已收到你的預約資料。」，失敗訊息「送出未成功，請稍後再試。」
 - 頁面自訂碼（只在本頁）：
-  - head（v8.1，約 4.8 KB）：v8.1 改兩處捲動效能，並拿掉跑馬燈與服務列的 CSS、加上 IoT 卡手機滑動對齊。
-    - `html{scroll-behavior:smooth}` 改成 `html:not(.lenis){scroll-behavior:smooth}`。全站用 Lenis 平滑捲動（Slater 初始化，duration 1.1），它每一格直接設定 `scrollTop`；html 同時是 smooth 時，每一格都會再啟動一次原生平滑捲動，畫面要等約 1.2 秒才跟上。
+  - head（v8.1，約 4.7 KB）：v8.1 改兩處捲動效能，並拿掉跑馬燈與服務列的 CSS、加上 IoT 卡手機滑動對齊。
+    - 拿掉 `html{scroll-behavior:smooth}`，只留註解說明不要加回來。全站用 Lenis 平滑捲動（Slater 初始化，duration 1.1），它每一格直接設定 `scrollTop`；html 是 smooth 時，每一格都會再啟動一次原生平滑捲動，畫面要等約 1.2 秒才跟上。錨點 CTA 由 Lenis 平滑捲動，不需要原生 smooth。
+    - 第一版改成 `html:not(.lenis){scroll-behavior:smooth}`，在 staging 實測無效：GSAP ScrollTrigger 在 Lenis 加上 `lenis` class 之前就記下 html 是 smooth，之後每次 refresh 都把 `scroll-behavior: smooth` 寫回 html 的 inline style，蓋過這條規則。2026-12-11 改成完全不設。
     - `.home-gradient-bg{display:none}`：只在本頁隱藏站台共用的整頁漸層背景（元素仍在）。
   - head（v8 之前）：reduced-motion 判斷加 `is-motion`，加上 `<style>`。v7 新增 `ltc6Flow` 漸層流動、見證跑馬燈、N.Copilot SVG 尺寸、手機 bento 滑動對齊。v8 拿掉產品圓點的流動，加上首屏雙環進場放大（`ltc6Pop`）、Jubo AI 提問框流動（`ltc6Flow`）、三個游標錯開浮動（`ltc6Float`）。
   - footer（約 4.2 KB）：`<script>`，功能與 v6 相同，見證跑馬燈沿用 `[data-dup]` 複製。
 
-## Staging（2026-12-10）
+## Staging（2026-12-10、12-11）
 
-- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 三次授權發布 staging：06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8（只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 四次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1（v8、v8.1 只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- v8.1 staging 讀回（Playwright，1440×900 與 iPhone 13，不注入任何 CSS）：
+  - 捲動：滾輪後 46ms 內開始移動，頁面與 Lenis 落差 0（發布前 713px、約 1.1 秒才動）；手動觸發 ScrollTrigger refresh 後仍是 0。html 計算後 `scroll-behavior: auto`，沒有 inline style。
+  - 錨點：點「預約系統展示」約 2 秒平滑捲到表單（發布前要等約 2.2 秒才開始動）。
+  - 每格約 16.7ms；`.home-gradient-bg` 是 `display:none`。
+  - 內容：沒有首屏服務列；IoT 4 欄 16 項；平板以下首屏軌道 `display:none`；手機 IoT 卡可左右滑（scroll-snap x mandatory）。沒有橫向溢出，頁面 script 沒有錯誤。頁高：桌機 10,818px，手機 12,214px。首屏與 IoT 截圖目視正常。
 - v8 staging 讀回（Playwright，1440×900 與 iPhone 13）：頁面 script 沒有錯誤，只有被擋的 Cloudflare Turnstile 請求失敗。首屏雙環顯示（桌機 756px、手機 448px）；01 的 5 張卡與 5 個上方畫面都在，3 張產品畫面都載入；沒有橫向溢出。頁高：桌機 10,490px，手機 11,917px。首屏與 01 截圖目視和本機預覽一致。
 - 發布後頁面立刻恢復 Draft，避免之後有人發布 production 時把未核可的頁面一起上線。staging 頁會保留到下次 staging 發布。
 - v7.1 staging 讀回（Playwright，1440×900 與 iPhone 13）：頁面 script 沒有錯誤；只有被擋的 GTM 與 Cloudflare Turnstile 請求失敗。5 個 CTA 文字正確；見證跑馬燈複製後 14 張卡；手機強項卡與服務卡可左右滑（scroll-snap），沒有橫向溢出（page-wrapper `overflow-x: clip`）。頁高：桌機 10,186px，手機 11,266px。
@@ -80,13 +86,15 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 |---|---|
 | v8 現況，滾輪捲動 | 頁面約 1.2 秒都不動，接著一次跳到 Lenis 的位置（最大落差 714px，平均 247px） |
 | 只把 `html` 的 `scroll-behavior` 改成 auto | 頁面每一格都跟上 Lenis（落差 0） |
+| v8.1 第一版 `html:not(.lenis){scroll-behavior:smooth}`（staging 實測） | 仍延遲（落差 713px）：ScrollTrigger 把 smooth 寫回 html 的 inline style |
+| v8.1 拿掉 smooth（staging 實測） | 落差 0，46ms 內開始移動 |
 | v8 現況的每格時間 | 約 91ms（約 11fps） |
 | 隱藏 Page Gradient BG | 約 17ms（60fps） |
 | 只停掉 Page Gradient BG 的動畫、拿掉 backdrop-filter | 沒有明顯改善 |
 
 - 第一個是本頁自己造成的（head code 的 smooth），是延遲的主因。第二個是全站共用元件的成本：首頁量到約 105ms → 20ms，所以其他頁面可能也有，但不在這次範圍。
 - 沒有 GPU 的瀏覽器會放大繪製成本，實際裝置的數字會不同；兩個原因的方向在實機上一樣成立。
-- 改成 auto 後，點「預約系統展示」仍會平滑捲到表單（約 2.5 秒）。
+- 改成 auto 後，點「預約系統展示」仍會平滑捲到表單（Lenis 處理，約 2 秒）。
 - Page Gradient BG 在本頁被各區塊底色蓋住，隱藏前後的整頁截圖差異只來自進場動畫的時間點。
 
 ## 驗證
@@ -112,7 +120,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
   - 頁面 head／footer code 寫入後讀回內容一致。
 - 已驗證（本機預覽，Playwright）：v7 在 1440 與 390 的全頁與分區截圖目視通過；v7.1 換照後 03、04 的裁切在 1440 與 390 正常。沙箱擋 Poppins 字型主機，截圖用的是替代字型。
 - 未驗證：
-  - v8.1 在 staging 的實際畫面與捲動：還沒發布。捲動的兩個修正是在 v8 staging 頁面上注入同樣的 CSS 量測的。
+  - v8.1 在實機（有 GPU 的手機與電腦）的捲動手感：沙箱量測已無延遲，待 Terris 在 staging 實際操作確認。
   - v8.1、v8 與 v7 的 Designer 畫面與四個斷點：元素快照一直失敗（回傳 status false）。
   - production：沒有發布。
   - select 的選項：API 讀不到也寫不了 option，需要在 Designer 確認。

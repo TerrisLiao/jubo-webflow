@@ -47,3 +47,8 @@
   - IoT：跑馬燈換成四類設備卡（照護支援、行動感知、移動支援、排泄支援），每類列 4 項廠商與產品名稱，取自官網 `/resources/iot-partners`；卡片上方用站內 gradient，和功能卡一致；手機左右滑。IoT 量測面板底部改寫「Jubo 智慧行動量測推車」。
   - Webflow：刪除首屏服務列與 IoT 跑馬燈；WHTML 插入設備卡與出處註記（新 class `ltc6-iot_*`），補平板與手機樣式；首屏軌道平板以下隱藏；head code 換成 v8.1；刪除 18 個不再使用的 class。
   - 驗證：MCP 讀回元素、樣式與 head code 一致；本機 1440／820／390 截圖目視通過。v8.1 還沒在 staging 實測，Designer 快照仍失敗。
+- 2026-12-11：依 Terris 授權（「go staging and give me links」）把 v8.1 發布到 staging，交付連結。
+  - 第一次發布（06:01 UTC）：發布後馬上恢復 Draft，編譯在恢復 Draft 之後才完成，staging 變成 404。重新取消 Draft、再發布，curl 輪詢到 200 且含新內容後才恢復 Draft（06:03:09 UTC 發布）。之後的做法改成先輪詢再恢復 Draft。
+  - 實測發現捲動仍延遲（落差 713px，滾輪後約 1.1 秒才動）：GSAP ScrollTrigger 在 Lenis 加上 `lenis` class 之前就記下 html 是 smooth，之後每次 refresh 把 `scroll-behavior: smooth` 寫回 html 的 inline style，`html:not(.lenis)` 擋不住。改成 head code 完全不設 smooth（預覽同步），先在 staging 用改寫回應的方式驗證，再寫入 Webflow 並讀回一致。
+  - 同輪再發布一次：06:09:06 UTC，只發布 `jubo-health.webflow.io`，curl 讀到新 head 後恢復 Draft。兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC，正式網址仍是 404。
+  - staging 讀回（Playwright，不注入 CSS）：滾輪後 46ms 內開始移動，落差 0；錨點 CTA 約 2 秒平滑捲到表單；首屏沒有服務列；IoT 4 欄 16 項，手機可左右滑；沒有橫向溢出與 script 錯誤。實機手感待 Terris 確認。
