@@ -107,6 +107,7 @@
 .ltc6-product_cursor-name.is-ocean{background-color:var(--primary--ocean)}
 .ltc6-product_cursor-name.is-violet{background-color:var(--gradient--announce-bar-purple)}
 .ltc6-product_grid{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-image:linear-gradient(180deg,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 1px),linear-gradient(90deg,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 1px);background-size:1.75rem 1.75rem;background-position:-1px -1px}
+.ltc6-product_cell{position:absolute;width:calc(1.75rem - 1px);height:calc(1.75rem - 1px);pointer-events:none}
 .ltc6-product_ai{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;grid-row-gap:1.25rem;padding:1.5rem}
 .ltc6-product_prompt{display:flex;padding:2px;border-radius:80rem;background-image:linear-gradient(90deg,#9df8ff,#00b2c0,#3b58ff,#b15dff,#9df8ff);background-size:200% 100%;box-shadow:0 0 0 6px rgba(255,255,255,.5),0 16px 40px -10px rgba(93,117,255,.6)}
 .ltc6-product_prompt-in{display:flex;align-items:center;grid-column-gap:.5rem;padding:.75rem 1.375rem;border-radius:80rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:1rem;font-weight:500;line-height:1.4;white-space:nowrap}
@@ -238,11 +239,11 @@
 .ltc6-book_done{padding:1.5rem;border-radius:1rem;background-color:rgba(157,248,255,.28);color:var(--neutral--black);text-align:left}
 .ltc6-book_fail{margin-top:.75rem;padding:.75rem 1rem;border-radius:.75rem;background-color:#ffe9e4;color:#9b2c0e;font-size:.875rem}
 .ltc6_btn-wrap.is-hero{border-radius:80rem;box-shadow:0 18px 36px -18px rgba(0,120,140,.7)}
-.ltc6-product_ai-logo{display:flex;flex-direction:column;align-items:center;grid-row-gap:.625rem}
-.ltc6-product_ai-icon{width:5rem}
-.ltc6-product_ai-name{display:flex;align-items:flex-end;grid-column-gap:.5rem}
-.ltc6-product_ai-mark{width:7.5rem;color:var(--primary--accent)}
-.ltc6-product_ai-word{font-size:2.5rem;line-height:.8;font-weight:500}
+.ltc6-product_ai-logo{display:flex;flex-direction:column;align-items:center;grid-row-gap:.875rem}
+.ltc6-product_ai-icon{width:8.5rem}
+.ltc6-product_ai-name{display:flex;align-items:flex-end;grid-column-gap:.3125rem}
+.ltc6-product_ai-mark{width:4.5rem;color:var(--primary--accent)}
+.ltc6-product_ai-word{font-size:1.4375rem;line-height:.8;font-weight:500}
 .ltc6-service_media{position:relative;display:flex;align-items:flex-end;justify-content:center;height:13.5rem;padding:1.5rem 1.75rem 0;overflow:hidden}
 .ltc6-service_img{position:relative;z-index:1;width:100%;height:100%;border-top-left-radius:.875rem;border-top-right-radius:.875rem;object-fit:cover;box-shadow:0 18px 36px -20px rgba(20,33,61,.45)}
 .ltc6-service_img.is-top{object-position:50% 30%}
@@ -309,7 +310,9 @@
 .ltc6-product_cursor.is-3{left:62%;top:74%}
 .ltc6-product_prompt-in{padding:.625rem 1.125rem;font-size:.9375rem}
 .ltc6-product_ai{grid-row-gap:.875rem;padding:1rem}
-.ltc6-product_ai-icon{width:4rem}
+.ltc6-product_ai-icon{width:6.75rem}
+.ltc6-product_ai-mark{width:4rem}
+.ltc6-product_ai-word{font-size:1.3125rem}
 .ltc6-product_panel{width:90%;padding:.875rem}
 .ltc6-type_menu{grid-column-gap:.5rem}
 .ltc6-type_tab-img{width:2.75rem;height:2.75rem}
@@ -375,7 +378,7 @@
 
 <style>
 /* B. Webflow 頁面自訂程式碼（Head）原文 */
-/* 智齡 v8.4 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
+/* 智齡 v8.5 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
 /* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
@@ -438,6 +441,37 @@
 .ltc6-hero_content{grid-row-gap:1.125rem}
 .ltc6-hero_stage{padding-top:1rem;padding-bottom:1.5rem}
 }
+/* Jubo AI 卡：格線上的方格輪流亮起、閃一下、換色再淡出。每格有兩層顏色（::before、::after），只動 opacity；位置用格數（--x、--y）乘格線間距 1.75rem。關閉動態效果時停在第一層顏色的靜態樣子 */
+.ltc6-product_cell{left:calc(var(--x)*1.75rem);top:calc(var(--y)*1.75rem);--a:rgba(32,237,241,.6);--b:rgba(59,88,255,.4)}
+.ltc6-product_cell::before,.ltc6-product_cell::after{content:"";position:absolute;inset:0;border-radius:3px}
+.ltc6-product_cell::before{background-color:var(--a);opacity:.5}
+.ltc6-product_cell::after{background-color:var(--b);box-shadow:0 0 14px var(--b);opacity:0}
+.ltc6-product_cell:nth-child(1){--x:1;--y:1}
+.ltc6-product_cell:nth-child(2){--x:4;--y:0;--a:rgba(177,93,255,.44);--b:rgba(32,237,241,.6);--t:8.5s;--d:-1.2s}
+.ltc6-product_cell:nth-child(3){--x:11;--y:1;--a:rgba(59,88,255,.4);--b:rgba(177,93,255,.44);--t:6s;--d:-4.1s}
+.ltc6-product_cell:nth-child(4){--x:13;--y:3;--b:rgba(177,93,255,.44);--d:-2.6s}
+.ltc6-product_cell:nth-child(5){--x:0;--y:4;--a:rgba(59,88,255,.4);--b:rgba(32,237,241,.6);--t:8.5s;--d:-5.3s}
+.ltc6-product_cell:nth-child(6){--x:2;--y:7;--a:rgba(177,93,255,.44);--t:6s;--d:-0.6s}
+.ltc6-product_cell:nth-child(7){--x:12;--y:6;--d:-3.4s}
+.ltc6-product_cell:nth-child(8){--x:9;--y:8;--a:rgba(177,93,255,.44);--b:rgba(32,237,241,.6);--t:8.5s;--d:-6.2s}
+.ltc6-product_cell:nth-child(9){--x:4;--y:8;--a:rgba(59,88,255,.4);--b:rgba(177,93,255,.44);--t:6s;--d:-1.9s}
+.ltc6-product_cell:nth-child(10){--x:14;--y:8;--b:rgba(177,93,255,.44);--d:-4.7s}
+.ltc6-product_cell:nth-child(11){--x:7;--y:0;--t:8.5s;--d:-2.2s}
+.ltc6-product_cell:nth-child(12){--x:0;--y:8;--a:rgba(59,88,255,.4);--b:rgba(32,237,241,.6);--t:6s;--d:-5.8s}
+.ltc6-product_cell:nth-child(13){--x:13;--y:0;--a:rgba(177,93,255,.44);--d:-3.9s}
+.ltc6-product_cell:nth-child(14){--x:1;--y:3;--a:rgba(177,93,255,.44);--b:rgba(32,237,241,.6);--t:8.5s;--d:-0.2s}
+@keyframes ltc6CellA{0%,100%{opacity:0}7%{opacity:1}10%{opacity:.25}13%,30%{opacity:1}42%{opacity:0}}
+@keyframes ltc6CellB{0%,30%{opacity:0}42%{opacity:1}46%{opacity:.3}50%,62%{opacity:1}76%,100%{opacity:0}}
+.is-motion .ltc6-product_cell::before{animation:ltc6CellA var(--t,7s) var(--d,0s) ease-in-out infinite}
+.is-motion .ltc6-product_cell::after{animation:ltc6CellB var(--t,7s) var(--d,0s) ease-in-out infinite}
+/* Jubo AI 卡：標誌緩慢浮動；三個 AI 標籤輪流亮起外框，6 秒一輪 */
+.is-motion .ltc6-product_ai-icon{animation:ltc6Float 5s ease-in-out infinite}
+.ltc6-product_ai-tags .ltc6_chip{position:relative}
+.ltc6-product_ai-tags .ltc6_chip::after{content:"";position:absolute;inset:-1px;border:1.5px solid #3b58ff;border-radius:inherit;box-shadow:0 0 14px rgba(59,88,255,.35);opacity:0;pointer-events:none}
+@keyframes ltc6ChipOn{0%,100%{opacity:0}6%,28%{opacity:1}36%{opacity:0}}
+.is-motion .ltc6-product_ai-tags .ltc6_chip::after{animation:ltc6ChipOn 6s ease-in-out infinite}
+.is-motion .ltc6-product_ai-tags .ltc6_chip:nth-child(2)::after{animation-delay:2s}
+.is-motion .ltc6-product_ai-tags .ltc6_chip:nth-child(3)::after{animation-delay:4s}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 [data-reveal]{opacity:1;transform:none}
@@ -574,7 +608,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
       </article>
       <article class="ltc6-product_card" data-reveal>
         <div class="ltc6-product_visual is-ai">
-          <div class="ltc6-product_grid"></div>
+          <div class="ltc6-product_grid"><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div><div class="ltc6-product_cell"></div></div>
           <div class="ltc6-product_ai">
             <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="ltc6-product_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#20EDF1" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#20EDF1" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div><div class="ltc6-product_ai-name"><div class="ltc6-product_ai-mark"><svg width="100%" height="100%" viewBox="0 0 110 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/></svg></div><div class="ltc6-product_ai-word"><span class="gradient-headline">AI</span></div></div></div>
             <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
