@@ -52,3 +52,10 @@
   - 實測發現捲動仍延遲（落差 713px，滾輪後約 1.1 秒才動）：GSAP ScrollTrigger 在 Lenis 加上 `lenis` class 之前就記下 html 是 smooth，之後每次 refresh 把 `scroll-behavior: smooth` 寫回 html 的 inline style，`html:not(.lenis)` 擋不住。改成 head code 完全不設 smooth（預覽同步），先在 staging 用改寫回應的方式驗證，再寫入 Webflow 並讀回一致。
   - 同輪再發布一次：06:09:06 UTC，只發布 `jubo-health.webflow.io`，curl 讀到新 head 後恢復 Draft。兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC，正式網址仍是 404。
   - staging 讀回（Playwright，不注入 CSS）：滾輪後 46ms 內開始移動，落差 0；錨點 CTA 約 2 秒平滑捲到表單；首屏沒有服務列；IoT 4 欄 16 項，手機可左右滑；沒有橫向溢出與 script 錯誤。實機手感待 Terris 確認。
+- 2026-12-14：依 Terris 兩則回饋做 v8.2，先改本機預覽，再套用到同一個 Draft 頁。沒有發布，staging 仍是 v8.1。
+  - 首屏機構小卡：改回官網機構圖示（正式站首頁選單的月亮、太陽、愛心手），圖示旁寫「住宿型／日照型／居服型」。
+  - 主卡游標：護理師、社工、照服員各自移到兩個畫面位置點一下，再回原位點一下，9 秒一輪，三人錯開；點擊時箭頭縮小並擴散一個圓圈。只改頁面 head code，位置用 cqw 計算。
+  - Jubo AI 卡：N.Copilot 標誌換成 Jubo AI 標誌（正式站 Jubo 字標加漸層「AI」組成；官網沒有 Jubo AI logo 檔），標題改「Jubo AI」，kicker「照護 AI 技術」，說明列出智慧交班 AI、家庭聯絡簿 AI、Amy 透鏡。頁面不再出現「N.Copilot」。
+  - Webflow：WHTML 插入三張小卡的新內層與 Jubo AI 標誌，刪除舊內層與 N.Copilot 標誌；新建 `ltc6-hero_tile-icon`、`ltc6-hero_tile-text`、`ltc6-product_ai-logo`、`ltc6-product_ai-mark`、`ltc6-product_ai-word`；更新 `ltc6-hero_tile`、`ltc6-hero_tile-in`；刪除 `ltc6-product_logo`；head code 換成 v8.2。
+  - 舊 v4 頁已不在頁面列表（應是 Terris 手動刪除）。它的三個 IX3 還在，範圍含現行頁但現行頁沒有對應元素；刪除被工作環境的權限檢查擋下，留待 Terris 同意。
+  - 驗證：MCP 讀回元素、文字、樣式與 head code 一致；本機首屏 1440／1200／1024、游標各時間點（桌機、手機）與 Jubo AI 卡截圖目視通過，錄了 13 秒游標影片。Designer 快照仍失敗，Webflow 實際輸出沒有看過（未發布）。

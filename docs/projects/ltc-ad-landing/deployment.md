@@ -2,13 +2,14 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | v8.1 預覽、staging 紀錄與文件已提交，無 PR | 2026-12-11 | 分支 `claude/exciting-bohr-1id5px`。v8.1 預覽 commit `cf89ea1`（覆蓋 `preview/v8-preview.html`），v8.1 文件 `87dac32`；staging 實測後再拿掉預覽 head 的 smooth 捲動，與 staging 紀錄在其後的 commit；v8 預覽 commit `26f39f7`；v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
-| Webflow Designer | v8.1 已套用到現行頁，draft:true；2026-12-11 head code 再改一次（拿掉 `html:not(.lenis){scroll-behavior:smooth}`），讀回一致；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
-| staging | v8.1 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare` | 2026-12-11 06:09:06 UTC（v8.1 最終；同輪先在 06:03:09 UTC 發布一次）；先前 2026-12-10 10:58:42 UTC（v8）、09:08:37 UTC（v7.1）、06:41 UTC（v6） | 四輪都由 Terris 授權（v8.1 與 v8：「go staging and give me links」；v7.1：「可以，發布到 staging 然後錄影片給我看」）。v8.1 這輪：第一次在 publish 還沒編譯完時就恢復 Draft，staging 變成 404；重新取消 Draft、發布，curl 輪詢到 200 且含新內容後才恢復 Draft（06:03:17 UTC）。實測捲動仍延遲（ScrollTrigger 把 smooth 寫回 html），改 head code 後同輪再發布一次（06:08:50 取消 Draft → 06:09:10 curl 讀到新 head → 06:09:15 恢復 Draft）。curl 讀回：200、`data-wf-page` 是現行頁、含 `ltc6-iot_grid` 與「Jubo 智慧行動量測推車」，沒有 `ltc6-hero_rail`、`ltc6-product_marquee`、`html:not(.lenis)`。v8 這次取消 Draft 到恢復 Draft 約 8 秒，curl 讀回 HTML 含 `ltc6-hero_rings`、5 個 `ltc6-product_visual`。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ curl 輪詢 staging，直到回 200 且 HTML 含新內容 → 才恢復 Draft（不能發布後立刻恢復，編譯可能還沒完成）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
-| production | 未發布本頁 | — | 未授權發布。兩個正式網域的 lastPublished 在 2026-12-10 08:25:06 UTC 有一次更新，不是這次工作，當時本頁是 Draft；v7.1 staging 發布後讀回仍是 08:25:06 UTC。之後在 09:38:59 UTC 又有一次正式網域發布，也不是這次工作，當時本頁是 Draft；v8 staging 發布後、v8.1 兩次 staging 發布後讀回都仍是 09:38:59 UTC。`https://www.jubo-health.com/weconnectcare` 回 404（2026-12-11 讀回） |
+| Git commit／PR | v8.2 預覽與文件已提交，無 PR | 2026-12-14 | 分支 `claude/exciting-bohr-1id5px`。v8.2 預覽與文件在 v8.1 staging 紀錄（`896903e`）之後的 commit。v8.1 預覽 commit `cf89ea1`（覆蓋 `preview/v8-preview.html`），v8.1 文件 `87dac32`；staging 實測後再拿掉預覽 head 的 smooth 捲動，與 staging 紀錄在其後的 commit；v8 預覽 commit `26f39f7`；v7 預覽 commit `7f39743`；v7.1 換照、Webflow 套用紀錄與文件在其後的 commit。v6 為 `05fe42e`、v5 為 `f4ea009`；v4 紀錄在 `claude/relaxed-euler-hmfbm0` |
+| Webflow Designer | v8.2 已套用到現行頁，draft:true（2026-12-14）：機構小卡圖示與文字、Jubo AI 標誌與文字、head code 游標循環，刪除 `ltc6-product_logo`，MCP 讀回一致。舊 v4 頁 2026-12-14 已不在頁面列表；它的三個 IX3 還在，待清除。以下是 v8.1：2026-12-11 head code 再改一次（拿掉 `html:not(.lenis){scroll-behavior:smooth}`），讀回一致；舊 v4 頁改名「【待刪除】」，slug `weconnectcare-v4-old`，待手動刪除 | 2026-12-10 | 現行頁 `6b1a402d93e96b9d3e8d9012`（slug `weconnectcare`）；舊頁 `6b175d6e6a9881cbf650f486`；MCP 讀回。Designer 快照失敗，四個斷點未目視 |
+| staging | v8.1 已發布，僅 `jubo-health.webflow.io`；網址 `https://jubo-health.webflow.io/weconnectcare`。v8.2 沒有發布（未授權）；2026-12-14 curl 讀回 200，仍是 v8.1（沒有 `ltc6-hero_tile-icon`，仍有 N.Copilot） | 2026-12-11 06:09:06 UTC（v8.1 最終；同輪先在 06:03:09 UTC 發布一次）；先前 2026-12-10 10:58:42 UTC（v8）、09:08:37 UTC（v7.1）、06:41 UTC（v6） | 四輪都由 Terris 授權（v8.1 與 v8：「go staging and give me links」；v7.1：「可以，發布到 staging 然後錄影片給我看」）。v8.1 這輪：第一次在 publish 還沒編譯完時就恢復 Draft，staging 變成 404；重新取消 Draft、發布，curl 輪詢到 200 且含新內容後才恢復 Draft（06:03:17 UTC）。實測捲動仍延遲（ScrollTrigger 把 smooth 寫回 html），改 head code 後同輪再發布一次（06:08:50 取消 Draft → 06:09:10 curl 讀到新 head → 06:09:15 恢復 Draft）。curl 讀回：200、`data-wf-page` 是現行頁、含 `ltc6-iot_grid` 與「Jubo 智慧行動量測推車」，沒有 `ltc6-hero_rail`、`ltc6-product_marquee`、`html:not(.lenis)`。v8 這次取消 Draft 到恢復 Draft 約 8 秒，curl 讀回 HTML 含 `ltc6-hero_rings`、5 個 `ltc6-product_visual`。做法：頁面取消 Draft → `publish_site`（`publishToWebflowSubdomain: true`、`customDomains: []`）→ curl 輪詢 staging，直到回 200 且 HTML 含新內容 → 才恢復 Draft（不能發布後立刻恢復，編譯可能還沒完成）。恢復 Draft 不會撤下已發布的 staging 頁。curl 讀回 staging 200，HTML 含 v7 見證區，`data-wf-page` 是現行頁 |
+| production | 未發布本頁 | — | 未授權發布。兩個正式網域的 lastPublished 在 2026-12-10 08:25:06 UTC 有一次更新，不是這次工作，當時本頁是 Draft；v7.1 staging 發布後讀回仍是 08:25:06 UTC。之後在 09:38:59 UTC 又有一次正式網域發布，也不是這次工作，當時本頁是 Draft；v8 staging 發布後、v8.1 兩次 staging 發布後讀回都仍是 09:38:59 UTC。`https://www.jubo-health.com/weconnectcare` 回 404（2026-12-14 讀回；這次沒有重讀正式網域的 lastPublished） |
 
-## 新頁客製程式碼（只在本頁，v8.1）
+## 新頁客製程式碼（只在本頁，v8.2）
 
+- head freeform code v8.2（約 6.6 KB）：在 v8.1 上改三處。SVG 尺寸規則改給 Jubo AI 字標（`.ltc6-product_ai-mark svg`）；主卡游標的上下浮動換成移動點擊循環（`ltc6CurMove`、`ltc6CurPress`、`ltc6CurRipple`，9 秒一輪、三人錯開 3 秒，位置用 cqw，漣漪是游標的 `::before`）；加一行手機游標位置。原始碼與預覽 head 的 `<style>` 逐行相同。以下是 v8.1 的說明：
 - head freeform code（約 4.7 KB）：v8.1 拿掉 `html` 的 smooth 捲動（只留一行註解說明不要加回來），加上 `.home-gradient-bg{display:none}`（只在本頁隱藏共用漸層背景），拿掉 IoT 跑馬燈與首屏服務列的 CSS，手機滑動對齊加上 IoT 設備卡。其餘如下：
   - 一行 script：沒有 reduced-motion 時在 `<html>` 加 `is-motion`。
   - `<style>`：環圈 conic-gradient（`--ltc6-p`，機構分頁市佔環）、`[data-reveal]` 進場、見證跑馬燈（v8.1 拿掉產品區的 IoT 跑馬燈）、分頁淡入、`ltc6Flow` 流動（首屏膠囊圓點、顧問區圓點、v8 的 Jubo AI 提問框；v8 拿掉產品圓點）、v8 首屏雙環進場放大（`ltc6Pop`）與產品卡游標浮動（`ltc6Float`）、N.Copilot SVG 尺寸、手機 bento 與強項卡的滑動對齊。只有在 `is-motion` 時才隱藏進場元素；reduced-motion 時停掉全部動畫。
@@ -19,7 +20,7 @@
   - 機構類型分頁（`data-ltc-tabs`／`-tab`／`-pane`），支援點選、Enter、空白鍵、左右方向鍵。
   - 分頁 CTA 外層 `data-ltc-org` 帶入表單 `#org-type`。
   - 手機 sticky：首屏、表單可見、輸入框聚焦或 Cookie 橫幅顯示時隱藏。
-- 不使用 IX3，不使用 HtmlEmbed。N.Copilot 標誌是 WHTML 插入的 inline SVG。
+- 不使用 IX3，不使用 HtmlEmbed。Jubo AI 字標與首屏機構圖示是 WHTML 插入的 inline SVG（v8.2；之前的 N.Copilot 標誌也是）。
 
 ## Asset（現行頁，v8）
 
@@ -33,7 +34,9 @@
 - EP23 封面：Data API 建立 asset 時以檔案 MD5 對到素材庫既有的同一檔案（2026-12-01 建立），沒有上傳新檔。v7 沒有上傳新 asset。
 - v6 用過、v7 不再使用：03 的 DSC_1512 `6a2e51ce3c296e09310167da`、04 的 DSC_1544 `6a2e51ceea05edc6fce71645`，兩張都是客戶見面會照片。v7 本機預覽一度改用 /company 的工程師開會照與 /contact 的 AI 顧問示意圖，v7.1 依 Terris 回饋換成上列照片，這兩張沒有進 Webflow。asset 本身沒有刪除。
 
-## 舊頁（v4，待刪除）
+## 舊頁（v4，已刪除）
+
+- 2026-12-14 已不在頁面列表（應是 Terris 手動刪除），以下是刪除前的紀錄。三個 IX3 讀回仍在，範圍含現行頁，現行頁沒有對應元素；刪除被工作環境的權限檢查擋下，待 Terris 同意。
 
 - 頁尾 freeform code 約 6.9 KB，一個 HtmlEmbed（`.ltc-pick_tab.w--current` 樣式），元素未動。
 - IX3 `i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景，都只套用在舊頁。刪頁後若還在，一併刪除。

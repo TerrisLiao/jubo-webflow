@@ -36,7 +36,7 @@
 | 2026-12-10 | v7：除頁尾外全部白色或淺色底；拿掉背景漸層球、光暈、顆粒、環圈；03 認識智齡改淺色區 | 採用；拿掉環圈的部分被取代（v8） | Terris：「不能使用深色的底，除了 footer 之外」「背景的圓圈 gradient……直接移除」 | v6 深色首屏、03 深色區、背景球體 |
 | 2026-12-10 | v7 首屏 logo 改青綠色，H1 第二行用站內 `gradient-headline` | 採用（待 Terris 審，可改回白色） | 首屏改淺色底後白色 logo 看不到 | 白色 logo |
 | 2026-12-10 | 手機只留一顆 CTA；sticky 改成浮動的單一按鈕，不加框、不加說明文字；首屏 CTA 不再包玻璃膠囊 | 採用 | Terris：「手機版本中那個按鈕就只能保留一個按鈕……不能用一個框框再把它包住」 | 首屏玻璃膠囊、sticky 文字列 |
-| 2026-12-10 | Jubo AI 用 N.Copilot 標誌（inline SVG）；App／LINE／IoT 只放漸層色圓點並緩慢流動，不放文字或自製 logo | N.Copilot 標誌採用；漸層圓點被取代（v8） | Terris：「Jubo AI 的 logo 是 N Copilot」「IoT 不需要再特別製作 logo……單純的顏色，可以 flow」 | v6 圓點內放文字、AI 玻璃圓點 |
+| 2026-12-10 | Jubo AI 用 N.Copilot 標誌（inline SVG）；App／LINE／IoT 只放漸層色圓點並緩慢流動，不放文字或自製 logo | N.Copilot 標誌被取代（v8.2，改用 Jubo AI 標誌）；漸層圓點被取代（v8） | Terris：「Jubo AI 的 logo 是 N Copilot」「IoT 不需要再特別製作 logo……單純的顏色，可以 flow」 | v6 圓點內放文字、AI 玻璃圓點 |
 | 2026-12-10 | 機構類型分頁按鈕改成簡單的淺色樣式，不用漸層 | 採用 | Terris：「3 個產品的按鈕的 gradient 我不是很喜歡，再做的簡單簡潔一點」 | v6 漸層分頁按鈕 |
 | 2026-12-10 | 04 加入「機構夥伴怎麼說」見證跑馬燈（v5 四則＋秉心三則，共 7 則，只放機構與職稱）；拿掉張麗君名片與三欄引言卡 | 採用 | Terris：「必須幫我把客戶證言的卡片放過來」（v5 的見證卡）；名片需本人同意，且手機內容過多 | v6 顧問名片、秉心引言三欄 |
 | 2026-12-10 | 05 服務改成資安頁 Bento 卡式：上半照片、下半文字，搭配站內 `gradient-bg` 色 combo；手機左右滑動 | 採用 | Terris 指定參考資安頁 Bento 卡 | v6 六格文字卡 |
@@ -53,3 +53,8 @@
 | 2026-12-10 | v8.1：拿掉 `ltc6-product_proof`、`ltc6-type_pane`、`ltc6-about_card` 的 backdrop-filter | 採用 | 背後是純色，模糊沒有效果，只增加繪製成本 | 玻璃模糊 |
 | 2026-12-10 | 刪除 v8.1 不再使用的 18 個 class（首屏服務列、IoT 跑馬燈） | 採用 | 只為本頁建立；查過兩頁沒有元素使用，Slater 沒有引用 | 保留未使用 class |
 | 2026-12-11 | v8.1：頁面 head code 完全不設 `html` 的 `scroll-behavior:smooth`，只留註解說明不要加回來；預覽同步 | 採用 | staging 實測 `html:not(.lenis)` 仍延遲（落差 713px）：ScrollTrigger 在 Lenis 加上 class 前就記下 smooth，每次 refresh 都寫回 html inline style。拿掉後落差 0，錨點 CTA 由 Lenis 平滑捲動 | `html:not(.lenis){scroll-behavior:smooth}` |
+| 2026-12-14 | v8.2：Jubo AI 卡改用 Jubo AI 標誌，不寫 N.Copilot；標題「Jubo AI」，kicker「照護 AI 技術」，說明列出智慧交班 AI、家庭聯絡簿 AI、Amy 透鏡 | 採用（待 Terris 審） | Terris：「我們現在決定把n-copilot改為Jubo AI logo 然後不用寫出N-copilot」「主標題就是Jubo AI 象徵我們的技術 而不是單一產品 在裡面還是可以提到我們有哪些ＡＩ功能」 | v7–v8.1 的 N.Copilot 標誌與標題 |
+| 2026-12-14 | Jubo AI 標誌用正式站首屏 logo 的「Jubo」字標向量（青綠，綁 Variable `primary--accent`）加站內 `gradient-headline` 的「AI」組成，WHTML 插入 inline SVG | 採用（待確認組法，或換成正式檔） | 正式站 179 個網址、/ai/jubo-ai、素材庫 icons 資料夾、repo 都找不到 Jubo AI logo 檔；/ai/jubo-ai 只用文字標籤「Jubo AI」 | — |
+| 2026-12-14 | v8.2：首屏機構小卡改回官網機構圖示（正式站首頁選單：住宿型機構月亮、日照中心太陽、居服單位愛心手，32×32 青綠圓底），圖示旁寫「住宿型／日照型／居服型」 | 採用（待 Terris 審） | Terris：「住宿日照居服 我記得我們有原來的icon可以幫我改回去icon 然後文字旁邊可以加上 住宿型 日照型 居服型」 | v8 起的純文字小卡 |
+| 2026-12-14 | v8.2：主卡三個游標做成 9 秒循環：各自移到兩個畫面位置點一下（箭頭縮小加擴散圓圈），再回原位點一下，三人錯開 3 秒；位移用 container query 單位（cqw），寫在頁面 head code | 採用（待 Terris 審） | Terris：「這個鼠標示意圖很棒 我需要他們會來回點擊等等 然後設計成一個loop」；cqw 讓畫面縮放時仍點在同一個位置；不用 IX3，和其他動畫一樣由 head code 處理並遵守 reduced-motion | v8 起的游標上下浮動（`ltc6Float`） |
+| 2026-12-14 | 刪除不再使用的 `ltc6-product_logo` class | 採用 | 只為本頁建立；現行頁沒有元素使用，舊頁已刪除，repo 與 Slater 鎖定清單沒有引用，IX3 沒有引用 | 保留未使用 class |

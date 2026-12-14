@@ -1,18 +1,38 @@
 # 現況
 
-- 文件更新日期：2026-12-11
-- 採用版本：v8.1，已套用到 v6 建立的同一個 Draft 頁，並發布到 staging。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
-- staging 是 v8.1（2026-12-11 06:09 UTC，Terris 授權：「go staging and give me links」），頁面已恢復 Draft。production 沒有發布。
+- 文件更新日期：2026-12-14
+- 採用版本：v8.2，已套用到 v6 建立的同一個 Draft 頁，沒有發布。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- staging 仍是 v8.1（2026-12-11 06:09 UTC，Terris 授權：「go staging and give me links」；2026-12-14 curl 讀回仍是 v8.1），頁面是 Draft。production 沒有發布（2026-12-14 正式網址仍回 404）。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.1） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.1；production 未發布 |
-| v4（待刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | draft:true，未發布；元素未動 |
+| 現行頁（v8.2） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 是 v8.2，staging 是 v8.1；production 未發布 |
+| v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
-- 舊頁刪除：Data API 沒有刪除頁面的功能，需要 Terris 在 Designer 手動刪除（Pages → 舊頁齒輪 → Delete page）。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）只套用在舊頁；刪頁後若還留著，一併刪除。
+- 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。這次嘗試刪除，被工作環境的權限檢查擋下，沒有刪；待 Terris 同意後刪除，或在 Designer 的 Interactions 面板手動刪除。
+
+## v8.2 異動（2026-12-14）
+
+依 Terris 兩則回饋修改，先改本機預覽，再套用到 Webflow Draft 頁。沒有發布。
+
+- 首屏機構小卡（桌機才顯示；平板以下沿用 v8.1 的 `display:none`）：
+  - 每張小卡換成新的內層 `ltc6-hero_tile-in`：左邊是官網機構圖示，右邊是文字。圖示取自正式站首頁選單（`mm-text_icon`，32×32，#00B2C0 青綠圓底、#F0FEFF 線條）：住宿型機構是月亮、日照中心是太陽、居服單位是愛心手。WHTML 插入 inline SVG。
+  - 文字：「住宿型」「日照型」「居服型」。
+  - 元素：is-1 `fec28d08-…fe13` 內層 `fbbc4b09-4968-bc08-285e-a9fdac69adfe`；is-2 `…fe16` 內層 `28f2d463-b75e-5820-8f14-2bdc9d5a1e56`；is-3 `…fe19` 內層 `97d651d1-c578-6ed0-6f54-3bc4eaa794ad`。舊內層 `…fe12`、`…fe15`、`…fe18` 已刪除。
+  - 新 class：`ltc6-hero_tile-icon`（2rem 正方形，不縮放）、`ltc6-hero_tile-text`（不換行）。`ltc6-hero_tile` 拿掉固定寬高，改成 padding .375rem、圓角 1.25rem；`ltc6-hero_tile-in` 改成橫排、間距 .5rem、白底、文字 .9375rem／500。
+- Jubo AI 卡（`15c38ea5-0ca7-a1a6-5772-6e78a14cee0d`）：
+  - N.Copilot 標誌（`b98cf823-…0382`）已刪除，換成 Jubo AI 標誌 `ltc6-product_ai-logo`（`0ced7369-88dd-0f00-01e7-22a51a9657a0`）。
+  - 官網沒有 Jubo AI logo 檔：查過正式站 179 個網址、/ai/jubo-ai（只有文字標籤「Jubo AI」）、素材庫 icons 資料夾（21 個檔）與 repo（只有 N.Copilot 品牌檔）。所以用正式站首屏 logo 的「Jubo」字標向量（4 條 path，viewBox 0 0 110 29，fill currentColor）加文字「AI」組成。字標 `ltc6-product_ai-mark`（寬 7.5rem，顏色綁 Variable `primary--accent`），「AI」用站內 `gradient-headline`（`ltc6-product_ai-word`，2.5rem）。
+  - kicker「照護 AI 技術」，標題「Jubo AI」，說明「建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。」提問框與三個標籤不變。全頁文字搜尋「Copilot」為 0 筆。
+  - 刪除不再使用的 `ltc6-product_logo` class：現行頁沒有元素使用，舊頁已刪除，repo 沒有引用（Slater 鎖定清單沒有），IX3 沒有引用。
+- 主卡游標（只改頁面 head code）：
+  - 9 秒一輪：移到第一個位置點一下 → 移到第二個位置點一下 → 回原位點一下。點擊時箭頭縮小到 0.7，並從箭頭尖端擴散一個圓圈（`::before`，顏色依名牌：青綠、深青、紫）。三人錯開 3 秒，同一時間只有一人在點。
+  - 位移用 container query 單位：主卡畫面 `ltc6-product_visual:has(>.ltc6-product_cursor)` 設 `container-type:inline-size`，位置寫成 cqw，畫面縮放時仍點在同一個位置。三人各點系統畫面上的兩個位置（日常紀錄總表、今天生命徵象等區塊）；照服員的兩個點避開護理師，在生命徵象圖例「緊急 12人」與圓餅圖中間。手機另設一組位置（max-width 767px），避免名牌重疊。
+  - reduced-motion 時沒有 `is-motion`，游標停在原位。Designer 畫布不會執行 head code，畫布上游標不會動。
+- head code v8.2（約 6.6 KB／6,253 字元）：在 v8.1 上改三處：SVG 尺寸規則的 `.ltc6-product_logo svg` 換成 `.ltc6-product_ai-mark svg`；兩行游標浮動（`ltc6Float`）換成上面的點擊循環（`ltc6CurMove`、`ltc6CurPress`、`ltc6CurRipple`）；加一行手機位置。`ltc6Float` 仍給首屏膠囊與機構小卡使用。
 
 ## v8.1 結構
 
@@ -32,7 +52,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 
 - 01 功能卡元素（v8）：
   - 照護管理系統 `514a00fa-c393-802d-55cf-3812a5b881b3`：`gradient-bg is-bento-color-1` 底，System-UI-02 畫面（`4addc24d-…32f7`），三個游標名牌「護理師／社工／照服員」。
-  - Jubo AI `15c38ea5-0ca7-a1a6-5772-6e78a14cee0d`：淡紫底加白色格線，N.Copilot 標誌、發光提問框「✦ 幫我整理今天的交班重點」、三個標籤「智慧交班 AI／家庭聯絡簿 AI／Amy 透鏡」。
+  - Jubo AI `15c38ea5-0ca7-a1a6-5772-6e78a14cee0d`：淡紫底加白色格線，Jubo AI 標誌（v8.2，原本是 N.Copilot 標誌）、發光提問框「✦ 幫我整理今天的交班重點」、三個標籤「智慧交班 AI／家庭聯絡簿 AI／Amy 透鏡」。
   - 行動 App `95e50535-779c-6c27-5cd7-33bd5963636d`：`gradient-bg is-bento-ai is-deck-flat` 底，Hi 居服 App 畫面（`3282c44e-…3b63`）。
   - 智齡安心寶 `058f7486-31db-ebca-cf0f-ae23aa7fe629`：`gradient-bg is-bento-color-2` 底，家屬 LINE 血壓趨勢畫面（`8dbcf34c-…ce65`）。
   - IoT `fe94142b-1ad2-b4e0-e800-2f3fa67105d1`：`gradient-bg is-sansan-line` 底，玻璃量測面板「今日量測／已上傳」，血壓 118/76、血氧 98%、額溫 36.5°C、血糖 105 mg/dL，底部「智慧照護推車｜4 項自動上傳」。數值是示意。
@@ -57,6 +77,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - 欄位依序為：機構類型下拉（name `機構類型`、DOM id `org-type`、必填，選項為請選擇／住宿型機構／日間照顧中心／居家服務單位／其他）、機構名稱、聯絡人、聯絡電話（tel），以及同意勾選。
   - 送出鈕文字「送出預約」，送出中顯示「送出中…」。成功訊息「已收到你的預約資料。」，失敗訊息「送出未成功，請稍後再試。」
 - 頁面自訂碼（只在本頁）：
+  - head（v8.2，約 6.6 KB）：游標改成移動點擊循環，SVG 尺寸規則改給 Jubo AI 字標，見上方「v8.2 異動」。
   - head（v8.1，約 4.7 KB）：v8.1 改兩處捲動效能，並拿掉跑馬燈與服務列的 CSS、加上 IoT 卡手機滑動對齊。
     - 拿掉 `html{scroll-behavior:smooth}`，只留註解說明不要加回來。全站用 Lenis 平滑捲動（Slater 初始化，duration 1.1），它每一格直接設定 `scrollTop`；html 是 smooth 時，每一格都會再啟動一次原生平滑捲動，畫面要等約 1.2 秒才跟上。錨點 CTA 由 Lenis 平滑捲動，不需要原生 smooth。
     - 第一版改成 `html:not(.lenis){scroll-behavior:smooth}`，在 staging 實測無效：GSAP ScrollTrigger 在 Lenis 加上 `lenis` class 之前就記下 html 是 smooth，之後每次 refresh 都把 `scroll-behavior: smooth` 寫回 html 的 inline style，蓋過這條規則。2026-12-11 改成完全不設。
@@ -99,6 +120,12 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 
 ## 驗證
 
+- 已驗證（v8.2，2026-12-14，Webflow MCP 讀回）：
+  - 三張機構小卡的內層、圖示 SVG 與文字「住宿型／日照型／居服型」都在；舊內層已刪除；`ltc6-hero_tile` 平板斷點仍是 `display:none`。
+  - Jubo AI 卡依序是標誌、提問框、三個標籤；kicker、標題、說明是新文字；全頁搜尋「Copilot」0 筆。`ltc6-product_ai-mark` 顏色綁 Variable；`gradient-headline` 只有一個（沒有重複建立）。
+  - `ltc6-product_logo` 刪除後已不存在，其他 `ltc6-product_*` class 都還在。
+  - 頁面 head code 寫入前讀回與 v8.1 一致（沒有被別人改過），寫入後讀回與 v8.2 原始碼一致；游標漣漪用的 `--primary--ocean`、`--gradient--announce-bar-purple` 在站台 shared CSS 裡有定義。footer code 沒變。
+- 已驗證（v8.2 本機預覽，Playwright）：首屏 1440／1200／1024 截圖目視通過，小卡 121×58px，沒有橫向溢出；游標在桌機與手機各暫停 4 個時間點截圖，點擊位置在畫面內且三人不重疊；桌機錄一段 13 秒影片確認循環。Jubo AI 卡桌機與手機截圖目視通過。
 - 已驗證（v8.1，2026-12-10，Webflow MCP 讀回）：
   - 首屏服務列與 IoT 跑馬燈已刪除；IoT 區的子元素依序是標題列、設備卡、出處註記。
   - 設備卡 4 欄、16 項，每欄最後一項是 `is-last`，四個 `gradient-bg` combo 正確；新 class 的顏色與框線用 Variables。
@@ -120,6 +147,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
   - 頁面 head／footer code 寫入後讀回內容一致。
 - 已驗證（本機預覽，Playwright）：v7 在 1440 與 390 的全頁與分區截圖目視通過；v7.1 換照後 03、04 的裁切在 1440 與 390 正常。沙箱擋 Poppins 字型主機，截圖用的是替代字型。
 - 未驗證：
+  - v8.2 的 Webflow 實際輸出：沒有發布，沒有看過 staging 上的小卡、游標循環與 Jubo AI 標誌；預覽和 Webflow 用同一組 class 與 head code。
   - v8.1 在實機（有 GPU 的手機與電腦）的捲動手感：沙箱量測已無延遲，待 Terris 在 staging 實際操作確認。
   - v8.1、v8 與 v7 的 Designer 畫面與四個斷點：元素快照一直失敗（回傳 status false）。
   - production：沒有發布。
@@ -140,4 +168,5 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（文字中沒有連結），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
 - 見證 7 則只放機構與職稱，不放姓名；出處見 v8 預覽的審稿附註。
 - v8.1 IoT 設備卡選了哪 16 項：由 Claude 從 44 家中挑選，每類 4 項，以名稱清楚、品牌可辨識為主。投放前需要確認廠商同意在廣告頁露出名稱，以及挑選是否合適。
+- v8.2 Jubo AI 標誌：官網沒有 Jubo AI logo 檔，目前用 Jubo 字標加漸層「AI」組成。需要 Terris 確認這個組法，或提供正式檔。
 - v8 01 的示意內容：IoT 量測面板的數值（118/76、98%、36.5°C、105 mg/dL）、Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）都是示意，不是真實畫面。投放前需要確認可以這樣呈現，或換成真實產品畫面。

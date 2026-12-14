@@ -2,21 +2,24 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 審 v8.1：捲動延遲修正、首屏拿掉下方資訊列、IoT 改成四類設備卡並寫出廠商與產品名稱 | 回覆核可或修改意見；在 staging 實際捲動確認不再延遲 | 待審；staging 已是 v8.1（2026-12-11），連結已交付；沙箱量測落差 0；Designer 快照失敗 |
+| P0 | Terris 審 v8.2：首屏機構小卡改回官網機構圖示並加上「住宿型／日照型／居服型」、主卡三個游標來回點擊的循環、Jubo AI 改用 Jubo AI 標誌與標題 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），staging 仍是 v8.1；預覽首屏與 Jubo AI 卡截圖、游標循環影片已交付 |
+| P0 | 發布 v8.2 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
+| P0 | 確認 Jubo AI 標誌組法（正式站 Jubo 字標＋漸層「AI」），或提供正式 Jubo AI logo 檔 | 負責人確認，或換成正式檔 | 待確認；官網、素材庫、repo 都找不到 Jubo AI logo 檔 |
+| — | Terris 審 v8.1：捲動延遲修正、首屏拿掉下方資訊列、IoT 改成四類設備卡並寫出廠商與產品名稱 | 回覆核可或修改意見；在 staging 實際捲動確認不再延遲 | 已回饋（2026-12-14）：Terris 要求機構小卡改回圖示、游標來回點擊、改用 Jubo AI 標誌，做 v8.2。捲動延遲在實機是否解決，Terris 沒有另外回覆 |
 | — | 發布 v8.1 到 staging，確認捲動不再延遲 | Terris 明確授權；staging 上滾輪捲動畫面即時跟上 | 已完成（2026-12-11）：06:09:06 UTC 發布，僅 webflow.io，頁面已恢復 Draft；第一版捲動修正在 staging 無效，改 head code 後同輪重發，Playwright 量測落差 0 |
 | P0 | 確認 IoT 設備卡列出的 16 項廠商與產品 | 負責人確認挑選合適，廠商同意在廣告頁露出名稱 | 待確認；清單見 current-state |
 | P1 | 評估全站 Page Gradient BG 的捲動成本（其他頁面） | 決定是否改成靜態或較輕的做法 | 建議；不在本專案範圍。本頁量測：v8 每格約 91ms，隱藏後約 17ms；首頁約 105ms → 20ms（沙箱無 GPU） |
 | — | Terris 審 v8：首屏雙環用回來、首屏淺色品牌漸層、01 功能卡改成上方畫面 | 回覆核可或修改意見 | 已完成（2026-12-10）：Terris 反映捲動嚴重延遲、首屏資訊太多、IoT 要有明確名稱，做 v8.1 |
 | — | 發布 v8 到 staging 並給 Terris 連結 | Terris 明確授權 | 已完成（2026-12-10）：10:58 UTC 發布，僅 webflow.io，頁面已恢復 Draft；這次沒有錄影 |
-| P0 | 確認 01 的示意內容：IoT 量測面板數值、Jubo AI 提問框文字、主卡游標名牌 | 負責人確認可以這樣呈現，或換成真實產品畫面 | 待確認 |
+| P0 | 確認 01 的示意內容：IoT 量測面板數值、Jubo AI 提問框文字、主卡游標名牌與點擊位置（v8.2） | 負責人確認可以這樣呈現，或換成真實產品畫面 | 待確認 |
 | — | Terris 審 v7.1：淺色版面、見證卡、手機單一按鈕、N.Copilot 標誌、服務 bento、照片 | 回覆核可或修改意見 | 已完成（2026-12-10）：Terris 要求環圈用回來、首屏換色、功能卡改上方畫面，做 v8 |
 | — | 發布 v7.1 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 已完成（2026-12-10）：09:08 UTC 發布，僅 webflow.io，頁面已恢復 Draft；桌機 89 秒、手機 110 秒影片已交付 |
 | — | Terris 看 v7.1 錄影，回覆整體設計意見 | 回覆核可或修改意見 | 已完成（2026-12-10）：回饋見「Terris 審 v7.1」那一列，做 v8 |
 | P0 | 確認顧問照片 IMG_5168（/internship）中的顧問同意用在廣告頁 | 本人同意，或改用其他真實照片 | 待確認 |
 | P0 | 換掉「真人專屬顧問」服務卡的 AI 示意圖（/contact 的顧問諮詢圖） | 換成真實的團隊照片 | 待 Terris 提供照片 |
 | P1 | 每月線上講座卡換成不帶日期的三三分享會主視覺 | 卡片圖片不含特定日期 | 待素材；目前用 EP23 封面（asset `6b0e60cc6d6938be626a9b09`） |
-| P0 | 手動刪除舊頁「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」（`weconnectcare-v4-old`，Page ID `6b175d6e…`） | 頁面列表中已不存在；新頁不受影響 | 待 Terris；Data API 不能刪頁，已改名標註 |
-| P0 | 舊頁刪除後，檢查並刪除舊頁專用的三個 IX3：`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed` | Interactions 列表中已不存在 | 待舊頁刪除 |
+| P0 | 手動刪除舊頁「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」（`weconnectcare-v4-old`，Page ID `6b175d6e…`） | 頁面列表中已不存在；新頁不受影響 | 已完成（2026-12-14 確認）：list_pages 共 69 頁，沒有這頁；get_page_metadata 回 404；現行頁正常 |
+| P0 | 舊頁刪除後，檢查並刪除舊頁專用的三個 IX3：`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed` | Interactions 列表中已不存在 | 待 Terris 同意：2026-12-14 讀回三個都還在，範圍含現行頁，但現行頁沒有符合目標的元素；這次刪除被工作環境的權限檢查擋下，沒有刪。也可以在 Designer 的 Interactions 面板手動刪除 |
 | P0 | 在 Designer 確認機構類型下拉的 5 個選項 | 選項為請選擇機構類型／住宿型機構／日間照顧中心／居家服務單位／其他；分頁 CTA 帶入正常 | 待 Designer；API 讀不到 option |
 | P0 | 統一機構數 2,800+ 或 2,700 | 行銷／產品負責人確認，全站一致 | 待確認；v6 用 2,800+；見 reference/v5-數據來源.md |
 | P0 | 取得「交班 +50%」「改善報告 −90%」的依據或改寫 | PM 提供量測方式，或改為不含數字的說法 | 待確認；頁上已註明「實際成效依機構流程與使用方式而異」 |
@@ -33,8 +36,9 @@
 | P1 | v6 依 Terris 指定的 Section Flow 在新 Draft 頁建置 | Data API 讀回一致；仍為 Draft | 已完成（2026-12-10，Data API 讀回） |
 | P1 | v7／v7.1 套用到同一個 Draft 頁：樣式、元素、圖片、CTA 文字、頁面自訂碼，刪除不再使用的 v6 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
 | P1 | v8 套用到同一個 Draft 頁：首屏雙環與漸層、01 的 5 張功能卡、產品畫面 asset 與替代文字、head code，刪除不再使用的 8 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
+| P1 | v8.2 套用到同一個 Draft 頁：機構小卡圖示與文字、Jubo AI 標誌與文字、head code 游標循環，刪除 `ltc6-product_logo` | MCP 讀回一致；仍為 Draft | 已完成（2026-12-14）；Designer 快照與四個斷點未目視 |
 | P1 | v8.1 套用到同一個 Draft 頁：刪除首屏服務列與 IoT 跑馬燈、插入 IoT 設備卡、斷點樣式、head code、刪除 18 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
-| P1 | 在 Designer 目視 v8.1 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer；元素快照一直失敗 |
+| P1 | 在 Designer 目視 v8.2 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer；元素快照一直失敗 |
 | P1 | 表單：機構類型選項、送出鈕 | 不使用 /contact | 已完成（2026-12-10）；選項待 Designer 目視 |
-| P2 | Designer「Clean up」未使用的 class：舊頁刪除後 v4 的 `ltc-demo*`、`ltc-hero2*`、`ltc-pick*` 等，以及 v4 之前的 `ltc-demo-old_*` | 未使用 class 已清除；資安頁 `is-current` 不受影響 | 待舊頁刪除 |
+| P2 | Designer「Clean up」未使用的 class：舊頁刪除後 v4 的 `ltc-demo*`、`ltc-hero2*`、`ltc-pick*` 等，以及 v4 之前的 `ltc-demo-old_*` | 未使用 class 已清除；資安頁 `is-current` 不受影響 | 舊頁已刪除，可以進行；先清掉上面三個 IX3（Flow 流動背景引用 `ltc-hero_blob-*`、`ltc-flow_*`、`ltc-demo_ribbon`） |
 | — | v5 審核、v5 在 Webflow 重建 | — | 被 v6 取代 |

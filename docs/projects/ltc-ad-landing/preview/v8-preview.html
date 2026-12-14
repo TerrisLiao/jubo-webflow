@@ -59,11 +59,13 @@
 .ltc6-hero_pill-text{display:flex;flex-direction:column}
 .ltc6-hero_pill-num{font-size:1.375rem;line-height:1.1;font-weight:500}
 .ltc6-hero_pill-label{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.3}
-.ltc6-hero_tile{position:absolute;display:flex;align-items:center;justify-content:center;width:4.75rem;height:4.75rem;border:1px solid rgba(255,255,255,.95);border-radius:1.375rem;background-image:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(14px);box-shadow:0 16px 34px -20px rgba(20,33,61,.35)}
+.ltc6-hero_tile{position:absolute;display:flex;align-items:center;justify-content:center;padding:.375rem;border:1px solid rgba(255,255,255,.95);border-radius:1.25rem;background-image:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(14px);box-shadow:0 16px 34px -20px rgba(20,33,61,.35)}
 .ltc6-hero_tile.is-1{left:22%;top:1%}
 .ltc6-hero_tile.is-2{left:88%;top:22%}
 .ltc6-hero_tile.is-3{left:12%;top:84%}
-.ltc6-hero_tile-in{display:flex;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;border-radius:.875rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.9375rem;font-weight:500;box-shadow:0 6px 14px -8px rgba(20,33,61,.3)}
+.ltc6-hero_tile-in{display:flex;align-items:center;grid-column-gap:.5rem;padding:.375rem 1rem .375rem .375rem;border-radius:.875rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.9375rem;font-weight:500;line-height:1.2;box-shadow:0 6px 14px -8px rgba(20,33,61,.3)}
+.ltc6-hero_tile-icon{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2rem;height:2rem}
+.ltc6-hero_tile-text{white-space:nowrap}
 .ltc6-hero_content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:44rem;text-align:center;grid-row-gap:1.5rem}
 .ltc6-hero_tag{padding:.375rem 1.125rem;border:1px solid rgba(0,178,192,.35);border-radius:80rem;background-color:rgba(255,255,255,.7);color:var(--primary--accent);font-size:.9375rem;letter-spacing:.06em}
 .ltc6-hero_h1{margin:0;color:var(--neutral--black);font-size:5.5rem;line-height:1.16;font-weight:300;letter-spacing:.05em}
@@ -246,7 +248,9 @@
 .ltc6-book_done{padding:1.5rem;border-radius:1rem;background-color:rgba(157,248,255,.28);color:var(--neutral--black);text-align:left}
 .ltc6-book_fail{margin-top:.75rem;padding:.75rem 1rem;border-radius:.75rem;background-color:#ffe9e4;color:#9b2c0e;font-size:.875rem}
 .ltc6_btn-wrap.is-hero{border-radius:80rem;box-shadow:0 18px 36px -18px rgba(0,120,140,.7)}
-.ltc6-product_logo{display:flex;align-items:center;width:12rem;height:3.5rem}
+.ltc6-product_ai-logo{display:flex;align-items:flex-end;grid-column-gap:.5rem}
+.ltc6-product_ai-mark{width:7.5rem;color:var(--primary--accent)}
+.ltc6-product_ai-word{font-size:2.5rem;line-height:.8;font-weight:500}
 .ltc6-voice{position:relative;z-index:1;display:flex;flex-direction:column;grid-row-gap:1.25rem;margin-top:5rem}
 .ltc6-voice_head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.5rem}
 .ltc6-voice_title{margin:0;font-size:1.75rem;line-height:1.4;font-weight:400}
@@ -392,7 +396,7 @@
 /* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
-.ltc6-hero_logo svg,.ltc6-about_logo svg,.ltc6-foot_logo svg,.ltc6-product_logo svg{display:block;width:100%;height:auto}
+.ltc6-hero_logo svg,.ltc6-about_logo svg,.ltc6-foot_logo svg,.ltc6-product_ai-mark svg{display:block;width:100%;height:auto}
 @property --ltc6-p{syntax:'<number>';inherits:false;initial-value:0}
 .ltc6_ring{--ltc6-a:#9df8ff;--ltc6-b:#00b2c0;--ltc6-c:#3b58ff;background-image:conic-gradient(var(--ltc6-a) 0%,var(--ltc6-b) calc(var(--ltc6-p)*.55%),var(--ltc6-c) calc(var(--ltc6-p)*1%),transparent calc(var(--ltc6-p)*1%));transition:--ltc6-p 1.8s cubic-bezier(.3,.8,.2,1)}
 .ltc6_ring.is-violet{--ltc6-b:#3b58ff;--ltc6-c:#b15dff}
@@ -418,11 +422,26 @@
 .is-motion .ltc6-hero_ring.is-outer{animation:ltc6Pop 1.2s cubic-bezier(.2,.8,.2,1) both}
 .is-motion .ltc6-hero_ring.is-inner{animation:ltc6Pop 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
 .is-motion .ltc6-product_prompt{animation:ltc6Flow 6s ease-in-out infinite}
-.is-motion .ltc6-product_cursor{animation:ltc6Float 5s ease-in-out infinite}
-.is-motion .ltc6-product_cursor.is-2{animation-delay:1.2s}.is-motion .ltc6-product_cursor.is-3{animation-delay:2.4s}
+/* 主卡三個游標：移到兩個位置各點一下，再回原位點一下，9 秒一輪，三人錯開。位移用卡片畫面寬度（cqw）計算，畫面縮放時仍點在同一個位置 */
+.ltc6-product_visual:has(>.ltc6-product_cursor){container-type:inline-size}
+.ltc6-product_cursor.is-1{--ltc6-p1:-29cqw 2.5cqw;--ltc6-p2:6cqw 7cqw}
+.ltc6-product_cursor.is-2{--ltc6-p1:22cqw -2.5cqw;--ltc6-p2:-6cqw 5.5cqw}
+.ltc6-product_cursor.is-3{--ltc6-p1:-6cqw 3cqw;--ltc6-p2:-20cqw 1.6cqw}
+.ltc6-product_cursor::before{content:"";position:absolute;left:-.5rem;top:-.5rem;z-index:-1;width:1rem;height:1rem;border-radius:50%;background-color:var(--primary--accent);opacity:0;pointer-events:none}
+.ltc6-product_cursor.is-2::before{background-color:var(--primary--ocean)}
+.ltc6-product_cursor.is-3::before{background-color:var(--gradient--announce-bar-purple)}
+@keyframes ltc6CurMove{0%,6%{translate:0 0}18%,36%{translate:var(--ltc6-p1)}48%,66%{translate:var(--ltc6-p2)}78%,100%{translate:0 0}}
+@keyframes ltc6CurPress{0%,20%,23.5%,50%,53.5%,80%,83.5%,100%{scale:1}21.5%,51.5%,81.5%{scale:.7}}
+@keyframes ltc6CurRipple{0%,21%,31%,51%,61%,81%,91%,100%{opacity:0;scale:.3}21.5%,51.5%,81.5%{opacity:.7;scale:.3}30%,60%,90%{opacity:0;scale:3.2}}
+.is-motion .ltc6-product_cursor{animation:ltc6CurMove 9s ease-in-out infinite}
+.is-motion .ltc6-product_cursor::before{animation:ltc6CurRipple 9s ease-out infinite}
+.is-motion .ltc6-product_cursor-arrow{transform-origin:0 0;animation:ltc6CurPress 9s ease-in-out infinite}
+.is-motion .ltc6-product_cursor.is-2,.is-motion .ltc6-product_cursor.is-2::before,.is-motion .ltc6-product_cursor.is-2 .ltc6-product_cursor-arrow{animation-delay:-3s}
+.is-motion .ltc6-product_cursor.is-3,.is-motion .ltc6-product_cursor.is-3::before,.is-motion .ltc6-product_cursor.is-3 .ltc6-product_cursor-arrow{animation-delay:-6s}
 .ltc6-voice_marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .is-motion .ltc6-voice_row{animation:ltc6Marq 90s linear infinite}
 .ltc6-voice_marquee:hover .ltc6-voice_row{animation-play-state:paused}
+@media screen and (max-width:767px){.ltc6-product_cursor.is-1{--ltc6-p1:-23cqw 3cqw;--ltc6-p2:14cqw 16cqw}.ltc6-product_cursor.is-2{--ltc6-p1:30cqw -16cqw;--ltc6-p2:15cqw -6cqw}.ltc6-product_cursor.is-3{--ltc6-p1:-22cqw 5cqw;--ltc6-p2:8cqw -2cqw}}
 @media screen and (max-width:767px){.ltc6-service_grid,.ltc6-about_cards,.ltc6-iot_grid{scroll-snap-type:x mandatory;scroll-padding-left:1.25rem;scrollbar-width:none}.ltc6-service_grid::-webkit-scrollbar,.ltc6-about_cards::-webkit-scrollbar,.ltc6-iot_grid::-webkit-scrollbar{display:none}.ltc6-service_card,.ltc6-about_card,.ltc6-iot_col{scroll-snap-align:start}}
 @media screen and (min-width:992px) and (max-height:820px){
 .ltc6-hero_h1{font-size:4.25rem}
@@ -521,9 +540,9 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
       <div class="ltc6-hero_pill is-1"><div class="ltc6-hero_pill-dot"></div><div class="ltc6-hero_pill-text"><div class="ltc6-hero_pill-num">2,800+</div><div class="ltc6-hero_pill-label">家長照機構使用</div></div></div>
       <div class="ltc6-hero_pill is-2"><div class="ltc6-hero_pill-dot is-light"></div><div class="ltc6-hero_pill-text"><div class="ltc6-hero_pill-num">33 萬+</div><div class="ltc6-hero_pill-label">位專業使用者</div></div></div>
       <div class="ltc6-hero_pill is-3"><div class="ltc6-hero_pill-dot is-violet"></div><div class="ltc6-hero_pill-text"><div class="ltc6-hero_pill-num">30 億+</div><div class="ltc6-hero_pill-label">筆照護資料</div></div></div>
-      <div class="ltc6-hero_tile is-1"><div class="ltc6-hero_tile-in">住宿</div></div>
-      <div class="ltc6-hero_tile is-2"><div class="ltc6-hero_tile-in">日照</div></div>
-      <div class="ltc6-hero_tile is-3"><div class="ltc6-hero_tile-in">居服</div></div>
+      <div class="ltc6-hero_tile is-1"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M14.6666 9.3335C13.4533 9.3335 12.3133 9.66683 11.3333 10.2335C13.3266 11.3868 14.6666 13.5335 14.6666 16.0002C14.6666 18.4668 13.3266 20.6135 11.3333 21.7668C12.3133 22.3335 13.4533 22.6668 14.6666 22.6668C18.3466 22.6668 21.3333 19.6802 21.3333 16.0002C21.3333 12.3202 18.3466 9.3335 14.6666 9.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">住宿型</div></div></div>
+      <div class="ltc6-hero_tile is-2"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M12.5065 11.2272L11.3065 10.0339L10.3665 10.9739L11.5598 12.1672L12.5065 11.2272ZM10.6665 15.0005H8.6665V16.3339H10.6665V15.0005ZM16.6665 8.36719H15.3332V10.3339H16.6665V8.36719ZM21.6332 10.9739L20.6932 10.0339L19.4998 11.2272L20.4398 12.1672L21.6332 10.9739ZM19.4932 20.1072L20.6865 21.3072L21.6265 20.3672L20.4265 19.1739L19.4932 20.1072ZM21.3332 15.0005V16.3339H23.3332V15.0005H21.3332ZM15.9998 11.6672C13.7932 11.6672 11.9998 13.4605 11.9998 15.6672C11.9998 17.8739 13.7932 19.6672 15.9998 19.6672C18.2065 19.6672 19.9998 17.8739 19.9998 15.6672C19.9998 13.4605 18.2065 11.6672 15.9998 11.6672ZM15.3332 22.9672H16.6665V21.0005H15.3332V22.9672ZM10.3665 20.3605L11.3065 21.3005L12.4998 20.1005L11.5598 19.1605L10.3665 20.3605Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">日照型</div></div></div>
+      <div class="ltc6-hero_tile is-3"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M21.3334 19.3335H16.6667L15.2734 18.8468L15.4934 18.2202L16.6667 18.6668H18.5467C18.9801 18.6668 19.3334 18.3135 19.3334 17.8802C19.3334 17.5535 19.1267 17.2602 18.8201 17.1402L13.9801 15.3335H12.6667V21.3468L17.3334 22.6668L22.6734 20.6668C22.6667 19.9335 22.0734 19.3335 21.3334 19.3335Z" fill="#F0FEFF"/> <path d="M18.6667 10.1668C19.1001 9.66016 19.7734 9.3335 20.4667 9.3335C21.7001 9.3335 22.6667 10.3002 22.6667 11.5335C22.6667 13.0468 20.7267 14.8002 18.6667 16.6668C16.6067 14.7935 14.6667 13.0402 14.6667 11.5335C14.6667 10.3002 15.6334 9.3335 16.8667 9.3335C17.5601 9.3335 18.2334 9.66016 18.6667 10.1668Z" fill="#F0FEFF"/> <path d="M11.3334 15.3335H8.66675V22.6668H11.3334V15.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">居服型</div></div></div>
     </div>
     <div class="ltc6-hero_content">
       <div class="ltc6-hero_tag">長照機構的數位夥伴</div>
@@ -563,15 +582,15 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
         <div class="ltc6-product_visual is-ai">
           <div class="ltc6-product_grid"></div>
           <div class="ltc6-product_ai">
-            <div class="ltc6-product_logo" role="img" aria-label="N.Copilot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 582.53 113.1" width="100%" height="100%" aria-hidden="true"> <path fill="#20EDF1" d="M82.11 59.74L82.2 59.68C85.43 57.55 87.18 53.76 86.72 49.91L85.09 36.45L92.56 47.77C94.7 51.01 98.48 52.76 102.33 52.29L102.94 52.22C109.65 50.18 185.36 22.27 216.59 10.78C217.64 10.4 217.17 8.82 216.08 9.07C104.45 33.84 79.96 21.11 77 0.15C76.99 0.04 76.85 0 76.77 0.09L0 90.05C0.73 89.57 81.38 60.66 81.88 59.87C81.96 59.83 82.03 59.79 82.11 59.74"/> <path fill="#373A36" d="M225.54 62.48L225.54 106.72L215.98 106.72L215.98 41.54L262.54 87.03L262.54 41.88L272.1 41.88L272.1 107.11L225.54 62.48"/> <path fill="#373A36" d="M285.46 108.31C282.84 108.31 280.7 106.17 280.7 103.55C280.7 100.92 282.84 98.78 285.46 98.78C288.09 98.78 290.22 100.92 290.22 103.55C290.22 106.17 288.09 108.31 285.46 108.31"/> <path fill="#000000" d="M474.03 51.51C471.4 51.51 469.27 49.37 469.27 46.75C469.27 44.12 471.4 41.98 474.03 41.98C476.65 41.98 478.79 44.12 478.79 46.75C478.79 49.37 476.65 51.51 474.03 51.51"/> <path fill="#373A36" d="M469.96 57.44H478.48V104.2H469.96Z"/> <path fill="#373A36" d="M488.8 41.96H497.22V104.2H488.8Z"/> <path fill="#373A36" d="M324.52 107.39C323.36 107.37 322.41 107.32 321.46 107.24C321.04 107.2 320.64 107.15 320.23 107.1C319.58 107.02 319.08 106.95 318.58 106.87C318 106.77 317.42 106.66 316.84 106.53L316.38 106.42C300.89 102.71 290.22 89.7 290.22 74.71C290.22 59.73 300.89 46.71 316.18 43.06L316.85 42.9C317.41 42.77 317.99 42.67 318.58 42.57C319.09 42.48 319.58 42.41 320.08 42.35L320.41 42.31C320.76 42.26 321.11 42.22 321.46 42.19C322.41 42.11 323.36 42.06 324.33 42.05L324.72 42.03C325.68 42.06 326.64 42.11 327.58 42.19C327.99 42.23 328.39 42.28 328.8 42.33C329.46 42.41 329.96 42.48 330.45 42.57C331.05 42.67 331.63 42.77 332.21 42.9L332.88 43.06C339.5 44.65 345.59 48.19 350.17 53.1C348.2 54.99 346.48 57.05 345.02 59.26C343.66 57.63 342.11 56.2 340.41 54.98C339.46 54.31 338.55 53.74 337.61 53.23C335.69 52.19 333.69 51.41 331.58 50.85L330.96 50.7C330.12 50.5 329.29 50.35 328.44 50.23L327.71 50.13C326.56 50 325.52 49.93 324.54 49.93C323.51 49.93 322.44 50 321.29 50.13L320.92 50.18C319.79 50.34 318.9 50.51 318.01 50.72L317.52 50.84C311.18 52.49 305.8 56.27 302.3 61.51L302.29 61.51L301.84 62.16C299.44 65.98 298.17 70.32 298.17 74.71C298.17 79.11 299.44 83.45 301.84 87.27L302.25 87.92L302.3 87.92C303.98 90.45 306.11 92.64 308.63 94.45C309.6 95.14 310.51 95.71 311.44 96.21C313.34 97.24 315.35 98.02 317.46 98.58L317.94 98.7C318.91 98.93 319.75 99.08 320.6 99.2L321.35 99.31C322.44 99.43 323.48 99.5 324.5 99.5C325.55 99.5 326.62 99.44 327.76 99.3L328.14 99.25C329.25 99.09 330.14 98.93 331.02 98.72L331.52 98.59C335.71 97.5 339.51 95.47 342.63 92.66C343.78 95.1 345.18 97.38 346.83 99.48C342.78 102.78 337.98 105.15 332.86 106.37L332.21 106.53C331.63 106.66 331.04 106.77 330.45 106.87C329.96 106.95 329.46 107.02 328.96 107.09C328.41 107.15 328 107.2 327.59 107.24C326.63 107.32 325.68 107.37 324.72 107.38L324.55 107.39L324.52 107.39"/> <path fill="#373A36" d="M531.01 64.32C521.4 64.32 513.58 71.21 513.58 79.69C513.58 88.16 521.4 95.06 531.01 95.06C540.62 95.06 548.43 88.16 548.43 79.69C548.43 71.21 540.62 64.32 531.01 64.32M531.01 103.75C517.11 103.75 505.81 92.96 505.81 79.69C505.81 66.42 517.11 55.63 531.01 55.63C544.9 55.63 556.21 66.42 556.21 79.69C556.21 92.96 544.9 103.75 531.01 103.75"/> <path fill="#373A36" d="M574.55 104.07C574.35 104.06 574.18 104.04 574.07 104.03C564.64 102.94 562.61 95.82 562.61 87.5L562.61 49.42L571.2 49.42L571.2 56.12L581.91 56.12L581.91 63.38L571.2 63.38L571.2 84.66C571.2 89.03 571.62 91.46 572.67 93.05C574.05 95.12 576.32 95.39 578.14 95.39C579.34 95.39 581.69 95.22 582.53 95.03C582.53 95.03 582.53 103.45 582.53 103.46C582.35 104.43 576.5 104.22 574.55 104.07"/> <path fill="#373A36" d="M434.34 95.06C424.34 95.06 416.2 88.17 416.2 79.69C416.2 71.22 424.34 64.32 434.34 64.32C444.35 64.32 452.49 71.22 452.49 79.69C452.49 88.17 444.35 95.06 434.34 95.06M434.34 55.63C421.53 55.63 407.91 64.06 407.91 79.69L407.91 113.07L416.18 113.1L416.18 97.07C416.18 97.07 417.43 98.46 420.2 100.04C420.23 100.05 420.27 100.06 420.29 100.07C421.3 100.65 422.36 101.15 423.44 101.6C423.63 101.68 423.86 101.75 424.07 101.83C427.31 103.08 430.79 103.75 434.34 103.75C448.92 103.75 460.78 92.96 460.78 79.69C460.78 66.42 448.92 55.63 434.34 55.63"/> <path fill="#373A36" d="M375.76 64.32C366.15 64.32 358.33 71.21 358.33 79.69C358.33 88.16 366.15 95.06 375.76 95.06C385.37 95.06 393.18 88.16 393.18 79.69C393.18 71.21 385.37 64.32 375.76 64.32M375.76 103.75C361.86 103.75 350.56 92.96 350.56 79.69C350.56 66.42 361.86 55.63 375.76 55.63C389.65 55.63 400.96 66.42 400.96 79.69C400.96 92.96 389.65 103.75 375.76 103.75"/> </svg></div>
+            <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="ltc6-product_ai-mark"><svg width="100%" height="100%" viewBox="0 0 110 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/></svg></div><div class="ltc6-product_ai-word"><span class="gradient-headline">AI</span></div></div>
             <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
             <div class="ltc6-product_ai-tags"><div class="ltc6_chip">智慧交班 AI</div><div class="ltc6_chip">家庭聯絡簿 AI</div><div class="ltc6_chip">Amy 透鏡</div></div>
           </div>
         </div>
         <div class="ltc6-product_body">
-          <div class="ltc6-product_kicker">Jubo AI</div>
-          <h3 class="ltc6-product_title">交班重點，AI 幫你整理好</h3>
-          <p class="ltc6-product_text">智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+          <div class="ltc6-product_kicker">照護 AI 技術</div>
+          <h3 class="ltc6-product_title">Jubo AI</h3>
+          <p class="ltc6-product_text">建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
         </div>
       </article>
       <article class="ltc6-product_card" data-reveal>
@@ -885,7 +904,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
     <tr><td>服務卡照片</td><td>05</td><td>Resource-UI-02、顧問諮詢示意圖、智慧推車、三三分享會 EP23 封面、客戶見面會現場、System-UI-01</td><td class="is-warn">EP23 封面印有日期，正式上線前換成不帶日期的三三分享會主視覺</td></tr>
     <tr><td>照片用途</td><td>03、04、05</td><td>客戶見面會照片只留在「實體客戶見面會」卡；03 改用 /company 辦公室照（正式成立），教育平台改用照護人員照；「真人專屬顧問」卡仍是 /contact 的 AI 示意圖，待換真實照片</td><td>v7.1 更正</td></tr>
     <tr><td>教育平台 70+／100+／6.3 千／4.6 萬</td><td>05</td><td>/resources/education</td><td>數字會隨時間更新</td></tr>
-    <tr><td>系統畫面 System-UI-02、N.Copilot 標誌</td><td>01</td><td>正式站首頁既有素材；repo custom-code/brand/n-copilot</td><td>已公開</td></tr>
+    <tr><td>系統畫面 System-UI-02、Jubo AI 標誌</td><td>01</td><td>系統畫面是正式站首頁既有素材；Jubo AI 標誌用正式站 Jubo 字標向量加上漸層「AI」組成，官網沒有獨立的 Jubo AI logo 檔</td><td>已公開（標誌組法待確認）</td></tr>
   </table>
 </aside>
 
