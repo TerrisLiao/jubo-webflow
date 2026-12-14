@@ -10,6 +10,7 @@
 | P1 | Terris 確認夥伴回饋牆規劃其餘項目 | [規劃文件](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) §10「仍待確認」五項有答案 |
 | P2 | 夥伴回饋牆與 CMS 施工 | 依規劃 §8 分階段；每階段 Designer 讀回、staging 驗收、Terris 授權 production |
 | P2 | 重新匯出故事封面 | 依發布日新到舊第 20 篇封面只有 368×207，大螢幕偏糊；第 3 篇與最舊 4 篇不是 16:9。重新匯出 1600×900 後在 CMS 替換（版面已能完整顯示，非阻擋項） |
+| P2 | CTA Button 的 `aria-label="staggering button"` | 共用 Component（53 個 instance），螢幕閱讀器念英文而不是按鈕文字。Terris 決定是否拿掉這個屬性（改 Component 會影響全站） |
 | P2 | 功能名對比度 4.04:1 | Terris 決定是否加深 `home-notes_from` 顏色到 AA 4.5:1 |
 | P2 | 可見的暫停按鈕（WCAG 2.2.2） | Terris 決定是否加；可能涉及共用 Component |
 | P2 | 左右鍵 | 需要 Glass Button 的純圖示變體；涉及共用 Component，先問 Terris |

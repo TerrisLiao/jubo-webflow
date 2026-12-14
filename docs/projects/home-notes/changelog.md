@@ -31,6 +31,14 @@
 20. 夥伴回饋：`customer-story_notes` 加 `grid-auto-flow: row dense`；新增 `home-notes_item.is-grid.is-featured`、`home-notes_bubble.is-featured`、`home-notes_text.is-featured`，套在 4 則；14 則重新排序（只動本頁，首頁不受影響）。放大卡加 `text-wrap: pretty`，避免最後一行只剩一兩個字。
 21. 讀回全部樣式（含平板、手機斷點）與 Embed code；本機預覽重測三種寬度。改完後 Designer 截圖再次逾時。未 Publish。
 
+第三輪（同日）：
+22. Terris：「完整故事」換成「智齡故事」；「我想分享故事」改到文字底下、換成藍底按鈕。
+23. 分頁文字改為「智齡故事」（`data-cs-tab="stories"` 不變，深層連結程式不受影響）。
+24. 查站上的按鈕：Glass Button 只有 Base 與 On Dark 兩個變體，On Dark 是深色背景用的半透明白字；藍底按鈕是 CTA Button Component（首頁 hero 同款，`cta-button`，`#00b2c0` 底白字）。首頁 hero 就是把它直接放在 `section-header_wrapper` 的說明段落之後，本頁照做，間距沿用該容器的 row-gap。
+25. 新增 CTA Button instance（`304bfab3-380e-8cee-6d6c-c51b55fefb9c`），Text「我想分享故事」、Link 原 MS Forms 網址、新分頁開啟；刪除原 Glass Button instance。讀回 prop 值正確。
+26. 本機預覽：桌機按鈕在說明文字下方 24px、164×50；平板、手機 144×40；三種寬度無溢出、無 JS 錯誤。
+27. 發現既有問題：CTA Button Component 根元素帶 `aria-label="staggering button"`，會蓋掉按鈕文字的無障礙名稱；全站 53 個 instance 都受影響，未改，列入待辦。未 Publish。
+
 ## 2026-12-14：搬進正式首頁（Designer，未發布）
 
 Terris：首頁草稿頁的夥伴回饋區已確定可上線，搬進正式首頁，搬之前檢查有沒有未解決的問題。
