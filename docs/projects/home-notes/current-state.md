@@ -1,17 +1,17 @@
 # 現況
 
-文件更新日：2026-12-14（搬進正式首頁；客戶故事頁改版方案 E）。Webflow 讀回日：2026-12-14（Data API 讀回正式首頁元素、文字、Embed、IX3；**未在 Designer Preview 或任何已發布環境驗收**）。
+文件更新日：2026-12-14（搬進正式首頁；客戶故事頁改版方案 E；staging 發布）。Webflow 讀回日：2026-12-14（Data API 讀回正式首頁元素、文字、Embed、IX3）。**staging 已發布並用 Playwright 驗收（2026-12-14 07:53:55 UTC），production 未發布。**
 
 ## 位置
 
-- **正式首頁**（page id `69ec2b03daa2e79f1da8772e`，Designer，未發布）：
+- **正式首頁**（page id `69ec2b03daa2e79f1da8772e`，staging 已發布，production 未發布）：
   - `section_home-notes`：element `d8b25971-6a13-8d06-36e5-d9b1f1c47ccf`，在 `section_cases-slider`（`02ad6b9f-da58-3d0d-41ec-78ef51850d8d`）之後、`section_home-security`（`09443b2e-ec9e-3a43-1d47-474ad19d7547`）之前。
   - HtmlEmbed：element `8ca2c382-17e0-346e-151b-af2bda335a53`（區塊最後一個子元素）。
   - 與草稿頁逐節點比對：型別、class、屬性、標籤、標題層級、文字 0 差異（各 71 個文字節點、1 個 Embed）；Embed code 讀回與草稿頁相同。
   - 首頁區塊順序：… `section_home-news` → `section_cases-slider` → `section_home-notes` → `section_home-security` → `section_faq`。
 - **草稿頁**「首頁（現場小紙條草稿）」`/home-notes-draft`，page id `6af435313191d17e194df8e1`，`draft: true`。原區塊 `cbf93a91-5abb-368b-911e-3344fcfef756`、Embed `c85b8868-4624-6379-19d8-02c2b23fe785` 仍在，待刪除。
 
-- **客戶故事頁** `/customer-success-stories`（page id `6a1cd470a75f99c148ea2cfe`，Designer，未發布）：方案 E 已施工。頁首（原文案不變，下方藍底「我想分享故事」）＋玻璃樣式的「智齡故事／夥伴真心話」分頁；智齡故事為原 CMS 列表、每篇同一大小；夥伴真心話為首頁 14 則的靜態複本（本頁 4 則放大、順序與首頁不同）（`customer-story_notes` `1e03b296-2e67-27c6-c402-9d1b1142d2f8`）；Embed `e0b84b4d-a409-f28c-6eba-7908153c1cdd`。結構、class、驗證細節見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)。改 14 則任何一則時，首頁與本頁要一起改。
+- **客戶故事頁** `/customer-success-stories`（page id `6a1cd470a75f99c148ea2cfe`，staging 已發布，production 未發布）：方案 E 已施工。頁首（原文案不變，下方藍底「我想分享故事」）＋玻璃樣式的「智齡故事／夥伴真心話」分頁；智齡故事為原 CMS 列表、每篇同一大小；夥伴真心話為首頁 14 則的靜態複本（本頁 4 則放大、順序與首頁不同）（`customer-story_notes` `1e03b296-2e67-27c6-c402-9d1b1142d2f8`）；Embed `e0b84b4d-a409-f28c-6eba-7908153c1cdd`。結構、class、驗證細節見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)。改 14 則任何一則時，首頁與本頁要一起改。
 
 站台不是 Enterprise 方案：頁面分支不可用（`create_branch` 回 403），也不能單頁發布；任何發布都是整站。
 
@@ -77,11 +77,27 @@ section_home-notes                      底色：上段 30% 白（同 section_ca
   - 字型為 JuboFont。
   - 這是本機注入，不是 Webflow 輸出；IX3 沒有模擬。
 
+## staging 驗收（2026-12-14，Playwright，發布後）
+
+首頁（https://jubo-health.webflow.io/）：
+- HTML 有 `section_home-notes`，ISO/IEC 29191 徽章在；`/home-notes-draft` 回 404。
+- 桌機 1440：兩排各 14 則（含程式複本），1.5 秒內 scrollLeft 第一排 320→333、第二排 1718→1706，反向移動；卡片 opacity 1，inline 樣式帶 IX3（GSAP）寫入的 `transform-origin: 0% 100%`，進場有執行；滑鼠移入一張卡片上移 6px。無溢出、無 JS 錯誤。
+- 手機 390：兩排各 7 則、不自動走；無溢出。
+
+客戶故事頁（https://jubo-health.webflow.io/customer-success-stories）：
+- 發布後 `Webflow.require('tabs')` 存在（Tabs 模組已打包）。
+- 分頁「智齡故事＊／夥伴真心話」；分頁列 `rgba(230,230,230,.5)`＋`blur(12px) saturate(1.4)`；目前分頁為白色玻璃漸層、字色 `rgb(11,111,120)`。
+- 藍底「我想分享故事」：在說明文字下方 24px，桌機 164×50、平板與手機 144×40，`#00b2c0` 底，連到 MS Forms、新分頁開啟。
+- 智齡故事：24 篇，桌機 8 列 × 3 張（每張 421px），每列內等高；第一列 443px（有一篇標題三行），其餘 416px。平板 2 欄、手機 1 欄。封面 24 張全部載入。
+- 點「夥伴真心話」：網址變 `#partner-feedback`、第二分頁顯示；14 則、4 則放大；桌機 6 列（大＋小、三小、小＋大、三小、大＋小、小＋大）沒有空格；平板放大卡獨占一列；手機一欄。點回「智齡故事」網址的 hash 清掉。
+- 直接開 `#partner-feedback`：停在「夥伴真心話」，分頁上緣在視窗 96px 處。
+- 1440／900／390 都無水平溢出、無 JS 錯誤。console 只有 agent 網路擋掉的 Google Tag Manager 與 Cloudflare Turnstile，與頁面無關。
+
 ## 尚未驗證
 
-- 正式首頁版本沒有人在 Designer Preview 看過。
-- 客戶故事頁方案 E 沒有人在 Designer 或 Preview 看過（Designer 截圖工具逾時，只做了本機重建預覽）。Webflow Tabs 切換、`#partner-feedback` 深層連結、卡片 hover 上抬要在 Preview 或發布後確認。
-- IX3 建立成功不等於有播放。要看：程式複製出來的第二組卡片有沒有吃到進場與 hover（Embed 在頁面解析時就複製，理論上早於 IX3 初始化）；hover 的上抬與程式的捲動是否互不干擾。只有發布後才能真正確認。
+- Terris 尚未在 staging 目視首頁夥伴回饋區與客戶故事頁。
+- 漸層漂移、進場的節奏與觀感只能目視，Playwright 只確認有執行。
+- 客戶故事頁卡片 hover 上抬（`i-b019b836`）沒有在 staging 量測。
 
 ## 無障礙（已知、未改）
 

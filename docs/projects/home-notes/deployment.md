@@ -5,8 +5,9 @@
 | Git commit／PR | `claude/wizardly-euler-pkb3in`（2026-11-11）；`claude/eloquent-brahmagupta-imxgdo`（2026-12-14，合併前者並記錄搬移）。皆未開 PR | 2026-12-14 | 本分支 |
 | Webflow Designer：草稿頁 | 區塊仍在 `/home-notes-draft`（page `6af435313191d17e194df8e1`，`draft: true`），待刪除 | 2026-11-11 | Data API 讀回 |
 | Webflow Designer：正式首頁 | **夥伴回饋區已放上**（`section_home-notes` `d8b25971-6a13-8d06-36e5-d9b1f1c47ccf`、Embed `8ca2c382-17e0-346e-151b-af2bda335a53`、IX3 `i-a2c98656`、`i-205b1e3d`，`i-3516cd82` 擴 scope）。資安卡 ISO/IEC 29191 徽章（Image `51f5ef32-28b6-cace-289e-3bf4a7ef85d5`）2026-11-11 已放上 | 2026-12-14 | Data API 讀回：與草稿頁逐節點 0 差異；Embed code 相同；IX3 建立後回傳完整定義 |
-| staging | 夥伴回饋區**未發布**。站台最後一次發布 2026-12-11 06:09 UTC（含 ISO/IEC 29191） | 2026-12-14 查 | staging 首頁 HTML 無 `section_home-notes` 元素；CSS `5170540c9` 已含 class 定義 |
-| production | 夥伴回饋區**未發布**。ISO/IEC 29191 徽章已上線；正式網域最後一次發布 2026-12-10 09:38 UTC | 2026-12-14 查 | production 首頁 HTML 讀到徽章；與 staging 首頁只差圖片 `sizes` 與 CSS hash |
+| Webflow Designer：客戶故事頁 | 方案 E 已施工（`/customer-success-stories`，page `6a1cd470a75f99c148ea2cfe`），細節見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) | 2026-12-14 | Data API 讀回 |
+| staging | **首頁夥伴回饋區與客戶故事頁方案 E 已發布**。2026-12-14 07:53:55 UTC 整站發布到 webflow.io 子網域（`customDomains: []`；Terris 授權只上 staging）。同日 07:34:58 UTC 已有一次 staging 發布，不是本分支 agent 執行，首頁夥伴回饋區可能在那次就已上 staging | 2026-12-14 | 兩頁 HTML 的 `Last Published` 為 07:53:55 UTC；首頁有 `section_home-notes`；`/home-notes-draft` 回 404；Playwright 驗收見[現況](current-state.md) |
+| production | 夥伴回饋區與客戶故事頁方案 E **未發布**。ISO/IEC 29191 徽章已上線；正式網域最後一次發布 2026-12-10 09:38 UTC，staging 發布後再查未變 | 2026-12-14 查 | `get_site` 的正式網域 `lastPublished`；production 客戶故事頁 HTML 沒有新分頁 |
 
 ## 客製程式
 
@@ -30,8 +31,17 @@
 ## 發布前必須滿足
 
 1. ~~客戶授權完成~~：2026-12-14 Terris 表示已確定可上線。
-2. Terris 在 Designer Preview 或 staging 驗收正式首頁版本。
-3. Terris 明確授權 Publish，並知道整站發布會一起帶上的其他頁面變更。
+2. ~~staging 發布~~：2026-12-14 07:53:55 UTC，見下節。
+3. Terris 在 staging 驗收首頁夥伴回饋區與客戶故事頁。
+4. Terris 明確授權 production Publish，並知道整站發布會一起帶上的其他頁面變更。
+
+## staging 發布（2026-12-14 07:53:55 UTC）
+
+- Terris：「改完之後可以上到staging」。`publish_site` 只帶 `publishToWebflowSubdomain: true`、`customDomains: []`；發布後 `get_site` 的兩個正式網域仍是 2026-12-10 09:38 UTC。
+- 07:34:58 UTC 那次 staging 發布之後才有修改的非草稿頁：`amy`（07:49 UTC）、`customer-success-stories`（07:51 UTC，本案）。`amy` 可能是有人正在編輯中的狀態，這次一起上了 staging。
+- 草稿頁（`draft: true`）不會發布：`home-notes-draft`、`weconnectcare`、`amy-icare-draft`、`jubo-ai-v2` 等。
+- 下次 production 發布會一起帶上的頁面（2026-12-10 09:38 UTC 之後修改的非草稿頁）：首頁、`customer-success-stories`、`customer-event`、`amy`。
+
 
 ## 搬進正式首頁（2026-12-14 已執行，未發布）
 
@@ -44,6 +54,8 @@
 ## 回退
 
 ISO 29191 徽章：刪除正式首頁 Image `51f5ef32-28b6-cace-289e-3bf4a7ef85d5` 與草稿頁 Image `067819e5-17dc-c919-77fa-0b7a7c32de3d`；asset 可保留。
+
+客戶故事頁方案 E：目前只在 staging。回退要在 Designer 還原頁面結構（原 `_2col-sticky_component` 已刪，需依 production 頁面重建），再整站發布 staging；production 尚未受影響。
 
 夥伴回饋區（正式首頁，未發布前）：刪除正式首頁 `section_home-notes` `d8b25971-6a13-8d06-36e5-d9b1f1c47ccf`（含 Embed）、`i-a2c98656`、`i-205b1e3d`，並把 `i-3516cd82` 的 scope 改回只有草稿頁。發布後回退要再整站發布一次。
 

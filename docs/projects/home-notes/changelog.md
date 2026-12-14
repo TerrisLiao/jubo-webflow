@@ -1,6 +1,15 @@
 # 歷程
 
-## 2026-12-14：客戶故事頁改版方案 E（Designer，未發布）
+## 2026-12-14：staging 發布（首頁夥伴回饋區、客戶故事頁方案 E）
+
+1. Terris：「改完之後可以上到staging」。只授權 staging。
+2. 發布前盤點：站台 07:34:58 UTC 已有一次 staging 發布（不是本分支 agent 執行）；之後修改的非草稿頁只有 `amy`（07:49 UTC）與 `customer-success-stories`（07:51 UTC）。草稿頁不會發布。
+3. 07:53:55 UTC 整站發布到 webflow.io 子網域（`customDomains: []`、`publishToWebflowSubdomain: true`）。發布後兩個正式網域的 `lastPublished` 仍是 2026-12-10 09:38 UTC，production 客戶故事頁 HTML 沒有新分頁。
+4. Playwright 在 staging 驗收首頁與客戶故事頁，結果見[現況](current-state.md)。Webflow Tabs、白色玻璃目前分頁、`#partner-feedback`、藍底按鈕、三種寬度版面都正常；首頁兩排移動、IX3 進場與 hover 有執行。
+5. 發現：智齡故事第一列比其他列高 27px（一篇標題三行）。每列內等高，列與列之間不同；未改，列入待辦給 Terris 決定。
+6. production 未發布。
+
+## 2026-12-14：客戶故事頁改版方案 E（Designer；同日上 staging）
 
 設計：
 1. Terris 不喜歡第一版卡片牆截圖，要求參考 Mobbin 的 SaaS／AI 公司版面。本機做了 A、B、C 三案，Terris 偏好 Replit 那種帶漸層的質感、B 案大小混排的社群感，但 C 案要柔和、完整故事仍是重點。
@@ -39,7 +48,7 @@
 26. 本機預覽：桌機按鈕在說明文字下方 24px、164×50；平板、手機 144×40；三種寬度無溢出、無 JS 錯誤。
 27. 發現既有問題：CTA Button Component 根元素帶 `aria-label="staggering button"`，會蓋掉按鈕文字的無障礙名稱；全站 53 個 instance 都受影響，未改，列入待辦。未 Publish。
 
-## 2026-12-14：搬進正式首頁（Designer，未發布）
+## 2026-12-14：搬進正式首頁（Designer；同日上 staging）
 
 Terris：首頁草稿頁的夥伴回饋區已確定可上線，搬進正式首頁，搬之前檢查有沒有未解決的問題。
 

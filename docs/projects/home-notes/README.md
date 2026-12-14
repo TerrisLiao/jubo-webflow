@@ -5,7 +5,7 @@
 讀取順序：[現況](current-state.md) → [待辦](tasks.md) → [部署](deployment.md) → [決策](decisions.md) → [歷程](changelog.md)。
 
 - 工作分支：`claude/wizardly-euler-pkb3in`（2026-11-11，自 master `6b84235` 起）；`claude/eloquent-brahmagupta-imxgdo`（2026-12-14，合併前者後記錄搬進正式首頁）
-- 狀態：**已搬進正式首頁的 Designer，未發布**（2026-12-14）。草稿頁仍在，待刪除
+- 狀態：**正式首頁夥伴回饋區與客戶故事頁方案 E 已發布到 staging，production 未發布**（2026-12-14）。草稿頁仍在，待刪除
 - 客製程式：[`custom-code/home-notes/`](../../../custom-code/home-notes/README.md)
 - 規劃（提案，待確認）：[夥伴回饋牆與客戶故事頁整合](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)
 
