@@ -4,7 +4,7 @@
 |---|---|---|
 | P0 | 明確授權 Publish（2026-12-14 Terris：先不要發布，正同步修改其他頁面） | 只能整站發布：會連同其他頁面的未發布變更一起上線（2026-12-14 盤點：`customer-event`、`amy` 兩頁於 12-14 有修改，可能有人正在編輯，正式首頁於 12-11 有修改；同日起 `/customer-success-stories` 也有方案 E 的未發布改版）。先 staging、Terris 在 staging 確認後再 production |
 | P1 | Terris 在 Designer Preview 或 staging 看正式首頁的夥伴回饋區 | 進場、漸層漂移、hover、兩排移動都有播放；程式複製的卡片也有進場與 hover；四個斷點版面正常 |
-| P1 | Terris 在 Designer Preview 看客戶故事頁方案 E | 兩個分頁可切換；`/customer-success-stories#partner-feedback` 直接開在「夥伴真心話」；桌機大小卡節奏、平板兩欄、手機一欄；封面完整不裁切；卡片 hover 上抬仍在。另確認[規劃 §10](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) 中代為決定的五項 |
+| P1 | Terris 在 Designer Preview 看客戶故事頁方案 E | 兩個分頁可切換、目前分頁是白色玻璃（Designer 畫布會顯示灰底，屬正常）；`/customer-success-stories#partner-feedback` 直接開在「夥伴真心話」；故事卡同一大小、夥伴卡 4 則放大；平板兩欄、手機一欄；封面完整不裁切；卡片 hover 上抬仍在。另確認[規劃 §10](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) 中代為決定的五項 |
 | P1 | 草稿頁善後 | 正式首頁版本確認後：刪除草稿頁、`i-01561aa9`、`i-c6a6fd0a`；`i-3516cd82` 的 scope 移除草稿頁（不刪）。需 Terris 確認 |
 | P1 | 新候選證言 1 則（2026Q4 最新故事表，住宿型機構主任：行政・公文作業／教育訓練積分同步／班表） | 客戶同意具名、機構正式名稱確認後才加卡；以替換為原則（建議換掉三則 AI 智慧交班之一），總數維持 14 則。由 Terris 決定 |
 | P1 | Terris 確認夥伴回饋牆規劃其餘項目 | [規劃文件](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) §10「仍待確認」五項有答案 |

@@ -23,6 +23,14 @@
 14. 已發布的 `webflow.js` 不含 Tabs 模組（全站之前沒有用 Tabs），本機預覽加了模擬 Tabs 的小程式才能測切換與深層連結；正式切換要在 Preview 或發布後確認。
 15. 未 Publish（staging、production 皆未）。
 
+第二輪（同日，Terris 看過截圖）：
+16. Terris：切換按鈕用玻璃；每個客戶成功故事是同一層級、同樣大小，只有小卡（夥伴回饋）有大有小。
+17. Designer 截圖這次成功一次：分頁列在畫布上顯示 Webflow 預設灰底，證實 Embed 裡的目前分頁樣式不會出現在 Designer 畫布。
+18. 分頁列改玻璃：`customer-story_tab-menu` 改成與 Glass Button（`glass-element.is-cta`）相同的半透明灰、背景模糊、左上白色細邊；目前分頁改為白色玻璃（樣式取自站上「回到頂部」玻璃按鈕的漸層），寫在 Embed。
+19. 完整故事改成一般三欄：`is-story-mosaic` 改名 `is-story-grid`、改 3 欄；刪除 `news-content_list-item.is-story`（從元素拿掉後刪除 combo）；Embed 刪掉 nth-child 大卡規則。
+20. 夥伴回饋：`customer-story_notes` 加 `grid-auto-flow: row dense`；新增 `home-notes_item.is-grid.is-featured`、`home-notes_bubble.is-featured`、`home-notes_text.is-featured`，套在 4 則；14 則重新排序（只動本頁，首頁不受影響）。放大卡加 `text-wrap: pretty`，避免最後一行只剩一兩個字。
+21. 讀回全部樣式（含平板、手機斷點）與 Embed code；本機預覽重測三種寬度。改完後 Designer 截圖再次逾時。未 Publish。
+
 ## 2026-12-14：搬進正式首頁（Designer，未發布）
 
 Terris：首頁草稿頁的夥伴回饋區已確定可上線，搬進正式首頁，搬之前檢查有沒有未解決的問題。

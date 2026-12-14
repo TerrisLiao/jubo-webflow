@@ -11,7 +11,7 @@
   - 首頁區塊順序：… `section_home-news` → `section_cases-slider` → `section_home-notes` → `section_home-security` → `section_faq`。
 - **草稿頁**「首頁（現場小紙條草稿）」`/home-notes-draft`，page id `6af435313191d17e194df8e1`，`draft: true`。原區塊 `cbf93a91-5abb-368b-911e-3344fcfef756`、Embed `c85b8868-4624-6379-19d8-02c2b23fe785` 仍在，待刪除。
 
-- **客戶故事頁** `/customer-success-stories`（page id `6a1cd470a75f99c148ea2cfe`，Designer，未發布）：方案 E 已施工。頁首（原文案不變）＋「完整故事／夥伴真心話」分頁；完整故事為原 CMS 列表改大小卡；夥伴真心話為首頁 14 則的靜態複本（`customer-story_notes` `1e03b296-2e67-27c6-c402-9d1b1142d2f8`）；Embed `e0b84b4d-a409-f28c-6eba-7908153c1cdd`。結構、class、驗證細節見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)。改 14 則任何一則時，首頁與本頁要一起改。
+- **客戶故事頁** `/customer-success-stories`（page id `6a1cd470a75f99c148ea2cfe`，Designer，未發布）：方案 E 已施工。頁首（原文案不變）＋玻璃樣式的「完整故事／夥伴真心話」分頁；完整故事為原 CMS 列表、每篇同一大小；夥伴真心話為首頁 14 則的靜態複本（本頁 4 則放大、順序與首頁不同）（`customer-story_notes` `1e03b296-2e67-27c6-c402-9d1b1142d2f8`）；Embed `e0b84b4d-a409-f28c-6eba-7908153c1cdd`。結構、class、驗證細節見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)。改 14 則任何一則時，首頁與本頁要一起改。
 
 站台不是 Enterprise 方案：頁面分支不可用（`create_branch` 回 403），也不能單頁發布；任何發布都是整站。
 
