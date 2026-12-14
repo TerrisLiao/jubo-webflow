@@ -7,7 +7,7 @@
 | staging | 未發布 | — | 需授權 |
 | production | 未發布 | — | 需 Terris 授權；下一次整站 Publish 會一併帶上 |
 
-- 修改範圍：`/ai/amy` 頁面元素文字與連結、component instance 的 prop 值（CTA Button、CTA Section、Section Tag）、圖片 alt、頁面 SEO／OG。
+- 修改範圍：`/ai/amy` 頁面元素文字與連結、component instance 的 prop 值（CTA Button、CTA Section、Section Tag）、圖片 alt、頁面 SEO／OG、頁面 JSON-LD schema markup（BreadcrumbList 不變；SoftwareApplication 移除 offers；FAQPage 與頁面 FAQ 一致）。
 - 新增 class：`amy-usage_*`（flow、systems、card＋combo `is-system`／`is-quota`、shot、head、chip、text、link、bracket、stem、dot＋combo `is-top`／`is-bottom`／`is-end`、figure、number、unit、unit-sub、gauge、scale、note、pill）；含 medium、small、tiny 斷點。
 - 新增元素：額度流程 `2c075fae-b5d6-8af7-7410-fdb267772acd`（在 `amy-lens_price-grid` 前）。
 - 已移除：深色額度卡 `404277d2-…` 與全部 `amy-quota_*` class（含 combo）。

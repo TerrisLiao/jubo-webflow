@@ -24,6 +24,7 @@
 ## 已驗證
 
 - 全文讀回：無價格（$300／$650／$1,000、方案、點數）、無語音填表內容、無「督導訪視」字樣、無說明會日期、無「12 個月」。
+- 頁面 JSON-LD（Page settings 的 schema markup）：移除 SoftwareApplication 的 $300／$650／$1,000 offers 與舊 FAQ（一天只計一次、免費體驗、點數過期、大量購買）；FAQPage 改成和頁面上 8 題 FAQ 逐字一致；讀回確認（lastUpdated 2026-12-14T06:17:20Z）。
 - 所有 CTA 連到 /login（Page ID `6a99351569935637f1888b69`）。
 - 只改頁面元素文字、連結、可見性與 component instance 的 prop 值；未改共用 Component 定義、class、變數或站點程式碼。
 
