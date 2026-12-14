@@ -1,0 +1,33 @@
+{
+  "_說明": "CMS Collection「AI 功能」的種子資料，也是本機預覽用來模擬 Collection List 的來源。Webflow 上以 CMS 為準；這份檔案只在建立或重建項目時使用。名稱、狀態、日期待各產品線 PM 確認。",
+  "lines": [
+    { "key": "residential", "label": "住宿型", "field": "住宿型" },
+    { "key": "daycare", "label": "日照型", "field": "日照型" },
+    { "key": "homecare", "label": "居服型", "field": "居服型" },
+    { "key": "project", "label": "專案", "field": "專案導入" }
+  ],
+  "items": [
+    { "slug": "amy", "name": "Amy 全人脈絡透鏡", "type": "摘要", "lines": ["homecare"], "status": "已上線", "date": "2026-08-01", "flagship": true, "order": 10, "link": "/ai/amy",
+      "summary": "家訪前，一頁看懂個案全貌。", "reads": "服務紀錄、居服回報、電訪紀錄、家訪紀錄、ADL／IADL、照顧計畫", "check": "由督導判讀" },
+    { "slug": "ibee", "name": "iBee 照管小幫手", "type": "自動化", "lines": ["daycare", "homecare"], "status": "已上線", "date": "2026-07-01", "flagship": true, "order": 20, "link": "/contact",
+      "summary": "自動比對照管額度與服務項目，一鍵匯入照顧計畫。", "reads": "照管平台照顧計畫、服務項目次數、照管額度", "check": "不自動送出申報，由人員確認" },
+    { "slug": "n-copilot", "name": "N.Copilot", "type": "對話", "lines": ["project"], "status": "專案導入", "date": "", "flagship": true, "order": 30, "link": "/contact",
+      "summary": "專為照護工作打造的 AI 智慧助理，依組織資料與資安需求規劃。", "reads": "派案資料、訪談紀錄", "check": "回答附來源，由人員查證" },
+    { "slug": "handover-summary", "name": "交班紀錄 AI", "type": "摘要", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 40, "link": "",
+      "summary": "把交班內容與照護紀錄整理成重點摘要，降低漏接與重複查找。", "reads": "外診紀錄、用藥紀錄、生理量測、護理紀錄", "check": "由護理師確認後存入" },
+    { "slug": "family-message", "name": "家庭聯絡簿 AI", "type": "生成", "lines": ["residential", "daycare"], "status": "已上線", "date": "", "flagship": false, "order": 50, "link": "",
+      "summary": "把照護紀錄轉成家屬更容易理解的訊息，溝通更即時、更有溫度。", "reads": "每日照護紀錄、生理量測", "check": "確認後才送出給家屬" },
+    { "slug": "home-visit-summary", "name": "家訪紀錄 AI", "type": "摘要", "lines": ["homecare"], "status": "已上線", "date": "", "flagship": false, "order": 60, "link": "",
+      "summary": "整理家訪、電訪與個案近況，讓追蹤重點更清楚，方便團隊接續服務。", "reads": "家訪紀錄、電訪紀錄、個案近況", "check": "由督導確認" },
+    { "slug": "quality-rewrite", "name": "品監 AI 潤飾", "type": "生成", "lines": ["residential"], "status": "已上線", "date": "2026-07-01", "flagship": false, "order": 70, "link": "",
+      "summary": "把品質監測紀錄換句話說，寫得更清楚。", "reads": "品監紀錄", "check": "由撰寫人確認" },
+    { "slug": "vitals-alert", "name": "生命徵象異常提醒", "type": "提醒", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 80, "link": "",
+      "summary": "協助看見需要追蹤的生理量測變化。", "reads": "生命徵象", "check": "由護理師判斷後續處置" },
+    { "slug": "wound-assessment", "name": "傷口自動評估", "type": "評估", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 90, "link": "",
+      "summary": "依傷口照片與評估紀錄，協助完成壓力性損傷評估。", "reads": "傷口照片、傷口評估", "check": "由護理師確認評估結果" },
+    { "slug": "nursing-note-suggest", "name": "護理紀錄模組推薦", "type": "生成", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 100, "link": "",
+      "summary": "依護理評估內容推薦紀錄模組，減少重複填寫。", "reads": "護理評估", "check": "由護理師選用" },
+    { "slug": "voice-input", "name": "語音輸入", "type": "輸入", "lines": ["homecare"], "status": "即將推出", "date": "", "flagship": false, "order": 110, "link": "",
+      "summary": "用說的完成訪視紀錄，自動帶出個案資料並依訪視範本分類。", "reads": "個案資料、訪視範本", "check": "由督導確認" }
+  ]
+}

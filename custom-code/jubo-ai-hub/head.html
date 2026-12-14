@@ -1,0 +1,82 @@
+<!-- Jubo AI Hub head（Page settings → Inside <head>）。來源：repo custom-code/jubo-ai-hub/head.html；修改時先改 repo。 -->
+<style id="jubo-ai-hub-head">
+/* Only what Webflow class styles cannot express: state attributes set by motion.js, descendant hovers,
+   keyframes, the pinned desktop layout (data-hub-mode="pin") and reduced motion. Layout and colour live in
+   the Webflow styles (custom-code/jubo-ai-hub/page.css). */
+.jubo-ai-hub_component{-webkit-font-smoothing:antialiased}
+.jubo-ai-hub_component a:focus-visible{outline:2px solid #00b2c0;outline-offset:3px;border-radius:.5rem}
+.jubo-ai-hub_link:hover .jubo-ai-hub_link-arrow,.jubo-ai-hub_card-link:hover .jubo-ai-hub_link-arrow{transform:translateX(4px)}
+.jah-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Star-flare portal: one WebGL canvas created by motion.js. The static SVG underneath is the fallback. */
+.jah-canvas{position:absolute;top:0;left:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
+[data-hub-gl="on"] .jah-canvas{opacity:1}
+[data-hub-gl="on"] .jubo-ai-hub_portal-origin{visibility:hidden}
+.jubo-ai-hub_portal-art{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+
+/* Desktop: the stage slides under the in-flow navbar so the first screen is full-bleed. motion.js measures the navbar into --jah-nav. */
+@media (min-width:992px){
+ .section_ai-hub-stage{margin-top:calc(-1*var(--jah-nav,0px))}
+ .jubo-ai-hub_beat[data-hub-beat="hero"]{padding-top:calc(var(--jah-nav,0px) + 2rem)}
+}
+
+/* Pinned desktop layout. motion.js sets data-hub-mode="pin" at ≥992×620 without reduced motion; otherwise "flow". */
+[data-hub-mode="pin"] .jubo-ai-hub_stage-pin{height:100vh;min-height:38.75rem}
+[data-hub-mode="pin"] .jubo-ai-hub_stage-main{position:absolute;top:0;right:0;bottom:0;left:0}
+[data-hub-mode="pin"] .jubo-ai-hub_beat{position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding-top:0;padding-bottom:0}
+[data-hub-mode="pin"] .jubo-ai-hub_beat[data-hub-beat="hero"]{padding-top:var(--jah-nav,0px);padding-bottom:2rem}
+@media (max-height:760px){[data-hub-mode="pin"] .jubo-ai-hub_hint{display:none}}
+[data-hub-mode="pin"] .jubo-ai-hub_beat:not([data-hub-beat="hero"]){visibility:hidden;opacity:0}
+[data-hub-mode="pin"] .jubo-ai-hub_rail{display:flex;transform:translateY(-50%)}
+.jubo-ai-hub_rail-dot[data-on]{height:1.5rem;opacity:.85}
+[data-hub-mode="pin"] .jubo-ai-hub_demo-pin{height:100vh;min-height:38.75rem;padding-top:0;padding-bottom:0}
+
+/* Demo states. Without data-hub-live (no JS, reduced motion) the finished state is shown. */
+[data-hub-live] .jubo-ai-hub_step:not([data-on]){opacity:.36}
+[data-hub-live] .jubo-ai-hub_ai-line,[data-hub-live] .jubo-ai-hub_ai-confirm{opacity:0;transform:translateY(10px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+[data-hub-live][data-hub-step="3"] .jubo-ai-hub_ai-line,[data-hub-live][data-hub-step="3"] .jubo-ai-hub_ai-confirm{opacity:1;transform:none}
+[data-hub-live][data-hub-step="3"] .jubo-ai-hub_ai-line:nth-child(2){transition-delay:.12s}
+[data-hub-live][data-hub-step="3"] .jubo-ai-hub_ai-line:nth-child(3){transition-delay:.24s}
+[data-hub-live][data-hub-step="3"] .jubo-ai-hub_ai-confirm{transition-delay:.42s}
+[data-hub-step="1"] .jubo-ai-hub_ai-button{transform:scale(.94)}
+/* Thinking: the three result rows wait as shimmering placeholders, then the text arrives. */
+[data-hub-live] .jubo-ai-hub_ai-text,[data-hub-live] .jubo-ai-hub_ai-src{transition:opacity .5s ease}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_ai-line{opacity:1;transform:none;background-image:linear-gradient(100deg,rgba(32,237,241,0) 30%,rgba(32,237,241,.28) 50%,rgba(32,237,241,0) 70%);background-size:220% 100%;animation:jah-shimmer 1.5s linear infinite}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_ai-line:nth-child(2){animation-delay:.15s}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_ai-line:nth-child(3){animation-delay:.3s}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_ai-text,[data-hub-live][data-hub-step="2"] .jubo-ai-hub_ai-src{opacity:0}
+@keyframes jah-shimmer{0%{background-position:120% 0}100%{background-position:-100% 0}}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_record{animation:jah-read 1.8s ease-in-out infinite}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_record[data-hub-src="2"]{animation-delay:.2s}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_record[data-hub-src="3"]{animation-delay:.4s}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_record[data-hub-src="4"]{animation-delay:.6s}
+[data-hub-live][data-hub-step="3"] .jubo-ai-hub_record:not([data-hub-src="3"]){border-color:#00b2c0}
+@keyframes jah-read{0%,100%{border-color:rgba(21,23,23,.08);box-shadow:0 0 0 0 rgba(32,237,241,0)}45%{border-color:#20edf1;box-shadow:0 0 0 4px rgba(32,237,241,.2)}}
+
+/* 「AI 正在思考」: the two halves of the star-flare mark breathe apart while Aurora colours pass through them,
+   and an Aurora edge travels round the panel. Idle and done are the still Teal Air mark. */
+.jubo-ai-hub_spark-mark path{transform-box:fill-box;transform-origin:50% 50%}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_spark-mark path{animation:jah-think-a 1.5s cubic-bezier(.45,0,.55,1) infinite,jah-aurora 3s linear infinite}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_spark-mark path:nth-of-type(2){animation-name:jah-think-b,jah-aurora;animation-delay:0s,-1.5s}
+[data-hub-live][data-hub-step="3"] .jubo-ai-hub_spark{animation:jah-settle .7s cubic-bezier(.34,1.56,.64,1) 1}
+@keyframes jah-think-a{0%,100%{transform:translate(0,0)}50%{transform:translate(-9%,7%)}}
+@keyframes jah-think-b{0%,100%{transform:translate(0,0)}50%{transform:translate(9%,-7%)}}
+@keyframes jah-aurora{0%,100%{fill:#20edf1}25%{fill:#00b2c0}50%{fill:#aed353}75%{fill:#d3d730}}
+@keyframes jah-settle{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+@property --jah-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.jubo-ai-hub_ai::before{content:"";position:absolute;inset:-1px;z-index:1;padding:1.5px;border-radius:inherit;background:conic-gradient(from var(--jah-a),#20edf1,#00b2c0,#aed353,#d3d730,#20edf1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none;transition:opacity .5s ease}
+[data-hub-live][data-hub-step="2"] .jubo-ai-hub_ai::before{opacity:1;animation:jah-edge 2.4s linear infinite}
+@keyframes jah-edge{to{--jah-a:360deg}}
+[data-hub-step="2"] .jubo-ai-hub_ai-status::after{content:"";display:inline-block;width:1.25em;text-align:left;animation:jah-dots 1.2s steps(1) infinite}
+@keyframes jah-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* Catalog states (filter chips, status colours) */
+.jubo-ai-hub_filter-chip[aria-pressed="true"]{border-color:#151717;background-color:#151717;color:#fff}
+.jubo-ai-hub_filter-chip[hidden],.jubo-ai-hub_catalog-item[hidden],.w-dyn-item[hidden]{display:none}
+.jubo-ai-hub_card-status[data-status="即將推出"]{border-color:rgba(21,23,23,.2);background-color:transparent}
+.jubo-ai-hub_card-status[data-status="專案導入"]{background-color:#151717;color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+ .jubo-ai-hub_component *,.jubo-ai-hub_component *::before,.jubo-ai-hub_component *::after{animation:none!important;transition:none!important}
+}
+</style>
