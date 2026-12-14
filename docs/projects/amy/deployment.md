@@ -3,10 +3,12 @@
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
 | Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`，無 PR | 2026-12-14 | 本目錄 |
-| Webflow Designer | 草稿頁 `/ai/amy-icare-draft` 已改文案 | 2026-12-14 | `get_all_elements` 讀回 |
+| Webflow Designer | 正式頁 `/ai/amy` 已改文案與 SEO | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
 | staging | 未發布 | — | 需授權 |
-| production | 未發布；`/ai/amy` 未改 | — | 需 Terris 授權 |
+| production | 未發布 | — | 需 Terris 授權；下一次整站 Publish 會一併帶上 |
 
-- 修改範圍：只動草稿頁元素與 component instance 的 prop 值（CTA Button `94d201a5-…5ffd41`、CTA Section #1 `51a86b9e-…482b`、Section Tag `d0142806-…0a93`）。
+- 修改範圍：`/ai/amy` 頁面元素文字與連結、component instance 的 prop 值（CTA Button、CTA Section、Section Tag）、圖片 alt、頁面 SEO／OG。
+- 刪除元素：S6 卡片一原本的「／20 次」String（`79ec4dc3-0acb-39e0-ff93-27f1b52c6465`）。
 - 隱藏元素：HtmlEmbed `36e9cac2-efb6-1262-2770-09b38703f385`、`cd50f668-e399-4d8b-ff3a-88ba3ee0a6c1`，visibility=false，可直接改回。
-- 回退：草稿頁未發布，正式頁不受影響；如需回復 OpenBot 版，可用 Webflow 頁面版本紀錄。
+- 回退：發布前可用 Webflow 頁面版本紀錄回到改版前；production 目前仍是舊版。
+- 待人工：在 Designer 刪除 `/ai/amy-icare-draft`（Pages 面板 → 頁面設定 → Delete）。
