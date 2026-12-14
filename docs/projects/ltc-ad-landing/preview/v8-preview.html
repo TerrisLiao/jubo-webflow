@@ -69,13 +69,18 @@
 .ltc6-hero_pill-text{display:flex;flex-direction:column}
 .ltc6-hero_pill-num{font-size:1.375rem;line-height:1.1;font-weight:500}
 .ltc6-hero_pill-label{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.3}
-.ltc6-hero_tile{position:absolute;display:flex;align-items:center;justify-content:center;padding:.375rem;border:1px solid rgba(255,255,255,.95);border-radius:1.25rem;background-image:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(14px);box-shadow:0 16px 34px -20px rgba(20,33,61,.35)}
+.ltc6-hero_tile{position:absolute;display:flex;align-items:center;justify-content:center;padding:.375rem;border:1px solid rgba(255,255,255,.95);border-radius:1.25rem;background-image:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(14px);box-shadow:0 16px 34px -20px rgba(20,33,61,.35);width:auto;height:auto}
 .ltc6-hero_tile.is-1{left:22%;top:1%}
 .ltc6-hero_tile.is-2{left:88%;top:22%}
 .ltc6-hero_tile.is-3{left:12%;top:84%}
-.ltc6-hero_tile-in{display:flex;align-items:center;grid-column-gap:.5rem;padding:.375rem 1rem .375rem .375rem;border-radius:.875rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.9375rem;font-weight:500;line-height:1.2;box-shadow:0 6px 14px -8px rgba(20,33,61,.3)}
+.ltc6-hero_tile-in{display:flex;align-items:center;grid-column-gap:.5rem;padding:.375rem 1rem .375rem .375rem;border-radius:.875rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.9375rem;font-weight:500;line-height:1.2;box-shadow:0 6px 14px -8px rgba(20,33,61,.3);width:auto;height:auto}
+/* ltc6-hero_tile 與 ltc6-hero_tile-in 的 width／height:auto 只為了蓋掉站台 shared CSS 裡 v8.1 留下的固定寬高；Webflow v8.2 起已經沒有這兩個值 */
 .ltc6-hero_tile-icon{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2rem;height:2rem}
 .ltc6-hero_tile-text{white-space:nowrap}
+.ltc6-hero_device{display:none;position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:1.25rem;background-color:var(--neutral--white);box-shadow:0 28px 56px -22px rgba(20,33,61,.4)}
+.ltc6-hero_device-img{position:absolute;left:-125.45%;top:-13.48%;width:290.91%;max-width:none;height:auto}
+.ltc6-hero_card{display:none;position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:.875rem;background-color:var(--neutral--white);box-shadow:0 24px 48px -18px rgba(20,33,61,.42)}
+.ltc6-hero_card-img{position:absolute;left:-65.84%;top:-86.31%;width:231.88%;max-width:none;height:auto}
 .ltc6-hero_content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:44rem;text-align:center;grid-row-gap:1.5rem}
 .ltc6-hero_tag{padding:.375rem 1.125rem;border:1px solid rgba(0,178,192,.35);border-radius:80rem;background-color:rgba(255,255,255,.7);color:var(--primary--accent);font-size:.9375rem;letter-spacing:.06em}
 .ltc6-hero_h1{margin:0;color:var(--neutral--black);font-size:5.5rem;line-height:1.16;font-weight:300;letter-spacing:.05em}
@@ -306,7 +311,6 @@
 .ltc6-product_ai{grid-row-gap:.875rem;padding:1rem}
 .ltc6-product_ai-icon{width:4rem}
 .ltc6-product_panel{width:90%;padding:.875rem}
-.ltc6-hero_rings{top:36%;width:28rem}
 .ltc6-type_menu{grid-column-gap:.5rem}
 .ltc6-type_tab-img{width:2.75rem;height:2.75rem}
 .ltc6-type_tab-name{font-size:.9375rem}
@@ -332,7 +336,24 @@
 .ltc6-sticky{display:flex}
 .ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
 .ltc6-book_field{grid-column-start:1;grid-column-end:-1}
-.section_ltc6-hero{min-height:auto}
+/* v8.4 手機首屏做成 SaaS app 歡迎頁：標誌置中，上方一支微傾的 Jubo App 手機加一張家屬血壓卡，文案置中，主要按鈕滿寬放在底部；捲動後由底部浮動按鈕在同一位置接手 */
+.section_ltc6-hero{min-height:100svh}
+.ltc6-hero_wash{background-image:linear-gradient(180deg,rgba(248,248,248,0) 94%,#f8f8f8 100%),linear-gradient(165deg,#bff3f7 0%,#d7ecff 36%,#e6e0ff 68%,#f3edff 100%)}
+.ltc6-hero_bar{justify-content:center}
+.ltc6-hero_stage{justify-content:flex-end;padding:max(13rem,calc(100svh - 25.5rem)) 1.25rem 1.25rem}
+.ltc6-hero_content{align-self:stretch;grid-row-gap:.875rem}
+.ltc6-hero_h1{line-height:1.1}
+.ltc6-hero_sub{line-height:1.7}
+.ltc6-hero_cta{align-self:stretch;margin-top:.5rem}
+.ltc6_btn-wrap.is-hero{flex-grow:1;min-height:3.25rem}
+.ltc6-hero_rings{display:none}
+/* 主視覺高度＝首屏扣掉文案後剩下的空間，最高 20rem；高螢幕時在剩餘空間裡垂直置中 */
+.ltc6-hero_orbit{position:absolute;left:50%;top:max(1.25rem,calc(50svh - 23rem));display:block;width:20rem;height:clamp(10rem,calc(100svh - 28.5rem),20rem);max-width:none;margin-top:0;aspect-ratio:auto;transform:translate(-50%,0)}
+.ltc6-hero_pill{display:none}
+.ltc6-hero_device{display:block;left:50%;top:0;height:100%;aspect-ratio:385/564;transform:translate(-80%,0) perspective(60rem) rotateY(14deg) rotate(-3deg)}
+.ltc6-hero_card{display:block;left:50%;top:46%;height:40%;aspect-ratio:483/314;transform:translate(-14%,0) perspective(60rem) rotateY(-12deg) rotate(2deg)}
+.ltc6-sticky{left:1.25rem;right:1.25rem;bottom:1.25rem}
+.ltc6_btn-wrap.is-sticky{flex-grow:1;min-height:3.25rem}
 .ltc6-hero_bar-link{display:none}
 .ltc6_chips.is-hide-mobile{display:none}
 .ltc6-type_mods.is-hide-mobile{display:none}
@@ -354,7 +375,7 @@
 
 <style>
 /* B. Webflow 頁面自訂程式碼（Head）原文 */
-/* 智齡 v8.3 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
+/* 智齡 v8.4 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
 /* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
@@ -371,9 +392,12 @@
 /* 客戶見證沿用官網 testimonial cards 結構，左側標題在桌機黏住 */
 @media screen and (min-width:768px){.section_testimonial_cards .testimonial_cards_content-left{position:sticky;top:10%}}
 [data-ltc-tab]:focus-visible{outline:2px solid #00b2c0;outline-offset:3px}
+/* 矮螢幕手機（例如 iPhone SE）首屏放不下：收起標籤、縮小主標與主視覺，讓主要按鈕留在第一屏底部 */
+@media screen and (max-width:767px) and (max-height:600px){.ltc6-hero_tag{display:none}.ltc6-hero_h1{font-size:2.5rem}.ltc6-hero_stage{padding-top:max(9rem,calc(100svh - 22rem))}.ltc6-hero_orbit{height:clamp(7.5rem,calc(100svh - 25rem),20rem)}}
 @keyframes ltc6Float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @keyframes ltc6Pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @keyframes ltc6Rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ltc6Lift{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes ltc6Fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* 本頁每一區都有自己的底色，看不到站台共用的 Page Gradient BG；它整頁模糊加動畫會拖慢捲動，所以本頁隱藏 */
 .home-gradient-bg{display:none}
@@ -381,6 +405,7 @@
 @keyframes ltc6Flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .is-motion .ltc6-hero_pill,.is-motion .ltc6-hero_tile{animation:ltc6Pop .9s cubic-bezier(.3,1.4,.5,1) both,ltc6Float 6s ease-in-out infinite}
 .is-motion .ltc6-hero_pill.is-1{animation-delay:1s,2s}.is-motion .ltc6-hero_pill.is-2{animation-delay:1.14s,2.6s}.is-motion .ltc6-hero_pill.is-3{animation-delay:1.28s,3.1s}
+.is-motion .ltc6-hero_device{animation:ltc6Lift 1s .2s cubic-bezier(.2,.7,.2,1) both}.is-motion .ltc6-hero_card{animation:ltc6Pop .9s .7s cubic-bezier(.3,1.4,.5,1) both,ltc6Float 6s 1.6s ease-in-out infinite}
 .is-motion .ltc6-hero_tile.is-1{animation-delay:1.4s,2.2s}.is-motion .ltc6-hero_tile.is-2{animation-delay:1.5s,3.3s}.is-motion .ltc6-hero_tile.is-3{animation-delay:1.6s,2.7s}
 .is-motion .ltc6-hero_content>*{animation:ltc6Rise 1s cubic-bezier(.2,.7,.2,1) both}
 .is-motion .ltc6-hero_content>*:nth-child(2){animation-delay:.12s}.is-motion .ltc6-hero_content>*:nth-child(3){animation-delay:.28s}.is-motion .ltc6-hero_content>*:nth-child(4){animation-delay:.42s}
@@ -512,6 +537,8 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
       <div class="ltc6-hero_tile is-1"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M14.6666 9.3335C13.4533 9.3335 12.3133 9.66683 11.3333 10.2335C13.3266 11.3868 14.6666 13.5335 14.6666 16.0002C14.6666 18.4668 13.3266 20.6135 11.3333 21.7668C12.3133 22.3335 13.4533 22.6668 14.6666 22.6668C18.3466 22.6668 21.3333 19.6802 21.3333 16.0002C21.3333 12.3202 18.3466 9.3335 14.6666 9.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">住宿型</div></div></div>
       <div class="ltc6-hero_tile is-2"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M12.5065 11.2272L11.3065 10.0339L10.3665 10.9739L11.5598 12.1672L12.5065 11.2272ZM10.6665 15.0005H8.6665V16.3339H10.6665V15.0005ZM16.6665 8.36719H15.3332V10.3339H16.6665V8.36719ZM21.6332 10.9739L20.6932 10.0339L19.4998 11.2272L20.4398 12.1672L21.6332 10.9739ZM19.4932 20.1072L20.6865 21.3072L21.6265 20.3672L20.4265 19.1739L19.4932 20.1072ZM21.3332 15.0005V16.3339H23.3332V15.0005H21.3332ZM15.9998 11.6672C13.7932 11.6672 11.9998 13.4605 11.9998 15.6672C11.9998 17.8739 13.7932 19.6672 15.9998 19.6672C18.2065 19.6672 19.9998 17.8739 19.9998 15.6672C19.9998 13.4605 18.2065 11.6672 15.9998 11.6672ZM15.3332 22.9672H16.6665V21.0005H15.3332V22.9672ZM10.3665 20.3605L11.3065 21.3005L12.4998 20.1005L11.5598 19.1605L10.3665 20.3605Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">日照型</div></div></div>
       <div class="ltc6-hero_tile is-3"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M21.3334 19.3335H16.6667L15.2734 18.8468L15.4934 18.2202L16.6667 18.6668H18.5467C18.9801 18.6668 19.3334 18.3135 19.3334 17.8802C19.3334 17.5535 19.1267 17.2602 18.8201 17.1402L13.9801 15.3335H12.6667V21.3468L17.3334 22.6668L22.6734 20.6668C22.6667 19.9335 22.0734 19.3335 21.3334 19.3335Z" fill="#F0FEFF"/> <path d="M18.6667 10.1668C19.1001 9.66016 19.7734 9.3335 20.4667 9.3335C21.7001 9.3335 22.6667 10.3002 22.6667 11.5335C22.6667 13.0468 20.7267 14.8002 18.6667 16.6668C16.6067 14.7935 14.6667 13.0402 14.6667 11.5335C14.6667 10.3002 15.6334 9.3335 16.8667 9.3335C17.5601 9.3335 18.2334 9.66016 18.6667 10.1668Z" fill="#F0FEFF"/> <path d="M11.3334 15.3335H8.66675V22.6668H11.3334V15.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">居服型</div></div></div>
+      <div class="ltc6-hero_device"><img class="ltc6-hero_device-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a3cdfb1e0fdd27ee9a6a37d_ProductPage-UI-hiapp.png" alt="" width="1120" height="680" loading="lazy"></div>
+      <div class="ltc6-hero_card"><img class="ltc6-hero_card-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6af52b0a82e1b1efb1d5c0e2_ProductPage-UI-familyline-residential.webp" alt="" width="1120" height="680" loading="lazy"></div>
     </div>
     <div class="ltc6-hero_content">
       <div class="ltc6-hero_tag">長照機構的數位夥伴</div>
