@@ -77,10 +77,43 @@
 /* ltc6-hero_tile 與 ltc6-hero_tile-in 的 width／height:auto 只為了蓋掉站台 shared CSS 裡 v8.1 留下的固定寬高；Webflow v8.2 起已經沒有這兩個值 */
 .ltc6-hero_tile-icon{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2rem;height:2rem}
 .ltc6-hero_tile-text{white-space:nowrap}
-.ltc6-hero_device{display:none;position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:1.25rem;background-color:var(--neutral--white);box-shadow:0 28px 56px -22px rgba(20,33,61,.4)}
-.ltc6-hero_device-img{position:absolute;left:-125.45%;top:-13.48%;width:290.91%;max-width:none;height:auto}
-.ltc6-hero_card{display:none;position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:.875rem;background-color:var(--neutral--white);box-shadow:0 24px 48px -18px rgba(20,33,61,.42)}
-.ltc6-hero_card-img{position:absolute;left:-65.84%;top:-86.31%;width:231.88%;max-width:none;height:auto}
+.ltc6-hero_dash{display:none}
+.ltc6-hero_dash-in{position:absolute;left:50%;top:50%;display:grid;width:20.5em;height:13em;padding:.35em .3em;grid-template-columns:1.06fr 1fr;grid-template-rows:1fr 1fr;grid-column-gap:.55em;grid-row-gap:.55em;transform:translate(-50%,-50%);color:#3e4149;font-size:1rem;line-height:1.35}
+.ltc6-hero_widget{position:relative;display:flex;flex-direction:column;min-width:0;padding:.6em .7em;border:1px solid rgba(255,255,255,.95);border-radius:.9em;background-color:var(--neutral--white);box-shadow:0 .9em 1.8em -1em rgba(20,33,61,.32)}
+.ltc6-hero_widget.is-vital{grid-row-start:1;grid-row-end:3;justify-content:space-between;padding-top:.75em;padding-bottom:.8em}
+.ltc6-hero_widget.is-attend{justify-content:space-between}
+.ltc6-hero_widget-head{display:flex;align-items:baseline;justify-content:space-between;grid-column-gap:.4em}
+.ltc6-hero_widget-title{color:#26292e;font-size:.66em;font-weight:500;white-space:nowrap}
+.ltc6-hero_widget-meta{color:#8a9096;font-size:.48em;white-space:nowrap}
+.ltc6-hero_widget-chip{padding:.1em .55em;border-radius:80rem;background-color:#dffafd;color:#0b8c99;font-size:.46em;white-space:nowrap}
+.ltc6-hero_donut{position:relative;width:6.6em;height:6.6em;margin-left:auto;margin-right:auto}
+.ltc6-hero_donut-center{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ltc6-hero_donut-num{color:#26292e;font-size:1.35em;line-height:1.05;font-weight:600;font-variant-numeric:tabular-nums}
+.ltc6-hero_donut-label{color:#8a9096;font-size:.46em}
+.ltc6-hero_legend{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:.4em;grid-row-gap:.3em}
+.ltc6-hero_legend-item{display:flex;align-items:center;grid-column-gap:.3em;font-size:.54em;white-space:nowrap}
+.ltc6-hero_legend-item.is-normal{color:#0fa69e}
+.ltc6-hero_legend-item.is-unstable{color:#c98b01}
+.ltc6-hero_legend-item.is-urgent{color:#a51101}
+.ltc6-hero_legend-item.is-none{color:#5d6166}
+.ltc6-hero_legend-dot{flex-grow:0;flex-shrink:0;flex-basis:auto;width:.75em;height:.75em;border-radius:.2em;background-color:currentColor}
+.ltc6-hero_legend-label{color:#3e4149}
+.ltc6-hero_legend-num{font-weight:500}
+.ltc6-hero_attend-sum{display:flex;align-items:baseline;grid-column-gap:.35em}
+.ltc6-hero_attend-num{color:#26292e;font-size:1.4em;line-height:1.05;font-weight:600;font-variant-numeric:tabular-nums}
+.ltc6-hero_attend-unit{margin-left:.1em;font-size:.45em;font-weight:400}
+.ltc6-hero_attend-label{color:#8a9096;font-size:.5em}
+.ltc6-hero_attend-rows{display:flex;flex-direction:column;grid-row-gap:.28em}
+.ltc6-hero_attend-row{display:flex;align-items:center;grid-column-gap:.45em;font-size:.48em}
+.ltc6-hero_attend-key{flex-grow:0;flex-shrink:0;flex-basis:auto;color:#5d6166}
+.ltc6-hero_attend-track{position:relative;flex-grow:1;flex-shrink:1;flex-basis:0%;overflow:hidden;height:.8em;border-radius:80rem;background-color:#eef1f4}
+.ltc6-hero_attend-fill{position:relative;overflow:hidden;width:99.6%;height:100%;border-radius:80rem;background-color:#0fa69e}
+.ltc6-hero_attend-fill.is-small{width:.8em}
+.ltc6-hero_attend-val{flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.6em;color:#0fa69e;font-weight:600;text-align:right}
+.ltc6-hero_bp-chart{position:relative;flex-grow:1;flex-shrink:1;flex-basis:0%;min-height:0;margin-top:.15em}
+.ltc6-hero_bp-tip{position:absolute;left:50%;top:0;display:flex;align-items:center;grid-column-gap:.3em;padding:.12em .2em .12em .45em;border-radius:.3em;background-color:#e86f2f;box-shadow:0 .3em .6em -.3em rgba(232,111,47,.8);color:var(--neutral--white);font-size:.5em;font-weight:600;line-height:1.3;white-space:nowrap;transform:translate(-50%,0)}
+.ltc6-hero_bp-flag{padding:0 .35em;border-radius:.25em;background-color:var(--neutral--white);color:#e86f2f;font-size:.85em}
+.ltc6-hero_bp-axis{display:flex;justify-content:space-between;color:#8a9096;font-size:.42em;line-height:1.2}
 .ltc6-hero_content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:44rem;text-align:center;grid-row-gap:1.5rem}
 .ltc6-hero_tag{padding:.375rem 1.125rem;border:1px solid rgba(0,178,192,.35);border-radius:80rem;background-color:rgba(255,255,255,.7);color:var(--primary--accent);font-size:.9375rem;letter-spacing:.06em}
 .ltc6-hero_h1{margin:0;color:var(--neutral--black);font-size:5.5rem;line-height:1.16;font-weight:300;letter-spacing:.05em}
@@ -339,7 +372,7 @@
 .ltc6-sticky{display:flex}
 .ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
 .ltc6-book_field{grid-column-start:1;grid-column-end:-1}
-/* v8.4 手機首屏做成 SaaS app 歡迎頁：標誌置中，上方一支微傾的 Jubo App 手機加一張家屬血壓卡，文案置中，主要按鈕滿寬放在底部；捲動後由底部浮動按鈕在同一位置接手 */
+/* 手機首屏做成 SaaS app 歡迎頁：標誌置中，上方是三張照著智齡系統真實畫面重畫的小工具（生命徵象、日常紀錄總表、家屬血壓趨勢），文案置中，主要按鈕滿寬放在底部；捲動後由底部浮動按鈕在同一位置接手（v8.4 起；v8.5 小工具取代手機與血壓卡截圖） */
 .section_ltc6-hero{min-height:100svh}
 .ltc6-hero_wash{background-image:linear-gradient(180deg,rgba(248,248,248,0) 94%,#f8f8f8 100%),linear-gradient(165deg,#bff3f7 0%,#d7ecff 36%,#e6e0ff 68%,#f3edff 100%)}
 .ltc6-hero_bar{justify-content:center}
@@ -351,10 +384,9 @@
 .ltc6_btn-wrap.is-hero{flex-grow:1;min-height:3.25rem}
 .ltc6-hero_rings{display:none}
 /* 主視覺高度＝首屏扣掉文案後剩下的空間，最高 20rem；高螢幕時在剩餘空間裡垂直置中 */
-.ltc6-hero_orbit{position:absolute;left:50%;top:max(1.25rem,calc(50svh - 23rem));display:block;width:20rem;height:clamp(10rem,calc(100svh - 28.5rem),20rem);max-width:none;margin-top:0;aspect-ratio:auto;transform:translate(-50%,0)}
+.ltc6-hero_orbit{position:absolute;left:50%;top:max(1.25rem,calc(50svh - 23rem));display:block;width:calc(100% - 2.5rem);height:clamp(10rem,calc(100svh - 28.5rem),20rem);max-width:none;margin-top:0;aspect-ratio:auto;transform:translate(-50%,0)}
 .ltc6-hero_pill{display:none}
-.ltc6-hero_device{display:block;left:50%;top:0;height:100%;aspect-ratio:385/564;transform:translate(-80%,0) perspective(60rem) rotateY(14deg) rotate(-3deg)}
-.ltc6-hero_card{display:block;left:50%;top:46%;height:40%;aspect-ratio:483/314;transform:translate(-14%,0) perspective(60rem) rotateY(-12deg) rotate(2deg)}
+.ltc6-hero_dash{display:block;position:absolute;top:0;right:0;bottom:0;left:0}
 .ltc6-sticky{left:1.25rem;right:1.25rem;bottom:1.25rem}
 .ltc6_btn-wrap.is-sticky{flex-grow:1;min-height:3.25rem}
 .ltc6-hero_bar-link{display:none}
@@ -408,7 +440,6 @@
 @keyframes ltc6Flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .is-motion .ltc6-hero_pill,.is-motion .ltc6-hero_tile{animation:ltc6Pop .9s cubic-bezier(.3,1.4,.5,1) both,ltc6Float 6s ease-in-out infinite}
 .is-motion .ltc6-hero_pill.is-1{animation-delay:1s,2s}.is-motion .ltc6-hero_pill.is-2{animation-delay:1.14s,2.6s}.is-motion .ltc6-hero_pill.is-3{animation-delay:1.28s,3.1s}
-.is-motion .ltc6-hero_device{animation:ltc6Lift 1s .2s cubic-bezier(.2,.7,.2,1) both}.is-motion .ltc6-hero_card{animation:ltc6Pop .9s .7s cubic-bezier(.3,1.4,.5,1) both,ltc6Float 6s 1.6s ease-in-out infinite}
 .is-motion .ltc6-hero_tile.is-1{animation-delay:1.4s,2.2s}.is-motion .ltc6-hero_tile.is-2{animation-delay:1.5s,3.3s}.is-motion .ltc6-hero_tile.is-3{animation-delay:1.6s,2.7s}
 .is-motion .ltc6-hero_content>*{animation:ltc6Rise 1s cubic-bezier(.2,.7,.2,1) both}
 .is-motion .ltc6-hero_content>*:nth-child(2){animation-delay:.12s}.is-motion .ltc6-hero_content>*:nth-child(3){animation-delay:.28s}.is-motion .ltc6-hero_content>*:nth-child(4){animation-delay:.42s}
@@ -472,6 +503,46 @@
 .is-motion .ltc6-product_ai-tags .ltc6_chip::after{animation:ltc6ChipOn 6s ease-in-out infinite}
 .is-motion .ltc6-product_ai-tags .ltc6_chip:nth-child(2)::after{animation-delay:2s}
 .is-motion .ltc6-product_ai-tags .ltc6_chip:nth-child(3)::after{animation-delay:4s}
+/* 手機首屏三張小工具（照智齡系統畫面重畫）：圓環第一個 circle 是底環，四段從第 2 個開始；依序彈出後緩慢浮動；圓環四段依序畫出、中間數字跟著跳；出席長條填滿後有光掃過；血壓兩條線 8 秒一輪畫出、標出最高點與「偏高」提示再淡出。尺寸用 em，整組依容器高寬等比縮放。關閉動態效果時直接顯示完成的畫面 */
+.ltc6-hero_dash{container-type:size}
+.ltc6-hero_dash-in{font-size:min(calc(100cqh / 13),calc(100cqw / 20.5))}
+.ltc6-hero_donut-svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.ltc6-hero_donut-track{fill:none;stroke:#f1f3f5;stroke-width:15}
+.ltc6-hero_donut-seg{fill:none;stroke-width:15}
+.ltc6-hero_bp-svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.ltc6-hero_bp-band{fill:#e6f8f9}
+.ltc6-hero_bp-grid{stroke:#e3e7ea;stroke-width:1;vector-effect:non-scaling-stroke}
+.ltc6-hero_bp-guide{stroke:rgba(232,111,47,.4);stroke-width:1;vector-effect:non-scaling-stroke}
+.ltc6-hero_bp-line{fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ltc6-hero_bp-dot{fill:#fff;stroke:#e86f2f;stroke-width:1.5;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+.ltc6-hero_bp-tip::after{content:"";position:absolute;left:50%;top:100%;border:.3em solid transparent;border-top-color:#e86f2f;transform:translate(-50%,0)}
+.ltc6-hero_attend-fill::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));opacity:0}
+@keyframes ltc6DashIn{from{opacity:0;transform:translateY(1.2em) scale(.92)}to{opacity:1;transform:none}}
+@keyframes ltc6Bob{0%,100%{translate:0 0}50%{translate:0 -.3em}}
+@keyframes ltc6Seg{from{stroke-dasharray:0 100}}
+@keyframes ltc6Fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ltc6Shine{0%,55%{left:-40%;opacity:0}60%{opacity:1}85%,100%{left:110%;opacity:0}}
+@keyframes ltc6Alert{0%,100%{box-shadow:0 0 0 0 rgba(165,17,1,.45)}60%{box-shadow:0 0 0 .5em rgba(165,17,1,0)}}
+@keyframes ltc6BpLine{0%{stroke-dashoffset:100;opacity:0}2%{opacity:1}30%,86%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltc6BpDot{0%,28%{opacity:0;scale:0}34%{opacity:1;scale:1.5}38%,86%{opacity:1;scale:1}95%,100%{opacity:0;scale:1}}
+@keyframes ltc6BpTip{0%,32%{opacity:0;transform:translate(-50%,.5em) scale(.8)}39%,86%{opacity:1;transform:translate(-50%,0) scale(1)}95%,100%{opacity:0;transform:translate(-50%,0) scale(1)}}
+.is-motion .ltc6-hero_widget{animation:ltc6DashIn .8s cubic-bezier(.2,.8,.2,1) both,ltc6Bob 6s ease-in-out infinite}
+.is-motion .ltc6-hero_widget.is-vital{animation-delay:.15s,1.2s}
+.is-motion .ltc6-hero_widget.is-attend{animation-delay:.3s,2.4s}
+.is-motion .ltc6-hero_widget.is-bp{animation-delay:.45s,3.4s}
+.is-motion .ltc6-hero_donut-seg{animation:ltc6Seg .7s cubic-bezier(.4,0,.2,1) both}
+.is-motion .ltc6-hero_donut-seg:nth-of-type(2){animation-delay:.7s;animation-duration:.9s}
+.is-motion .ltc6-hero_donut-seg:nth-of-type(3){animation-delay:1.45s}
+.is-motion .ltc6-hero_donut-seg:nth-of-type(4){animation-delay:2s;animation-duration:.5s}
+.is-motion .ltc6-hero_donut-seg:nth-of-type(5){animation-delay:2.4s;animation-duration:.35s}
+.is-motion .ltc6-hero_legend-item.is-urgent .ltc6-hero_legend-dot{animation:ltc6Alert 1.8s 2.8s ease-out infinite}
+.is-motion .ltc6-hero_attend-fill{transform-origin:0 50%;animation:ltc6Fill 1.2s .8s cubic-bezier(.3,.8,.3,1) both}
+.is-motion .ltc6-hero_attend-row+.ltc6-hero_attend-row .ltc6-hero_attend-fill{animation-delay:1.3s;animation-duration:.6s}
+.is-motion .ltc6-hero_attend-fill::after{animation:ltc6Shine 3.6s 2.2s ease-in-out infinite}
+.is-motion .ltc6-hero_bp-line{stroke-dasharray:100 100;animation:ltc6BpLine 8s 1s ease-in-out infinite both}
+.is-motion .ltc6-hero_bp-line+.ltc6-hero_bp-line{animation-delay:1.25s}
+.is-motion .ltc6-hero_bp-dot,.is-motion .ltc6-hero_bp-guide{animation:ltc6BpDot 8s 1s ease-out infinite both}
+.is-motion .ltc6-hero_bp-tip{animation:ltc6BpTip 8s 1s cubic-bezier(.3,1.4,.5,1) infinite both}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 [data-reveal]{opacity:1;transform:none}
@@ -571,8 +642,23 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
       <div class="ltc6-hero_tile is-1"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M14.6666 9.3335C13.4533 9.3335 12.3133 9.66683 11.3333 10.2335C13.3266 11.3868 14.6666 13.5335 14.6666 16.0002C14.6666 18.4668 13.3266 20.6135 11.3333 21.7668C12.3133 22.3335 13.4533 22.6668 14.6666 22.6668C18.3466 22.6668 21.3333 19.6802 21.3333 16.0002C21.3333 12.3202 18.3466 9.3335 14.6666 9.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">住宿型</div></div></div>
       <div class="ltc6-hero_tile is-2"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M12.5065 11.2272L11.3065 10.0339L10.3665 10.9739L11.5598 12.1672L12.5065 11.2272ZM10.6665 15.0005H8.6665V16.3339H10.6665V15.0005ZM16.6665 8.36719H15.3332V10.3339H16.6665V8.36719ZM21.6332 10.9739L20.6932 10.0339L19.4998 11.2272L20.4398 12.1672L21.6332 10.9739ZM19.4932 20.1072L20.6865 21.3072L21.6265 20.3672L20.4265 19.1739L19.4932 20.1072ZM21.3332 15.0005V16.3339H23.3332V15.0005H21.3332ZM15.9998 11.6672C13.7932 11.6672 11.9998 13.4605 11.9998 15.6672C11.9998 17.8739 13.7932 19.6672 15.9998 19.6672C18.2065 19.6672 19.9998 17.8739 19.9998 15.6672C19.9998 13.4605 18.2065 11.6672 15.9998 11.6672ZM15.3332 22.9672H16.6665V21.0005H15.3332V22.9672ZM10.3665 20.3605L11.3065 21.3005L12.4998 20.1005L11.5598 19.1605L10.3665 20.3605Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">日照型</div></div></div>
       <div class="ltc6-hero_tile is-3"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M21.3334 19.3335H16.6667L15.2734 18.8468L15.4934 18.2202L16.6667 18.6668H18.5467C18.9801 18.6668 19.3334 18.3135 19.3334 17.8802C19.3334 17.5535 19.1267 17.2602 18.8201 17.1402L13.9801 15.3335H12.6667V21.3468L17.3334 22.6668L22.6734 20.6668C22.6667 19.9335 22.0734 19.3335 21.3334 19.3335Z" fill="#F0FEFF"/> <path d="M18.6667 10.1668C19.1001 9.66016 19.7734 9.3335 20.4667 9.3335C21.7001 9.3335 22.6667 10.3002 22.6667 11.5335C22.6667 13.0468 20.7267 14.8002 18.6667 16.6668C16.6067 14.7935 14.6667 13.0402 14.6667 11.5335C14.6667 10.3002 15.6334 9.3335 16.8667 9.3335C17.5601 9.3335 18.2334 9.66016 18.6667 10.1668Z" fill="#F0FEFF"/> <path d="M11.3334 15.3335H8.66675V22.6668H11.3334V15.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">居服型</div></div></div>
-      <div class="ltc6-hero_device"><img class="ltc6-hero_device-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a3cdfb1e0fdd27ee9a6a37d_ProductPage-UI-hiapp.png" alt="" width="1120" height="680" loading="lazy"></div>
-      <div class="ltc6-hero_card"><img class="ltc6-hero_card-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6af52b0a82e1b1efb1d5c0e2_ProductPage-UI-familyline-residential.webp" alt="" width="1120" height="680" loading="lazy"></div>
+      <div class="ltc6-hero_dash"><div class="ltc6-hero_dash-in">
+        <div class="ltc6-hero_widget is-vital">
+          <div class="ltc6-hero_widget-head"><div class="ltc6-hero_widget-title">今天生命徵象</div><div class="ltc6-hero_widget-meta">總覽 246人</div></div>
+          <div class="ltc6-hero_donut"><svg class="ltc6-hero_donut-svg" viewBox="0 0 100 100" aria-hidden="true"><circle class="ltc6-hero_donut-track" cx="50" cy="50" r="40"/><circle class="ltc6-hero_donut-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#66b1b5" stroke-dasharray="46.35 100" stroke-dashoffset="0"/><circle class="ltc6-hero_donut-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#767676" stroke-dasharray="32.13 100" stroke-dashoffset="-47.15"/><circle class="ltc6-hero_donut-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#cb8900" stroke-dasharray="14.24 100" stroke-dashoffset="-80.08"/><circle class="ltc6-hero_donut-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#a51101" stroke-dasharray="4.08 100" stroke-dashoffset="-95.12"/></svg><div class="ltc6-hero_donut-center"><div class="ltc6-hero_donut-num" data-ltc-count="246">246</div><div class="ltc6-hero_donut-label">量測後</div></div></div>
+          <div class="ltc6-hero_legend"><div class="ltc6-hero_legend-item is-normal"><div class="ltc6-hero_legend-dot"></div><div class="ltc6-hero_legend-label">正常</div><div class="ltc6-hero_legend-num">116人</div></div><div class="ltc6-hero_legend-item is-unstable"><div class="ltc6-hero_legend-dot"></div><div class="ltc6-hero_legend-label">不穩</div><div class="ltc6-hero_legend-num">37人</div></div><div class="ltc6-hero_legend-item is-urgent"><div class="ltc6-hero_legend-dot"></div><div class="ltc6-hero_legend-label">緊急</div><div class="ltc6-hero_legend-num">12人</div></div><div class="ltc6-hero_legend-item is-none"><div class="ltc6-hero_legend-dot"></div><div class="ltc6-hero_legend-label">未測</div><div class="ltc6-hero_legend-num">81人</div></div></div>
+        </div>
+        <div class="ltc6-hero_widget is-attend">
+          <div class="ltc6-hero_widget-head"><div class="ltc6-hero_widget-title">日常紀錄總表</div><div class="ltc6-hero_widget-meta">總覽 246人</div></div>
+          <div class="ltc6-hero_attend-sum"><div class="ltc6-hero_attend-num"><span data-ltc-count="245">245</span><span class="ltc6-hero_attend-unit">人</span></div><div class="ltc6-hero_attend-label">今天出席</div></div>
+          <div class="ltc6-hero_attend-rows"><div class="ltc6-hero_attend-row"><div class="ltc6-hero_attend-key">出席</div><div class="ltc6-hero_attend-track"><div class="ltc6-hero_attend-fill"></div></div><div class="ltc6-hero_attend-val">245</div></div><div class="ltc6-hero_attend-row"><div class="ltc6-hero_attend-key">缺席</div><div class="ltc6-hero_attend-track"><div class="ltc6-hero_attend-fill is-small"></div></div><div class="ltc6-hero_attend-val">1</div></div></div>
+        </div>
+        <div class="ltc6-hero_widget is-bp">
+          <div class="ltc6-hero_widget-head"><div class="ltc6-hero_widget-title">康智齡 血壓趨勢</div><div class="ltc6-hero_widget-chip">近兩個月</div></div>
+          <div class="ltc6-hero_bp-chart"><svg class="ltc6-hero_bp-svg" viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true"><rect class="ltc6-hero_bp-band" x="0" y="28" width="160" height="18"/><line class="ltc6-hero_bp-grid" x1="0" y1="59" x2="160" y2="59"/><line class="ltc6-hero_bp-guide" x1="80" y1="24" x2="80" y2="59"/><path class="ltc6-hero_bp-line" d="M6 34L30.7 31.9L55.3 36L80 24L104.7 31.6L129.3 33.3L154 38.8" pathLength="100" stroke="#02a3b3"/><path class="ltc6-hero_bp-line" d="M6 50.5L30.7 49.1L55.3 51.2L80 45.3L104.7 56L129.3 53.2L154 50.5" pathLength="100" stroke="#bfca33"/><circle class="ltc6-hero_bp-dot" cx="80" cy="24" r="2.6"/><circle class="ltc6-hero_bp-dot" cx="80" cy="45.3" r="2.6"/></svg><div class="ltc6-hero_bp-tip">152 / 93<div class="ltc6-hero_bp-flag">偏高</div></div></div>
+          <div class="ltc6-hero_bp-axis"><div>10/1</div><div>10/16</div><div>10/31</div></div>
+        </div>
+      </div></div>
     </div>
     <div class="ltc6-hero_content">
       <div class="ltc6-hero_tag">長照機構的數位夥伴</div>
@@ -963,6 +1049,14 @@ function ring(r){
 }
 function fill(scope){qa('[data-ring]',scope).forEach(ring)}
 function play(el){fill(el)}
+
+/* 首屏手機小工具：數字從 0 跳到終值；看不到（桌機）或關閉動態效果時維持終值 */
+qa('[data-ltc-count]').forEach(function(el){
+  if(RM||!el.offsetParent)return;
+  var v=+el.getAttribute('data-ltc-count'),t0=null,dur=1800,delay=700;el.textContent='0';
+  function step(t){if(!t0)t0=t;var k=Math.min(1,Math.max(0,(t-t0-delay)/dur));el.textContent=Math.round(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+});
 
 /* 進場：加 .is-in */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('is-in');if(el.matches('[data-ltc-tabs]'))play(el.querySelector('[data-ltc-pane].is-ltc-on')||el);else play(el);io.unobserve(el)})},{threshold:.2});
