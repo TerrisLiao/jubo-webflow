@@ -2,9 +2,11 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | v8.4 手機版首屏：滿版、有自己的設計與風格，和桌機區隔 | 先做本機預覽並截圖給 Terris，再套用到 Draft；不發布 | 待做（2026-12-14 Terris：「手機版本不是滿版的hero 而且設計幾乎不見了……還是需要一些設計 跟風格 可以跟電腦板區隔開來 你等現在的任務完成再來處理這個」） |
+| P0 | Terris 審 v8.4 手機首屏：Linktree 式 SaaS 歡迎頁（標誌置中、微傾的 Jubo App 手機加家屬血壓卡、文案置中、滿寬底部按鈕，捲動後由底部浮動按鈕接手）；雙環與機構小卡在手機收起 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），桌機與平板沒變；預覽截圖已交付 |
+| P0 | 發布 v8.4 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
+| — | v8.4 手機版首屏：滿版、有自己的設計與風格，和桌機區隔 | 先做本機預覽並截圖給 Terris，再套用到 Draft；不發布 | 已完成（2026-12-14）：依 Terris 補充的「參考 app 設計」「像 Linktree 那麼乾淨、有一些 UI、SaaS 風格」定案，預覽與 Draft 都已更新，見 current-state 的 v8.4 異動 |
 | P0 | Terris 審 v8.3：官網 section header 與 Section Tag、官網 Stats 數字卡、官網 testimonial 疊卡（3 則）、SVG 市佔環、新辦公室照、戴耳機麥克風的顧問照、教育平台 logo 位置 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），staging 仍是 v8.1；預覽截圖已交付 |
-| P0 | 發布 v8.3 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
+| — | 發布 v8.3 到 staging | Terris 明確授權 | 不需要單獨發布：v8.4 包含 v8.3，要發布就發 v8.4 |
 | P0 | 提供卓越教育平台正式 logo（SVG 或透明 PNG），或允許沙箱連到教育平台網站 | logo 換掉佔位，Webflow 讀回 | 待提供；素材庫、repo、Notion 都沒有，網站被沙箱網路擋下 |
 | P0 | 確認「真人專屬顧問」卡的顧問照（/internship 輪播圖，asset `6a41d65aaec03e8e4d9ec33b`）是真人照片 | 負責人確認可用在廣告頁，或換成真人照片 | 待確認；Terris 指定這張，但檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成 |
 | P0 | Terris 從 Jubo AI 卡四個設計選項（A 置中直式、B 橫式、C 光暈、D 左對齊）挑一個 | Terris 選定後套用到 Webflow Draft 頁，MCP 讀回一致 | 待選（2026-12-14）：Terris 反映目前設計不好看，要 logo 大一點、文字小一點；選項頁 [preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)，桌機與手機截圖已交付。Webflow 還是原本的 v8.2 |
@@ -23,6 +25,7 @@
 | — | Terris 看 v7.1 錄影，回覆整體設計意見 | 回覆核可或修改意見 | 已完成（2026-12-10）：回饋見「Terris 審 v7.1」那一列，做 v8 |
 | P0 | 確認顧問照片 IMG_5168（/internship）中的顧問同意用在廣告頁 | 本人同意，或改用其他真實照片 | 待確認 |
 | — | 換掉「真人專屬顧問」服務卡的 AI 示意圖（/contact 的顧問諮詢圖） | 換成真實的團隊照片 | 已換（2026-12-14，v8.3）：改用 Terris 指定的 /internship 戴耳機麥克風顧問照；是否為真人照片見上方 P0 |
+| P1 | 手機首屏的 App 畫面換成較新的直式截圖（目前是 Hi 居服 APP 2022-03-25 的畫面） | 新截圖上傳素材庫並換掉裁切來源 | 待素材；目前用產品頁既有的 ProductPage-UI-hiapp 裁切 |
 | P1 | 每月線上講座卡換成不帶日期的三三分享會主視覺 | 卡片圖片不含特定日期 | 待素材；目前用 EP23 封面（asset `6b0e60cc6d6938be626a9b09`） |
 | P0 | 手動刪除舊頁「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」（`weconnectcare-v4-old`，Page ID `6b175d6e…`） | 頁面列表中已不存在；新頁不受影響 | 已完成（2026-12-14 確認）：list_pages 共 69 頁，沒有這頁；get_page_metadata 回 404；現行頁正常 |
 | P0 | 舊頁刪除後，檢查並刪除舊頁專用的三個 IX3：`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed` | Interactions 列表中已不存在 | 待 Terris 同意：2026-12-14 讀回三個都還在，範圍含現行頁，但現行頁沒有符合目標的元素；這次刪除被工作環境的權限檢查擋下，沒有刪。也可以在 Designer 的 Interactions 面板手動刪除 |

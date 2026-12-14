@@ -75,3 +75,9 @@
   - 照片：03 換新辦公室照；「真人專屬顧問」換成 /internship 戴耳機麥克風的顧問照（Terris 指定，檔名顯示可能是 AI 生成，待確認）。教育平台加 logo 位置（佔位，正式檔待提供）。
   - Webflow：WHTML 插入 section header、Stats 元件、見證區、SVG 環；設定元件 prop、圖片與替代文字；新建 11 個 class、更新 ring／proof／about 的樣式；head、footer code 換成 v8.3；刪除 34 個不再使用的 class 與 2 個 inline combo。
   - 驗證：MCP 讀回元素、class、prop、asset、頁面程式碼一致，沒有建立重複的官網 class；本機 1440 與 iPhone 13 截圖目視通過，市佔環進場、切換分頁、reduced-motion 都正常。Designer 快照逾時，Webflow 實際輸出沒有看過（未發布）。
+- 2026-12-14：依 Terris 對手機首屏的回饋做 v8.4，只改手機（767px 以下），先改本機預覽，再套用到同一個 Draft 頁。沒有發布，staging 仍是 v8.1。
+  - 過程：先做「雙環在底部當地平線、機構小卡排成 V 字」；Terris 補充要「參考 app 設計」，改成雙環主視覺加滿寬底部按鈕；Terris 再傳 Linktree 歡迎頁，要「那麼乾淨、有一些 UI、SaaS 風格」，定案為產品畫面版。Mobbin 參考 Apple Health、Linktree、Starling、Mesh、Splitwise。
+  - 定案：首屏滿版 100svh；標誌置中；微傾的 Hi 居服 APP「今天班表」畫面加一張浮動的家屬 LINE 血壓趨勢卡（產品頁既有素材，CSS 裁切）；文案置中；主要按鈕滿寬在底部，底部浮動按鈕同位置接手；雙環與機構小卡在手機收起。高度用 calc()／max()／clamp() 分配，矮螢幕用 head code media query 收起標籤。
+  - Webflow：WHTML 在 `ltc6-hero_orbit` 插入 `ltc6-hero_device`、`ltc6-hero_card` 兩組元素並綁既有 asset；新建 4 個 class；13 個本頁 class 的 small 斷點更新；head code 改成 v8.4（多矮螢幕規則與兩段進場動畫），footer 沒變。
+  - 預覽修正：站台 shared CSS 還留著 v8.1 的小卡固定寬高，預覽裡的小卡被壓成正方形（桌機也是）；只在預覽加 `width:auto;height:auto` 蓋掉，Webflow v8.2 起已經沒有這些值。
+  - 驗證：MCP 讀回 class 值、元素順序、asset、head code 一致；Playwright 在 iPhone 13／13 mini／SE（Safari 可視高度）／Pixel 7／15 Pro Max 首屏剛好一屏、按鈕在底部，1440 與 820 和 v8.3 相同，沒有橫向捲動與 script 錯誤。截圖已交付。

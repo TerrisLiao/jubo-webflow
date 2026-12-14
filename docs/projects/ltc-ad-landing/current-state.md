@@ -1,18 +1,40 @@
 # 現況
 
 - 文件更新日期：2026-12-14
-- 採用版本：v8.3，已套用到 v6 建立的同一個 Draft 頁，沒有發布。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- 採用版本：v8.4，已套用到 v6 建立的同一個 Draft 頁，沒有發布。v8.4 只改手機（767px 以下）首屏，桌機與平板和 v8.3 相同。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`，v8.3 版本在 commit `ad28cf7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
 - staging 仍是 v8.1（2026-12-11 06:09 UTC，Terris 授權：「go staging and give me links」；2026-12-14 curl 讀回仍是 v8.1），頁面是 Draft。production 沒有發布（2026-12-14 正式網址仍回 404）。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.3） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 是 v8.3，staging 是 v8.1；production 未發布 |
+| 現行頁（v8.4） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 是 v8.4，staging 是 v8.1；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
 - 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。這次嘗試刪除，被工作環境的權限檢查擋下，沒有刪；待 Terris 同意後刪除，或在 Designer 的 Interactions 面板手動刪除。
+
+## v8.4 異動（2026-12-14，只改手機首屏）
+
+Terris 看手機版截圖後回饋：「手機版本不是滿版的hero 而且設計幾乎不見了 我覺得不太好，幫我微調一下 還是需要一些設計 跟風格 可以跟電腦板區隔開來」。做的過程中又補了兩次：「請你還是要記得這個是為了手機頁面主要設計 整體的設計還是要像是參考app設計這樣流暢 你可以再去多加參考 mobbin app 相關的設計」，以及附上 Linktree 歡迎頁截圖：「你的hero有辦法像是這樣那麼乾淨嗎？ 有一些UI 然後充滿SAAS的風格」。
+
+- 改之前（v8.3，iPhone 13）：首屏只有 460px 高，不是滿版，下一區直接露出來；雙環擠在文字後面，機構小卡與數字膠囊在手機全部隱藏。
+- 過程：先做「文字在上、雙環在底部只露上半圓、三張機構小卡排成 V 字」，再改成 app 歡迎頁（雙環主視覺在上、文案靠左、滿寬按鈕在底）。Terris 傳 Linktree 截圖後，定案為下面的版本。Mobbin 參考：Apple Health、Linktree、Starling、Mesh、Splitwise 的歡迎頁（主視覺在上、文案在下、主要按鈕滿寬放在拇指好按的底部）。
+- 定案版面（767px 以下）：
+  - 首屏滿版 `100svh`，漸層一路到底。
+  - 標誌置中（`ltc6-hero_bar` small `justify-content:center`）。
+  - 主視覺：一支微傾的 Jubo App 手機畫面（Hi 居服 APP「今天班表」），右側浮著一張家屬 LINE 的血壓趨勢卡。兩張都是正式站產品頁既有的素材，用 CSS 從原圖裁出（原圖 1120×680；手機區 x 483、y 76、385×564；小卡區 x 318、y 271、483×314），沒有上傳新圖。手機用 `perspective(60rem) rotateY(14deg) rotate(-3deg)` 微傾，小卡反向傾斜並緩慢浮動。
+  - 雙環與三張機構小卡在手機隱藏（平板本來就隱藏小卡）；下一區「機構類型」分頁就是住宿／日照／居服。桌機的雙環、數字膠囊、機構小卡不變。
+  - 文案置中：標籤、主標（行高 1.1）、說明（行高 1.7）、間距 .875rem。
+  - 主要按鈕滿寬（`ltc6_btn-wrap.is-hero` small `flex-grow:1`、`min-height:3.25rem`），放在首屏底部，距底 1.25rem。底部浮動按鈕（`ltc6-sticky`、`ltc6_btn-wrap.is-sticky`）也改成滿寬、左右底各 1.25rem，首屏離開畫面後在同一個位置接手。
+  - 高度自動分配：`ltc6-hero_stage` 上方留白是 `max(13rem,calc(100svh - 25.5rem))`（首屏扣掉文案的高度），主視覺高度 `clamp(10rem,calc(100svh - 28.5rem),20rem)`，高螢幕時在剩餘空間垂直置中（`top:max(1.25rem,calc(50svh - 23rem))`）。站台現有樣式已經在用 calc()／min()／max()，Webflow 寫入與讀回都正常。
+  - 矮螢幕（高度 600px 以下，例如 iPhone SE 在 Safari 的可視高度約 548px）：頁面 head code 加一條 media query，收起標籤、主標 2.5rem、主視覺縮小，讓主要按鈕留在第一屏。依螢幕高度判斷這件事 Webflow class 做不到。
+- Webflow（Draft，沒有發布）：
+  - 新元素插在 `ltc6-hero_orbit`（`fec28d08-e9e5-4ac5-b3be-fa1b4747fe1a`，aria-hidden）裡：`ltc6-hero_device`（`783a62e7-dbe8-d08c-45db-90174bb5a0c9`）> 圖片 `ltc6-hero_device-img`（`cb0d7efe-83ad-fabc-2c4d-b199c51f3a09`，asset `6a3cdfb1e0fdd27ee9a6a37d`）；`ltc6-hero_card`（`3fc39bf0-95ee-ec72-472d-1a28fc5b0f00`）> 圖片 `ltc6-hero_card-img`（`6c415b0c-032e-7cea-b804-985d8f23c560`，asset `6af52b0a82e1b1efb1d5c0e2`）。替代文字沿用素材庫預設；外層 aria-hidden，螢幕報讀不會讀到。
+  - 新 class：`ltc6-hero_device`、`ltc6-hero_device-img`、`ltc6-hero_card`、`ltc6-hero_card-img`（base `display:none`，small 才顯示；白底綁 Variable）。
+  - 改 small 斷點：`section_ltc6-hero`（min-height auto → 100svh）、`ltc6-hero_wash`、`ltc6-hero_bar`、`ltc6-hero_stage`、`ltc6-hero_content`、`ltc6-hero_h1`、`ltc6-hero_sub`、`ltc6-hero_cta`、`ltc6_btn-wrap.is-hero`、`ltc6_btn-wrap.is-sticky`、`ltc6-sticky`、`ltc6-hero_rings`（加 display:none）、`ltc6-hero_orbit`。都是本頁 `ltc6` class，沒有改官網共用 class、元件、Variables 或 tag selector。
+  - 頁面 head code v8.4（6,866 字元）：比 v8.3 多三段：矮螢幕 media query、`ltc6Lift` 進場動畫、手機畫面與小卡的進場和浮動。footer code 沒變。
+- 預覽專用的修正：站台 shared CSS 還是 v8.1 發布時產生的，裡面有 `.ltc6-hero_tile{width:4.75rem;height:4.75rem}` 與 `.ltc6-hero_tile-in{width:3.25rem;height:3.25rem}` 等舊值，讓預覽裡的小卡被壓成正方形（桌機也是）。Webflow v8.2 起已經沒有這些寬高，所以只在預覽的 class 樣式加上 `width:auto;height:auto` 蓋掉，並加註解。
 
 ## v8.3 異動（2026-12-14）
 
@@ -154,6 +176,14 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 
 ## 驗證
 
+- 已驗證（v8.4，2026-12-14，Webflow MCP 讀回）：
+  - 13 個既有 class 的 small 斷點值與預覽一致，calc()／max()／clamp() 與 3D transform 原樣保存；4 個新 class 的 base 值正確，`ltc6-hero_device`、`ltc6-hero_card` 白底綁 Variable。
+  - `ltc6-hero_orbit` 的子元素依序是 3 個數字膠囊、3 張機構小卡、`ltc6-hero_device`、`ltc6-hero_card`；兩張圖片綁的是 `6a3cdfb1e0fdd27ee9a6a37d`、`6af52b0a82e1b1efb1d5c0e2`。全站沒有 `inline-*` class。
+  - 頁面 head code 寫入後讀回與 v8.4 原始碼一致；預覽頁尾 B 附錄與 Webflow 相同。
+- 已驗證（v8.4 本機預覽，Playwright）：
+  - 首屏高度等於螢幕高度、主要按鈕在第一屏底部：iPhone 13（390×664）、13 mini（375×629）、Pixel 7（412×839）、15 Pro Max（430×739）；iPhone SE 第三代以 Safari 可視高度 375×548 測，標籤收起後剛好一屏；舊款 SE（320×568）首屏 578px，多 10px，但按鈕完整在第一屏內。
+  - 1440 桌機與 820 平板和 v8.3 相同（桌機雙環、機構小卡 121×58；平板只有雙環），手機畫面與小卡在兩者都是 `display:none`；600px 寬顯示手機版。
+  - reduced-motion 時直接顯示；所有寬度都沒有橫向捲動；沒有 script 錯誤。截圖已交付。
 - 已驗證（v8.3，2026-12-14，Webflow MCP 讀回）：
   - 5 個 section header 與 06 的 Section Tag：class 是官網原有的（`section-header_wrapper`；h2 `text-align-center`；p 四個 class），Section Tag 的 Text prop 正確；舊的 `ltc6_head`、`ltc6_index` 元素已刪除。
   - 01、03、05 的 Stats 元件 prop（數字、單位、H3、說明、Target Number、視差）設定後讀回正確；舊數字卡已刪除。
@@ -190,6 +220,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
   - 頁面 head／footer code 寫入後讀回內容一致。
 - 已驗證（本機預覽，Playwright）：v7 在 1440 與 390 的全頁與分區截圖目視通過；v7.1 換照後 03、04 的裁切在 1440 與 390 正常。沙箱擋 Poppins 字型主機，截圖用的是替代字型。
 - 未驗證：
+  - v8.4 的 Webflow 實際輸出：沒有發布，沒有在 Designer 或 staging 看過手機首屏；預覽和 Webflow 用同一組 class 與 head code。實機 Safari 的 `svh` 高度與工具列收合時的表現沒有在真機上看過。
   - v8.3 的 Webflow 實際輸出：沒有發布。Designer 元素快照在見證區、市佔環都逾時，Designer 裡沒有目視；Stats 元件的數字跳動與視差（Flowbase、Slater）只有在發布後才會執行。預覽和 Webflow 用同一組 class 與頁面程式碼。
   - v8.2 的 Webflow 實際輸出：沒有發布，沒有看過 staging 上的小卡、游標循環與 Jubo AI 標誌；預覽和 Webflow 用同一組 class 與 head code。
   - v8.1 在實機（有 GPU 的手機與電腦）的捲動手感：沙箱量測已無延遲，待 Terris 在 staging 實際操作確認。
@@ -212,6 +243,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（文字中沒有連結），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
 - 見證（v8.3 起 3 則）只放機構與職稱，不放姓名與頭像；出處見 v8 預覽的審稿附註。要放頭像需要機構提供照片與同意。
 - v8.3「真人專屬顧問」照片：Terris 指定 /internship 戴耳機麥克風的顧問照，但素材檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成（v7 時 Terris 說過 /contact 的 AI 顧問圖「是假的」）。需要確認這張是真人照片，或接受用在廣告頁。
+- v8.4 手機首屏的產品畫面日期是 2022-03-25（Hi 居服 APP 截圖原本的內容）。要換成較新的畫面，需要一張新的直式 App 截圖。
 - v8.3 卓越教育平台 logo：目前是佔位，需要正式 logo 檔（SVG 或透明 PNG），或允許沙箱連到教育平台網站下載。
 - v8.3 數字：03「110+ 團隊成員」「33 萬+ 專業使用者」、05「4.6 萬堂完課證明」與正式站一致（2026-12 讀取），數字會隨時間更新。
 - v8.1 IoT 設備卡選了哪 16 項：由 Claude 從 44 家中挑選，每類 4 項，以名稱清楚、品牌可辨識為主。投放前需要確認廠商同意在廣告頁露出名稱，以及挑選是否合適。

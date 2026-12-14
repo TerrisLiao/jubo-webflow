@@ -1,10 +1,10 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v8.3 已套用到 Webflow Draft 頁，待 Terris 確認**。v8.3 沒有發布：staging（僅 webflow.io）仍是 v8.1，production 未發布，頁面是 Draft。下一步是 v8.4 手機版首屏。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 還在，待清除。
+狀態：**v8.4 已套用到 Webflow Draft 頁，待 Terris 確認**。v8.4 只改手機首屏（app 歡迎頁：產品畫面、置中文案、滿寬底部按鈕），桌機與平板和 v8.3 相同。沒有發布：staging（僅 webflow.io）仍是 v8.1，production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 還在，待清除。
 
-- Webflow 頁面（v8.3）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
+- Webflow 頁面（v8.4）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
 - 舊頁（v4）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，Page ID `6b175d6e6a9881cbf650f486`。2026-12-14 已不在頁面列表（list_pages 共 69 頁，沒有這頁）。
-- v8.3 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 到 v8.3 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
+- v8.4 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 到 v8.4 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`，v8.3 版本在 commit `ad28cf7`）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
 - Jubo AI 卡設計選項（2026-12-14，待 Terris 挑選；v8.3 沒有動這張卡）：[preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)。
 - 舊預覽：[v7](preview/v7-preview.html)（v7.1）、[v6](preview/v6-preview.html)、[v5](preview/v5-preview.html)（未建置）、[v4](preview/mobile-preview.html)（舊 Draft 頁的依據）。
 - 數字出處：[reference/v5-數據來源.md](reference/v5-數據來源.md)；v6 之後新增的出處列在 v8 預覽的「審稿附註」與[現況](current-state.md)。
@@ -44,18 +44,23 @@ v8.2 規則（Terris，2026-12-14）：
 - 主卡三個游標（護理師／社工／照服員）要來回點擊，做成循環動畫。
 - Jubo AI 的標誌就是 N.Copilot 的幾何圖形（星芒，品牌檔 `n-copilot-mark`），放在「Jubo AI」字樣上方，不寫 N.Copilot。卡片主標題就是「Jubo AI」，代表智齡的 AI 技術，不是單一產品；內文可以提到有哪些 AI 功能。「Jubo AI」字樣目前用 Jubo 字標加漸層「AI」，寫法待確認。
 
+v8.4 規則（Terris，2026-12-14）：
+
+- 這頁以手機為主要設計，手機版要像 app 一樣流暢、乾淨、有 SaaS 的 UI 感，並和桌機區隔（參考 Mobbin 的 app 歡迎頁與 Terris 提供的 Linktree 截圖）。
+- 手機首屏：滿版一個螢幕高；主視覺用真實產品畫面；主要按鈕滿寬放在底部，捲動後由底部浮動按鈕在同一位置接手。
+
 v8.3 規則（Terris，2026-12-14）：
 - 整體設計要回到官網規範：官網已有的元件與 class 直接用，不另做外觀。區塊 eyebrow 用 Section Tag 元件，區塊標題用官網 section header；數字用官網 Stats 數字卡；客戶見證用官網 testimonial 疊卡。
 - 03 用新辦公室的照片；「真人專屬顧問」用 /internship 戴耳機麥克風的顧問照；卓越教育平台要放 logo。
 - 市佔環要精細：刻度、圓頭進度環、端點，數字跟著環一起跑。
 
-## Section Flow 與元件對照（v8.3）
+## Section Flow 與元件對照（v8.4）
 
 Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。依[設計權威分層](../../standards/設計權威分層與頁面選擇矩陣.md) §1，這份指示就是 Section Flow 的確認依據。版型參考 Mobbin。
 
 | # | 區塊（H1／H2） | 回答的問題 | Mobbin 參考 | Webflow 做法 |
 |---|---|---|---|---|
-| 首屏 | 「把時間／還給照顧」：淺色品牌漸層底、淺色玻璃雙環、青綠 logo、說明、CTA；桌機環上有數字膠囊與機構小卡（v8.2：小卡是機構圖示加「住宿型／日照型／居服型」；v8.1 拿掉下方四項服務列；平板、手機不放數字列） | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊 | `section_ltc6-hero`；第二行用 `gradient-headline`；雙環 `ltc6-hero_rings`（進場放大寫在頁面 head code）；CTA Button 實例 |
+| 首屏 | 「把時間／還給照顧」：淺色品牌漸層底、淺色玻璃雙環、青綠 logo、說明、CTA；桌機環上有數字膠囊與機構小卡（v8.2：小卡是機構圖示加「住宿型／日照型／居服型」；v8.1 拿掉下方四項服務列；平板、手機不放數字列）。v8.4 手機（767px 以下）改成 app 歡迎頁：滿版、標誌置中、微傾的 Hi 居服 APP 畫面加家屬血壓卡、文案置中、滿寬底部按鈕，雙環與小卡收起 | 我們是誰、做什麼、誰需要我們 | Ease 的首屏與產品膠囊；手機參考 Linktree、Apple Health 等 app 歡迎頁 | `section_ltc6-hero`；第二行用 `gradient-headline`；雙環 `ltc6-hero_rings`（進場放大寫在頁面 head code）；CTA Button 實例；手機產品畫面 `ltc6-hero_device`、`ltc6-hero_card`（CSS 裁切既有 asset） |
 | 01 | 產品「一個平台／串起每天的照護」（v8.3：官網 section header，導入成效改用官網 Stats 數字卡）：五張上方畫面卡，照護管理系統（主卡：系統畫面加護理師／社工／照服員游標）、Jubo AI（v8.2：N.Copilot 幾何圖形在上、「Jubo AI」字樣在下，標題「Jubo AI」，提問框與三個 AI 功能標籤）、行動 App（Hi 居服 App 畫面）、智齡安心寶（家屬 LINE 血壓趨勢）、IoT（量測面板，標明 Jubo 智慧行動量測推車）；加上導入後數字，以及「已串接的 IoT 設備」四類設備卡（照護支援、行動感知、移動支援、排泄支援，每類 4 項廠商與產品名稱） | 有哪些產品 | Slash、Superhuman 的 bento；Terris 提供的功能卡圖 | `ltc6-product_*`；畫面底色用站內 `gradient-bg` 色 combo；產品畫面綁 asset；提問框流動與游標移動點擊循環寫在頁面 head code；IoT 設備卡 `ltc6-iot_*`（手機左右滑） |
 | 02 | 機構類型「選擇你的機構類型／看看日常怎麼變輕鬆」：住宿、日照、居服 | 適不適合我 | Headspace、Beside 的客群分流 | 原生 div 加 `data-ltc-tab`／`data-ltc-pane` 屬性，由頁面 footer script 切換 `is-ltc-on`，不用 Webflow Tabs 元件；三個 pane 各有市佔環、三項好處、常用模組、CTA；CTA 外層 `data-ltc-org` 會把機構類型帶入表單 |
 | 03 | 認識智齡「從台大研究室出發／走進全台長照現場」：起源、新辦公室照片、數字（v8.3：官網 Stats 數字卡 2,800+／110+／33 萬+）、國際夥伴、四項強項、創辦人引言 | 團隊是誰、強項是什麼 | Customer.io、Mistral 的 about 加數字 | 淺色區；照片綁 asset；數字用官網 Stats 元件與 `_3col-grid`；強項四格（手機左右滑） |
@@ -77,6 +82,7 @@ v6 之後都不用舊頁的三個 IX3。它們的範圍設定包含舊頁與現�
 
 ## 舊版
 
+- v8.3（2026-12-14，同一個 Draft 頁，沒有發布）：手機首屏約 460px 高、不是滿版，雙環擠在文字後面，機構小卡與數字膠囊在手機全部隱藏，按鈕依文字寬度置中。桌機與平板和 v8.4 相同。Terris 要求手機首屏滿版、有自己的設計，做 v8.4。
 - v8.2（2026-12-14，同一個 Draft 頁，沒有發布）：區塊標題是自製的「01 — 標題」，數字是自製數字卡，04 裡有 7 則見證跑馬燈，市佔環是 CSS conic-gradient，03 是舊辦公室照「正式成立」。Terris 要求回到官網規範，做 v8.3。
 - v8.1（2026-12-11，同一個 Draft 頁，目前 staging 上的版本）：首屏機構小卡只有文字「住宿／日照／居服」，主卡游標只上下浮動，Jubo AI 卡用 N.Copilot 標誌與標題。Terris 要求改回機構圖示並加上「住宿型／日照型／居服型」、游標來回點擊、改成 Jubo AI 標誌，做 v8.2。
 - v8（2026-12-10，同一個 Draft 頁，曾發布到 staging）：首屏下方有四項服務列，平板與手機首屏有數字列；IoT 是設備類型的跑馬燈。Terris 看 staging 後反映捲動嚴重延遲、首屏資訊太多、IoT 沒有明確名稱且不好看，改成 v8.1。
