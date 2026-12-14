@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jubo AI Hub 架構原型 v12（本機預覽，未上 Webflow）</title>
+<!--
+  Jubo AI Hub 架構原型 v12（2026-12-14）。目的是看「架構」，不是定稿視覺。
+  提案與 Mobbin 參考：docs/projects/jubo-ai/reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md
+
+  與現行 Draft /ai/jubo-ai-v2（11 個捲動場景）的差別：
+  1. 星芒（N.Copilot 品牌檔的幾何圖形）改當整個 Jubo AI 的標誌；N.Copilot 只保留字標。
+  2. 新增「AI 功能目錄」：一項功能一張卡，可依產品線篩選；上 Webflow 時對應一個 CMS Collection。
+  3. Amy、iBee、N.Copilot 由三個釘選場景改為一組分頁。
+  4. 思考動畫由星芒自己做（idle → thinking → done），不再靠背景光帶。
+
+  功能名稱、狀態與日期取自 reference/研究彙整_2026-10-14.md 與 2026-12 會議摘要，
+  對外名稱與上線狀態都要各產品線 PM 確認；畫面與資料皆為示意。
+
+  星芒與字標向量來自 custom-code/brand/n-copilot/（原稿幾何未改）。星芒用 CSS mask 上色，
+  所以只動顏色與整體縮放，不動兩片翼的形狀。
+  本檔自成一頁：沒有 GSAP、沒有 WebGL、沒有站上 CSS。按右下角「架構標註」看每段的說明。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#F6F5F1; --card:#fff; --ink:#151717; --muted:rgba(21,23,23,.64); --faint:rgba(21,23,23,.42);
+  --line:rgba(21,23,23,.1); --line-strong:rgba(21,23,23,.18);
+  --teal:#00B2C0; --teal-ink:#007c85; --air:#20EDF1; --teal-wash:rgba(0,178,192,.08);
+  --aurora:linear-gradient(100deg,#20EDF1 0%,#00B2C0 38%,#AED353 76%,#D3D730 100%);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Poppins,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --radius:1.25rem; --shadow:0 1px 2px rgba(21,23,23,.04),0 12px 32px rgba(120,100,80,.08);
+  --mark:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 247.84 119.69%22%3E%3Cpath fill=%22%23000%22 d=%22M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74%22/%3E%3Cpath fill=%22%23000%22 d=%22M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95%22/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:.5rem}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.5rem}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--teal-ink);text-transform:uppercase}
+.eyebrow::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--teal)}
+.h2{font-size:clamp(1.75rem,3.4vw,2.75rem);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin-top:.75rem}
+.lede{color:var(--muted);max-width:38rem;margin-top:.9rem}
+.sample{display:inline-block;padding:.1rem .5rem;border-radius:.35rem;background:rgba(21,23,23,.06);color:var(--faint);font-size:.6875rem;white-space:nowrap}
+section{padding:5.5rem 0}
+
+/* ── 星芒：整個 Jubo AI 的標誌。只換顏色與整體縮放，不改幾何。 ── */
+.spark{display:inline-block;flex:none;width:2.07em;height:1em;background:var(--air);-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat}
+.spark[data-state="thinking"],.spark[data-state="done"]{background:var(--aurora);background-size:300% 100%}
+.spark[data-state="thinking"]{animation:spark-sweep 1.8s linear infinite,spark-breathe .9s ease-in-out infinite alternate}
+.spark[data-state="done"]{animation:spark-done .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes spark-sweep{from{background-position:100% 0}to{background-position:-200% 0}}
+@keyframes spark-breathe{from{transform:scale(.94)}to{transform:scale(1.1)}}
+@keyframes spark-done{0%{transform:scale(1.3)}100%{transform:scale(1);background-position:35% 0}}
+.lockup{display:inline-flex;align-items:center;gap:.5em;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+
+/* ── 站上 Navbar 的位置（原型只放佔位） ── */
+.site{border-bottom:1px solid var(--line);background:rgba(246,245,241,.9)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;height:3.5rem;color:var(--faint);font-size:.8125rem}
+.site b{color:var(--teal-ink);font-weight:600;font-size:1rem}
+
+/* ── 頁內導覽 ── */
+.subnav{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;align-items:center;gap:1.5rem;height:3.75rem}
+.subnav .lockup{font-size:1.0625rem}
+.subnav nav{display:flex;gap:.25rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.subnav nav::-webkit-scrollbar{display:none}
+.subnav nav a{padding:.4rem .8rem;border-radius:999px;font-size:.875rem;color:var(--muted);white-space:nowrap}
+.subnav nav a:hover{background:rgba(21,23,23,.05);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.25rem;border-radius:999px;background:var(--ink);color:#fff;font-size:.9375rem;font-weight:500;white-space:nowrap}
+.btn:hover{background:#000}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.btn-ghost:hover{background:rgba(21,23,23,.04)}
+.btn-sm{padding:.45rem .95rem;font-size:.8125rem}
+
+/* ── Hero ── */
+.hero{position:relative;padding:4.5rem 0 5rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(21,23,23,.1) 1px,transparent 1.5px);background-size:1.5rem 1.5rem;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.5rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.6rem;padding:.3rem .8rem .3rem .35rem;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:.8125rem;color:var(--muted)}
+.pill b{padding:.1rem .5rem;border-radius:999px;background:var(--teal-wash);color:var(--teal-ink);font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.04em}
+.pill:hover{color:var(--ink)}
+.hero h1{margin-top:1.5rem;font-size:clamp(2.5rem,5.2vw,4.25rem);font-weight:900;line-height:1.12;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--teal-ink)}
+.hero .lede{font-size:1.0625rem}
+.hero .lockup{font-size:1.5rem;margin-bottom:1.75rem;display:flex}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.facts li{font-size:.8125rem;color:var(--muted)}
+.facts b{display:block;font-size:1.375rem;font-weight:700;color:var(--ink);line-height:1.3}
+
+/* 示意畫面：按下 → 星芒思考 → 產出 → 人員確認 */
+.demo{position:relative;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.demo::before{content:"";position:absolute;inset:-18% -12% auto auto;width:70%;height:70%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(32,237,241,.28),rgba(174,211,83,.14) 60%,transparent);filter:blur(40px)}
+.demo_bar{display:flex;align-items:center;gap:.75rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.demo_bar i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.demo_bar .sample{margin-left:auto}
+.demo_body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:22.5rem}
+.demo_src{padding:1.1rem;border-right:1px solid var(--line);background:linear-gradient(rgba(21,23,23,.015),transparent)}
+.demo_label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;color:var(--faint);margin-bottom:.7rem}
+.rec{display:flex;align-items:center;gap:.6rem;padding:.6rem .7rem;margin-bottom:.45rem;border-radius:.7rem;box-shadow:inset 0 0 0 1px var(--line);font-size:.8125rem;transition:box-shadow .35s,background-color .35s}
+.rec::after{content:"";flex:1;height:.3rem;border-radius:.3rem;background:rgba(21,23,23,.07)}
+.rec[data-on]{background:var(--teal-wash);box-shadow:inset 0 0 0 1px rgba(0,178,192,.4)}
+.demo_out{display:flex;flex-direction:column;padding:1.1rem}
+.ai-btn{display:inline-flex;align-items:center;gap:.6rem;align-self:flex-start;padding:.6rem 1rem .6rem .8rem;border-radius:999px;background:var(--ink);color:#fff;font-size:.875rem;font-weight:500;transition:background-color .3s,box-shadow .3s,color .3s}
+.ai-btn .spark{font-size:.8rem}
+.demo[data-state="thinking"] .ai-btn,.demo[data-state="done"] .ai-btn{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.think{margin-top:1rem;display:grid;gap:.4rem;font-size:.8125rem;color:var(--faint)}
+.think li{display:flex;align-items:center;gap:.55rem;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s,color .35s}
+.think li::before{content:"";width:.875rem;height:.875rem;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.think li[data-on]{opacity:1;transform:none;color:var(--ink)}
+.think li[data-ok]{color:var(--faint)}
+.think li[data-ok]::before{background:var(--teal) center/60% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E");box-shadow:none}
+.result{margin-top:1rem;padding:.9rem 1rem;border-radius:.9rem;background:var(--teal-wash);box-shadow:inset 0 0 0 1px rgba(0,178,192,.18);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.demo[data-state="done"] .result{opacity:1;transform:none}
+.result h3{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--teal-ink)}
+.result h3 .spark{font-size:.7rem}
+.result li{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.55rem;font-size:.875rem;line-height:1.5;opacity:0;transition:opacity .4s}
+.demo[data-state="done"] .result li{opacity:1}
+.demo[data-state="done"] .result li:nth-child(2){transition-delay:.18s}
+.demo[data-state="done"] .result li:nth-child(3){transition-delay:.36s}
+.src{padding:0 .4rem;border-radius:.3rem;background:#fff;color:var(--teal-ink);font-family:var(--mono);font-size:.6875rem;line-height:1.6}
+.confirm{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed rgba(0,178,192,.3);font-size:.75rem;color:var(--muted)}
+.confirm>span:first-child{margin-right:auto}
+.replay{margin-top:auto;padding-top:.9rem;align-self:flex-start;font-size:.75rem;color:var(--faint);text-decoration:underline;text-underline-offset:3px;visibility:hidden}
+.demo[data-state="done"] .replay{visibility:visible}
+
+/* ── 三個理由 ── */
+.why{background:linear-gradient(transparent,rgba(255,255,255,.55) 30%,rgba(255,255,255,.55) 70%,transparent)}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1rem;margin-top:2.5rem}
+.tile{display:flex;flex-direction:column;padding:1.6rem;border-radius:var(--radius);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.tile h3{font-size:1.1875rem;font-weight:700;line-height:1.35}
+.tile p{margin-top:.5rem;font-size:.9375rem;color:var(--muted)}
+.lanes{margin-top:auto;padding-top:1.5rem;display:grid;gap:.9rem}
+.lane b{display:block;margin-bottom:.4rem;font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.05em;color:var(--faint)}
+.lane ol{display:flex;flex-wrap:wrap;gap:.3rem .2rem;align-items:center}
+.lane li{padding:.25rem .6rem;border-radius:.45rem;background:rgba(21,23,23,.05);font-size:.8125rem;color:var(--muted)}
+.lane li+li::before{content:"→";margin:0 .45rem 0 -.3rem;color:var(--faint);position:relative;left:-.35rem}
+.lane-ai b{color:var(--teal-ink)}
+.lane-ai li{background:var(--teal-wash);color:var(--teal-ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:1.5rem}
+.chip{padding:.2rem .6rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.checks{margin-top:auto;padding-top:1.5rem;display:grid;gap:.4rem;font-size:.875rem}
+.checks li::before{content:"✓";margin-right:.5rem;color:var(--teal-ink);font-weight:700}
+.more{display:inline-block;margin-top:1rem;font-size:.875rem;font-weight:500;color:var(--teal-ink)}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ── AI 功能目錄 ── */
+.cat-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+.filters{display:flex;gap:.35rem;margin-top:2rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.25rem}
+.filters::-webkit-scrollbar{display:none}
+.filter{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-strong);font-size:.875rem;color:var(--muted);white-space:nowrap;transition:background-color .2s,color .2s}
+.filter i{font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--faint)}
+.filter:hover{color:var(--ink)}
+.filter[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.filter[aria-pressed="true"] i{color:rgba(255,255,255,.6)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.75rem;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.fcard{position:relative;display:flex;flex-direction:column;min-height:14.5rem;padding:1.25rem 1.3rem 1.1rem;border-radius:var(--radius);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left;transition:box-shadow .25s,transform .25s}
+.fcard:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line-strong),var(--shadow)}
+.fcard[hidden]{display:none}
+.fcard[data-flag]::before{content:"";position:absolute;left:1.3rem;right:1.3rem;top:0;height:2px;border-radius:2px;background:var(--aurora)}
+.fcard_top{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.6875rem;letter-spacing:.05em;color:var(--faint)}
+.fcard_top .spark{font-size:.7rem}
+.status{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;font-family:var(--sans);font-size:.75rem;letter-spacing:0;white-space:nowrap}
+.status::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:currentColor}
+.status[data-s="live"]{color:var(--teal-ink)}
+.status[data-s="new"]{padding:.1rem .55rem;border-radius:999px;background:var(--ink);color:#fff}
+.status[data-s="new"]::before{background:var(--air)}
+.status[data-s="soon"]{color:var(--faint)}
+.status[data-s="soon"]::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.status[data-s="project"]{color:var(--muted)}
+.fcard h3{margin-top:1rem;font-size:1.1875rem;font-weight:700;line-height:1.35}
+.fcard h3 svg{display:block;height:1.2rem;width:auto}
+.fcard_desc{margin-top:.4rem;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.fcard_reads{margin-top:.75rem;font-size:.75rem;line-height:1.6;color:var(--faint)}
+.fcard_reads b{font-weight:500;color:var(--teal-ink)}
+.fcard_foot{display:flex;align-items:center;gap:.35rem;margin-top:auto;padding-top:1rem}
+.fcard_foot .mono{margin-left:auto;color:var(--faint)}
+.fcard_foot .go{margin-left:.6rem;color:var(--faint);transition:transform .25s,color .25s}
+.fcard:hover .go{transform:translateX(3px);color:var(--ink)}
+.line{padding:.15rem .55rem;border-radius:.4rem;background:rgba(21,23,23,.05);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.empty{grid-column:1/-1;padding:2rem;text-align:center;color:var(--faint)}
+.cat-note{margin-top:1.25rem;font-size:.8125rem;color:var(--faint)}
+
+/* ── 旗艦應用 ── */
+.tabs{display:flex;gap:0;margin-top:2.5rem;border-radius:var(--radius) var(--radius) 0 0;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:rgba(255,255,255,.5)}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;padding:.75rem 1rem;font-weight:600;color:var(--muted);border-right:1px solid var(--line);transition:background-color .2s,color .2s}
+.tab:last-child{border-right:0}
+.tab svg{height:1rem;width:auto;opacity:.6}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:inset 0 2px 0 var(--teal)}
+.tab[aria-selected="true"] svg{opacity:1}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center;padding:2.5rem;border-radius:0 0 var(--radius) var(--radius);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-top:-1px}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.5rem,2.6vw,2.125rem);font-weight:700;line-height:1.25}
+.panel .meta{font-family:var(--mono);font-size:.75rem;letter-spacing:.05em;color:var(--teal-ink);margin-bottom:.75rem}
+.panel p{margin-top:.75rem;color:var(--muted)}
+.panel ul.pts{margin-top:1.25rem;display:grid;gap:.5rem;font-size:.9375rem}
+.panel ul.pts li{padding-left:1.4rem;position:relative}
+.panel ul.pts li::before{content:"";position:absolute;left:.15rem;top:.7em;width:.4rem;height:.4rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--teal)}
+.fine{margin-top:1.25rem;font-size:.75rem;color:var(--faint)}
+.mock{padding:1.25rem;border-radius:1rem;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.mock_head{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem;font-size:.8125rem;font-weight:600}
+.mock_head .spark{font-size:.7rem}
+.mock_head .sample{margin-left:auto;font-weight:400}
+.mock_row{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;margin-bottom:.4rem;border-radius:.65rem;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:.875rem}
+.mock_row .mono{color:var(--teal-ink)}
+.mock_row .ok{margin-left:auto;color:var(--teal-ink);font-weight:700}
+.steps{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.8125rem}
+.steps span{padding:.3rem .8rem;border-radius:999px;background:var(--ink);color:#fff}
+.steps span:last-child{background:var(--teal)}
+.steps i{flex:1;height:1px;background:var(--line-strong)}
+.prompt{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;padding:.7rem .9rem;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line-strong);font-size:.875rem;color:var(--muted)}
+.prompt::after{content:"↑";margin-left:auto;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem}
+
+/* ── 最新上線 ── */
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
+.rel li{position:relative;padding:1.4rem 1.25rem 1.25rem;border-top:1px solid var(--line-strong)}
+.rel li::before{content:"";position:absolute;top:-.3rem;left:0;width:.55rem;height:.55rem;border-radius:50%;background:var(--teal)}
+.rel li[data-soon]::before{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--faint)}
+.rel .mono{color:var(--teal-ink)}
+.rel li[data-soon] .mono{color:var(--faint)}
+.rel h3{margin-top:.5rem;font-size:1.0625rem;font-weight:700;line-height:1.4}
+.rel p{margin-top:.3rem;font-size:.875rem;color:var(--muted)}
+
+/* ── 結尾 ── */
+.close .box{position:relative;overflow:hidden;padding:4rem 2rem;border-radius:calc(var(--radius)*1.4);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+.close .box::before{content:"";position:absolute;left:50%;bottom:-55%;width:80%;height:90%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(32,237,241,.3),rgba(174,211,83,.16) 60%,transparent);filter:blur(50px)}
+.close .box>*{position:relative}
+.close .spark{font-size:1.75rem}
+.close h2{margin-top:1.25rem;font-size:clamp(1.75rem,3.6vw,3rem);font-weight:900;line-height:1.2}
+.close p{margin:1rem auto 0;max-width:32rem;color:var(--muted)}
+.close .cta{justify-content:center}
+.foot{padding:2rem 0 5rem;color:var(--faint);font-size:.8125rem;text-align:center}
+
+/* ── 功能介紹頁範本（原型用 dialog 示意 hub → 內頁） ── */
+dialog{width:min(40rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;border:0;border-radius:var(--radius);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(21,23,23,.25)}
+dialog::backdrop{background:rgba(21,23,23,.4);backdrop-filter:blur(3px)}
+.dlg{padding:2rem}
+.dlg_top{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.6875rem;letter-spacing:.05em;color:var(--faint)}
+.dlg_top .spark{font-size:.75rem}
+.dlg_top .status{margin-left:.4rem}
+.dlg_close{margin-left:auto;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font-size:1rem;font-family:var(--sans)}
+.dlg h3{margin-top:1rem;font-size:1.625rem;font-weight:700;line-height:1.3}
+.dlg h3 svg{display:block;height:1.6rem;width:auto}
+.dlg h4{margin:1.6rem 0 .6rem;font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.06em;color:var(--teal-ink)}
+.dlg p{color:var(--muted)}
+.dlg ol.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;counter-reset:s}
+.dlg ol.flow li{counter-increment:s;padding:.8rem;border-radius:.8rem;background:var(--paper);font-size:.8125rem;line-height:1.5}
+.dlg ol.flow li::before{content:"0" counter(s);display:block;margin-bottom:.3rem;font-family:var(--mono);font-size:.6875rem;color:var(--teal-ink)}
+.dlg .cta{margin-top:1.75rem}
+.dlg .fine{margin-top:1rem}
+
+/* ── 架構標註 ── */
+.note{display:none;margin:0 0 1.5rem;padding:.85rem 1rem;border-radius:.75rem;background:#FFF8D6;box-shadow:inset 0 0 0 1px #E6D27A;color:#5c4b00;font-size:.8125rem;line-height:1.65}
+.note b{font-weight:700}
+.note a{text-decoration:underline;text-underline-offset:2px}
+body[data-notes="on"] .note{display:block}
+.note-toggle{position:fixed;right:1rem;bottom:1rem;z-index:30;padding:.6rem 1rem;border-radius:999px;background:#FFF8D6;box-shadow:inset 0 0 0 1px #E6D27A,0 8px 24px rgba(21,23,23,.12);color:#5c4b00;font-size:.8125rem;font-weight:500}
+
+@media (max-width:991px){
+  section{padding:4rem 0}
+  .hero .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento .tile:first-child{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{grid-template-columns:1fr;padding:1.75rem}
+  .rel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{padding:0 1.25rem}
+  .site{display:none}
+  .subnav .btn{display:none}
+  .subnav .wrap{gap:.75rem}
+  .hero{padding:2.5rem 0 3.5rem}
+  .demo_body{grid-template-columns:1fr;min-height:0}
+  .demo_src{border-right:0;border-bottom:1px solid var(--line)}
+  .demo_src .rec:nth-child(n+4){display:none}
+  .bento,.grid,.rel{grid-template-columns:1fr}
+  .fcard{min-height:0}
+  .tab{font-size:.875rem;padding:.6rem .4rem}
+  .tab svg{height:.8rem}
+  .dlg{padding:1.4rem}
+  .dlg ol.flow{grid-template-columns:1fr}
+  .close .box{padding:3rem 1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body data-notes="off">
+
+<div class="site"><div class="wrap"><b>Jubo 智齡科技</b><span>站上 Navbar 元件的位置（不在原型範圍）</span></div></div>
+
+<div class="subnav">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="Jubo AI"><span class="spark" aria-hidden="true"></span>Jubo AI</a>
+    <nav aria-label="本頁內容">
+      <a href="#why">為什麼不一樣</a>
+      <a href="#features">AI 功能目錄</a>
+      <a href="#flagship">旗艦應用</a>
+      <a href="#releases">最新上線</a>
+    </nav>
+    <a class="btn btn-sm" href="/contact">預約諮詢</a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ════ 1. Hero ════ -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <aside class="note"><b>① Hero</b>　星芒＋「Jubo AI」當整頁標誌（鎖定組合待你從落地頁 v8.2 四個選項定案）。右邊直接放產品示意，示範「按下 → 星芒思考 → 產出 → 人員確認」，取代現行首屏的抽象光帶。參考：Sana 的產品頁內導覽、Airtable 卡片裡的「Categorizing…」狀態、Asana「Draft with AI」的步驟。</aside>
+      <a class="pill" href="#releases"><b>NEW</b>Amy 全人脈絡透鏡已上線<span aria-hidden="true">→</span></a>
+      <h1>讓 AI 真正<br><em>理解照護工作</em></h1>
+      <p class="lede">Jubo AI 內建在每一套 Jubo 照護系統裡。它直接讀懂系統裡的照護紀錄，依照訪視範本與交班格式整理內容，最後交給照護人員確認。</p>
+      <div class="cta">
+        <a class="btn" href="/contact">預約諮詢</a>
+        <a class="btn btn-ghost" href="#features">看全部 AI 功能 ↓</a>
+      </div>
+      <ul class="facts">
+        <li><b>30 億筆</b>照護資料</li>
+        <li><b>2,800+</b>家機構每天使用</li>
+        <li><b>ISO 27001・27701</b>國際驗證</li>
+      </ul>
+    </div>
+
+    <div class="demo" data-demo data-state="idle">
+      <div class="demo_bar"><i></i><i></i><i></i><span>住宿型照護系統・交班紀錄</span><span class="sample">示意畫面</span></div>
+      <div class="demo_body">
+        <div class="demo_src">
+          <p class="demo_label">系統裡的今日紀錄</p>
+          <div class="rec" data-rec>生理量測</div>
+          <div class="rec" data-rec>護理紀錄</div>
+          <div class="rec" data-rec>外診紀錄</div>
+          <div class="rec" data-rec>用藥紀錄</div>
+        </div>
+        <div class="demo_out">
+          <button class="ai-btn" type="button" data-run><span class="spark" data-spark aria-hidden="true"></span><span data-run-label>AI 整理交班重點</span></button>
+          <ol class="think" aria-live="polite">
+            <li data-step>讀取今天的照護紀錄</li>
+            <li data-step>比對交班格式</li>
+            <li data-step>整理需要交接的重點</li>
+          </ol>
+          <div class="result">
+            <h3><span class="spark" aria-hidden="true"></span>AI 重點摘要</h3>
+            <ul>
+              <li>夜間血壓偏高，已通知護理師 <span class="src">生理量測</span></li>
+              <li>午餐進食量約一半 <span class="src">護理紀錄</span></li>
+              <li>明早追蹤傷口換藥 <span class="src">外診紀錄</span></li>
+            </ul>
+            <div class="confirm"><span>由護理師確認後才存入交班紀錄</span><span class="btn btn-sm btn-ghost">編輯</span><span class="btn btn-sm">確認</span></div>
+          </div>
+          <button class="replay" type="button" data-replay>再看一次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════ 2. 為什麼不一樣 ════ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <aside class="note"><b>② 為什麼不一樣</b>　把現行「技術圖、30 億筆、資安」三個釘選場景收成一排三張卡，直接回答會議的三個重點。第二張卡的「自家訓練／微調」說法還沒有來源可以對外講（2026-10-14 研究彙整 §5），原型先寫成「依照護格式與範本整理」，等研發與資安確認再改。參考：Notion「All-in-one AI, right where you work」四格、Runner「What Makes Runner Different」左右對照。</aside>
+    <p class="eyebrow">為什麼不一樣</p>
+    <h2 class="h2">不是把外面的 AI 放進來</h2>
+    <div class="bento">
+      <article class="tile">
+        <h3>記錄直接長在系統裡</h3>
+        <p>不用把資料匯出去，再把結果貼回來。Jubo AI 在你原本的作業畫面上工作，自動帶出個案資料。</p>
+        <div class="lanes">
+          <div class="lane"><b>用外部 AI 工具</b><ol><li>匯出資料</li><li>貼給 AI</li><li>複製結果</li><li>貼回系統</li></ol></div>
+          <div class="lane lane-ai"><b>用 JUBO AI</b><ol><li>在紀錄頁按一下</li><li>確認</li></ol></div>
+        </div>
+      </article>
+      <article class="tile">
+        <h3>懂照護的格式與範本</h3>
+        <p>依訪視範本、評估量表與交班格式整理內容，不是通用的聊天機器人。</p>
+        <div class="chips"><span class="chip">訪視範本</span><span class="chip">ADL／IADL</span><span class="chip">交班格式</span><span class="chip">照顧計畫</span><span class="chip">照護紀錄</span></div>
+      </article>
+      <article class="tile">
+        <h3>和照護紀錄同一套防護</h3>
+        <p>Jubo AI 在 Jubo 系統裡運作，受同一套資安防護。</p>
+        <ul class="checks"><li>ISO/IEC 27001・27701</li><li>全程加密傳輸</li><li>依角色授權存取</li><li>資料存放於台灣境內</li></ul>
+        <a class="more" href="/security">看資安與隱私 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 3. AI 功能目錄 ════ -->
+<section id="features">
+  <div class="wrap">
+    <aside class="note"><b>③ AI 功能目錄（這次新增的核心）</b>　一項功能一張卡，之後每上線一項就多一張，頁面不用重做。上 Webflow 時對應一個新的 CMS Collection「AI 功能」，產品線沿用站上既有的「產品類別」。每張卡左上都是同一顆星芒；「讀取」那一行是原生整合的證據。點卡片會開功能介紹（原型用彈窗示意，正式是 CMS 範本頁；Amy、iBee 連到既有專頁）。功能名稱、狀態與日期都要各線 PM 確認。參考：Jasper Apps 目錄、Semrush App Center 分類、Relume 的 Online／Coming soon 狀態、Jasper「Explore Feature」卡。</aside>
+    <div class="cat-head">
+      <div>
+        <p class="eyebrow">AI 功能目錄</p>
+        <h2 class="h2">每一項 AI 功能，都在這裡</h2>
+        <p class="lede">依你的機構類型看有哪些功能可以用。新功能上線時會加到這份目錄。</p>
+      </div>
+      <p class="legend"><span class="status" data-s="live">已上線</span><span class="status" data-s="soon">即將推出</span><span class="status" data-s="project">專案導入</span></p>
+    </div>
+    <div class="filters" role="group" aria-label="依產品線篩選" data-filters></div>
+    <div class="grid" data-grid aria-live="polite"></div>
+    <p class="cat-note">卡片內容為示意文案。上線狀態與名稱以各產品線公告為準。</p>
+  </div>
+</section>
+
+<!-- ════ 4. 旗艦應用 ════ -->
+<section id="flagship">
+  <div class="wrap">
+    <aside class="note"><b>④ 旗艦應用</b>　Amy、iBee、N.Copilot 現在各佔一個釘選場景（合計約 10 個螢幕高），改成一組分頁。N.Copilot 只出現字標，不再帶星芒，因為星芒已經是整個 Jubo AI 的標誌。正式版每個分頁放真實產品畫面或短影片。參考：Superhuman「Your Superhuman suite」分頁（一個母品牌、多個有名字的產品）。</aside>
+    <p class="eyebrow">旗艦應用</p>
+    <h2 class="h2">已經在照護現場上班的 AI</h2>
+    <div class="tabs" role="tablist" aria-label="旗艦應用">
+      <button class="tab" role="tab" type="button" id="tab-amy" aria-controls="panel-amy" aria-selected="true">Amy</button>
+      <button class="tab" role="tab" type="button" id="tab-ibee" aria-controls="panel-ibee" aria-selected="false" tabindex="-1">iBee</button>
+      <button class="tab" role="tab" type="button" id="tab-nc" aria-controls="panel-nc" aria-selected="false" tabindex="-1" aria-label="N.Copilot"><svg viewBox="0 0 379.31 74.05" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.89 21.67L9.89 67.45L0 67.45L0 0L48.18 47.08L48.18 0.36L58.08 0.36L58.08 67.85L9.89 21.67"/><path fill="currentColor" d="M71.9 69.09C69.18 69.09 66.97 66.88 66.97 64.17C66.97 61.45 69.18 59.24 71.9 59.24C74.62 59.24 76.83 61.45 76.83 64.17C76.83 66.88 74.62 69.09 71.9 69.09"/><path fill="currentColor" d="M267.03 10.32C264.31 10.32 262.1 8.11 262.1 5.39C262.1 2.67 264.31 0.46 267.03 0.46C269.75 0.46 271.96 2.67 271.96 5.39C271.96 8.11 269.75 10.32 267.03 10.32"/><path fill="currentColor" d="M262.82 16.46H271.63V64.84H262.82Z"/><path fill="currentColor" d="M282.31 0.44H291.02V64.84H282.31Z"/><path fill="currentColor" d="M112.32 68.14C111.12 68.13 110.13 68.07 109.15 67.99C108.72 67.95 108.3 67.9 107.88 67.85C107.21 67.76 106.69 67.69 106.17 67.6C105.57 67.5 104.97 67.39 104.37 67.26L103.9 67.14C87.86 63.3 76.82 49.84 76.82 34.33C76.82 18.82 87.87 5.35 103.69 1.57L104.38 1.41C104.96 1.28 105.56 1.17 106.17 1.07C106.7 0.98 107.21 0.9 107.73 0.84L108.07 0.8C108.43 0.75 108.79 0.71 109.15 0.68C110.13 0.59 111.12 0.54 112.12 0.53L112.52 0.51C113.52 0.54 114.51 0.59 115.49 0.68C115.91 0.71 116.33 0.77 116.74 0.82C117.43 0.9 117.95 0.98 118.46 1.07C119.08 1.17 119.68 1.28 120.27 1.41L120.97 1.58C127.82 3.22 134.12 6.89 138.87 11.97C136.83 13.92 135.04 16.05 133.53 18.34C132.12 16.66 130.52 15.17 128.76 13.91C127.78 13.21 126.84 12.62 125.86 12.1C123.88 11.03 121.81 10.21 119.62 9.64L118.99 9.49C118.12 9.28 117.25 9.12 116.37 9L115.62 8.89C114.43 8.75 113.36 8.69 112.34 8.69C111.27 8.69 110.17 8.75 108.97 8.89L108.59 8.95C107.43 9.11 106.5 9.28 105.59 9.5L105.07 9.63C98.51 11.33 92.95 15.24 89.33 20.67L89.31 20.67L88.85 21.34C86.37 25.3 85.05 29.79 85.05 34.33C85.05 38.88 86.37 43.37 88.85 47.32L89.27 48L89.32 48C91.07 50.61 93.27 52.88 95.88 54.75C96.88 55.46 97.82 56.05 98.78 56.57C100.75 57.64 102.83 58.45 105.02 59.02L105.51 59.15C106.52 59.39 107.39 59.54 108.26 59.67L109.04 59.78C110.17 59.91 111.24 59.98 112.3 59.98C113.39 59.98 114.49 59.91 115.67 59.77L116.06 59.72C117.21 59.56 118.14 59.39 119.05 59.17L119.57 59.04C123.9 57.91 127.83 55.81 131.06 52.9C132.24 55.43 133.7 57.79 135.4 59.95C131.22 63.37 126.25 65.83 120.95 67.09L120.27 67.26C119.68 67.39 119.07 67.5 118.46 67.6C117.95 67.69 117.43 67.76 116.91 67.83C116.34 67.9 115.92 67.95 115.49 67.99C114.51 68.07 113.52 68.13 112.52 68.13L112.35 68.14L112.32 68.14"/><path fill="currentColor" d="M325.99 23.57C316.05 23.57 307.96 30.71 307.96 39.48C307.96 48.25 316.05 55.38 325.99 55.38C335.93 55.38 344.02 48.25 344.02 39.48C344.02 30.71 335.93 23.57 325.99 23.57M325.99 64.38C311.61 64.38 299.92 53.21 299.92 39.48C299.92 25.75 311.61 14.58 325.99 14.58C340.37 14.58 352.06 25.75 352.06 39.48C352.06 53.21 340.37 64.38 325.99 64.38"/><path fill="currentColor" d="M371.05 64.71C370.84 64.69 370.67 64.68 370.55 64.67C360.79 63.54 358.7 56.17 358.7 47.56L358.7 8.15L367.58 8.15L367.58 15.09L378.67 15.09L378.67 22.6L367.58 22.6L367.58 44.62C367.58 49.15 368.02 51.66 369.1 53.3C370.53 55.45 372.88 55.72 374.76 55.72C376.01 55.72 378.44 55.55 379.31 55.35C379.31 55.35 379.31 64.07 379.31 64.08C379.12 65.08 373.07 64.86 371.05 64.71"/><path fill="currentColor" d="M225.96 55.39C215.61 55.39 207.18 48.25 207.18 39.48C207.18 30.71 215.61 23.58 225.96 23.58C236.32 23.58 244.74 30.71 244.74 39.48C244.74 48.25 236.32 55.39 225.96 55.39M225.96 14.58C212.7 14.58 198.61 23.31 198.61 39.48L198.61 74.02L207.17 74.05L207.17 57.46C207.17 57.46 208.46 58.91 211.33 60.54C211.36 60.55 211.4 60.56 211.42 60.57C212.47 61.17 213.56 61.69 214.68 62.15C214.88 62.24 215.12 62.31 215.33 62.39C218.68 63.68 222.29 64.38 225.96 64.38C241.05 64.38 253.32 53.21 253.32 39.48C253.32 25.75 241.05 14.58 225.96 14.58"/><path fill="currentColor" d="M165.34 23.57C155.39 23.57 147.3 30.71 147.3 39.48C147.3 48.25 155.39 55.38 165.34 55.38C175.28 55.38 183.37 48.25 183.37 39.48C183.37 30.71 175.28 23.57 165.34 23.57M165.34 64.38C150.96 64.38 139.27 53.21 139.27 39.48C139.27 25.75 150.96 14.58 165.34 14.58C179.72 14.58 191.41 25.75 191.41 39.48C191.41 53.21 179.72 64.38 165.34 64.38"/></svg></button>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-amy" aria-labelledby="tab-amy">
+      <div>
+        <p class="meta">居家服務・全人脈絡透鏡</p>
+        <h3>家訪前，一頁看懂個案全貌。</h3>
+        <ul class="pts"><li>讀取服務紀錄、居服回報、電訪、家訪、ADL／IADL 與照顧計畫</li><li>整理成五段報告，每段標明資料來源</li><li>內容僅供參考，由督導判讀</li></ul>
+        <div class="cta"><a class="btn btn-ghost btn-sm" href="/ai/amy">了解 Amy 透鏡 →</a></div>
+      </div>
+      <div class="mock">
+        <div class="mock_head"><span class="spark" aria-hidden="true"></span>林奶奶・82 歲<span class="sample">示意個案</span></div>
+        <div class="mock_row"><span class="mono">01</span>個案輪廓與能力</div>
+        <div class="mock_row"><span class="mono">02</span>照顧計畫與服務目標</div>
+        <div class="mock_row"><span class="mono">03</span>最近的訪視與紀錄</div>
+        <div class="mock_row"><span class="mono">04</span>近三個月異常與居服回報</div>
+        <div class="mock_row"><span class="mono">05</span>建議追蹤重點</div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-ibee" aria-labelledby="tab-ibee" hidden>
+      <div>
+        <p class="meta">日照・居服・AI Agent</p>
+        <h3>自動比對照管額度與服務項目，一鍵匯入照顧計畫。</h3>
+        <ul class="pts"><li>讀取照管平台的照顧計畫、服務項目次數與額度</li><li>和 Jubo 系統逐項比對後匯入</li><li>不會自動送出申報，最後確認由人員完成</li></ul>
+        <div class="cta"><a class="btn btn-ghost btn-sm" href="/ai/ibee">洽詢 iBee →</a></div>
+      </div>
+      <div class="mock">
+        <div class="mock_head"><span class="spark" aria-hidden="true"></span>照管平台 → Jubo 系統<span class="sample">示意畫面</span></div>
+        <div class="mock_row">照顧計畫<span class="ok">✓</span></div>
+        <div class="mock_row">服務項目次數<span class="ok">✓</span></div>
+        <div class="mock_row">照管額度<span class="ok">✓</span></div>
+        <div class="steps"><span>讀取</span><i></i><span>比對</span><i></i><span>匯入</span></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-nc" aria-labelledby="tab-nc" hidden>
+      <div>
+        <p class="meta">專案型應用</p>
+        <h3>專為照護工作打造的 AI 智慧助理。</h3>
+        <ul class="pts"><li>用對話整理派案資料、訪談重點與照顧計畫草稿</li><li>回答附上來源，方便回頭查證</li><li>依組織資料、系統環境與資安需求規劃</li></ul>
+        <div class="cta"><a class="btn btn-ghost btn-sm" href="/contact">洽詢專案合作 →</a></div>
+      </div>
+      <div class="mock">
+        <div class="mock_head"><span class="spark" aria-hidden="true"></span>今天要整理哪一位個案？<span class="sample">示意對話</span></div>
+        <div class="chips" style="padding-top:0"><span class="chip">派案資料摘要</span><span class="chip">訪談重點整理</span><span class="chip">照顧計畫草稿</span></div>
+        <div class="prompt">幫我整理這位個案的派案資料重點。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 5. 最新上線 ════ -->
+<section id="releases">
+  <div class="wrap">
+    <aside class="note"><b>⑤ 最新上線</b>　取代現行「這只是開始」的三個「如果…？」假設題：用真的上線紀錄證明功能一直在長出來，比構想更有說服力。資料和目錄同一個 CMS Collection，依上線日期排序。日期取自 2026-10-14 研究彙整，對外前要確認。參考：Stripe「Recent highlights」、Figma「latest releases」、Base「Latest Releases」、Tally「What's new」（附 roadmap 連結）。</aside>
+    <p class="eyebrow">最新上線</p>
+    <h2 class="h2">AI 功能持續上線中</h2>
+    <ol class="rel">
+      <li data-soon><p class="mono">即將推出</p><h3>語音輸入</h3><p>用說的完成訪視紀錄，依訪視範本分類。</p></li>
+      <li><p class="mono">2026.08</p><h3>Amy 全人脈絡透鏡</h3><p>居服照護系統</p></li>
+      <li><p class="mono">2026.07</p><h3>iBee 照管小幫手</h3><p>日照型・居服照護系統</p></li>
+      <li><p class="mono">2026.07</p><h3>品監 AI 潤飾</h3><p>住宿型照護系統</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ════ 6. 結尾 ════ -->
+<section class="close">
+  <div class="wrap">
+    <aside class="note"><b>⑥ 結尾</b>　文案沿用現行頁。整頁在桌機（1440×900）由約 39 個螢幕高縮到約 5 個；現行的 10 個釘選場景在這個架構下是 0 個。要保留多少捲動敘事（例如首屏之後留一段技術圖）可以再加回來，不影響目錄。</aside>
+    <div class="box">
+      <span class="spark" aria-hidden="true"></span>
+      <h2>AI 協助整理，<br>判斷交給專業。</h2>
+      <p>想知道 Jubo AI 能怎麼幫上你的團隊？和我們聊聊你的場域與流程。</p>
+      <div class="cta"><a class="btn" href="/contact">預約諮詢</a><a class="btn btn-ghost" href="/security">資安與隱私</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<p class="foot">站上 Footer 元件的位置（不在原型範圍）</p>
+
+<dialog data-dialog aria-labelledby="dlg-title"><div class="dlg" data-dlg></div></dialog>
+<button class="note-toggle" type="button" data-notes-toggle aria-pressed="false">顯示架構標註</button>
+
+<script>
+(function(){
+  'use strict';
+  var WORDMARK = '<svg viewBox="0 0 379.31 74.05" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.89 21.67L9.89 67.45L0 67.45L0 0L48.18 47.08L48.18 0.36L58.08 0.36L58.08 67.85L9.89 21.67"/><path fill="currentColor" d="M71.9 69.09C69.18 69.09 66.97 66.88 66.97 64.17C66.97 61.45 69.18 59.24 71.9 59.24C74.62 59.24 76.83 61.45 76.83 64.17C76.83 66.88 74.62 69.09 71.9 69.09"/><path fill="currentColor" d="M267.03 10.32C264.31 10.32 262.1 8.11 262.1 5.39C262.1 2.67 264.31 0.46 267.03 0.46C269.75 0.46 271.96 2.67 271.96 5.39C271.96 8.11 269.75 10.32 267.03 10.32"/><path fill="currentColor" d="M262.82 16.46H271.63V64.84H262.82Z"/><path fill="currentColor" d="M282.31 0.44H291.02V64.84H282.31Z"/><path fill="currentColor" d="M112.32 68.14C111.12 68.13 110.13 68.07 109.15 67.99C108.72 67.95 108.3 67.9 107.88 67.85C107.21 67.76 106.69 67.69 106.17 67.6C105.57 67.5 104.97 67.39 104.37 67.26L103.9 67.14C87.86 63.3 76.82 49.84 76.82 34.33C76.82 18.82 87.87 5.35 103.69 1.57L104.38 1.41C104.96 1.28 105.56 1.17 106.17 1.07C106.7 0.98 107.21 0.9 107.73 0.84L108.07 0.8C108.43 0.75 108.79 0.71 109.15 0.68C110.13 0.59 111.12 0.54 112.12 0.53L112.52 0.51C113.52 0.54 114.51 0.59 115.49 0.68C115.91 0.71 116.33 0.77 116.74 0.82C117.43 0.9 117.95 0.98 118.46 1.07C119.08 1.17 119.68 1.28 120.27 1.41L120.97 1.58C127.82 3.22 134.12 6.89 138.87 11.97C136.83 13.92 135.04 16.05 133.53 18.34C132.12 16.66 130.52 15.17 128.76 13.91C127.78 13.21 126.84 12.62 125.86 12.1C123.88 11.03 121.81 10.21 119.62 9.64L118.99 9.49C118.12 9.28 117.25 9.12 116.37 9L115.62 8.89C114.43 8.75 113.36 8.69 112.34 8.69C111.27 8.69 110.17 8.75 108.97 8.89L108.59 8.95C107.43 9.11 106.5 9.28 105.59 9.5L105.07 9.63C98.51 11.33 92.95 15.24 89.33 20.67L89.31 20.67L88.85 21.34C86.37 25.3 85.05 29.79 85.05 34.33C85.05 38.88 86.37 43.37 88.85 47.32L89.27 48L89.32 48C91.07 50.61 93.27 52.88 95.88 54.75C96.88 55.46 97.82 56.05 98.78 56.57C100.75 57.64 102.83 58.45 105.02 59.02L105.51 59.15C106.52 59.39 107.39 59.54 108.26 59.67L109.04 59.78C110.17 59.91 111.24 59.98 112.3 59.98C113.39 59.98 114.49 59.91 115.67 59.77L116.06 59.72C117.21 59.56 118.14 59.39 119.05 59.17L119.57 59.04C123.9 57.91 127.83 55.81 131.06 52.9C132.24 55.43 133.7 57.79 135.4 59.95C131.22 63.37 126.25 65.83 120.95 67.09L120.27 67.26C119.68 67.39 119.07 67.5 118.46 67.6C117.95 67.69 117.43 67.76 116.91 67.83C116.34 67.9 115.92 67.95 115.49 67.99C114.51 68.07 113.52 68.13 112.52 68.13L112.35 68.14L112.32 68.14"/><path fill="currentColor" d="M325.99 23.57C316.05 23.57 307.96 30.71 307.96 39.48C307.96 48.25 316.05 55.38 325.99 55.38C335.93 55.38 344.02 48.25 344.02 39.48C344.02 30.71 335.93 23.57 325.99 23.57M325.99 64.38C311.61 64.38 299.92 53.21 299.92 39.48C299.92 25.75 311.61 14.58 325.99 14.58C340.37 14.58 352.06 25.75 352.06 39.48C352.06 53.21 340.37 64.38 325.99 64.38"/><path fill="currentColor" d="M371.05 64.71C370.84 64.69 370.67 64.68 370.55 64.67C360.79 63.54 358.7 56.17 358.7 47.56L358.7 8.15L367.58 8.15L367.58 15.09L378.67 15.09L378.67 22.6L367.58 22.6L367.58 44.62C367.58 49.15 368.02 51.66 369.1 53.3C370.53 55.45 372.88 55.72 374.76 55.72C376.01 55.72 378.44 55.55 379.31 55.35C379.31 55.35 379.31 64.07 379.31 64.08C379.12 65.08 373.07 64.86 371.05 64.71"/><path fill="currentColor" d="M225.96 55.39C215.61 55.39 207.18 48.25 207.18 39.48C207.18 30.71 215.61 23.58 225.96 23.58C236.32 23.58 244.74 30.71 244.74 39.48C244.74 48.25 236.32 55.39 225.96 55.39M225.96 14.58C212.7 14.58 198.61 23.31 198.61 39.48L198.61 74.02L207.17 74.05L207.17 57.46C207.17 57.46 208.46 58.91 211.33 60.54C211.36 60.55 211.4 60.56 211.42 60.57C212.47 61.17 213.56 61.69 214.68 62.15C214.88 62.24 215.12 62.31 215.33 62.39C218.68 63.68 222.29 64.38 225.96 64.38C241.05 64.38 253.32 53.21 253.32 39.48C253.32 25.75 241.05 14.58 225.96 14.58"/><path fill="currentColor" d="M165.34 23.57C155.39 23.57 147.3 30.71 147.3 39.48C147.3 48.25 155.39 55.38 165.34 55.38C175.28 55.38 183.37 48.25 183.37 39.48C183.37 30.71 175.28 23.57 165.34 23.57M165.34 64.38C150.96 64.38 139.27 53.21 139.27 39.48C139.27 25.75 150.96 14.58 165.34 14.58C179.72 14.58 191.41 25.75 191.41 39.48C191.41 53.21 179.72 64.38 165.34 64.38"/></svg>';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  /* 目錄資料。上 Webflow 時這一包就是 CMS Collection「AI 功能」的項目。 */
+  var LINES = ['住宿型', '日照型', '居服型', '專案'];
+  var STATUS = { live: '已上線', 'new': '新上線', soon: '即將推出', project: '專案導入' };
+  var FEATURES = [
+    { id:'amy', name:'Amy 全人脈絡透鏡', cap:'摘要', lines:['居服型'], status:'live', date:'2026.08', flag:1, href:'/ai/amy',
+      desc:'家訪前，一頁看懂個案全貌。', reads:['服務紀錄','居服回報','電訪紀錄','家訪紀錄','ADL／IADL','照顧計畫'], check:'由督導判讀' },
+    { id:'ibee', name:'iBee 照管小幫手', cap:'自動化', lines:['日照型','居服型'], status:'live', date:'2026.07', flag:1, href:'/ai/ibee',
+      desc:'自動比對照管額度與服務項目，一鍵匯入照顧計畫。', reads:['照管平台照顧計畫','服務項目次數','照管額度'], check:'不自動送出申報，由人員確認' },
+    { id:'ncopilot', name:'N.Copilot', wordmark:1, cap:'對話', lines:['專案'], status:'project', flag:1, href:'/contact',
+      desc:'專為照護工作打造的 AI 智慧助理，依組織資料與資安需求規劃。', reads:['派案資料','訪談紀錄'], check:'回答附來源，由人員查證' },
+    { id:'handover', name:'交班紀錄 AI', cap:'摘要', lines:['住宿型'], status:'live',
+      desc:'把交班內容與照護紀錄整理成重點摘要，降低漏接與重複查找。', reads:['外診紀錄','用藥紀錄','生理量測','護理紀錄'], check:'由護理師確認後存入' },
+    { id:'family', name:'家庭聯絡簿 AI', cap:'生成', lines:['住宿型','日照型'], status:'live',
+      desc:'把照護紀錄轉成家屬更容易理解的訊息，溝通更即時、更有溫度。', reads:['每日照護紀錄','生理量測'], check:'確認後才送出給家屬' },
+    { id:'visit', name:'家訪紀錄 AI', cap:'摘要', lines:['居服型'], status:'live',
+      desc:'整理家訪、電訪與個案近況，讓追蹤重點更清楚，方便團隊接續服務。', reads:['家訪紀錄','電訪紀錄','個案近況'], check:'由督導確認' },
+    { id:'qc', name:'品監 AI 潤飾', cap:'生成', lines:['住宿型'], status:'live', date:'2026.07',
+      desc:'把品質監測紀錄換句話說，寫得更清楚。', reads:['品監紀錄'], check:'由撰寫人確認' },
+    { id:'vitals', name:'生命徵象異常提醒', cap:'提醒', lines:['住宿型'], status:'live',
+      desc:'協助看見需要追蹤的生理量測變化。', reads:['生命徵象'], check:'由護理師判斷後續處置' },
+    { id:'wound', name:'傷口自動評估', cap:'評估', lines:['住宿型'], status:'live',
+      desc:'依傷口照片與評估紀錄，協助完成壓力性損傷評估。', reads:['傷口照片','傷口評估'], check:'由護理師確認評估結果' },
+    { id:'nursing', name:'護理紀錄模組推薦', cap:'生成', lines:['住宿型'], status:'live',
+      desc:'依護理評估內容推薦紀錄模組，減少重複填寫。', reads:['護理評估'], check:'由護理師選用' },
+    { id:'voice', name:'語音輸入', cap:'輸入', lines:['居服型'], status:'soon',
+      desc:'用說的完成訪視紀錄，自動帶出個案資料並依訪視範本分類。', reads:['個案資料','訪視範本'], check:'由督導確認' }
+  ];
+  var title = function(f){ return f.wordmark ? WORDMARK : esc(f.name); };
+
+  /* ── 目錄 ── */
+  var grid = $('[data-grid]'), filters = $('[data-filters]'), current = '全部';
+  grid.innerHTML = FEATURES.map(function(f){
+    return '<button class="fcard" type="button" data-id="' + f.id + '" data-lines="' + f.lines.join(',') + '"' + (f.flag ? ' data-flag' : '') + (f.wordmark ? ' aria-label="N.Copilot"' : '') + '>'
+      + '<span class="fcard_top"><span class="spark" aria-hidden="true"></span>' + esc(f.cap) + '<span class="status" data-s="' + f.status + '">' + STATUS[f.status] + '</span></span>'
+      + '<h3>' + title(f) + '</h3>'
+      + '<span class="fcard_desc">' + esc(f.desc) + '</span>'
+      + '<span class="fcard_reads"><b>讀取</b>　' + f.reads.map(esc).join('・') + '</span>'
+      + '<span class="fcard_foot">' + f.lines.map(function(l){ return '<span class="line">' + l + '</span>'; }).join('')
+      + '<span class="mono">' + (f.date || '') + '</span><span class="go" aria-hidden="true">→</span></span></button>';
+  }).join('') + '<p class="empty" data-empty hidden>這個類型目前沒有功能。</p>';
+  filters.innerHTML = ['全部'].concat(LINES).map(function(l){
+    var n = l === '全部' ? FEATURES.length : FEATURES.filter(function(f){ return f.lines.indexOf(l) > -1; }).length;
+    return '<button class="filter" type="button" data-line="' + l + '" aria-pressed="' + (l === current) + '">' + l + '<i>' + n + '</i></button>';
+  }).join('');
+  function applyFilter(line){
+    current = line; var shown = 0;
+    $$('.filter', filters).forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.line === line)); });
+    $$('.fcard', grid).forEach(function(c){
+      var on = line === '全部' || c.dataset.lines.split(',').indexOf(line) > -1;
+      c.hidden = !on; if (on) shown++;
+    });
+    $('[data-empty]', grid).hidden = shown > 0;
+  }
+  filters.addEventListener('click', function(e){ var b = e.target.closest('.filter'); if (b) applyFilter(b.dataset.line); });
+
+  /* ── 功能介紹（正式版是 CMS 範本頁；原型用 dialog 示意欄位） ── */
+  var dialog = $('[data-dialog]'), dlg = $('[data-dlg]');
+  grid.addEventListener('click', function(e){
+    var c = e.target.closest('.fcard'); if (!c) return;
+    var f = FEATURES.filter(function(x){ return x.id === c.dataset.id; })[0];
+    dlg.innerHTML = '<div class="dlg_top"><span class="spark" aria-hidden="true"></span>JUBO AI・' + esc(f.cap)
+      + '<span class="status" data-s="' + f.status + '">' + STATUS[f.status] + (f.date ? '・' + f.date : '') + '</span>'
+      + '<button class="dlg_close" type="button" data-close aria-label="關閉">×</button></div>'
+      + '<h3 id="dlg-title"' + (f.wordmark ? ' aria-label="N.Copilot"' : '') + '>' + title(f) + '</h3><p>' + esc(f.desc) + '</p>'
+      + '<h4>它讀取系統裡的哪些資料</h4><div class="chips" style="padding-top:0">' + f.reads.map(function(r){ return '<span class="chip">' + esc(r) + '</span>'; }).join('') + '</div>'
+      + '<h4>怎麼運作</h4><ol class="flow"><li>在原本的作業畫面按下 AI 按鈕</li><li>Jubo AI 讀取相關紀錄並整理</li><li>' + esc(f.check) + '</li></ol>'
+      + '<h4>適用</h4><div class="chips" style="padding-top:0">' + f.lines.map(function(l){ return '<span class="chip">' + l + '</span>'; }).join('') + '</div>'
+      + '<div class="cta"><a class="btn btn-sm" href="' + f.href_or_contact + '">' + f.cta + '</a></div>'
+      + '<p class="fine">這裡示意功能介紹頁的欄位：一句話、讀取的資料、運作方式、人員確認、適用產品線。正式版另放真實畫面或短影片。</p>';
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+  });
+  FEATURES.forEach(function(f){
+    f.href_or_contact = f.href || '/contact';
+    f.cta = f.id === 'amy' ? '看 Amy 完整介紹 →' : f.id === 'ibee' ? '看 iBee 完整介紹 →' : '預約諮詢';
+  });
+  dialog.addEventListener('click', function(e){ if (e.target === dialog || e.target.closest('[data-close]')) dialog.close(); });
+
+  /* ── 旗艦應用分頁 ── */
+  var tabs = $$('[role="tab"]');
+  function selectTab(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTab(t); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
+    });
+  });
+
+  /* ── 首屏示範：idle → thinking → done。星芒三個狀態沿用 poc/n-copilot-logo-motion-v2 的定義。 ── */
+  var demo = $('[data-demo]'), spark = $('[data-spark]', demo), label = $('[data-run-label]', demo);
+  var steps = $$('[data-step]', demo), recs = $$('[data-rec]', demo), timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    demo.dataset.state = 'idle'; spark.removeAttribute('data-state'); label.textContent = 'AI 整理交班重點';
+    steps.forEach(function(s){ s.removeAttribute('data-on'); s.removeAttribute('data-ok'); });
+    recs.forEach(function(r){ r.removeAttribute('data-on'); });
+  }
+  function finish(){
+    demo.dataset.state = 'done'; spark.dataset.state = 'done'; label.textContent = '已整理 3 項重點';
+    steps.forEach(function(s){ s.setAttribute('data-on', ''); s.setAttribute('data-ok', ''); });
+    recs.forEach(function(r){ r.removeAttribute('data-on'); });
+  }
+  function run(){
+    if (demo.dataset.state === 'thinking') return;
+    reset();
+    if (reduced) return finish();
+    demo.dataset.state = 'thinking'; spark.dataset.state = 'thinking'; label.textContent = 'Jubo AI 思考中…';
+    steps.forEach(function(s, i){
+      later(function(){ s.setAttribute('data-on', ''); if (i === 0) recs.forEach(function(r, k){ later(function(){ r.setAttribute('data-on', ''); }, k * 160); }); }, 250 + i * 850);
+      later(function(){ s.setAttribute('data-ok', ''); }, 250 + i * 850 + 700);
+    });
+    later(finish, 250 + steps.length * 850 + 250);
+  }
+  $('[data-run]', demo).addEventListener('click', run);
+  $('[data-replay]', demo).addEventListener('click', run);
+  if (reduced) finish();
+  else if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); later(run, 900); } }, { threshold: .5 });
+    io.observe(demo);
+  }
+
+  /* ── 架構標註 ── */
+  var toggle = $('[data-notes-toggle]');
+  function setNotes(on){ document.body.dataset.notes = on ? 'on' : 'off'; toggle.setAttribute('aria-pressed', String(on)); toggle.textContent = on ? '隱藏架構標註' : '顯示架構標註'; }
+  toggle.addEventListener('click', function(){ setNotes(document.body.dataset.notes !== 'on'); });
+  if (/[?&]notes=1/.test(location.search)) setNotes(true);
+
+  window.juboAIHub = { features: FEATURES, filter: applyFilter, run: run, state: function(){ return demo.dataset.state; } };
+})();
+</script>
+</body>
+</html>
