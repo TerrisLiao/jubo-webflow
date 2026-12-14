@@ -2,9 +2,14 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
+| P0 | v8.4 手機版首屏：滿版、有自己的設計與風格，和桌機區隔 | 先做本機預覽並截圖給 Terris，再套用到 Draft；不發布 | 待做（2026-12-14 Terris：「手機版本不是滿版的hero 而且設計幾乎不見了……還是需要一些設計 跟風格 可以跟電腦板區隔開來 你等現在的任務完成再來處理這個」） |
+| P0 | Terris 審 v8.3：官網 section header 與 Section Tag、官網 Stats 數字卡、官網 testimonial 疊卡（3 則）、SVG 市佔環、新辦公室照、戴耳機麥克風的顧問照、教育平台 logo 位置 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），staging 仍是 v8.1；預覽截圖已交付 |
+| P0 | 發布 v8.3 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
+| P0 | 提供卓越教育平台正式 logo（SVG 或透明 PNG），或允許沙箱連到教育平台網站 | logo 換掉佔位，Webflow 讀回 | 待提供；素材庫、repo、Notion 都沒有，網站被沙箱網路擋下 |
+| P0 | 確認「真人專屬顧問」卡的顧問照（/internship 輪播圖，asset `6a41d65aaec03e8e4d9ec33b`）是真人照片 | 負責人確認可用在廣告頁，或換成真人照片 | 待確認；Terris 指定這張，但檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成 |
 | P0 | Terris 從 Jubo AI 卡四個設計選項（A 置中直式、B 橫式、C 光暈、D 左對齊）挑一個 | Terris 選定後套用到 Webflow Draft 頁，MCP 讀回一致 | 待選（2026-12-14）：Terris 反映目前設計不好看，要 logo 大一點、文字小一點；選項頁 [preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)，桌機與手機截圖已交付。Webflow 還是原本的 v8.2 |
-| P0 | Terris 審 v8.2：首屏機構小卡改回官網機構圖示並加上「住宿型／日照型／居服型」、主卡三個游標來回點擊的循環、Jubo AI 標誌（N.Copilot 幾何圖形在「Jubo AI」字樣上方）與標題 | 回覆核可或修改意見 | 待審；幾何圖形已依 Terris 指正補上；Designer 已套用（2026-12-14），staging 仍是 v8.1；預覽首屏與 Jubo AI 卡截圖、游標循環影片已交付 |
-| P0 | 發布 v8.2 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
+| — | Terris 審 v8.2：首屏機構小卡改回官網機構圖示並加上「住宿型／日照型／居服型」、主卡三個游標來回點擊的循環、Jubo AI 標誌（N.Copilot 幾何圖形在「Jubo AI」字樣上方）與標題 | 回覆核可或修改意見 | 已回饋（2026-12-14）：Terris 要求 eyebrow、數字、客戶見證改用官網設計，換辦公室與顧問照片，市佔環更精細，教育平台加 logo，做 v8.3。小卡、游標、Jubo AI 標誌沒有另外提出修改 |
+| — | 發布 v8.2 到 staging | Terris 明確授權 | 不需要：被 v8.3 取代，v8.2 沒有發布 |
 | P0 | 確認 Jubo AI 標誌下方「Jubo AI」字樣的寫法（目前 Jubo 字標青綠＋漸層「AI」），或提供正式的 Jubo AI 直式標誌檔 | 負責人確認，或換成正式檔 | 待確認；上方標誌已依 Terris 指定改用 N.Copilot 幾何圖形（2026-12-14） |
 | — | Terris 審 v8.1：捲動延遲修正、首屏拿掉下方資訊列、IoT 改成四類設備卡並寫出廠商與產品名稱 | 回覆核可或修改意見；在 staging 實際捲動確認不再延遲 | 已回饋（2026-12-14）：Terris 要求機構小卡改回圖示、游標來回點擊、改用 Jubo AI 標誌，做 v8.2。捲動延遲在實機是否解決，Terris 沒有另外回覆 |
 | — | 發布 v8.1 到 staging，確認捲動不再延遲 | Terris 明確授權；staging 上滾輪捲動畫面即時跟上 | 已完成（2026-12-11）：06:09:06 UTC 發布，僅 webflow.io，頁面已恢復 Draft；第一版捲動修正在 staging 無效，改 head code 後同輪重發，Playwright 量測落差 0 |
@@ -17,7 +22,7 @@
 | — | 發布 v7.1 到 staging 並錄影給 Terris 看 | Terris 明確授權 | 已完成（2026-12-10）：09:08 UTC 發布，僅 webflow.io，頁面已恢復 Draft；桌機 89 秒、手機 110 秒影片已交付 |
 | — | Terris 看 v7.1 錄影，回覆整體設計意見 | 回覆核可或修改意見 | 已完成（2026-12-10）：回饋見「Terris 審 v7.1」那一列，做 v8 |
 | P0 | 確認顧問照片 IMG_5168（/internship）中的顧問同意用在廣告頁 | 本人同意，或改用其他真實照片 | 待確認 |
-| P0 | 換掉「真人專屬顧問」服務卡的 AI 示意圖（/contact 的顧問諮詢圖） | 換成真實的團隊照片 | 待 Terris 提供照片 |
+| — | 換掉「真人專屬顧問」服務卡的 AI 示意圖（/contact 的顧問諮詢圖） | 換成真實的團隊照片 | 已換（2026-12-14，v8.3）：改用 Terris 指定的 /internship 戴耳機麥克風顧問照；是否為真人照片見上方 P0 |
 | P1 | 每月線上講座卡換成不帶日期的三三分享會主視覺 | 卡片圖片不含特定日期 | 待素材；目前用 EP23 封面（asset `6b0e60cc6d6938be626a9b09`） |
 | P0 | 手動刪除舊頁「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」（`weconnectcare-v4-old`，Page ID `6b175d6e…`） | 頁面列表中已不存在；新頁不受影響 | 已完成（2026-12-14 確認）：list_pages 共 69 頁，沒有這頁；get_page_metadata 回 404；現行頁正常 |
 | P0 | 舊頁刪除後，檢查並刪除舊頁專用的三個 IX3：`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed` | Interactions 列表中已不存在 | 待 Terris 同意：2026-12-14 讀回三個都還在，範圍含現行頁，但現行頁沒有符合目標的元素；這次刪除被工作環境的權限檢查擋下，沒有刪。也可以在 Designer 的 Interactions 面板手動刪除 |
@@ -37,9 +42,10 @@
 | P1 | v6 依 Terris 指定的 Section Flow 在新 Draft 頁建置 | Data API 讀回一致；仍為 Draft | 已完成（2026-12-10，Data API 讀回） |
 | P1 | v7／v7.1 套用到同一個 Draft 頁：樣式、元素、圖片、CTA 文字、頁面自訂碼，刪除不再使用的 v6 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
 | P1 | v8 套用到同一個 Draft 頁：首屏雙環與漸層、01 的 5 張功能卡、產品畫面 asset 與替代文字、head code，刪除不再使用的 8 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
+| P1 | v8.3 套用到同一個 Draft 頁：section header 與 Section Tag、Stats 元件、testimonial 疊卡、SVG 市佔環、照片、教育平台 logo 位置、head／footer code，刪除 34 個舊 class 與 2 個 inline combo | MCP 讀回一致；仍為 Draft | 已完成（2026-12-14）；Designer 快照逾時，四個斷點未目視 |
 | P1 | v8.2 套用到同一個 Draft 頁：機構小卡圖示與文字、Jubo AI 標誌與文字、head code 游標循環，刪除 `ltc6-product_logo` | MCP 讀回一致；仍為 Draft | 已完成（2026-12-14）；Designer 快照與四個斷點未目視 |
 | P1 | v8.1 套用到同一個 Draft 頁：刪除首屏服務列與 IoT 跑馬燈、插入 IoT 設備卡、斷點樣式、head code、刪除 18 個 class | MCP 讀回一致；仍為 Draft | 已完成（2026-12-10）；Designer 快照與四個斷點未目視 |
-| P1 | 在 Designer 目視 v8.2 四個斷點 | 桌機、平板、手機橫／直都正常 | 待 Designer；元素快照一直失敗 |
+| P1 | 在 Designer 目視 v8.3 四個斷點 | 桌機、平板、手機橫／直都正常；Stats 卡與見證疊卡和官網一致 | 待 Designer；元素快照逾時 |
 | P1 | 表單：機構類型選項、送出鈕 | 不使用 /contact | 已完成（2026-12-10）；選項待 Designer 目視 |
 | P2 | Designer「Clean up」未使用的 class：舊頁刪除後 v4 的 `ltc-demo*`、`ltc-hero2*`、`ltc-pick*` 等，以及 v4 之前的 `ltc-demo-old_*` | 未使用 class 已清除；資安頁 `is-current` 不受影響 | 舊頁已刪除，可以進行；先清掉上面三個 IX3（Flow 流動背景引用 `ltc-hero_blob-*`、`ltc-flow_*`、`ltc-demo_ribbon`） |
 | — | v5 審核、v5 在 Webflow 重建 | — | 被 v6 取代 |

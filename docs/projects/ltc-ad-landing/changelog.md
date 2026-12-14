@@ -66,3 +66,12 @@
   - C 光暈：圖形 10rem（手機 8rem）加白色柔光與青綠陰影，下方「JUBO AI」小標籤字（.8125rem、字距加寬、青綠）；底色改成中央偏白的淡紫漸層。
   - D 左對齊：圖形 8rem（手機 6.5rem），下方縮小的 Jubo 字標加漸層「AI」，提問框與標籤都靠左。
   - 選項頁：`preview/v8.2-jubo-ai-options.html`（套正式站 shared CSS 與 v8 預覽的樣式，字型從 Google Fonts 載入 Poppins 與 Noto Sans TC）。Playwright 量測 1440 與 iPhone 13：四個選項內容都在畫面內。截圖交付 Terris，Webflow 沒有改，等選定後再套用。
+- 2026-12-14：依 Terris 對 v8.2 的回饋（附 6 張截圖，「整體設計偏離原來的官網規範 請正視」）做 v8.3，先改本機預覽，再套用到同一個 Draft 頁。沒有發布，staging 仍是 v8.1。
+  - 原則：官網已有的元件與 class 直接使用，`ltc6` 只補官網沒有的部分，官網 class 不改 CSS。
+  - 區塊標題：01～05 改成官網 section header（Section Tag 元件、置中 h2、置中說明），06 的 eyebrow 改成 Section Tag「預約展示」。
+  - 數字：01 導入成效、03 公司數字、05 教育平台數字都改用官網 Stats Headline UI Card 元件，排版用 `_3col-grid`／`stats_grid`；拿掉「2018 成立」與「6.3 千」。
+  - 客戶見證：04 的跑馬燈換成官網 testimonial cards 疊卡（老拾光護理師、精英主任、秉心業務負責人 3 則），放在 04 之後。第一版放 4 張，第 2 張重複用 `content-item-1` 會整張蓋住第 1 張，同日改回官網的 3 張。
+  - 市佔環：改成 SVG 刻度環加漸層進度環與白色端點，動畫更細。
+  - 照片：03 換新辦公室照；「真人專屬顧問」換成 /internship 戴耳機麥克風的顧問照（Terris 指定，檔名顯示可能是 AI 生成，待確認）。教育平台加 logo 位置（佔位，正式檔待提供）。
+  - Webflow：WHTML 插入 section header、Stats 元件、見證區、SVG 環；設定元件 prop、圖片與替代文字；新建 11 個 class、更新 ring／proof／about 的樣式；head、footer code 換成 v8.3；刪除 34 個不再使用的 class 與 2 個 inline combo。
+  - 驗證：MCP 讀回元素、class、prop、asset、頁面程式碼一致，沒有建立重複的官網 class；本機 1440 與 iPhone 13 截圖目視通過，市佔環進場、切換分頁、reduced-motion 都正常。Designer 快照逾時，Webflow 實際輸出沒有看過（未發布）。

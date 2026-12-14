@@ -59,3 +59,10 @@
 | 2026-12-14 | v8.2：主卡三個游標做成 9 秒循環：各自移到兩個畫面位置點一下（箭頭縮小加擴散圓圈），再回原位點一下，三人錯開 3 秒；位移用 container query 單位（cqw），寫在頁面 head code | 採用（待 Terris 審） | Terris：「這個鼠標示意圖很棒 我需要他們會來回點擊等等 然後設計成一個loop」；cqw 讓畫面縮放時仍點在同一個位置；不用 IX3，和其他動畫一樣由 head code 處理並遵守 reduced-motion | v8 起的游標上下浮動（`ltc6Float`） |
 | 2026-12-14 | 刪除不再使用的 `ltc6-product_logo` class | 採用 | 只為本頁建立；現行頁沒有元素使用，舊頁已刪除，repo 與 Slater 鎖定清單沒有引用，IX3 沒有引用 | 保留未使用 class |
 | 2026-12-14 | Jubo AI 標誌就是 N.Copilot 的幾何圖形（品牌檔 `n-copilot-mark`，兩條 #20EDF1 path），放在「Jubo AI」字樣上方、置中；字樣暫用 Jubo 字標加漸層「AI」 | 採用（字樣寫法待確認） | Terris：「錯了Jubo AI 的Logo就是N-copilot 那個幾何圖形 所以他會在Jubo AI 字樣的上面」；版面比照 N.Copilot 品牌規範的直式（Alternative）標誌：圖形在上、字樣在下 | 只有字樣、沒有圖形的第一版 |
+| 2026-12-14 | v8.3：官網已有的元件與 class 直接使用，`ltc6` 只補官網沒有的部分；官網 class 只套用，不改 CSS | 採用 | Terris：「你現在有諸多內容都不是原生我們的設計……整體設計偏離原來的官網規範 請正視」 | v6 起自製的區塊標題、數字卡、見證卡 |
+| 2026-12-14 | v8.3：區塊標題改用官網 section header（`section-header_wrapper` > Section Tag 元件 > h2 > p），06 預約的 eyebrow 也用 Section Tag | 採用（待 Terris 審） | Terris：「你的eybrow要用同樣官網規範」 | `ltc6_head`（「01 — 標題」index、h2、lead）、`ltc6_index` |
+| 2026-12-14 | v8.3：數字改用官網 Stats Headline UI Card 元件，排版用 `_3col-grid`／`stats_grid`；數字跳動交給站上 Flowbase countup，頁面 script 不再做 | 採用（待 Terris 審） | Terris：「數字呈現的layout 我覺得不符合我們官網我們已經有類似的設計 請參考」 | 自製的 `ltc6-product_stat`、`ltc6-about_stat`、`ltc6-service_edu-stat` 與頁面 script 的 `data-count` |
+| 2026-12-14 | v8.3：客戶見證改用官網 testimonial cards 疊卡，固定 3 張（`content-item-1`、`-2`、`-3`），不放頭像 | 採用（待 Terris 審） | Terris：「客戶成功卡片」要用原生設計。官網疊卡只有 3 個 sticky 位置，第 4 張會把前一張整張蓋住；這幾則沒有官方照片 | 04 裡的 7 則見證跑馬燈；同日第一版的 4 張卡 |
+| 2026-12-14 | v8.3：市佔環改成 SVG（刻度環、底環、漸層進度環、白色端點），進場 1.6 秒畫到數值，端點與數字同一個畫格更新 | 採用（待 Terris 審） | Terris：「市佔率的動畫很棒 但不夠精細」；SVG 可以做圓頭、端點與刻度，conic-gradient 做不到 | v6 起的 CSS conic-gradient 環（`--ltc6-p`） |
+| 2026-12-14 | v8.3：03 用新辦公室照（藍色主牆）；「真人專屬顧問」卡用 /internship 戴耳機麥克風的顧問照；教育平台加 logo 位置（先放佔位） | 採用（顧問照是否為真人照片、logo 檔待確認） | Terris：「辦公室的圖片要用別張那不是新的辦公室」「真人顧問有一個在實習計劃裡面的圖片是拿著耳機麥克風的女生 那個比較合適」「卓越教育平台要有logo」 | /company「正式成立」辦公室照、/contact 顧問諮詢圖 |
+| 2026-12-14 | 刪除 v8.3 不再使用的 34 個 `ltc6` class 與 WHTML 自動產生的 2 個 inline combo | 採用 | 只為本頁建立；現行頁沒有元素使用，repo 只有本機選項預覽引用，Slater 與 IX3 沒有引用 | 保留未使用 class |
