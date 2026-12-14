@@ -3,7 +3,7 @@
   主題：i照護 居服系統 12/22 起上線 Amy 透鏡、督導訪視語音填表（兩個不同功能）
   CMS Item：6b1f7e1a6c940064f67bd86a（Draft，2026-12-14 建立並讀回）
   寫法：依 docs/standards/news文章寫作指南.md 新聞體；Heading 自 H2 起算，H1 為 CMS Name。
-  圖片：Webflow 原生 figure 結構，4 張皆已上傳 Webflow Assets（已裁掉額度條、帳務橫幅與個案資料）。
+  圖片：Webflow 原生 figure 結構，5 張皆已上傳 Webflow Assets。Amy 兩張依 PPT 畫面以 HTML 重繪（虛構個案、無付費橫幅、無標註）；語音 3 張裁自 PPT（已裁掉額度條、帳務橫幅與個案資料）。
   表格與 FAQ 皆包在 w-embed 內；表格無 inline style，最後一欄自動套重點色。
   狀態：Webflow CMS Draft，未 Publish。
 -->
@@ -52,9 +52,13 @@
 
 <p>在 i照護 居服系統打開個案頁，按右上角的「AI特助」，右側會開出「Amy 全人脈絡透鏡」面板。報告分成三段：個案輪廓與能力現況、照顧計畫與給付使用、服務落實動態（近三個月）。面板裡另外有「歷史報告紀錄」，可以回看最近 30 份報告，以及「額度使用明細」。</p>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b1f7ce37935b7eabf53b364_icare-amy-overview.webp" loading="lazy" alt="i照護 居服系統個案頁，右上角 AI特助 按鈕開啟右側 Amy 全人脈絡透鏡面板的操作示意圖"></div><figcaption>在個案頁按「AI特助」，右側會開出 Amy 面板（示意畫面，個案資料已遮蔽）。</figcaption></figure>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b1f85dab7b3f33f61e30c38_amy-icare-overview.webp" loading="lazy" alt="i照護 居服系統個案頁，右上角 AI特助 按鈕開啟右側 Amy 全人脈絡透鏡面板的操作示意圖"></div><figcaption>在個案頁按「AI特助」，右側會開出 Amy 面板（示意畫面，個案資料為虛構）。</figcaption></figure>
 
 <p>每位督導每月可以產生 100 次報告，每月 1 日重新計算，產生失敗不扣次數。每份報告底部都標著「內容由 AI 生成，僅供訪視前參考，請審慎判讀」。這行字是刻意放的。AI 整理的內容可能有錯誤或遺漏，督導到了現場，仍要以原始紀錄和自己看到的狀況為準。</p>
+
+<p>當天產生過的報告會留在面板裡，再打開不用重新產生，也不另外計次；資料有更新時可以按「重新產製」，這會再計 1 次。報告下方還有「意見回饋」，督導可以替報告評分，勾選希望 Amy 多參考的資料，例如生理量測或個案研討紀錄。</p>
+
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b1f85db4426a625dec45d8d_amy-icare-history-feedback.webp" loading="lazy" alt="Amy 全人脈絡透鏡面板的歷史報告紀錄列表，以及報告下方的意見回饋表單"></div><figcaption>左：歷史報告紀錄；右：報告下方的意見回饋（示意畫面）。</figcaption></figure>
 
 <h2>督導訪視語音填表：在督導訪視紀錄總表用說的填表</h2>
 
