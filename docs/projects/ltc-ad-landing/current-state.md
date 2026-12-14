@@ -24,15 +24,18 @@
   - 元素：is-1 `fec28d08-…fe13` 內層 `fbbc4b09-4968-bc08-285e-a9fdac69adfe`；is-2 `…fe16` 內層 `28f2d463-b75e-5820-8f14-2bdc9d5a1e56`；is-3 `…fe19` 內層 `97d651d1-c578-6ed0-6f54-3bc4eaa794ad`。舊內層 `…fe12`、`…fe15`、`…fe18` 已刪除。
   - 新 class：`ltc6-hero_tile-icon`（2rem 正方形，不縮放）、`ltc6-hero_tile-text`（不換行）。`ltc6-hero_tile` 拿掉固定寬高，改成 padding .375rem、圓角 1.25rem；`ltc6-hero_tile-in` 改成橫排、間距 .5rem、白底、文字 .9375rem／500。
 - Jubo AI 卡（`15c38ea5-0ca7-a1a6-5772-6e78a14cee0d`）：
-  - N.Copilot 標誌（`b98cf823-…0382`）已刪除，換成 Jubo AI 標誌 `ltc6-product_ai-logo`（`0ced7369-88dd-0f00-01e7-22a51a9657a0`）。
-  - 官網沒有 Jubo AI logo 檔：查過正式站 179 個網址、/ai/jubo-ai（只有文字標籤「Jubo AI」）、素材庫 icons 資料夾（21 個檔）與 repo（只有 N.Copilot 品牌檔）。所以用正式站首屏 logo 的「Jubo」字標向量（4 條 path，viewBox 0 0 110 29，fill currentColor）加文字「AI」組成。字標 `ltc6-product_ai-mark`（寬 7.5rem，顏色綁 Variable `primary--accent`），「AI」用站內 `gradient-headline`（`ltc6-product_ai-word`，2.5rem）。
+  - 完整 N.Copilot 標誌（`b98cf823-…0382`，圖形加字標）已刪除，換成 Jubo AI 標誌 `ltc6-product_ai-logo`（`0ced7369-88dd-0f00-01e7-22a51a9657a0`，`role="img"`、`aria-label="Jubo AI"`），上下兩層，置中：
+    - 上：Jubo AI 的標誌，也就是 N.Copilot 的幾何圖形（Terris 2026-12-14 指正：「Jubo AI 的Logo就是N-copilot 那個幾何圖形 所以他會在Jubo AI 字樣的上面」）。用 repo 品牌檔 `custom-code/brand/n-copilot/n-copilot-mark.svg`（分支 `claude/jubo-ai-agentic-redesign`，由原稿 .ai 重建）的兩條 #20EDF1 path，viewBox 0 0 247.84 119.69，WHTML 插入 inline SVG。外層 `ltc6-product_ai-icon`（`6083232b-ffb9-626c-1568-21aa7ba82513`），寬 5rem，手機 4rem（品牌規範網頁最小 20px）。
+    - 下：「Jubo AI」字樣 `ltc6-product_ai-name`（`af60788d-1e86-bb1c-432a-b6bef194788b`，橫排、底部對齊、間距 .5rem）：正式站首屏 logo 的「Jubo」字標向量（4 條 path，viewBox 0 0 110 29，fill currentColor；`ltc6-product_ai-mark`，寬 7.5rem，顏色綁 Variable `primary--accent`）加「AI」（站內 `gradient-headline`，`ltc6-product_ai-word`，2.5rem）。
+    - 第一版（同日稍早）只有下面的字樣，沒有幾何圖形，Terris 指正後補上。
+  - `ltc6-product_ai-logo` 改成直排置中、間距 .625rem。手機（small）`ltc6-product_ai` 間距改 .875rem、內距改 1rem，讓 16rem 高的畫面放得下（預覽量測：內容 208px／畫面 256px）。
   - kicker「照護 AI 技術」，標題「Jubo AI」，說明「建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。」提問框與三個標籤不變。全頁文字搜尋「Copilot」為 0 筆。
   - 刪除不再使用的 `ltc6-product_logo` class：現行頁沒有元素使用，舊頁已刪除，repo 沒有引用（Slater 鎖定清單沒有），IX3 沒有引用。
 - 主卡游標（只改頁面 head code）：
   - 9 秒一輪：移到第一個位置點一下 → 移到第二個位置點一下 → 回原位點一下。點擊時箭頭縮小到 0.7，並從箭頭尖端擴散一個圓圈（`::before`，顏色依名牌：青綠、深青、紫）。三人錯開 3 秒，同一時間只有一人在點。
   - 位移用 container query 單位：主卡畫面 `ltc6-product_visual:has(>.ltc6-product_cursor)` 設 `container-type:inline-size`，位置寫成 cqw，畫面縮放時仍點在同一個位置。三人各點系統畫面上的兩個位置（日常紀錄總表、今天生命徵象等區塊）；照服員的兩個點避開護理師，在生命徵象圖例「緊急 12人」與圓餅圖中間。手機另設一組位置（max-width 767px），避免名牌重疊。
   - reduced-motion 時沒有 `is-motion`，游標停在原位。Designer 畫布不會執行 head code，畫布上游標不會動。
-- head code v8.2（約 6.6 KB／6,253 字元）：在 v8.1 上改三處：SVG 尺寸規則的 `.ltc6-product_logo svg` 換成 `.ltc6-product_ai-mark svg`；兩行游標浮動（`ltc6Float`）換成上面的點擊循環（`ltc6CurMove`、`ltc6CurPress`、`ltc6CurRipple`）；加一行手機位置。`ltc6Float` 仍給首屏膠囊與機構小卡使用。
+- head code v8.2（約 6.6 KB／6,279 字元）：在 v8.1 上改三處：SVG 尺寸規則的 `.ltc6-product_logo svg` 換成 `.ltc6-product_ai-icon svg`、`.ltc6-product_ai-mark svg`；兩行游標浮動（`ltc6Float`）換成上面的點擊循環（`ltc6CurMove`、`ltc6CurPress`、`ltc6CurRipple`）；加一行手機位置。`ltc6Float` 仍給首屏膠囊與機構小卡使用。
 
 ## v8.1 結構
 
@@ -124,8 +127,9 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
   - 三張機構小卡的內層、圖示 SVG 與文字「住宿型／日照型／居服型」都在；舊內層已刪除；`ltc6-hero_tile` 平板斷點仍是 `display:none`。
   - Jubo AI 卡依序是標誌、提問框、三個標籤；kicker、標題、說明是新文字；全頁搜尋「Copilot」0 筆。`ltc6-product_ai-mark` 顏色綁 Variable；`gradient-headline` 只有一個（沒有重複建立）。
   - `ltc6-product_logo` 刪除後已不存在，其他 `ltc6-product_*` class 都還在。
+  - 補上幾何圖形後：Jubo AI 標誌依序是 `ltc6-product_ai-icon`（SVG 兩條 path、viewBox 不變）、`ltc6-product_ai-name`（Jubo 字標、AI）；`ltc6-product_ai-logo` 直排置中；`ltc6-product_ai-icon` 與 `ltc6-product_ai` 的 small 斷點樣式正確；head code 再寫一次（SVG 尺寸規則加上 `.ltc6-product_ai-icon svg`），讀回一致。
   - 頁面 head code 寫入前讀回與 v8.1 一致（沒有被別人改過），寫入後讀回與 v8.2 原始碼一致；游標漣漪用的 `--primary--ocean`、`--gradient--announce-bar-purple` 在站台 shared CSS 裡有定義。footer code 沒變。
-- 已驗證（v8.2 本機預覽，Playwright）：首屏 1440／1200／1024 截圖目視通過，小卡 121×58px，沒有橫向溢出；游標在桌機與手機各暫停 4 個時間點截圖，點擊位置在畫面內且三人不重疊；桌機錄一段 13 秒影片確認循環。Jubo AI 卡桌機與手機截圖目視通過。
+- 已驗證（v8.2 本機預覽，Playwright）：首屏 1440／1200／1024 截圖目視通過，小卡 121×58px，沒有橫向溢出；游標在桌機與手機各暫停 4 個時間點截圖，點擊位置在畫面內且三人不重疊；桌機錄一段 13 秒影片確認循環。Jubo AI 卡補上幾何圖形後，1440、820、iPhone 13 截圖目視通過，三種寬度內容都沒有超出畫面。
 - 已驗證（v8.1，2026-12-10，Webflow MCP 讀回）：
   - 首屏服務列與 IoT 跑馬燈已刪除；IoT 區的子元素依序是標題列、設備卡、出處註記。
   - 設備卡 4 欄、16 項，每欄最後一項是 `is-last`，四個 `gradient-bg` combo 正確；新 class 的顏色與框線用 Variables。
@@ -168,5 +172,5 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（文字中沒有連結），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
 - 見證 7 則只放機構與職稱，不放姓名；出處見 v8 預覽的審稿附註。
 - v8.1 IoT 設備卡選了哪 16 項：由 Claude 從 44 家中挑選，每類 4 項，以名稱清楚、品牌可辨識為主。投放前需要確認廠商同意在廣告頁露出名稱，以及挑選是否合適。
-- v8.2 Jubo AI 標誌：官網沒有 Jubo AI logo 檔，目前用 Jubo 字標加漸層「AI」組成。需要 Terris 確認這個組法，或提供正式檔。
+- v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。
 - v8 01 的示意內容：IoT 量測面板的數值（118/76、98%、36.5°C、105 mg/dL）、Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）都是示意，不是真實畫面。投放前需要確認可以這樣呈現，或換成真實產品畫面。

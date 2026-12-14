@@ -58,4 +58,5 @@
   - Jubo AI 卡：N.Copilot 標誌換成 Jubo AI 標誌（正式站 Jubo 字標加漸層「AI」組成；官網沒有 Jubo AI logo 檔），標題改「Jubo AI」，kicker「照護 AI 技術」，說明列出智慧交班 AI、家庭聯絡簿 AI、Amy 透鏡。頁面不再出現「N.Copilot」。
   - Webflow：WHTML 插入三張小卡的新內層與 Jubo AI 標誌，刪除舊內層與 N.Copilot 標誌；新建 `ltc6-hero_tile-icon`、`ltc6-hero_tile-text`、`ltc6-product_ai-logo`、`ltc6-product_ai-mark`、`ltc6-product_ai-word`；更新 `ltc6-hero_tile`、`ltc6-hero_tile-in`；刪除 `ltc6-product_logo`；head code 換成 v8.2。
   - 舊 v4 頁已不在頁面列表（應是 Terris 手動刪除）。它的三個 IX3 還在，範圍含現行頁但現行頁沒有對應元素；刪除被工作環境的權限檢查擋下，留待 Terris 同意。
-  - 驗證：MCP 讀回元素、文字、樣式與 head code 一致；本機首屏 1440／1200／1024、游標各時間點（桌機、手機）與 Jubo AI 卡截圖目視通過，錄了 13 秒游標影片。Designer 快照仍失敗，Webflow 實際輸出沒有看過（未發布）。
+  - Terris 指正 Jubo AI 的標誌就是 N.Copilot 的幾何圖形，要放在「Jubo AI」字樣上方。同日補上：WHTML 插入 `ltc6-product_ai-icon`（品牌檔 `n-copilot-mark` 的兩條 path）與 `ltc6-product_ai-name`，把 Jubo 字標與「AI」移進 `ltc6-product_ai-name`，`ltc6-product_ai-logo` 改直排置中；手機縮小圖形與間距；head code 的 SVG 尺寸規則加上新圖形。
+  - 驗證：MCP 讀回元素、文字、樣式與 head code 一致；本機首屏 1440／1200／1024、游標各時間點（桌機、手機）與 Jubo AI 卡（1440、820、iPhone 13）截圖目視通過，錄了 13 秒游標影片。Designer 快照仍失敗，Webflow 實際輸出沒有看過（未發布）。
