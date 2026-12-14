@@ -1,0 +1,8 @@
+# 產物：由 build_preview.py／merge.py／gen_ix3.py 重新產生
+spec.json
+preview.html
+wf_payload.json
+ix3_payload.json
+*.png
+*.gif
+frames/

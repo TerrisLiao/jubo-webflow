@@ -6,6 +6,7 @@
 | Schema 模板 | [schema-templates](schema-templates/README.md) | 從資安分支匯入；部署依來源與新讀回驗證 |
 | 聯絡頁導流 | [contact 專案](../docs/projects/contact/README.md)、contact-router.html | 匯入原始碼，本輪未部署 |
 | 資安工具／程式 | [security-mg](security-mg/README.md) | 源分支工具，本輪未部署 |
+| Amy 步驟動畫 | [amy-mg](amy-mg/README.md) | 本地預覽，未寫入 Designer |
 | 無障礙工具 | [a11y-audit](a11y-audit/README.md) | 原始 baseline 另見外部索引 |
 | 品牌 SVG | [n-copilot](brand/n-copilot/README.md) | SVG 保留；AI／PDF 來源另見外部索引 |
 | POC | poc/ | 實驗；不是全站已採用程式 |

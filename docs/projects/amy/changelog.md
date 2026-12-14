@@ -44,3 +44,9 @@
   - Hero 左右浮動圖改跟著 Hero 捲動、往中間靠；新增 IX3 `i-7feac3b9` 捲動時往兩側滑出淡出。
   - 以 Webflow MCP 回傳確認；版面在正式站 HTML 注入 CSS 用 Playwright 量測。
   - 刻度條依回饋改平面細條：高 0.75rem、移除陰影與波紋高光，漸層加細色階、6 秒一輪流動。
+- 第三輪（依使用者回饋檢查官網規範）：
+  - S2、S3、S4、S5、S5b、FAQ 各加一個 Section Tag（訪前準備、主要特色、使用方式、導入效益、分工方式、FAQ）。
+  - 本頁 class 寫死的顏色改綁站點 Variables；膠囊與標籤改 `section_tag` 規格。
+  - 刻度條流動改成原生流動層 `amy-usage_gauge-flow`＋IX3 `i-4b398af4`，刪除 CSS keyframes HtmlEmbed `e093a663-…`。
+  - S4 爆炸圖改步驟動畫：在 `custom-code/amy-mg/` 做好 Jubo 與 i照護 兩張動畫的本地預覽（spec → preview → merge → audit），等使用者確認，Designer 尚未修改。
+  - 讀回確認；未發布。

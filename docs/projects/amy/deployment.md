@@ -2,8 +2,8 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`；第二輪（額度卡、FAQ 置中、Hero 捲動移出）在 `claude/festive-brown-gzyo14`，無 PR | 2026-12-14 | 本目錄 |
-| Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出 | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
+| Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`；第二輪（額度卡、FAQ 置中、Hero 捲動移出）與第三輪（官網規範、S4 步驟動畫預覽原始碼 `custom-code/amy-mg/`）在 `claude/festive-brown-gzyo14`，無 PR | 2026-12-14 | 本目錄 |
+| Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出；第三輪：六個 Section Tag、顏色改綁 Variables、膠囊改 section_tag 規格、刻度條改原生流動層＋IX3（刪除 CSS embed）。S4 步驟動畫**未寫入** | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
 | staging | 未發布 | — | 需授權 |
 | production | 未發布 | — | 需 Terris 授權；下一次整站 Publish 會一併帶上 |
 
@@ -15,6 +15,13 @@
 - 新增元素：額度流程 `2c075fae-b5d6-8af7-7410-fdb267772acd`；「AI 整理，督導判斷」段落 `002c0e04-e2f5-16f3-c11c-3fa2d4a75c10`（在 S5 之後、額度區之前）；FAQ Q5 內的連結 `0263d920-8bb7-5ca8-ce49-41692579aeb3` → 資安與隱私頁 `6aaa6709b9f4c19aae5a5d4f`。
 - 已移除：深色額度卡 `404277d2-…` 與全部 `amy-quota_*` class（含 combo）。
 - 目前使用的圖片資產：Hero `6b1f813ddf49cf8a6e39c61f`；步驟一 `6b1f87dd7cd15da2c57c0485`（v3）、步驟二 `6b1f87dd34c10b011291e478`（v3）、步驟三 `6b1f87dd34c10b011291e4a0`（v3）；額度卡縮圖 `6b1f85db4426a625dec45d9b`（Jubo）、`6b1f85dbd4fbd4e1c271f3ed`（i照護）。文章用：`6b1f85dab7b3f33f61e30c38`（總覽）、`6b1f85db4426a625dec45d8d`（歷史＋回饋）。A＋B 新增：Hero 浮動圖 `6b1f8cb51c7300a1b36d0816`（i照護 三分頁面板）；S5 卡片 `6b1f8cb5cfffd7bbf186947f`、`6b1f8cb58e043c012e2eb5ac`、`6b1f8cb5b419dbc6686901bc`。v1／v2 與舊圖資產仍在資產庫，可換回。
+- 第三輪新增（官網規範）：
+  - Section Tag instance（component `d7f8ec62-5aab-2d51-89d6-cbdddcf80ff7`，只改 Text prop）：S2「訪前準備」`4e3a55ac-1739-85ad-b3ed-b59b766c689f`、S3「主要特色」`b67e5d62-3045-9d7d-92d3-6b3484ede7e5`、S4「使用方式」`358e1a15-7186-3681-2fbf-b7de975a38c4`、S5「導入效益」`08035c3e-a804-1405-4567-e1c8c215bf40`、S5b「分工方式」`d13a77d3-48ca-8de3-a61f-6563055c3aae`、FAQ「FAQ」`58247310-a27f-e2bf-26b4-79083528729d`，各自放在該段 `section-header_wrapper` 第一個。
+  - 樣式改綁 Variables（只改本頁 class）：`amy-usage_*`（title、unit、number、scale、text、unit-sub、chip、pill、shot、card、dot、bracket、stem、gauge）、`amy-review_*`（item、card、label 與 `.is-human` combo）、`amy-lens_*`（faq-link、hero-eyebrow、compare-cell、compare-table、point-item、compare-muted-light、compare-highlight、step-media-wrapper、supervisor-icon-wrapper 與 `.is-ui`）。
+  - 新 class `amy-usage_gauge-flow`；新元素 `2030cc00-c5e1-d730-67c1-71ef6be79b3a`（刻度條 `698c8e9a-857a-6954-c34a-93aea2435a7d` 內）；IX3 `i-4b398af4`「Amy Usage · 刻度條漸層流動 (IX3)」（scroll 進入播放、離開暫停；xPercent 0→−50、6 秒、linear、repeat −1；減少動態 dont-animate）。
+  - 刪除：HtmlEmbed `e093a663-6e02-d13b-1ced-12f1b350690e`（刻度條 CSS keyframes）。
+  - 頁面上沒有元素使用、先不動的 class：`amy-lens_meta-tag`、`price-badge`、`compare-amy-bg`、`hero-content`、`hero-image`。
+- S4 步驟動畫（預覽）：原始碼在 `custom-code/amy-mg/`，Designer 尚未建立；確認後會在 S4 `product-features-cards_component` `f000ca8a-cf79-85ef-5795-db2f5fc035eb` 內加兩張 `product-scroll-card_item`（重用 `is-fl-2`／`is-fl-3` 漸層），再移除爆炸圖 embed `36e9cac2-…`、`cd50f668-…`。
 - 刪除元素：S6 卡片一原本的「／20 次」String（`79ec4dc3-0acb-39e0-ff93-27f1b52c6465`）。
 - HtmlEmbed `36e9cac2-efb6-1262-2770-09b38703f385`、`cd50f668-e399-4d8b-ff3a-88ba3ee0a6c1`（報告爆炸圖）：已恢復顯示；第二個 embed 註腳改寫，第 3–5 層由佔位條改成虛構內容、第 5 個標註改為「AI 建議訪視追蹤重點」。
 - 已刪除：舊額度三張卡 `amy-lens_price-grid` `1296b076-3111-fea5-737f-7bbcd0ab0ae3`（原本已隱藏；`amy-lens_price-grid` class 本身保留）。
