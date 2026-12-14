@@ -132,6 +132,13 @@
 .ltc6-product_img.is-line{left:-25%;top:-1.5rem;width:150%}
 .ltc6-product_img.is-system{left:4%;top:.25rem;width:104%}
 .ltc6-product_more{display:flex;margin-top:.5rem}
+.ltc6-product_visual.is-tiles{background-color:#f5f6fa}
+.ltc6-product_tiles{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0}
+.ltc6-product_logo-tile{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;width:4.25rem;height:2.25rem;padding:.375rem .5rem;border:1px solid rgba(20,33,61,.06);border-radius:.5rem;background-color:var(--neutral--white);box-shadow:0 10px 20px -12px rgba(20,33,61,.35);transform:translate(-50%,-50%)}
+.ltc6-product_logo-img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.ltc6-product_tiles-center{position:absolute;left:50%;top:50%;z-index:2;display:flex;flex-direction:column;align-items:center;grid-row-gap:.125rem;text-align:center;transform:translate(-50%,-50%)}
+.ltc6-product_tiles-num{font-family:Poppins,sans-serif;font-size:2.5rem;line-height:1.05;font-weight:400;letter-spacing:-.02em}
+.ltc6-product_tiles-label{color:var(--neutral--black);font-size:.9375rem;line-height:1.4;font-weight:500;white-space:nowrap}
 .ltc6-product_toast{position:absolute;left:1rem;bottom:1rem;z-index:2;display:flex;align-items:center;grid-column-gap:.625rem;padding:.5rem .875rem .5rem .5rem;border:1px solid var(--neutral--white);border-radius:1rem;background-image:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.82));backdrop-filter:blur(12px);box-shadow:0 18px 36px -18px rgba(20,33,61,.45)}
 .ltc6-product_toast.is-line{left:auto;right:1rem;bottom:1.25rem}
 .ltc6-product_toast-icon{display:flex;flex-grow:0;flex-shrink:0;flex-basis:auto;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background-image:linear-gradient(135deg,#20d3dc,#00a3b4);color:var(--neutral--white)}
@@ -139,21 +146,6 @@
 .ltc6-product_toast-text{display:flex;flex-direction:column}
 .ltc6-product_toast-title{color:var(--neutral--black);font-size:.875rem;line-height:1.35;font-weight:500;white-space:nowrap}
 .ltc6-product_toast-sub{color:var(--neutral--black-60);font-size:.75rem;line-height:1.35;white-space:nowrap}
-.ltc6-product_eco-lines{position:absolute;top:0;left:0;z-index:1;width:100%;height:100%}
-.ltc6-product_eco-hub{position:absolute;left:50%;top:40%;z-index:2;display:flex;align-items:center;justify-content:center;width:5rem;height:5rem;border:1px solid var(--neutral--white);border-radius:50%;background-color:var(--neutral--white);box-shadow:0 18px 36px -14px rgba(0,178,192,.55);transform:translate(-50%,-50%)}
-.ltc6-product_eco-logo{width:3.25rem;color:var(--primary--accent)}
-.ltc6-product_eco-node{position:absolute;z-index:2;display:flex;align-items:center;grid-column-gap:.4375rem;padding:.375rem .75rem .375rem .5rem;border:1px solid var(--neutral--white);border-radius:80rem;background-image:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.8));box-shadow:0 12px 24px -14px rgba(20,33,61,.4);color:var(--neutral--black);font-size:.8125rem;line-height:1.3;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%)}
-.ltc6-product_eco-node.is-1{left:22%;top:15%}
-.ltc6-product_eco-node.is-2{left:78%;top:15%}
-.ltc6-product_eco-node.is-3{left:20%;top:64%}
-.ltc6-product_eco-node.is-4{left:80%;top:64%}
-.ltc6-product_eco-dot{width:.5rem;height:.5rem;border-radius:50%;background-image:linear-gradient(135deg,#20d3dc,#00a3b4)}
-.ltc6-product_eco-dot.is-blue{background-image:linear-gradient(135deg,#8b98ff,#3b58ff)}
-.ltc6-product_eco-dot.is-violet{background-image:linear-gradient(135deg,#c79bff,#b15dff)}
-.ltc6-product_eco-dot.is-pink{background-image:linear-gradient(135deg,#ff9cbd,#f0568a)}
-.ltc6-product_eco-marquee{position:absolute;left:0;right:0;bottom:.875rem;z-index:2;overflow:hidden}
-.ltc6-product_eco-track{display:flex;width:max-content;grid-column-gap:.5rem}
-.ltc6-product_eco-chip{flex-grow:0;flex-shrink:0;flex-basis:auto;padding:.3125rem .75rem;border-radius:80rem;background-color:rgba(255,255,255,.72);color:var(--neutral--black-60);font-size:.75rem;line-height:1.4;white-space:nowrap}
 .ltc6-type_tabs{position:relative;z-index:1}
 .ltc6-type_menu{display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1rem;margin-bottom:1.25rem}
 .ltc6-type_tab{display:flex;align-items:center;grid-column-gap:1rem;width:100%;padding:.625rem 1.25rem .625rem .625rem;border:1.5px solid rgba(21,23,23,.08);border-radius:80rem;background-color:rgba(255,255,255,.55);color:var(--neutral--black);font-size:1rem;text-align:left;cursor:pointer;transition:background-color .3s,border-color .3s,box-shadow .3s}
@@ -323,9 +315,9 @@
 .ltc6-product_ai-icon{width:6.75rem}
 .ltc6-product_ai-mark{width:4rem}
 .ltc6-product_ai-word{font-size:1.3125rem}
-.ltc6-product_eco-hub{width:4.25rem;height:4.25rem}
-.ltc6-product_eco-logo{width:2.75rem}
-.ltc6-product_eco-node{font-size:.75rem}
+.ltc6-product_tiles-num{font-size:2.125rem}
+.ltc6-product_tiles-label{font-size:.875rem}
+.ltc6-product_logo-tile{width:3.5rem;height:1.875rem;padding:.3125rem .4375rem;border-radius:.4375rem}
 .ltc6-type_menu{grid-column-gap:.5rem}
 .ltc6-type_tab-img{width:2.75rem;height:2.75rem}
 .ltc6-type_tab-name{font-size:.9375rem}
@@ -451,26 +443,26 @@
 .ltc6-hero_content{grid-row-gap:1.125rem}
 .ltc6-hero_stage{padding-top:1rem;padding-bottom:1.5rem}
 }
-/* 01 產品卡動畫：App 與安心寶各有一張通知小卡輪流彈出（7 秒一輪，錯開 3.5 秒）；IoT 生態圈四類設備的資料點沿線流進中間的 Jubo，中心有脈衝，下方設備名稱慢慢橫向捲動 */
-.ltc6-product_eco-line{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.5;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
-.ltc6-product_eco-flow{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:8 92;stroke-dashoffset:8;vector-effect:non-scaling-stroke;opacity:0}
-.ltc6-product_eco-logo svg,.ltc6-product_toast-icon svg{display:block;width:100%;height:auto}
-.ltc6-product_toast-icon svg{width:1rem}
-.ltc6-product_eco-hub::before,.ltc6-product_eco-hub::after{content:"";position:absolute;inset:-1px;border:1px solid rgba(0,178,192,.5);border-radius:50%;opacity:0;pointer-events:none}
-.ltc6-product_eco-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* 01 產品卡動畫：App 與安心寶各有一張通知小卡輪流彈出（7 秒一輪，錯開 3.5 秒）。IoT 卡是一片淡色方格（SVG 圖樣，每格 4.25×2.25rem、間距 .5rem（手機 3.5×1.875rem、間距 .5rem），從中心對齊），合作廠商 logo 卡放在方格上，10 秒一輪輪流亮起，同時約有一半亮著；中央是「40+ 家 IoT 設備廠商已串接」 */
+.ltc6-product_toast-icon svg{display:block;width:1rem;height:auto}
+.ltc6-product_tiles{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='44'%3E%3Crect x='4' y='4' width='68' height='36' rx='8' fill='%23e9ecf3'/%3E%3C/svg%3E");background-size:var(--ltc6-pw) var(--ltc6-ph);background-position:center;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 30%,transparent 100%)}
+.ltc6-product_visual.is-tiles{--ltc6-pw:4.75rem;--ltc6-ph:2.75rem}
+@media screen and (max-width:767px){.ltc6-product_visual.is-tiles{--ltc6-pw:4rem;--ltc6-ph:2.375rem}}
+.ltc6-product_logo-tile{left:calc(50% + var(--c,0) * var(--ltc6-pw));top:calc(50% + var(--r,0) * var(--ltc6-ph))}
+.ltc6-product_logo-tile:nth-child(2){--c:-1;--r:-2;--d:0.0s}
+.ltc6-product_logo-tile:nth-child(3){--c:2;--r:-2;--d:-1.25s}
+.ltc6-product_logo-tile:nth-child(4){--c:-2;--r:-1;--d:-2.5s}
+.ltc6-product_logo-tile:nth-child(5){--c:2;--r:0;--d:-3.75s}
+.ltc6-product_logo-tile:nth-child(6){--c:-2;--r:1;--d:-5.0s}
+.ltc6-product_logo-tile:nth-child(7){--c:0;--r:2;--d:-6.25s}
+.ltc6-product_logo-tile:nth-child(8){--c:2;--r:2;--d:-7.5s}
+.ltc6-product_logo-tile:nth-child(9){--c:-2;--r:2;--d:-8.75s}
+.ltc6-product_tiles-center::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:15rem;height:8rem;border-radius:50%;background-image:radial-gradient(closest-side,#f5f6fa 55%,rgba(245,246,250,0));transform:translate(-50%,-50%)}
 @keyframes ltc6Toast{0%,8%{opacity:0;transform:translateY(.75rem) scale(.9)}14%,76%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(-.25rem) scale(.98)}}
-@keyframes ltc6EcoFlow{0%{stroke-dashoffset:8;opacity:1}70%{stroke-dashoffset:-92;opacity:1}71%,100%{stroke-dashoffset:-92;opacity:0}}
-@keyframes ltc6EcoPulse{0%{opacity:.8;scale:1}100%{opacity:0;scale:1.9}}
-@keyframes ltc6Marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ltc6LogoOn{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}6%{opacity:1;transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 0 3px rgba(0,178,192,.35),0 10px 20px -12px rgba(20,33,61,.35)}12%,52%{opacity:1;transform:translate(-50%,-50%) scale(1);box-shadow:0 10px 20px -12px rgba(20,33,61,.35)}60%,100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
 .is-motion .ltc6-product_toast{animation:ltc6Toast 7s ease-in-out infinite both}
 .is-motion .ltc6-product_toast.is-line{animation-delay:3.5s}
-.is-motion .ltc6-product_eco-flow{animation:ltc6EcoFlow 2.8s ease-in infinite}
-.is-motion .ltc6-product_eco-flow:nth-of-type(6){animation-delay:.7s}
-.is-motion .ltc6-product_eco-flow:nth-of-type(7){animation-delay:1.4s}
-.is-motion .ltc6-product_eco-flow:nth-of-type(8){animation-delay:2.1s}
-.is-motion .ltc6-product_eco-hub::before{animation:ltc6EcoPulse 2.8s ease-out infinite}
-.is-motion .ltc6-product_eco-hub::after{animation:ltc6EcoPulse 2.8s 1.4s ease-out infinite}
-.is-motion .ltc6-product_eco-track{animation:ltc6Marquee 32s linear infinite}
+.is-motion .ltc6-product_logo-tile{animation:ltc6LogoOn 10s var(--d,0s) ease-in-out infinite both}
 /* Jubo AI 卡：格線上的方格輪流亮起、閃一下、換色再淡出。每格有兩層顏色（::before、::after），只動 opacity；位置用格數（--x、--y）乘格線間距 1.75rem。關閉動態效果時停在第一層顏色的靜態樣子 */
 .ltc6-product_cell{left:calc(var(--x)*1.75rem);top:calc(var(--y)*1.75rem);--a:rgba(32,237,241,.6);--b:rgba(59,88,255,.4)}
 .ltc6-product_cell::before,.ltc6-product_cell::after{content:"";position:absolute;inset:0;border-radius:3px}
@@ -708,19 +700,14 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
         </div>
       </article>
       <article class="ltc6-product_card" data-reveal>
-        <div class="ltc6-product_visual" aria-hidden="true">
-          <div class="gradient-bg is-sansan-line"></div>
-          <svg class="ltc6-product_eco-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ltc6-product_eco-line" d="M22 15L50 40"/><path class="ltc6-product_eco-line" d="M78 15L50 40"/><path class="ltc6-product_eco-line" d="M20 64L50 40"/><path class="ltc6-product_eco-line" d="M80 64L50 40"/><path class="ltc6-product_eco-flow" d="M22 15L50 40" pathLength="100" stroke="#00b2c0"/><path class="ltc6-product_eco-flow" d="M78 15L50 40" pathLength="100" stroke="#3b58ff"/><path class="ltc6-product_eco-flow" d="M20 64L50 40" pathLength="100" stroke="#b15dff"/><path class="ltc6-product_eco-flow" d="M80 64L50 40" pathLength="100" stroke="#f0568a"/></svg>
-          <div class="ltc6-product_eco-hub"><div class="ltc6-product_eco-logo"><svg viewBox="0 0 110.5 29" fill="none" aria-hidden="true"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/></svg></div></div>
-          <div class="ltc6-product_eco-node is-1"><div class="ltc6-product_eco-dot"></div><div>照護支援</div></div>
-          <div class="ltc6-product_eco-node is-2"><div class="ltc6-product_eco-dot is-blue"></div><div>行動感知</div></div>
-          <div class="ltc6-product_eco-node is-3"><div class="ltc6-product_eco-dot is-violet"></div><div>移動支援</div></div>
-          <div class="ltc6-product_eco-node is-4"><div class="ltc6-product_eco-dot is-pink"></div><div>排泄支援</div></div>
-          <div class="ltc6-product_eco-marquee"><div class="ltc6-product_eco-track"><div class="ltc6-product_eco-chip">Jubo 智慧行動量測推車</div><div class="ltc6-product_eco-chip">iProtek 智慧床墊</div><div class="ltc6-product_eco-chip">Vigil-X 跌倒偵測器</div><div class="ltc6-product_eco-chip">人臉辨識走失預警</div><div class="ltc6-product_eco-chip">oplate 小黑盤</div><div class="ltc6-product_eco-chip">TurtleGym 肌力訓練</div><div class="ltc6-product_eco-chip">阿嫂排泄處理機器人</div><div class="ltc6-product_eco-chip">尿袋液面感測</div><div class="ltc6-product_eco-chip">Jubo 智慧行動量測推車</div><div class="ltc6-product_eco-chip">iProtek 智慧床墊</div><div class="ltc6-product_eco-chip">Vigil-X 跌倒偵測器</div><div class="ltc6-product_eco-chip">人臉辨識走失預警</div><div class="ltc6-product_eco-chip">oplate 小黑盤</div><div class="ltc6-product_eco-chip">TurtleGym 肌力訓練</div><div class="ltc6-product_eco-chip">阿嫂排泄處理機器人</div><div class="ltc6-product_eco-chip">尿袋液面感測</div></div></div>
+        <div class="ltc6-product_visual is-tiles">
+          <div class="ltc6-product_tiles"></div>
+          <div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a30ee3cc6c210dba50460ee_Group%201542.svg" alt="Humetrics 維思感創" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a30f07836aa45a1594eb293_%E6%AD%90%E6%A0%BC%E9%9B%BB%E5%AD%90Logo_1-removebg-preview.webp" alt="歐格電子 AHOKU" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a30f078412d62d1b372e097_Group%201543.svg" alt="益達生醫" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a30f0785a033ac3680052e6_%E6%85%B6%E7%94%9F%E5%81%A5%E5%BA%B7%E7%AE%A1%E7%90%86%E9%A1%A7%E5%95%8F%E5%9C%98%E9%9A%8A_Logo_2-removebg-preview_1-removebg-preview.webp" alt="慶生健康" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a30f4ede862600cc8a8dff6_%E5%A4%A7%E6%98%8C%E9%9B%BB%E5%AD%90_logo_1-removebg-preview%20(2).webp" alt="大昌電子" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a50a835e3511108404c1ead_Group%201545.svg" alt="真茂科技" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a50a8365256514e72865abd_Group%201547.svg" alt="滙嘉健康" loading="lazy"></div><div class="ltc6-product_logo-tile"><img class="ltc6-product_logo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a82b1d4f5f618916b6c874f_iRED_LOGO_%E5%8E%BB%E8%83%8C%201.webp" alt="睿德 iRedHealthTech" loading="lazy"></div>
+          <div class="ltc6-product_tiles-center"><div class="ltc6-product_tiles-num"><span class="gradient-headline">40+</span></div><div class="ltc6-product_tiles-label">家 IoT 設備廠商已串接</div></div>
         </div>
         <div class="ltc6-product_body">
           <div class="ltc6-product_kicker">智齡 IoT 生態圈</div>
-          <h3 class="ltc6-product_title">40+ 家設備，量完自動進紀錄</h3>
+          <h3 class="ltc6-product_title">量完就上傳，不必再抄寫</h3>
           <p class="ltc6-product_text">血壓、血氧、額溫、血糖量完自動上傳，網路中斷也能先暫存。照護支援、行動感知、移動支援、排泄支援四大類設備都能串接。</p>
           <div class="ltc6-product_more"><a href="/resources/iot-partners" class="glass-button w-inline-block"><div class="glass-element is-cta"><div class="glass-text_wrapper"><span data-button-animate-chars="" class="btn-animate-chars__text">查看 IoT 設備列表</span></div><div class="glass-element is-icon"><div class="glass-effect is-icon"><div class="glass-effect__fill is-icon"></div><div class="glass-effect__fill-burn is-icon"></div><div class="glass-effect__highlight-soft is-icon"></div><div class="glass-effect__highlight-strong is-icon"></div><div class="glass-effect__edge-light is-icon"></div><div class="glass-effect__edge-dark is-icon"></div><div class="glass-effect__inner-glow is-icon"></div></div><div class="gradient-icon is-1 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.6016 9.33556L1.6016 8.13241L14.1478 8.13253L10.487 4.47178L11.3464 3.61241L16.468 8.73398L11.3464 13.8556L10.487 12.9962L14.1478 9.33543L1.6016 9.33556Z" fill="#00B2C0"/></svg></div><div class="gradient-icon is-2 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.6016 9.33556L1.6016 8.13241L14.1478 8.13253L10.487 4.47178L11.3464 3.61241L16.468 8.73398L11.3464 13.8556L10.487 12.9962L14.1478 9.33543L1.6016 9.33556Z" fill="#00B2C0"/></svg></div></div></div></a></div>
         </div>
