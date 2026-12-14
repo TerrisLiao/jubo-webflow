@@ -17,6 +17,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const BEATS = ['hero', 'native', 'suite', 'data', 'principle'];
 const SECTIONS = ['stage', 'demo', 'why', 'catalog', 'flagship', 'updates', 'trust', 'close'];
 const COUNTS = { all: 11, residential: 6, daycare: 2, homecare: 4, project: 1 };
+const UPDATES = ['2026.08', '2026.07', '2026.07'];   // dated items in features.json, newest first
+const LINKED = 3;                                      // items in features.json with a link
 const BANNED = ['自家訓練', '不用於訓練', '多因子', 'AES', '去識別化'];   // claims not yet confirmed by R&D / security
 const report = [];
 const STEPS = (process.env.STEPS || '1,2,3,4,5,6').split(',');   // STEPS=5,6 runs only those parts
@@ -57,12 +59,16 @@ const painted = async page => { const p = await page.evaluate(() => window.__jub
       return { lang: root.lang, text: root.innerText, sections: [...root.children].map(x => x.className.replace('section_ai-hub-', '')),
         beats: [...root.querySelectorAll('[data-hub-beat]')].map(x => x.dataset.hubBeat), cards: root.querySelectorAll('[data-hub-card]').length,
         canvases: document.querySelectorAll('canvas').length, h1: document.querySelectorAll('h1').length,
+        updates: [...root.querySelectorAll('.jubo-ai-hub_updates-list > .w-dyn-item')].filter(x => x.offsetParent).map(x => x.querySelector('[data-hub-bind="date"]').textContent.trim()),
+        cardLinks: [...root.querySelectorAll('.jubo-ai-hub_card-link')].filter(x => getComputedStyle(x).display !== 'none').map(a => a.getAttribute('href')),
         cta: [...root.querySelectorAll('[data-hub-close-actions] a')].map(a => a.getAttribute('href')), stageTop: Math.round(root.querySelector('[data-hub-stage]').getBoundingClientRect().top + window.scrollY) };
     });
     assert(dom.lang === 'zh-Hant-TW', 'root lang');
     assert(dom.sections.join() === SECTIONS.join(), `section order ${dom.sections}`);
     assert(dom.beats.join() === BEATS.join(), `beat order ${dom.beats}`);
     assert(dom.cards === COUNTS.all, `catalog cards ${dom.cards}`);
+    assert(dom.updates.join() === UPDATES.join(), `updates should list only dated items, newest first, as YYYY.MM: ${dom.updates}`);
+    assert(dom.cardLinks.length === LINKED && dom.cardLinks.every(h => h && h !== '#'), `card links ${dom.cardLinks}`);
     assert(dom.canvases === 1, `WebGL canvases ${dom.canvases}`);
     assert(dom.h1 === 1, `h1 count ${dom.h1}`);
     assert(dom.stageTop === 0, `stage should start at the top of the page under the navbar, got ${dom.stageTop}`);
@@ -188,8 +194,11 @@ const painted = async page => { const p = await page.evaluate(() => window.__jub
     const b = await launch([]);
     const { page, context } = await open(b, 1440, 900, { js: false });
     const r = await page.evaluate(() => { const root = document.querySelector('[data-hub-root]'); const vis = e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .99;
-      return { beats: [...root.querySelectorAll('[data-hub-beat]')].filter(vis).length, cards: [...root.querySelectorAll('[data-hub-card]')].filter(vis).length, lines: [...root.querySelectorAll('.jubo-ai-hub_ai-line')].filter(vis).length, art: !!root.querySelector('.jubo-ai-hub_portal-art') }; });
+      return { beats: [...root.querySelectorAll('[data-hub-beat]')].filter(vis).length, cards: [...root.querySelectorAll('[data-hub-card]')].filter(vis).length, lines: [...root.querySelectorAll('.jubo-ai-hub_ai-line')].filter(vis).length, art: !!root.querySelector('.jubo-ai-hub_portal-art'),
+        updates: [...root.querySelectorAll('.jubo-ai-hub_updates-list > .w-dyn-item')].filter(x => x.offsetParent).length,
+        cardLinks: [...root.querySelectorAll('.jubo-ai-hub_card-link')].filter(x => getComputedStyle(x).display !== 'none').length }; });
     assert(r.beats === 5 && r.cards === COUNTS.all && r.lines === 3 && r.art, `no-JS: ${JSON.stringify(r)}`);
+    assert(r.updates === UPDATES.length && r.cardLinks === LINKED, `no-JS lists (CSS only): ${JSON.stringify(r)}`);
     await shot(page, 'nojs-01-hero');
     report.push('no JavaScript: 5 beats, 11 cards and the demo result are readable'); await context.close(); await b.close();
   }

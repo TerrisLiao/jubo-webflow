@@ -76,6 +76,14 @@
 .jubo-ai-hub_card-status[data-status="即將推出"]{border-color:rgba(21,23,23,.2);background-color:transparent}
 .jubo-ai-hub_card-status[data-status="專案導入"]{background-color:#151717;color:#fff}
 
+/* Collection List 的保險：不靠 JS 也成立。
+   1. 沒填「外部連結」的卡片不顯示「了解更多」。
+   2. 「最新上線」只列有上線日期的項目（Webflow 會替空欄位加 w-dyn-bind-empty），最多 5 筆。
+      Collection List 本身只排序、不篩選，所以這兩條規則決定實際顯示哪幾列。 */
+.jubo-ai-hub_card-link[href="#"],.jubo-ai-hub_card-link:not([href]){display:none}
+.jubo-ai-hub_updates-list>.w-dyn-item:has(.jubo-ai-hub_update-date.w-dyn-bind-empty){display:none}
+.jubo-ai-hub_updates-list>.w-dyn-item:nth-child(n+6 of :not(:has(.jubo-ai-hub_update-date.w-dyn-bind-empty))){display:none}
+
 @media (prefers-reduced-motion:reduce){
  .jubo-ai-hub_component *,.jubo-ai-hub_component *::before,.jubo-ai-hub_component *::after{animation:none!important;transition:none!important}
 }

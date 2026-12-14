@@ -317,6 +317,21 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * 最新上線：把 CMS 輸出的日期統一顯示成 2026.08。
+   * 沒有 JS 時保留 Webflow 輸出的日期文字，內容一樣可讀。
+   * ------------------------------------------------------------------ */
+  function initUpdates() {
+    $$('[data-hub-list="updates"] [data-hub-bind="date"]').forEach(function (el) {
+      var raw = el.textContent.trim();
+      if (!raw || !(/[A-Za-z]{3}/.test(raw) || /^\d{4}-\d{2}-\d{2}/.test(raw))) return;   // 只轉換不會誤判月日順序的格式
+      var d = new Date(raw); if (isNaN(d.getTime())) return;
+      var m = d.getMonth() + 1;
+      el.setAttribute('data-date', raw);
+      el.textContent = d.getFullYear() + '.' + (m < 10 ? '0' : '') + m;
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
    * AI 功能目錄：依產品線篩選（資料來自 CMS Collection List）
    * ------------------------------------------------------------------ */
   function initCatalog() {
@@ -352,7 +367,7 @@
     }
   }
 
-  initPortal(); initDemo(); initModes(); initCatalog();
+  initPortal(); initDemo(); initUpdates(); initModes(); initCatalog();
   if (ST) { ST.sort(); ST.refresh(); }                                  // 釘選段落在前，後面的觸發點才會算對位置
   if (mqReduced.addEventListener) mqReduced.addEventListener('change', function () { window.location.reload(); });
 

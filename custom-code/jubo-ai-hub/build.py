@@ -157,28 +157,41 @@ ix3 = [
    act('actions', 'Actions rise', [A('[data-ix-intro="actions"]')], {'duration': 1, 'ease': 8, 'position': 0.9}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
    act('hint', 'Scroll hint', [A('[data-ix-intro="hint"]')], {'duration': 0.8, 'ease': 5, 'position': 1.7}, {'opacity': ['0%', '100%']}),
   ]}], 'conditionalPlayback': RM},
- {'name': 'Jubo AI Hub · 標題逐行', 'scope': SCOPE, 'triggers': [on_scroll('data-ix-split', 'top 85%')],
+ {'name': 'Jubo AI Hub · 標題逐行', 'scope': SCOPE, 'triggers': [on_scroll('[data-ix-split]', 'top 85%')],
   'timelines': [{'actions': [act('split', 'Lines through masks', SELF, {'duration': 1.1, 'ease': 11, 'stagger': {'each': 0.1}}, {'yPercent': [110, 0]}, splitText=LINES)]}], 'conditionalPlayback': RM},
- {'name': 'Jubo AI Hub · 柔和浮現', 'scope': SCOPE, 'triggers': [on_scroll('data-ix-rise', 'top 88%')],
+ {'name': 'Jubo AI Hub · 柔和浮現', 'scope': SCOPE, 'triggers': [on_scroll('[data-ix-rise]', 'top 88%')],
   'timelines': [{'actions': [act('rise', 'Rise', SELF, {'duration': 0.9, 'ease': 8}, {'opacity': ['0%', '100%'], 'y': [24, 0]})]}], 'conditionalPlayback': RM},
 ]
 (OUT / 'ix3.json').write_text(json.dumps(ix3, ensure_ascii=False, indent=1))
 
 # ---- local preview ----
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+def wf_date(iso):
+    """A bound date prints as text in Webflow's own format; motion.js turns it into 2026.08."""
+    y, m, d = (int(x) for x in iso[:10].split('-'))
+    return f'{MONTHS[m - 1]} {d}, {y}'
 def fill(tpl, it):
-    """Emulate the CMS bindings of one Collection List item."""
+    """Emulate what Webflow renders for one Collection List item: bound text, the class it adds to empty fields,
+    href="#" for an empty link field, and w-condition-invisible for a product-line tag whose Switch is off."""
     vals = {'type': it['type'], 'status': it['status'], 'name': it['name'], 'summary': it['summary'], 'reads': it['reads'], 'check': it['check'],
-            'date': it['date'][:7].replace('-', '.') if it['date'] else ''}
-    h = re.sub(r'(<[^>]*data-hub-bind="([a-z]+)"[^>]*>)[^<]*', lambda m: m.group(1) + vals[m.group(2)] if m.group(2) in vals else m.group(0), tpl)
+            'date': wf_date(it['date']) if it['date'] else ''}
+    def bind(m):
+        tag, key = m.group(1), m.group(2)
+        if key not in vals: return m.group(0)
+        if not vals[key]: tag = re.sub(r'class="([^"]+)"', r'class="\1 w-dyn-bind-empty"', tag, count=1)
+        return tag + vals[key]
+    h = re.sub(r'(<[^>]*data-hub-bind="([a-z]+)"[^>]*>)[^<]*', bind, tpl)
     h = re.sub(r'<a href="#"([^>]*data-hub-bind="link")', lambda m: f'<a href="{it["link"] or "#"}"' + m.group(1), h)
-    shown = set(it['lines']) | ({'link'} if it['link'] else set())
+    shown = set(it['lines']) | {'link'}
     return re.sub(r'class="([^"]+)"([^>]*data-hub-show="([a-z]+)")', lambda m: m.group(0) if m.group(3) in shown else f'class="{m.group(1)} w-condition-invisible"{m.group(2)}', h)
 def dyn(list_cls, item_cls, tpl, items):
     rows = ''.join(f'<div role="listitem" class="{item_cls} w-dyn-item">{fill(tpl, it)}</div>'.replace('class=" w-dyn-item"', 'class="w-dyn-item"') for it in items)
     return f'<div class="w-dyn-list"><div role="list" class="{list_cls} w-dyn-items">{rows}</div></div>'
 by_order = sorted(feat['items'], key=lambda i: i['order'])
-dated = sorted([i for i in feat['items'] if i['date']], key=lambda i: (i['date'], -i['order']), reverse=True)[:5]
-LISTS = {'catalog': dyn(P + 'catalog-list', P + 'catalog-item', sections['card'], by_order), 'updates': dyn(P + 'updates-list', '', sections['update'], dated)}
+# The updates list is only sorted by date in Webflow (the tool cannot set its filter), so every item is in the markup.
+# Undated items go first here, the worst case, to prove that head.html alone decides which rows show.
+by_date = [i for i in feat['items'] if not i['date']] + sorted([i for i in feat['items'] if i['date']], key=lambda i: (i['date'], -i['order']), reverse=True)
+LISTS = {'catalog': dyn(P + 'catalog-list', P + 'catalog-item', sections['card'], by_order), 'updates': dyn(P + 'updates-list', '', sections['update'], by_date)}
 
 EMU = r'''<script>/* Preview only: plays the IX3 payloads with GSAP the way the Webflow runtime does. */
 document.addEventListener('DOMContentLoaded',()=>{const P=__IX3__;const E=['none','power1.in','power1.out','power1.inOut','power2.in','power2.out','power2.inOut','power3.in','power3.out','power3.inOut','power4.in','power4.out','power4.inOut','back.in','back.out','back.inOut','bounce.in','bounce.out','bounce.inOut','circ.in','circ.out','circ.inOut','elastic.in','elastic.out','elastic.inOut','expo.in','expo.out','expo.inOut','sine.in','sine.out','sine.inOut'];
