@@ -4,7 +4,7 @@
 - Webflow 驗證日期與方式：2026-12-14，Webflow MCP `get_all_elements` 讀回正式頁 `/ai/amy` 全文；`element_snapshot_tool` 回傳失敗，Designer 版面無法截圖。額度區用同一份 CSS 在正式站頁面上做原型渲染（1440／991／390），版面已目視確認；步驟圖以卡片尺寸（426×240）合成預覽確認。
 - 頁面文案以「12/22 已上線」的時態撰寫：兩套系統都已內建，不再寫「12 月 22 日起」。
 - 頁面：
-  - 正式 `/ai/amy`，Page ID `6a7d2bb3988626e4f0d4c693`：**Designer 內已改完，未發布**。
+  - 正式 `/ai/amy`，Page ID `6a7d2bb3988626e4f0d4c693`：**Designer 內已改完；2026-12-14 16:19 已發布到 staging，正式站未發布**。
   - OpenBot 草稿 `/ai/amy-icare-draft`，Page ID `6b1bbd39b8d383ea77ef93e8`：已棄用，MCP 沒有刪頁工具，需人工在 Designer 刪除。
 - ⚠️ 正式頁在 Designer 的修改，任何人下一次整站 Publish 就會一起上線。
 
@@ -36,7 +36,7 @@
 - Hero 浮動圖位置：用正式站 HTML 注入同一組 CSS，在 1024／1280／1440／1920 量過，圖與 H1 文字至少相隔 33px、無水平捲軸；IX3 捲動移出（`i-7feac3b9`）只讀回設定，要在 Designer Preview 或 staging 確認實際效果。
 - 刻度條動畫改成原生流動層＋IX3 `i-4b398af4`，只讀回設定，要在 Designer Preview 或 staging 確認流動速度與循環接縫。
 - 六個新增 Section Tag 與 Variables 改綁只讀回結構與樣式，未在 Designer 截圖。
-- S4 步驟動畫已寫入 Designer，只讀回結構與 IX3 設定。已驗證：GSAP 依 IX3 payload 跑三輪、每 100ms 比對，誤差 0；同一段 HTML／CSS 套站上 CSS 在 1440／991／390 截圖，舞台不出卡片、左欄無裁切（未載入站上字型）。Designer Preview 的實際播放還沒看過。
+- S4 步驟動畫已寫入 Designer，只讀回結構與 IX3 設定。已驗證：GSAP 依 IX3 payload 跑三輪、每 100ms 比對，誤差 0；同一段 HTML／CSS 套站上 CSS 在 1440／991／390 截圖，舞台不出卡片、左欄無裁切（未載入站上字型）。2026-12-14 發布 staging 後用 Playwright 開 staging 實測（1440／390，載入站上字型）：兩張卡都會在捲到時播放、h3 斷行平均、無頁面錯誤；手機版動畫畫面縮小，畫面內文字偏小（與安心寶頁相同做法），待 Terris 判斷。
 
 - 新增段落、FAQ 與 S5 卡片也只讀回結構，未在 Designer 截圖，發布前需在 Designer 或 staging 目視檢查一次。
 - 「每月 1 日重新計算」「產生失敗不計次」來自 PPT 與手冊摘要，未經產品再次確認。

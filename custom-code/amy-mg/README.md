@@ -14,7 +14,8 @@
 |---|---|
 | Git | 原始碼在本資料夾；產物（`spec.json`、`preview.html`、`wf_payload.json`、`wf_build.*`、`ix3_payload.json`、截圖）不進 Git |
 | Designer | 已寫入正式頁 `/ai/amy`（Page `6a7d2bb3988626e4f0d4c693`），爆炸圖 embed 已刪除；Designer 內未截圖（`element_snapshot_tool` 失敗） |
-| staging／production | 未發布 |
+| staging | 已發布：2026-12-14 08:19:20 UTC（台灣 16:19），使用者授權，整站發到 jubo-health.webflow.io。Playwright 在 staging 實測：兩張卡的動畫會播放、h3 為 balance、S4 沒有 embed、無頁面錯誤 |
+| production | 未發布 |
 
 Designer 元素與互動：
 

@@ -2,7 +2,7 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 在 Designer 審 `/ai/amy` 文案與版面 | 確認 v3 步驟圖、淺色額度流程（刻度條流動動畫）、置中 FAQ、Hero 浮動圖位置與捲動移出、六個 Section Tag 與 Variables 改綁後的顏色、S4 兩張步驟動畫（循環播放、手機版排版）在 Designer Preview 的呈現 | 待審 |
+| P0 | Terris 在 Designer 審 `/ai/amy` 文案與版面 | 確認 v3 步驟圖、淺色額度流程（刻度條流動動畫）、置中 FAQ、Hero 浮動圖位置與捲動移出、六個 Section Tag 與 Variables 改綁後的顏色、S4 兩張步驟動畫（循環播放、手機版排版）在 Designer Preview 或 staging（https://jubo-health.webflow.io/ai/amy ，2026-12-14 已發布）的呈現 | 待審 |
 | P0 | 人工刪除 OpenBot 草稿頁 `/ai/amy-icare-draft` | Pages 面板不再出現該頁 | 待處理（MCP 無刪頁工具） |
 | P0 | 確認 Jubo 居服系統 Amy 額度與週期（每月／每年） | 產品回覆後同步 S6、FAQ | 已確認：每位督導每月 100 次（使用者 2026-12-14） |
 | P1 | 12/22 前經授權發布 `/ai/amy` | production 讀回；不可 noindex | 需授權 |

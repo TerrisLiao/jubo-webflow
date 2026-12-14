@@ -56,3 +56,4 @@
   - 刪除報告爆炸圖 HtmlEmbed `36e9cac2-…`、`cd50f668-…`，讀回 S4 結構。
   - 套站上 CSS 截圖時發現兩個 h3 最後一字單獨一行，新增 `amy-mg_title`（`text-wrap: balance`）套在兩個 h3。
   - 未發布。
+- 使用者授權「上到 staging」：2026-12-14 08:19:20 UTC 整站發布到 `jubo-health.webflow.io`（不含正式網域），用 Playwright 在 staging 確認 S4 步驟動畫會播放；Notion 同步報告的 Amy 段落與各項 staging 狀態一併更新。

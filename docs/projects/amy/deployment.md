@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`；第二輪（額度卡、FAQ 置中、Hero 捲動移出）與第三輪（官網規範、S4 步驟動畫原始碼 `custom-code/amy-mg/`）在 `claude/festive-brown-gzyo14`，無 PR | 2026-12-14 | 本目錄 |
 | Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出；第三輪：六個 Section Tag、顏色改綁 Variables、膠囊改 section_tag 規格、刻度條改原生流動層＋IX3（刪除 CSS embed）；S4 爆炸圖改成 Jubo／i照護 兩張步驟動畫卡＋兩個 IX3，刪除爆炸圖兩個 embed | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
-| staging | 未發布 | — | 需授權 |
+| staging | 已發布（使用者授權「上到 staging」）。整站發到 `jubo-health.webflow.io`，沒有發正式網域；Designer 裡其他頁面尚未發布的修改也一起上了 staging（例如首頁夥伴回饋區）。`/weconnectcare` 是草稿頁，staging 上為 404 | 2026-12-14 08:19:20 UTC（台灣 16:19） | 頁面 HTML 的 Last Published；`get_site` 正式網域仍是 2026-12-10；Playwright 開 staging `/ai/amy` 1440／390：S4 兩張步驟卡動畫會播放、h3 為 balance、S4 無 embed、無頁面錯誤 |
 | production | 未發布 | — | 需 Terris 授權；下一次整站 Publish 會一併帶上 |
 
 - 修改範圍：`/ai/amy` 頁面元素文字與連結、component instance 的 prop 值（CTA Button、CTA Section、Section Tag）、圖片 alt、頁面 SEO／OG、頁面 JSON-LD schema markup（BreadcrumbList 不變；SoftwareApplication 移除 offers；FAQPage 與頁面 FAQ 一致）。
