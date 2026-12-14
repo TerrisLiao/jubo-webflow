@@ -84,3 +84,12 @@
 - 2026-12-14：v8.4 發布到 staging（Terris 授權：「go staging and give me links」），僅 `jubo-health.webflow.io`，production 沒有動；v8.2、v8.3 也是第一次上 staging。
   - 第一次發布（07:32:20 UTC）後讀回，手機首屏露出三個數字膠囊：套用 Webflow 時漏了 `ltc6-hero_pill` 的 small `display:none`（預覽有）。補上後同輪重發（07:34:58 UTC），兩次都在 curl 讀到新內容後才恢復 Draft。
   - 驗證：Playwright 在 iPhone 13／13 mini／Pixel 7／舊款 SE、1440、820 讀回，結果和本機預覽相同；底部浮動按鈕接手位置一致；文字內容與預覽相同；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。比對時發現本機預覽 01 主卡畫面因舊版 shared CSS 而寬度為 0，staging 正常，列為 P2。staging 截圖已交付。
+- 2026-12-14：v8.5～v8.7 本機預覽（Git，Webflow 當時沒動）。
+  - v8.5（commit `2961c18`、`94175e8`、`0dcf987`、`1e7d715`、`920ad71`、`5144e4b`）：Jubo AI 卡放大標誌、縮小字標，格線方格換色閃爍、標籤輪流亮起；IoT 設備卡併入 01 的 IoT 卡（「智齡 IoT 生態圈」、合作廠商 logo 方格、「40+ 家」、Glass Button「查看 IoT 設備列表」）；App、安心寶加通知小卡動畫；手機數字卡緊湊排版；機構類型改用官網 top-switcher；手機 02～04 間距與照片比例。手機首屏的數據小工具做了幾版，沒有採用。
+  - v8.6（commit `1d80b27`）：手機首屏放大裁切真實交班畫面。Terris 回「hero還是不夠好」，被 v8.7 取代。
+  - v8.7（commit `94e2bc2`）：研究 Mobbin 的 SaaS 首頁手機版，做 A／B／C 三個文案在上的方向，Terris 選 C：文案在上、真實系統畫面卡片牆在下（兩欄斜放、反向慢捲），導覽列標誌靠左加黑底按鈕，加使用機構數標籤、看產品介紹與三個數字。
+- 2026-12-14：v8.5 與 v8.7 套用到同一個 Draft 頁，並發布 staging（Terris 授權：「okay go staging」）。production 沒有動。
+  - Designer：首屏卡片牆與數字列；Jubo AI 方格、App／安心寶通知小卡、IoT 方格與 logo 卡；Glass Button 實例設定文字與 IoT 合作夥伴頁連結；刪除舊 IoT 設備卡區塊；機構類型改用官網 top-switcher（新 `ltc6-type_switch`，刪除舊選單）；small 斷點樣式；刪除 37 個不再使用的 class；head v8.7（14,940 字元）、footer v8.5（3,673 字元，分頁改切 `is-active`）。MCP 讀回一致。
+  - staging：09:10:04 UTC 發布後讀回，IoT 按鈕的空格不見（Glass Button 拆字後一般空格寬度 0）；prop 改成不換行空格後同輪重發，09:14:37 UTC。兩次都在 curl 讀到新內容後恢復 Draft；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。
+  - 驗證：curl 讀回 head／footer 原文與新元素；Playwright 在 iPhone 13、SE、Pixel 7、820、1440 沒有橫向溢出與破圖，卡片牆只在手機顯示並在動，切換鈕與 pane 正常，按鈕連到 `/resources/iot-partners`。手機截圖已交付。
+  - Git：預覽的套用修正（按鈕不換行空格、bar-link hover、刪一行沒用到的樣式、註解版本）與文件在本次 commit，無 PR。

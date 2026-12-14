@@ -1,18 +1,61 @@
 # 現況
 
 - 文件更新日期：2026-12-14
-- 採用版本：v8.4，已套用到 v6 建立的同一個 Draft 頁，2026-12-14 發布到 staging（僅 webflow.io），頁面已恢復 Draft。v8.4 只改手機（767px 以下）首屏，桌機與平板和 v8.3 相同。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`，v8.3 版本在 commit `ad28cf7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
-- staging 是 v8.4（2026-12-14 07:34:58 UTC，Terris 授權：「go staging and give me links」），也是 v8.2、v8.3 第一次上 staging。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC；正式網址回 404）。
+- 採用版本：v8.7（含 v8.5 的改動），已套用到 v6 建立的同一個 Draft 頁，2026-12-14 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`；套用時的小修正在本次 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- staging 是 v8.7（2026-12-14 09:14:37 UTC，Terris 授權：「okay go staging」；同輪先在 09:10:04 UTC 發布一次，修正按鈕空格後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.4） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.4；production 未發布 |
+| 現行頁（v8.7） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.7；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
 - 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。這次嘗試刪除，被工作環境的權限檢查擋下，沒有刪；待 Terris 同意後刪除，或在 Designer 的 Interactions 面板手動刪除。
+
+## v8.5–v8.7 異動（2026-12-14）
+
+Terris 看 v8.4 staging 後陸續回饋，先在本機預覽改了 v8.5、v8.6、v8.7，最後授權「okay go staging」，把 v8.5 與 v8.7 一起套用到同一個 Draft 頁並發布 staging。v8.6 被 v8.7 取代，沒有套用。
+
+### 預覽過程
+
+- v8.5（commit `2961c18`、`94175e8`、`0dcf987`、`1e7d715`、`920ad71`、`5144e4b`）：
+  - Jubo AI 卡：依 Terris「logo可以大一點 文字小一點」放大幾何圖形、縮小字標；卡片格線上的方格輪流亮起、閃一下、換色再淡出（14 格），三個 AI 標籤輪流亮起外框。
+  - Terris 五點回饋：「IOT區塊移除整合到 IOT下面 可以是智齡IOT生態圈用語等等 然後在卡片裡最下面新增按鈕讓他可以去看我們的ＩＯＴ頁面 / 手機版的數字畫面好醜很難懂 幫我修改 很佔空間 / 這所有的畫面都必須要會有動畫 你可以想辦法設計 IOT移除並入bento區塊 / 系統選擇按鈕並非符合官網規範 並且整體在手機上顯示不佳 重新檢查 / 你的機構類型到顧問團隊這區間的手機都不好觀看 請重新調整」。
+    - IoT：拿掉 v8.1 的四類設備卡，併入 01 的 IoT 卡。卡片上方是淡色方格，8 張合作廠商 logo 卡輪流亮起，中央「40+ 家 IoT 設備廠商已串接」；kicker「智齡 IoT 生態圈」，標題「量完就上傳，不必再抄寫」，最下方用官網 Glass Button「查看 IoT 設備列表」連到 `/resources/iot-partners`。
+    - 動畫：App 卡彈出「簽到成功／服務紀錄將自動回傳」、智齡安心寶卡彈出「智齡安心寶／今天的活動照片已傳給家屬」通知小卡，7 秒一輪、錯開 3.5 秒。主卡游標與 Jubo AI 卡本來就有動畫。
+    - 手機數字卡：只在本頁把官網 Stats 元件排得緊湊（01、03 左邊數字、右邊標題與說明；05 三格並排），不改元件本身。
+    - 機構類型切換：自製的三張圖卡選單換成官網 top-switcher（`top-switcher_wrapper is-product`、`top-switcher_item`、`tab-switcher_item-text`），手機三個按鈕平分一排。
+    - 手機 02～04：各區標題與內容的間距在本頁收到 2.5rem；03 辦公室照最小高度 14rem；04 顧問照比例 4:3。
+  - 手機首屏：Terris 選了 D（數據小工具），要求「D 你可以截圖一些我們真正的ＵＩ然後重做成類似 並且變成動畫」；之後又回饋「我覺得顏色有點太醜……有沒有看起來更厲害的feature」「我覺得還是不夠好」「你這樣排版有點笨 參考mobbin的app refenrce」。這幾版首屏小工具都在預覽，沒有套用。
+- v8.6（commit `1d80b27`，被取代）：依「然後還是可以擺一個真的畫面嗎？ 大一點的可以有一點cut out」，手機首屏放大裁切真實的交班畫面（UI-03），配量測通知與 AI 交班摘要卡。Terris 回「hero還是不夠好」。
+- v8.7（commit `94e2bc2`）：依「再去研究更多SAAS 公司的首頁mobile怎麼設計」，在 Mobbin 找 SaaS 首頁的手機版，做三個「文案在上」的方向：A 桌機加手機畫面（incident.io）、B 置中手機（Superpower、Railway）、C 真實畫面卡片牆（Dovetail）。Terris 回「C的排版不錯看」，定案 C。
+
+### 定案版面
+
+- 手機首屏（767px 以下，v8.7）：
+  - 導覽列：標誌靠左，右邊黑底「預約系統展示」小按鈕（`ltc6-hero_bar-link` small）。
+  - 文案在上：使用機構數標籤「2,800+ 家長照機構正在使用」（`ltc6-hero_proof`，圓點閃動；桌機標籤 `ltc6-hero_tag` 在手機隱藏）、主標「把時間／還給照顧」、說明、滿寬主要按鈕，下面一行「看產品介紹 ↓」（`ltc6-hero_more`，連到 01）。
+  - 卡片牆（`ltc6-hero_wall`）：8 張官網既有的真實系統畫面，兩欄斜放（-6deg）、上下淡出；每欄卡片放兩次，一欄往上、一欄往下慢慢捲（`ltc6WallUp`／`ltc6WallDown`），接縫看不出來。共 16 張 img，每張畫面的第一份（8 張）eager 載入，重複的那份 lazy。素材：UI Card 異常事件即時推播 `6a1f897046e8747387c79a7f`、System-UI-02 `6a38bdbc83e3f7b26e1acb3d`、UI-03 `6a38bbb71e1c5a2daff30c72`、UI Card 住民動態即時掌握 `6a1f896fd6495d11f5149c20`、UI Card 生理數值隨時查看 `6af52b0f27313a861de80587`、ProductPage-UI-01 `6a3cde5f5734620cf3d9687f`、UI Card 交班重點自動整理 `6a1f896f886fc3dfa01268bf`、UI Card 外診紀錄不漏接 `6af52b0a28a9c0c1625ac40a`，沒有上傳新檔。外層 aria-hidden。
+  - 數字列（`ltc6-hero_stats`）：2,800+ 長照機構、33 萬+ 專業使用者、30 億+ 筆照護資料。
+  - 卡片牆、標籤、看產品介紹、數字列在平板與桌機都是 `display:none`；桌機首屏和 v8.3 相同（雙環、數字膠囊、機構小卡）。v8.4 的手機畫面與血壓卡拿掉。
+- 01 產品、02 機構類型、03、04 依 v8.5（見上）。
+
+### Webflow（同一個 Draft 頁）
+
+- 首屏：在 `ltc6-hero_stage` 加上卡片牆與數字列，首屏文案加上標籤、看產品介紹；刪除 v8.4 的 `ltc6-hero_device`、`ltc6-hero_card` 元素。
+- 01：Jubo AI 卡加 14 個方格（`ltc6-product_cell`）；App 與安心寶卡加通知小卡（`ltc6-product_toast`）；IoT 卡改成 `ltc6-product_visual is-tiles`（方格、8 張 logo 卡、中央數字）加文字與按鈕區（kicker、標題、說明、`ltc6-product_more`）。
+- IoT 按鈕：官網 Glass Button 實例 `6aeb0690-ee68-9880-8e3e-32394a9465ca`，CTA Text「查看 IoT 設備列表」、CTA Links 是頁面連結 `/resources/iot-partners`（page `6a0d678258d4b8144cde729a`）。元件的逐字拆字 script 會把每個字包成 inline-block，一般空格寬度變成 0（staging 上顯示成「查看IoT設備列表」），所以 prop 文字的空格改成不換行空格（U+00A0），沒有改元件。
+- 刪除舊的 IoT 設備卡區塊 `ae2a7265-11d6-5850-51ab-6dc127d532f3`（含「只列部分廠商」註記，v8.5 不再需要）。
+- 機構類型：在三個 pane 前插入 `ltc6-type_switch`（`2a48389c-cfaa-9f22-ee82-df6cd7fb1dc8`）> 官網 `top-switcher_wrapper is-product` > 三個 `top-switcher_item`（第一個 `is-active`），文字用 `tab-switcher_item-text`，`data-ltc-tab`、`role="tab"`、`aria-selected` 保留；再刪除舊選單 `7bc21c71-e9b2-f7ec-19b0-70e9f3d4347d`。官網 class 只套用，沒有建立重複的 class。`ltc6-type_switch`：base flex 置中、下距 1.5rem；small block、下距 1rem。
+- small 斷點：`ltc6-about_photo` 最小高度 14rem（medium 24rem 不變）、`ltc6-team_photo` 比例 4/3（medium 16/11 不變），以及首屏、卡片牆、數字列、toast、方格、logo 卡、`ltc6-hero_bar-link`（含 hover 黑底綁 Variable）等本頁 class。
+- 刪除不再使用的 37 個 class：combo `ltc6-iot_item.is-last`、`ltc6-type_tab.is-ltc-on`、`ltc6-product_visual.is-center`；`ltc6-hero_device`、`-img`、`ltc6-hero_card`、`-img`；`ltc6-product_panel` 與 10 個子 class；`ltc6-iot_grid`／`col`／`top`／`cat`／`desc`／`list`／`item`／`name`／`vendor`；`ltc6-product_iot`、`-head`、`-title`、`-src`；`ltc6-type_menu`、`ltc6-type_tab`、`-img`、`-text`、`-name`、`-sub`。刪除前查過：現行頁沒有元素使用；repo 只有文件與舊預覽提到，Slater 沒有引用；三個 IX3 的目標 class 都不是這些。`ltc6-type_pane.is-ltc-on` 仍在使用，保留。
+- 頁面自訂碼：
+  - head v8.7（14,940 字元）：在 v8.4 上加上 01 卡片動畫（toast、IoT 方格與 logo 輪流亮起、Jubo AI 方格與標籤）、手機卡片牆、top-switcher 手機排版、手機區塊間距、手機 Stats 緊湊排版；拿掉 v8.4 手機畫面與血壓卡的動畫。仍不設 `html` 的 smooth 捲動。
+  - footer v8.5（3,673 字元）：和 v8.3 只差一處，分頁切換改成切 `is-active`（官網 top-switcher 的 combo），不再切 `is-ltc-on`；pane 仍用 `is-ltc-on`。
+  - 寫入前讀回是 v8.4 head 與 v8.3 footer（沒有被別人改過），寫入後讀回與原始碼一致。
+- 預覽同步：套用時把預覽的 Glass Button 文字改成 `查看&nbsp;IoT&nbsp;設備列表`，補上 `ltc6-hero_bar-link` small hover，刪掉沒用到的 `.ltc6-product_visual.is-center`，head／footer 註解改成 v8.7／v8.5。預覽頁尾 B、C 附錄就是寫進 Webflow 的原文。
 
 ## v8.4 異動（2026-12-14，只改手機首屏）
 
@@ -143,7 +186,15 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 
 ## Staging（2026-12-10、12-11、12-14）
 
-- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 五次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1；2026-12-14 07:34 UTC 是 v8.4（v8、v8.1、v8.4 只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 六次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1；2026-12-14 07:34 UTC 是 v8.4，09:14 UTC 是 v8.7（v8 以後只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- v8.7 staging（2026-12-14，Terris 授權：「okay go staging」）：
+  - 程序：頁面改 draft:false → 只發布 `jubo-health.webflow.io`（customDomains 空）→ curl 讀到新內容 → 恢復 Draft → get_site 確認兩個正式網域的 lastPublished 沒變。
+  - 第一次發布（09:10:04 UTC，09:10:13 恢復 Draft）後讀回，IoT 按鈕顯示成「查看IoT設備列表」：Glass Button 元件的拆字 script 把每個字包成 inline-block，一般空格的寬度量到 0px。把實例 prop 的空格改成不換行空格，沒有改元件；同輪重發（09:14:37 UTC，09:14:46 恢復 Draft），空格量到 4.3px。
+  - 兩次發布後，兩個正式網域的 lastPublished 都仍是 2026-12-10 09:38:59 UTC。
+  - curl 讀回（第二次）：head v8.7 與 footer v8.5 原文完整出現；刪除的舊 class 都不在；卡片牆 16 張 img（8 張 eager）、Jubo AI 方格 14 個、IoT logo 卡 8 張；`top-switcher_item is-active` 與 `/resources/iot-partners` 連結都在；按鈕文字是 `查看\xa0IoT\xa0設備列表`。
+  - Playwright 讀回（iPhone 13、iPhone SE、Pixel 7、820 平板、1440 桌機）：都沒有橫向溢出、沒有破圖。卡片牆只在手機顯示（display:block，`ltc6WallUp` 動畫在跑），平板與桌機隱藏。點機構類型切換鈕會切 `is-active`、`aria-selected` 與對應 pane（grid／none）。Glass Button 的 href 是 `/resources/iot-partners`。console 錯誤只來自沙箱擋下的網域（Cloudflare Turnstile、Google Tag Manager、Webflow 檔案 CDN）。
+  - 截圖時全站 Cookie 橫幅蓋住第一屏，點「拒絕全部」後再截。首屏卡片牆與數字列、IoT 卡（40+ 方格與按鈕）、Jubo AI 卡、機構類型切換的手機截圖目視正常。
+  - 首屏數字列到「我們的產品」之間的距離，staging 與本機預覽相同（同一裝置下兩邊都是首屏高 953px、產品區標題 top 1029px），不是套用造成的落差。
 - v8.4 staging（2026-12-14）：
   - 第一次發布（07:32:20 UTC）後讀回，手機首屏的手機畫面後面露出三個數字膠囊（「2,800+ 家長照機構使用」等）。原因：預覽的 small 斷點有 `.ltc6-hero_pill{display:none}`，套用 Webflow 時漏設；v8.3 以前整個 `ltc6-hero_orbit` 在手機隱藏，所以看不出來。補上 `ltc6-hero_pill` small `display:none`（MCP 讀回確認），同輪重發（07:34:58 UTC），兩次都在 curl 讀到新內容後才恢復 Draft。
   - Playwright 讀回（第二次發布後）：iPhone 13 首屏 664＝螢幕高、按鈕 [20,592,350,52]，捲到 1500px 後底部浮動按鈕在同一位置；13 mini 629＝629；Pixel 7 839＝839；舊款 SE（320×568）578，多 10px，按鈕完整可見，和預覽相同。手機畫面與血壓卡的兩張圖都載入（naturalWidth 1120）；數字膠囊、機構小卡、雙環在手機都是 `display:none`。1440 桌機雙環 756、機構小卡 121×58、數字膠囊在；820 平板只有雙環。所有寬度沒有橫向捲動，`html` 的 `scroll-behavior` 是 auto，頁面 script 沒有錯誤（只有被沙箱擋下的 GTM 與 Cloudflare Turnstile 請求失敗）。
@@ -180,6 +231,15 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - Page Gradient BG 在本頁被各區塊底色蓋住，隱藏前後的整頁截圖差異只來自進場動畫的時間點。
 
 ## 驗證
+
+- 已驗證（v8.5／v8.7，2026-12-14，Webflow MCP 讀回）：
+  - Glass Button 實例的 CTA Text 與 CTA Links（頁面連結到 IoT 合作夥伴頁）讀回正確。
+  - 機構類型：`ltc6-type_tabs` 的子元素是 `ltc6-type_switch`、pane 外層；切換鈕結構、`data-ltc-tab`、`role`、`aria-selected` 正確，官網 top-switcher class 沒有重複建立。
+  - IoT 卡依序是 `ltc6-product_visual is-tiles`（方格、8 張 logo 卡、中央數字）、文字區（kicker、標題、說明、`ltc6-product_more`）；首屏 stage 依序是雙環、軌道、文案、卡片牆、數字列。
+  - 方格、logo 卡、toast、卡片牆、數字列、看產品介紹、CTA、`ltc6-hero_bar-link`（small hover 綁 `neutral--black`）的樣式值與預覽一致。
+  - 37 個刪除的 class 已不存在；`ltc6-type_pane.is-ltc-on` 還在。
+  - 頁面 head／footer code 寫入後讀回與 v8.7 head、v8.5 footer 原文一致。
+  - staging 讀回見上方 Staging 一節。Designer 四個斷點沒有目視。
 
 - 已驗證（v8.4，2026-12-14，Webflow MCP 讀回）：
   - 13 個既有 class 的 small 斷點值與預覽一致，calc()／max()／clamp() 與 3D transform 原樣保存；4 個新 class 的 base 值正確，`ltc6-hero_device`、`ltc6-hero_card` 白底綁 Variable。
@@ -248,9 +308,10 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（文字中沒有連結），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
 - 見證（v8.3 起 3 則）只放機構與職稱，不放姓名與頭像；出處見 v8 預覽的審稿附註。要放頭像需要機構提供照片與同意。
 - v8.3「真人專屬顧問」照片：Terris 指定 /internship 戴耳機麥克風的顧問照，但素材檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成（v7 時 Terris 說過 /contact 的 AI 顧問圖「是假的」）。需要確認這張是真人照片，或接受用在廣告頁。
-- v8.4 手機首屏的產品畫面日期是 2022-03-25（Hi 居服 APP 截圖原本的內容）。要換成較新的畫面，需要一張新的直式 App 截圖。
+- v8.7 手機首屏卡片牆用的是官網既有的系統畫面與 UI Card（見 v8.5–v8.7 異動），裡面有示意的住民與數值；ProductPage-UI-01 是家屬 LINE 畫面。投放前需要確認這些畫面可以用在廣告頁，或換成較新的截圖。（v8.4 用的 2022-03-25 Hi 居服 APP 畫面已經拿掉。）
 - v8.3 卓越教育平台 logo：目前是佔位，需要正式 logo 檔（SVG 或透明 PNG），或允許沙箱連到教育平台網站下載。
 - v8.3 數字：03「110+ 團隊成員」「33 萬+ 專業使用者」、05「4.6 萬堂完課證明」與正式站一致（2026-12 讀取），數字會隨時間更新。
-- v8.1 IoT 設備卡選了哪 16 項：由 Claude 從 44 家中挑選，每類 4 項，以名稱清楚、品牌可辨識為主。投放前需要確認廠商同意在廣告頁露出名稱，以及挑選是否合適。
+- v8.5 IoT 卡的 8 張合作廠商 logo（Humetrics 維思感創、歐格電子 AHOKU、益達生醫、慶生健康、大昌電子、真茂科技、滙嘉健康、睿德 iRedHealthTech）與「40+ 家」：logo 取自官網 IoT 合作夥伴頁，投放前需要確認廠商同意在廣告頁露出 logo，以及家數寫法。（v8.1 的 16 項設備清單已經拿掉。）
 - v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。
-- v8 01 的示意內容：IoT 量測面板的數值（118/76、98%、36.5°C、105 mg/dL）、Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）都是示意，不是真實畫面。投放前需要確認可以這樣呈現，或換成真實產品畫面。
+- v8 01 的示意內容：Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）、v8.5 App 與安心寶的通知小卡文字都是示意，不是真實畫面。投放前需要確認可以這樣呈現。（v8 的 IoT 量測面板 v8.5 已經拿掉。）
+- 舊頁的三個 IX3（`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed`）仍在，刪除被工作環境的權限檢查擋下，待 Terris 同意或在 Designer 手動刪除。

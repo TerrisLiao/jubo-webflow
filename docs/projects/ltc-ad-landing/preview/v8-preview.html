@@ -111,7 +111,6 @@
 .ltc6-product_title{margin:0;font-size:1.375rem;line-height:1.4;font-weight:500}
 .ltc6-product_text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
 .ltc6-product_visual{position:relative;z-index:0;flex-grow:0;flex-shrink:0;flex-basis:auto;height:19rem;overflow:hidden;border-radius:1.375rem;background-color:var(--neutral--bg-grey)}
-.ltc6-product_visual.is-center{display:flex;align-items:center;justify-content:center}
 .ltc6-product_visual.is-ai{display:flex;align-items:center;justify-content:center;background-image:radial-gradient(circle at 50% 118%,#c9b6ff 0%,#e5ddff 40%,#f5f2ff 78%)}
 .ltc6-product_cursor{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start}
 .ltc6-product_cursor.is-1{left:56%;top:30%}
@@ -338,6 +337,7 @@
 .ltc6-hero_wash{background-image:linear-gradient(180deg,rgba(248,248,248,0) 88%,#f8f8f8 100%),linear-gradient(165deg,#bff3f7 0%,#d7ecff 36%,#e6e0ff 68%,#f3edff 100%)}
 .ltc6-hero_bar{justify-content:space-between}
 .ltc6-hero_bar-link{border-color:var(--neutral--black);background-color:var(--neutral--black);color:var(--neutral--white)}
+.ltc6-hero_bar-link:hover{background-color:var(--neutral--black)}
 .ltc6-hero_stage{display:block;padding:1.75rem 0 0}
 .ltc6-hero_content{align-items:flex-start;max-width:none;padding-right:1.25rem;padding-left:1.25rem;text-align:left;grid-row-gap:1rem}
 .ltc6-hero_tag{display:none}
@@ -371,7 +371,7 @@
 
 <style>
 /* B. Webflow 頁面自訂程式碼（Head）原文 */
-/* 智齡 v8.5 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
+/* 智齡 v8.7 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
 /* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
@@ -700,7 +700,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
           <div class="ltc6-product_kicker">智齡 IoT 生態圈</div>
           <h3 class="ltc6-product_title">量完就上傳，不必再抄寫</h3>
           <p class="ltc6-product_text">血壓、血氧、額溫、血糖量完自動上傳，網路中斷也能先暫存。照護支援、行動感知、移動支援、排泄支援四大類設備都能串接。</p>
-          <div class="ltc6-product_more"><a href="/resources/iot-partners" class="glass-button w-inline-block"><div class="glass-element is-cta"><div class="glass-text_wrapper"><span data-button-animate-chars="" class="btn-animate-chars__text">查看 IoT 設備列表</span></div><div class="glass-element is-icon"><div class="glass-effect is-icon"><div class="glass-effect__fill is-icon"></div><div class="glass-effect__fill-burn is-icon"></div><div class="glass-effect__highlight-soft is-icon"></div><div class="glass-effect__highlight-strong is-icon"></div><div class="glass-effect__edge-light is-icon"></div><div class="glass-effect__edge-dark is-icon"></div><div class="glass-effect__inner-glow is-icon"></div></div><div class="gradient-icon is-1 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.6016 9.33556L1.6016 8.13241L14.1478 8.13253L10.487 4.47178L11.3464 3.61241L16.468 8.73398L11.3464 13.8556L10.487 12.9962L14.1478 9.33543L1.6016 9.33556Z" fill="#00B2C0"/></svg></div><div class="gradient-icon is-2 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.6016 9.33556L1.6016 8.13241L14.1478 8.13253L10.487 4.47178L11.3464 3.61241L16.468 8.73398L11.3464 13.8556L10.487 12.9962L14.1478 9.33543L1.6016 9.33556Z" fill="#00B2C0"/></svg></div></div></div></a></div>
+          <div class="ltc6-product_more"><a href="/resources/iot-partners" class="glass-button w-inline-block"><div class="glass-element is-cta"><div class="glass-text_wrapper"><span data-button-animate-chars="" class="btn-animate-chars__text">查看&nbsp;IoT&nbsp;設備列表</span></div><div class="glass-element is-icon"><div class="glass-effect is-icon"><div class="glass-effect__fill is-icon"></div><div class="glass-effect__fill-burn is-icon"></div><div class="glass-effect__highlight-soft is-icon"></div><div class="glass-effect__highlight-strong is-icon"></div><div class="glass-effect__edge-light is-icon"></div><div class="glass-effect__edge-dark is-icon"></div><div class="glass-effect__inner-glow is-icon"></div></div><div class="gradient-icon is-1 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.6016 9.33556L1.6016 8.13241L14.1478 8.13253L10.487 4.47178L11.3464 3.61241L16.468 8.73398L11.3464 13.8556L10.487 12.9962L14.1478 9.33543L1.6016 9.33556Z" fill="#00B2C0"/></svg></div><div class="gradient-icon is-2 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1.6016 9.33556L1.6016 8.13241L14.1478 8.13253L10.487 4.47178L11.3464 3.61241L16.468 8.73398L11.3464 13.8556L10.487 12.9962L14.1478 9.33543L1.6016 9.33556Z" fill="#00B2C0"/></svg></div></div></div></a></div>
         </div>
       </article>
     </div>
@@ -958,7 +958,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
 
 <script>
 /* C. Webflow 頁面自訂程式碼（Footer）原文 */
-/* 智齡 v8.3 通用落地頁：進場、市佔環、機構類型分頁、表單帶入、手機 sticky（數字卡由官網 Stats 元件與 Flowbase countup 處理） */
+/* 智齡 v8.5 通用落地頁：進場、市佔環、機構類型分頁、表單帶入、手機 sticky（數字卡由官網 Stats 元件與 Flowbase countup 處理） */
 (function(){
 var d=document,W=window;
 var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
