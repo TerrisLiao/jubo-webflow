@@ -2,8 +2,8 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
-| Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`；第二輪（額度卡、FAQ 置中、Hero 捲動移出）與第三輪（官網規範、S4 步驟動畫預覽原始碼 `custom-code/amy-mg/`）在 `claude/festive-brown-gzyo14`，無 PR | 2026-12-14 | 本目錄 |
-| Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出；第三輪：六個 Section Tag、顏色改綁 Variables、膠囊改 section_tag 規格、刻度條改原生流動層＋IX3（刪除 CSS embed）。S4 步驟動畫**未寫入** | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
+| Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`；第二輪（額度卡、FAQ 置中、Hero 捲動移出）與第三輪（官網規範、S4 步驟動畫原始碼 `custom-code/amy-mg/`）在 `claude/festive-brown-gzyo14`，無 PR | 2026-12-14 | 本目錄 |
+| Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出；第三輪：六個 Section Tag、顏色改綁 Variables、膠囊改 section_tag 規格、刻度條改原生流動層＋IX3（刪除 CSS embed）；S4 爆炸圖改成 Jubo／i照護 兩張步驟動畫卡＋兩個 IX3，刪除爆炸圖兩個 embed | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
 | staging | 未發布 | — | 需授權 |
 | production | 未發布 | — | 需 Terris 授權；下一次整站 Publish 會一併帶上 |
 
@@ -21,9 +21,13 @@
   - 新 class `amy-usage_gauge-flow`；新元素 `2030cc00-c5e1-d730-67c1-71ef6be79b3a`（刻度條 `698c8e9a-857a-6954-c34a-93aea2435a7d` 內）；IX3 `i-4b398af4`「Amy Usage · 刻度條漸層流動 (IX3)」（scroll 進入播放、離開暫停；xPercent 0→−50、6 秒、linear、repeat −1；減少動態 dont-animate）。
   - 刪除：HtmlEmbed `e093a663-6e02-d13b-1ced-12f1b350690e`（刻度條 CSS keyframes）。
   - 頁面上沒有元素使用、先不動的 class：`amy-lens_meta-tag`、`price-badge`、`compare-amy-bg`、`hero-content`、`hero-image`。
-- S4 步驟動畫（預覽）：原始碼在 `custom-code/amy-mg/`，Designer 尚未建立；確認後會在 S4 `product-features-cards_component` `f000ca8a-cf79-85ef-5795-db2f5fc035eb` 內加兩張 `product-scroll-card_item`（重用 `is-fl-2`／`is-fl-3` 漸層），再移除爆炸圖 embed `36e9cac2-…`、`cd50f668-…`。
+- S4 步驟動畫（使用者 2026-12-14 確認 GIF 後寫入）：
+  - 新元素：`product-scroll-card_list` `5d314996-231b-dcd2-7dde-0c0d018c8c55`（S4 `product-features-cards_component` `f000ca8a-cf79-85ef-5795-db2f5fc035eb` 內，`stats_grid` 之後），內含兩張 `product-scroll-card_item`（combo `is-fl-2` `…8b7e`、`is-fl-3` `…8c54`，重用安心寶頁漸層），舞台外框 `image-wrapper.is-layered` `…8b7d`／`…8c53`。64 個動畫目標的 id 在 `custom-code/amy-mg/ids.txt`。
+  - 新 class：`amy-mg*` 130 個（舞台內元素）、`amy-mg_title`（兩個 h3 `…8a72`／`…8b83`，`text-wrap: balance`，避免標題最後一字單獨一行）。
+  - IX3 `i-899adc6c`「Amy S4 · 01 Jubo 居服系統 步驟 (IX3)」（77 個 action）、`i-e033bed4`「Amy S4 · 02 i照護 居服系統 步驟 (IX3)」（58 個 action）：只套本頁，scroll 進入播放、離開暫停，12 秒一輪 repeat −1，減少動態 dont-animate。
+  - 刪除：HtmlEmbed `36e9cac2-efb6-1262-2770-09b38703f385`、`cd50f668-e399-4d8b-ff3a-88ba3ee0a6c1`（報告爆炸圖）。讀回：S4 只剩 section header、`stats_grid`、步驟卡；全頁已沒有 HtmlEmbed。
 - 刪除元素：S6 卡片一原本的「／20 次」String（`79ec4dc3-0acb-39e0-ff93-27f1b52c6465`）。
-- HtmlEmbed `36e9cac2-efb6-1262-2770-09b38703f385`、`cd50f668-e399-4d8b-ff3a-88ba3ee0a6c1`（報告爆炸圖）：已恢復顯示；第二個 embed 註腳改寫，第 3–5 層由佔位條改成虛構內容、第 5 個標註改為「AI 建議訪視追蹤重點」。
+- HtmlEmbed `36e9cac2-…`、`cd50f668-…`（報告爆炸圖）：曾恢復顯示並補內容，2026-12-14 已由步驟動畫取代並刪除；要找回只能用頁面版本紀錄。
 - 已刪除：舊額度三張卡 `amy-lens_price-grid` `1296b076-3111-fea5-737f-7bbcd0ab0ae3`（原本已隱藏；`amy-lens_price-grid` class 本身保留）。
 - 回退：發布前可用 Webflow 頁面版本紀錄回到改版前；production 目前仍是舊版。
 - 待人工：在 Designer 刪除 `/ai/amy-icare-draft`（Pages 面板 → 頁面設定 → Delete）。

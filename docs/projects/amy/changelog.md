@@ -50,3 +50,9 @@
   - 刻度條流動改成原生流動層 `amy-usage_gauge-flow`＋IX3 `i-4b398af4`，刪除 CSS keyframes HtmlEmbed `e093a663-…`。
   - S4 爆炸圖改步驟動畫：在 `custom-code/amy-mg/` 做好 Jubo 與 i照護 兩張動畫的本地預覽（spec → preview → merge → audit），等使用者確認，Designer 尚未修改。
   - 讀回確認；未發布。
+- S4 步驟動畫寫入 Designer（使用者確認 GIF 後）：
+  - whtml 插入兩張 scroll card（`product-scroll-card_list` `5d314996-…8c55`），讀回 64 個動畫目標 id。
+  - 建立 IX3 `i-899adc6c`（Jubo，77 個 action）、`i-e033bed4`（i照護，58 個 action）；寫入前用 GSAP 跑同一份 payload 比對，誤差 0。
+  - 刪除報告爆炸圖 HtmlEmbed `36e9cac2-…`、`cd50f668-…`，讀回 S4 結構。
+  - 套站上 CSS 截圖時發現兩個 h3 最後一字單獨一行，新增 `amy-mg_title`（`text-wrap: balance`）套在兩個 h3。
+  - 未發布。

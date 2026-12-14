@@ -6,3 +6,5 @@ ix3_payload.json
 *.png
 *.gif
 frames/
+wf_build.html
+wf_build.css
