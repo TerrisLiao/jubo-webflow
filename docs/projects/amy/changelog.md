@@ -19,3 +19,8 @@
   - 讀回全文確認；未發布。
 - OpenBot 草稿頁棄用，待人工刪除。
 - 語音填表的圖片與說明搬到新聞文章，CMS 草稿 item `6b1f7e1a6c940064f67bd86a`。
+- 依 PPT 與 Figma 重做頁面圖片與額度卡（假設 12/22 已上線）：
+  - 重繪 4 張示意圖並上傳：Hero `amy-hero-jubo-panel`（Jubo）、步驟一 `amy-step1-icare-ai-button`（i照護）、步驟二 `amy-step2-jubo-analyzing`（Jubo）、步驟三 `amy-step3-icare-report`（i照護）；去掉舊圖的「剩餘 15 份／購買點數」，更新 alt。
+  - 新增 `amy-quota_*` class，建立額度卡，重用首頁 `home-security_glass*` 玻璃層 class（未改動原 class）；隱藏舊 `amy-lens_price-grid`。
+  - 文案改成已上線時態：Hero 副標、FAQ Q6、Q8；S4 與 FAQ Q1 的按鈕名改成「AI特助」，步驟文案對齊 Figma 流程。
+  - `get_all_elements` 讀回確認；未發布。
