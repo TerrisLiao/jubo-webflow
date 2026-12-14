@@ -77,25 +77,25 @@
 /* ltc6-hero_tile 與 ltc6-hero_tile-in 的 width／height:auto 只為了蓋掉站台 shared CSS 裡 v8.1 留下的固定寬高；Webflow v8.2 起已經沒有這兩個值 */
 .ltc6-hero_tile-icon{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2rem;height:2rem}
 .ltc6-hero_tile-text{white-space:nowrap}
-.ltc6-hero_dash{display:none}
-.ltc6-hero_dash-in{position:absolute;left:50%;top:50%;display:grid;width:21.5em;height:13em;padding:.25em;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-column-gap:.5em;grid-row-gap:.5em;transform:translate(-50%,-50%);font-size:1rem;line-height:1.3}
-.ltc6-hero_stat{display:flex;flex-direction:column;min-width:0;padding:.55em .65em .5em;border-radius:.85em;background-color:var(--neutral--white);box-shadow:0 .6em 1.4em -.8em rgba(20,33,61,.22),0 0 0 1px rgba(20,33,61,.03);color:#14b8c4}
-.ltc6-hero_stat.is-coral{color:#f2546b}
-.ltc6-hero_stat.is-indigo{color:#5b5bd6}
-.ltc6-hero_stat.is-amber{color:#f59e0b}
-.ltc6-hero_stat-head{display:flex;align-items:center;grid-column-gap:.3em;font-size:.52em;white-space:nowrap}
-.ltc6-hero_stat-icon{flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.25em;height:1.25em}
-.ltc6-hero_stat-title{color:#151717;font-weight:500}
-.ltc6-hero_stat-meta{color:#9aa0a6}
-.ltc6-hero_stat-arrow{margin-left:auto;color:#9aa0a6;font-size:1.3em;line-height:.8}
-.ltc6-hero_stat-num{display:flex;align-items:baseline;margin-top:.3em;color:#151717;font-family:Poppins,sans-serif;font-size:1.2em;line-height:1.05;font-weight:500;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ltc6-hero_stat-unit{margin-left:.2em;color:#151717;font-family:inherit;font-size:.36em;font-weight:400;letter-spacing:0}
-.ltc6-hero_stat-flag{margin-left:.4em;padding:.05em .45em;border-radius:80rem;background-color:#ffe4e8;color:#e0455e;font-size:.36em;font-weight:500;letter-spacing:0;align-self:center}
-.ltc6-hero_stat-chart{position:relative;flex-grow:1;flex-shrink:1;flex-basis:0%;min-height:0;margin-top:.3em}
-.ltc6-hero_stat-avg{position:absolute;left:0;top:0;z-index:1;color:#151717;font-family:Poppins,sans-serif;font-size:.38em;line-height:1;white-space:nowrap}
-.ltc6-hero_stat-avg.is-low{top:46%}
-.ltc6-hero_stat-axis{display:flex;align-items:center;justify-content:space-between;margin-top:.3em;padding-left:.35em;color:#9aa0a6;font-family:Poppins,sans-serif;font-size:.38em;line-height:1}
-.ltc6-hero_stat-pill{padding:.25em .65em;border-radius:80rem;background-color:#151717;color:var(--neutral--white)}
+.ltc6-hero_shot{display:none}
+.ltc6-hero_shot-frame{position:absolute;top:0;right:-1.25rem;bottom:-2.5rem;left:0;overflow:hidden}
+.ltc6-hero_shot-pan{position:absolute;left:-17.3%;top:0;width:242%;margin-top:-6.05%;transform-origin:0% 0%}
+.ltc6-hero_shot-img{display:block;width:100%;max-width:none;height:auto}
+.ltc6-hero_shot-tap{position:absolute;left:84.4%;top:43.4%;width:2.75rem;height:2.75rem;margin-top:-1.375rem;margin-left:-1.375rem;border-radius:50%;background-color:rgba(255,255,255,.5);box-shadow:0 0 0 2px rgba(255,255,255,.95),0 6px 18px rgba(20,33,61,.28)}
+.ltc6-hero_note{position:absolute;left:.25rem;right:.25rem;bottom:.5rem;display:flex;align-items:center;grid-column-gap:.625rem;padding:.625rem .75rem;border:1px solid rgba(255,255,255,.9);border-radius:1.125rem;background-color:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 14px 30px -16px rgba(20,33,61,.38)}
+.ltc6-hero_note-icon{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:2.25rem;height:2.25rem;padding:.4375rem;border-radius:.625rem;background-image:linear-gradient(135deg,#2fd9e3,#00a3b4);color:var(--neutral--white)}
+.ltc6-hero_note-text{flex-grow:1;flex-shrink:1;flex-basis:0%;min-width:0}
+.ltc6-hero_note-top{display:flex;justify-content:space-between;color:var(--neutral--black-60);font-size:.6875rem;line-height:1.3}
+.ltc6-hero_note-title{color:var(--neutral--black);font-size:.875rem;line-height:1.4;font-weight:500}
+.ltc6-hero_note-sub{overflow:hidden;color:var(--neutral--black-60);font-size:.75rem;line-height:1.35;white-space:nowrap;text-overflow:ellipsis}
+.ltc6-hero_ai{position:absolute;left:.25rem;bottom:.5rem;width:13.25rem;padding:.75rem .875rem .8125rem;border-radius:1.125rem;background-color:var(--neutral--white);box-shadow:0 18px 36px -18px rgba(20,33,61,.5),0 0 0 1px rgba(91,91,214,.12)}
+.ltc6-hero_ai-head{display:flex;align-items:center;grid-column-gap:.5rem}
+.ltc6-hero_ai-icon{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.75rem;height:1.75rem;padding:.375rem .3125rem;border-radius:.5rem;background-image:linear-gradient(135deg,#00b2c0,#6f6cf0 62%,#a35cff)}
+.ltc6-hero_ai-title{color:var(--neutral--black);font-size:.875rem;line-height:1.3;font-weight:500}
+.ltc6-hero_ai-time{margin-left:auto;padding:.125rem .5rem;border-radius:80rem;background-color:#eef0ff;color:#5b5bd6;font-size:.6875rem;line-height:1.4;white-space:nowrap}
+.ltc6-hero_ai-list{display:flex;flex-direction:column;grid-row-gap:.375rem;margin-top:.625rem;padding-top:.625rem;border-top:1px solid #eef0f2}
+.ltc6-hero_ai-item{display:flex;align-items:flex-start;grid-column-gap:.4375rem;color:var(--neutral--black);font-size:.75rem;line-height:1.45}
+.ltc6-hero_ai-check{flex-grow:0;flex-shrink:0;flex-basis:auto;width:.9375rem;height:.9375rem;margin-top:.0625rem;color:#00b2c0}
 .ltc6-hero_content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:44rem;text-align:center;grid-row-gap:1.5rem}
 .ltc6-hero_tag{padding:.375rem 1.125rem;border:1px solid rgba(0,178,192,.35);border-radius:80rem;background-color:rgba(255,255,255,.7);color:var(--primary--accent);font-size:.9375rem;letter-spacing:.06em}
 .ltc6-hero_h1{margin:0;color:var(--neutral--black);font-size:5.5rem;line-height:1.16;font-weight:300;letter-spacing:.05em}
@@ -331,7 +331,7 @@
 .ltc6-sticky{display:flex}
 .ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
 .ltc6-book_field{grid-column-start:1;grid-column-end:-1}
-/* 手機首屏做成 SaaS app 歡迎頁：標誌置中，上方是四張數據卡（生命徵象、異常預警、照護紀錄、家屬血壓），文案置中，主要按鈕滿寬放在底部；捲動後由底部浮動按鈕在同一位置接手（v8.4 起；v8.5 小工具取代手機與血壓卡截圖） */
+/* 手機首屏做成 SaaS app 歡迎頁：標誌置中，上方是放大的真實系統畫面（往右、往下裁出畫面外），配量測通知與 AI 交班摘要小卡，文案置中，主要按鈕滿寬放在底部；捲動後由底部浮動按鈕在同一位置接手（v8.4 起；v8.6 改成真實系統畫面） */
 .section_ltc6-hero{min-height:100svh}
 .ltc6-hero_wash{background-image:linear-gradient(180deg,rgba(248,248,248,0) 94%,#f8f8f8 100%),linear-gradient(165deg,#bff3f7 0%,#d7ecff 36%,#e6e0ff 68%,#f3edff 100%)}
 .ltc6-hero_bar{justify-content:center}
@@ -345,7 +345,7 @@
 /* 主視覺高度＝首屏扣掉文案後剩下的空間，最高 20rem；高螢幕時在剩餘空間裡垂直置中 */
 .ltc6-hero_orbit{position:absolute;left:50%;top:max(1.25rem,calc(50svh - 23rem));display:block;width:calc(100% - 2.5rem);height:clamp(10rem,calc(100svh - 28.5rem),20rem);max-width:none;margin-top:0;aspect-ratio:auto;transform:translate(-50%,0)}
 .ltc6-hero_pill{display:none}
-.ltc6-hero_dash{display:block;position:absolute;top:0;right:0;bottom:0;left:0}
+.ltc6-hero_shot{display:block;position:absolute;top:0;right:0;bottom:0;left:0}
 .ltc6-sticky{left:1.25rem;right:1.25rem;bottom:1.25rem}
 .ltc6_btn-wrap.is-sticky{flex-grow:1;min-height:3.25rem}
 .ltc6-hero_bar-link{display:none}
@@ -480,34 +480,26 @@
 .is-motion .ltc6-product_ai-tags .ltc6_chip::after{animation:ltc6ChipOn 6s ease-in-out infinite}
 .is-motion .ltc6-product_ai-tags .ltc6_chip:nth-child(2)::after{animation-delay:2s}
 .is-motion .ltc6-product_ai-tags .ltc6_chip:nth-child(3)::after{animation-delay:4s}
-/* 手機首屏四張數據卡（生命徵象自動上傳、異常預警、照護紀錄、家屬血壓），每張只用一個顏色：淺色長條是過去幾週，本週用實色，週次軸上本週是黑色膠囊。依序彈出；長條 7 秒一輪長出、停住、收回；血壓線 8 秒一輪畫出、最後一點有脈衝；數字只在第一次跳。尺寸用 em，整組依容器高寬等比縮放。關閉動態效果時直接顯示完成的畫面 */
-.ltc6-hero_dash{container-type:size}
-.ltc6-hero_dash-in{font-size:min(calc(100cqh / 13),calc(100cqw / 21.5))}
-.ltc6-hero_stat-icon svg{display:block;width:100%;height:100%}
-.ltc6-hero_stat-svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
-.ltc6-hero_stat-base{opacity:.24}
-.ltc6-hero_stat-base,.ltc6-hero_stat-hi{transform-box:view-box;transform-origin:50% 100%}
-.ltc6-hero_stat-grid{stroke:#d5dade;stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
-.ltc6-hero_stat-col{fill:#f1f3f5}
-.ltc6-hero_stat-line{fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.ltc6-hero_stat-dot{transform-box:fill-box;transform-origin:center}
-.ltc6-hero_stat-dot.is-last{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke}
-@keyframes ltc6DashIn{from{opacity:0;transform:translateY(1em) scale(.94)}to{opacity:1;transform:none}}
-@keyframes ltc6Bars{0%{transform:scaleY(0)}14%,86%{transform:scaleY(1)}100%{transform:scaleY(0)}}
-@keyframes ltc6Line{0%{stroke-dashoffset:100;opacity:0}2%{opacity:1}30%,86%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes ltc6Dot{0%,24%{opacity:0;scale:0}32%,86%{opacity:1;scale:1}95%,100%{opacity:0;scale:1}}
-@keyframes ltc6DotLast{0%,30%{opacity:0;scale:0;filter:none}36%{opacity:1;scale:1.6}42%,86%{opacity:1;scale:1}95%,100%{opacity:0;scale:1}}
-.is-motion .ltc6-hero_stat{animation:ltc6DashIn .7s cubic-bezier(.2,.8,.2,1) both}
-.is-motion .ltc6-hero_stat:nth-child(2){animation-delay:.1s}
-.is-motion .ltc6-hero_stat:nth-child(3){animation-delay:.2s}
-.is-motion .ltc6-hero_stat:nth-child(4){animation-delay:.3s}
-.is-motion .ltc6-hero_stat-base{animation:ltc6Bars 7s .5s cubic-bezier(.3,.7,.3,1) infinite both}
-.is-motion .ltc6-hero_stat-hi{animation:ltc6Bars 7s .75s cubic-bezier(.3,1.3,.5,1) infinite both}
-.is-motion .ltc6-hero_stat:nth-child(2) .ltc6-hero_stat-base{animation-delay:.65s}.is-motion .ltc6-hero_stat:nth-child(2) .ltc6-hero_stat-hi{animation-delay:.9s}
-.is-motion .ltc6-hero_stat:nth-child(3) .ltc6-hero_stat-base{animation-delay:.8s}.is-motion .ltc6-hero_stat:nth-child(3) .ltc6-hero_stat-hi{animation-delay:1.05s}
-.is-motion .ltc6-hero_stat-line{stroke-dasharray:100 100;animation:ltc6Line 8s .9s ease-in-out infinite both}
-.is-motion .ltc6-hero_stat-dot{animation:ltc6Dot 8s .9s ease-out infinite both}
-.is-motion .ltc6-hero_stat-dot.is-last{animation-name:ltc6DotLast}
+/* 手機首屏主視覺（v8.6，參考 Mobbin 上 Rocket Money、Jomo 的歡迎頁：一張放大的真實產品畫面，往右、往下裁出畫面外）：用官網既有的系統交班畫面（UI-03），下緣淡出接文案。12 秒一輪：量測上傳通知從下方浮出 → 鏡頭往右移並稍微拉遠，帶到右上的通知鈴、使用者與「AI 交班」按鈕 → 點一下 → 跳出 AI 交班摘要卡、三點依序出現 → 收起、平移回來。關閉動態效果時畫面停在左側，通知與摘要卡直接顯示 */
+.ltc6-hero_shot-frame{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 4%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 4%,#000 72%,transparent 100%)}
+.ltc6-hero_shot-img{filter:drop-shadow(0 1.25rem 2rem rgba(20,33,61,.16))}
+.ltc6-hero_shot-pan{will-change:transform}
+.ltc6-hero_shot-tap{opacity:0}
+.ltc6-hero_note-icon svg,.ltc6-hero_ai-icon svg,.ltc6-hero_ai-check svg{display:block;width:100%;height:100%}
+@keyframes ltc6ShotIn{from{opacity:0;transform:translateY(1.5rem)}to{opacity:1;transform:none}}
+@keyframes ltc6ShotPan{0%,22%{transform:translate(0,0)}40%,84%{transform:translate(-23.2%,0) scale(.78)}97%,100%{transform:translate(0,0)}}
+@keyframes ltc6Tap{0%,43%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}47%{opacity:1;transform:scale(.8)}53%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes ltc6Note{0%{opacity:0;transform:translateY(1rem) scale(.96)}4%,18%{opacity:1;transform:none}22%,100%{opacity:0;transform:translateY(.5rem) scale(.98)}}
+@keyframes ltc6AiCard{0%,48%{opacity:0;transform:translateY(1rem) scale(.95)}52%,84%{opacity:1;transform:none}89%,100%{opacity:0;transform:translateY(.5rem) scale(.98)}}
+@keyframes ltc6AiItem{0%,52%{opacity:0;transform:translateX(-.5rem)}56%,84%{opacity:1;transform:none}89%,100%{opacity:0;transform:none}}
+.is-motion .ltc6-hero_shot-frame{animation:ltc6ShotIn .9s cubic-bezier(.2,.8,.2,1) both}
+.is-motion .ltc6-hero_shot-pan{animation:ltc6ShotPan 12s 1s cubic-bezier(.65,0,.35,1) infinite both}
+.is-motion .ltc6-hero_shot-tap{animation:ltc6Tap 12s 1s ease-out infinite both}
+.is-motion .ltc6-hero_note{animation:ltc6Note 12s 1s cubic-bezier(.2,.8,.2,1) infinite both}
+.is-motion .ltc6-hero_ai{animation:ltc6AiCard 12s 1s cubic-bezier(.2,.8,.2,1) infinite both}
+.is-motion .ltc6-hero_ai-item{animation:ltc6AiItem 12s 1s ease-out infinite both}
+.is-motion .ltc6-hero_ai-item:nth-child(2){animation-delay:1.3s}
+.is-motion .ltc6-hero_ai-item:nth-child(3){animation-delay:1.6s}
 /* 機構類型切換用官網 top-switcher（is-product）；手機上三個按鈕平分一排、文字不換行 */
 @media screen and (max-width:767px){.ltc6-type_switch .top-switcher_item{padding-left:.5rem;padding-right:.5rem}.ltc6-type_switch .tab-switcher_item-text{white-space:nowrap}}
 /* 手機：本頁各區標題與內容的間距從 75px 收到 2.5rem（只在本頁，不改共用 class） */
@@ -630,12 +622,11 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
       <div class="ltc6-hero_tile is-1"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M14.6666 9.3335C13.4533 9.3335 12.3133 9.66683 11.3333 10.2335C13.3266 11.3868 14.6666 13.5335 14.6666 16.0002C14.6666 18.4668 13.3266 20.6135 11.3333 21.7668C12.3133 22.3335 13.4533 22.6668 14.6666 22.6668C18.3466 22.6668 21.3333 19.6802 21.3333 16.0002C21.3333 12.3202 18.3466 9.3335 14.6666 9.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">住宿型</div></div></div>
       <div class="ltc6-hero_tile is-2"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M12.5065 11.2272L11.3065 10.0339L10.3665 10.9739L11.5598 12.1672L12.5065 11.2272ZM10.6665 15.0005H8.6665V16.3339H10.6665V15.0005ZM16.6665 8.36719H15.3332V10.3339H16.6665V8.36719ZM21.6332 10.9739L20.6932 10.0339L19.4998 11.2272L20.4398 12.1672L21.6332 10.9739ZM19.4932 20.1072L20.6865 21.3072L21.6265 20.3672L20.4265 19.1739L19.4932 20.1072ZM21.3332 15.0005V16.3339H23.3332V15.0005H21.3332ZM15.9998 11.6672C13.7932 11.6672 11.9998 13.4605 11.9998 15.6672C11.9998 17.8739 13.7932 19.6672 15.9998 19.6672C18.2065 19.6672 19.9998 17.8739 19.9998 15.6672C19.9998 13.4605 18.2065 11.6672 15.9998 11.6672ZM15.3332 22.9672H16.6665V21.0005H15.3332V22.9672ZM10.3665 20.3605L11.3065 21.3005L12.4998 20.1005L11.5598 19.1605L10.3665 20.3605Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">日照型</div></div></div>
       <div class="ltc6-hero_tile is-3"><div class="ltc6-hero_tile-in"><div class="ltc6-hero_tile-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"> <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z" fill="#00B2C0"/> <path d="M21.3334 19.3335H16.6667L15.2734 18.8468L15.4934 18.2202L16.6667 18.6668H18.5467C18.9801 18.6668 19.3334 18.3135 19.3334 17.8802C19.3334 17.5535 19.1267 17.2602 18.8201 17.1402L13.9801 15.3335H12.6667V21.3468L17.3334 22.6668L22.6734 20.6668C22.6667 19.9335 22.0734 19.3335 21.3334 19.3335Z" fill="#F0FEFF"/> <path d="M18.6667 10.1668C19.1001 9.66016 19.7734 9.3335 20.4667 9.3335C21.7001 9.3335 22.6667 10.3002 22.6667 11.5335C22.6667 13.0468 20.7267 14.8002 18.6667 16.6668C16.6067 14.7935 14.6667 13.0402 14.6667 11.5335C14.6667 10.3002 15.6334 9.3335 16.8667 9.3335C17.5601 9.3335 18.2334 9.66016 18.6667 10.1668Z" fill="#F0FEFF"/> <path d="M11.3334 15.3335H8.66675V22.6668H11.3334V15.3335Z" fill="#F0FEFF"/> </svg></div><div class="ltc6-hero_tile-text">居服型</div></div></div>
-      <div class="ltc6-hero_dash"><div class="ltc6-hero_dash-in">
-        <div class="ltc6-hero_stat is-teal"><div class="ltc6-hero_stat-head"><div class="ltc6-hero_stat-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 8.5H4.5L6.3 4.5L9 12L10.8 8.5H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ltc6-hero_stat-title">生命徵象</div><div class="ltc6-hero_stat-meta">自動上傳</div><div class="ltc6-hero_stat-arrow">›</div></div><div class="ltc6-hero_stat-num"><span data-ltc-count="1722">1,722</span><span class="ltc6-hero_stat-unit">筆／本週</span></div><div class="ltc6-hero_stat-chart"><div class="ltc6-hero_stat-avg">平均 1,360</div><svg class="ltc6-hero_stat-svg" viewBox="0 0 144 30" preserveAspectRatio="none" aria-hidden="true"><line class="ltc6-hero_stat-grid" x1="0" y1="12.9" x2="144" y2="12.9"/><g class="ltc6-hero_stat-base" fill="currentColor"><rect x="0.6" y="14.9" width="2.4" height="15.1" rx="1.2"/><rect x="4.2" y="20.3" width="2.4" height="9.7" rx="1.2"/><rect x="7.8" y="12.8" width="2.4" height="17.2" rx="1.2"/><rect x="11.4" y="18.2" width="2.4" height="11.8" rx="1.2"/><rect x="15.0" y="10.6" width="2.4" height="19.4" rx="1.2"/><rect x="18.6" y="17.1" width="2.4" height="12.9" rx="1.2"/><rect x="22.2" y="11.7" width="2.4" height="18.3" rx="1.2"/><rect x="25.8" y="19.2" width="2.4" height="10.8" rx="1.2"/><rect x="29.4" y="13.8" width="2.4" height="16.2" rx="1.2"/><rect x="33.0" y="16.0" width="2.4" height="14.0" rx="1.2"/><rect x="36.6" y="9.5" width="2.4" height="20.5" rx="1.2"/><rect x="40.2" y="18.2" width="2.4" height="11.8" rx="1.2"/><rect x="43.8" y="12.8" width="2.4" height="17.2" rx="1.2"/><rect x="47.4" y="8.5" width="2.4" height="21.5" rx="1.2"/><rect x="51.0" y="17.1" width="2.4" height="12.9" rx="1.2"/><rect x="54.6" y="13.8" width="2.4" height="16.2" rx="1.2"/><rect x="58.2" y="20.3" width="2.4" height="9.7" rx="1.2"/><rect x="61.8" y="10.6" width="2.4" height="19.4" rx="1.2"/><rect x="65.4" y="14.9" width="2.4" height="15.1" rx="1.2"/><rect x="69.0" y="11.7" width="2.4" height="18.3" rx="1.2"/><rect x="72.6" y="16.0" width="2.4" height="14.0" rx="1.2"/><rect x="76.2" y="12.8" width="2.4" height="17.2" rx="1.2"/><rect x="79.8" y="7.4" width="2.4" height="22.6" rx="1.2"/><rect x="83.4" y="17.1" width="2.4" height="12.9" rx="1.2"/><rect x="87.0" y="13.8" width="2.4" height="16.2" rx="1.2"/><rect x="90.6" y="10.6" width="2.4" height="19.4" rx="1.2"/><rect x="94.2" y="14.9" width="2.4" height="15.1" rx="1.2"/><rect x="97.8" y="18.2" width="2.4" height="11.8" rx="1.2"/><rect x="101.4" y="11.7" width="2.4" height="18.3" rx="1.2"/><rect x="105.0" y="16.0" width="2.4" height="14.0" rx="1.2"/><rect x="108.6" y="12.8" width="2.4" height="17.2" rx="1.2"/><rect x="112.2" y="9.5" width="2.4" height="20.5" rx="1.2"/><rect x="115.8" y="17.1" width="2.4" height="12.9" rx="1.2"/><rect x="119.4" y="6.3" width="2.4" height="23.7" rx="1.2"/><rect x="123.0" y="13.8" width="2.4" height="16.2" rx="1.2"/></g><g class="ltc6-hero_stat-hi" fill="currentColor"><rect x="126.6" y="8.5" width="2.4" height="21.5" rx="1.2"/><rect x="130.2" y="4.2" width="2.4" height="25.8" rx="1.2"/><rect x="133.8" y="6.3" width="2.4" height="23.7" rx="1.2"/><rect x="137.4" y="2.0" width="2.4" height="28.0" rx="1.2"/><rect x="141.0" y="5.2" width="2.4" height="24.8" rx="1.2"/></g></svg></div><div class="ltc6-hero_stat-axis"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div class="ltc6-hero_stat-pill">8</div></div></div>
-        <div class="ltc6-hero_stat is-coral"><div class="ltc6-hero_stat-head"><div class="ltc6-hero_stat-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2C5.8 2.2 4.4 3.9 4.4 6V8.6L3.2 10.6H12.8L11.6 8.6V6C11.6 3.9 10.2 2.2 8 2.2Z" fill="currentColor"/><path d="M6.5 12.2C6.8 13 7.3 13.5 8 13.5C8.7 13.5 9.2 13 9.5 12.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div><div class="ltc6-hero_stat-title">異常預警</div><div class="ltc6-hero_stat-meta">近 8 週</div><div class="ltc6-hero_stat-arrow">›</div></div><div class="ltc6-hero_stat-num"><span data-ltc-count="12">12</span><span class="ltc6-hero_stat-unit">次／本週</span></div><div class="ltc6-hero_stat-chart"><div class="ltc6-hero_stat-avg">平均 12</div><svg class="ltc6-hero_stat-svg" viewBox="0 0 144 30" preserveAspectRatio="none" aria-hidden="true"><line class="ltc6-hero_stat-grid" x1="0" y1="11.5" x2="144" y2="11.5"/><g class="ltc6-hero_stat-base" fill="currentColor"><rect x="2.5" y="16.0" width="13" height="14.0" rx="1.5"/><rect x="20.5" y="20.7" width="13" height="9.3" rx="1.5"/><rect x="38.5" y="8.2" width="13" height="21.8" rx="1.5"/><rect x="56.5" y="3.6" width="13" height="26.4" rx="1.5"/><rect x="74.5" y="14.4" width="13" height="15.6" rx="1.5"/><rect x="92.5" y="16.0" width="13" height="14.0" rx="1.5"/><rect x="110.5" y="2.0" width="13" height="28.0" rx="1.5"/></g><g class="ltc6-hero_stat-hi" fill="currentColor"><rect x="128.5" y="11.3" width="13" height="18.7" rx="1.5"/></g></svg></div><div class="ltc6-hero_stat-axis"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div class="ltc6-hero_stat-pill">8</div></div></div>
-        <div class="ltc6-hero_stat is-indigo"><div class="ltc6-hero_stat-head"><div class="ltc6-hero_stat-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="2.5" width="9.6" height="11.5" rx="1.8" fill="currentColor"/><path d="M5.8 6.5H10.2M5.8 9H9" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="ltc6-hero_stat-title">照護紀錄</div><div class="ltc6-hero_stat-meta">近 8 週</div><div class="ltc6-hero_stat-arrow">›</div></div><div class="ltc6-hero_stat-num"><span data-ltc-count="1245">1,245</span><span class="ltc6-hero_stat-unit">筆／本週</span></div><div class="ltc6-hero_stat-chart"><div class="ltc6-hero_stat-avg">平均 1,020</div><svg class="ltc6-hero_stat-svg" viewBox="0 0 144 30" preserveAspectRatio="none" aria-hidden="true"><line class="ltc6-hero_stat-grid" x1="0" y1="12.5" x2="144" y2="12.5"/><g class="ltc6-hero_stat-base" fill="currentColor"><rect x="2.5" y="18.8" width="13" height="11.2" rx="1.5"/><rect x="20.5" y="22.5" width="13" height="7.5" rx="1.5"/><rect x="38.5" y="9.5" width="13" height="20.5" rx="1.5"/><rect x="56.5" y="3.9" width="13" height="26.1" rx="1.5"/><rect x="74.5" y="15.1" width="13" height="14.9" rx="1.5"/><rect x="92.5" y="16.9" width="13" height="13.1" rx="1.5"/><rect x="110.5" y="2.0" width="13" height="28.0" rx="1.5"/></g><g class="ltc6-hero_stat-hi" fill="currentColor"><rect x="128.5" y="11.3" width="13" height="18.7" rx="1.5"/></g></svg></div><div class="ltc6-hero_stat-axis"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div class="ltc6-hero_stat-pill">8</div></div></div>
-        <div class="ltc6-hero_stat is-amber"><div class="ltc6-hero_stat-head"><div class="ltc6-hero_stat-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.2" fill="currentColor"/></svg></div><div class="ltc6-hero_stat-title">康智齡 血壓</div><div class="ltc6-hero_stat-meta">近 8 週</div><div class="ltc6-hero_stat-arrow">›</div></div><div class="ltc6-hero_stat-num">152/93<span class="ltc6-hero_stat-unit">mmHg</span><span class="ltc6-hero_stat-flag">偏高</span></div><div class="ltc6-hero_stat-chart"><div class="ltc6-hero_stat-avg">150</div><div class="ltc6-hero_stat-avg is-low">130</div><svg class="ltc6-hero_stat-svg" viewBox="0 0 144 30" preserveAspectRatio="none" aria-hidden="true"><rect class="ltc6-hero_stat-col" x="129" y="0" width="12" height="30" rx="3"/><line class="ltc6-hero_stat-grid" x1="0" y1="7.6" x2="144" y2="7.6"/><line class="ltc6-hero_stat-grid" x1="0" y1="20.5" x2="144" y2="20.5"/><polyline class="ltc6-hero_stat-line" points="9,21.8 27,24.4 45,20.5 63,17.3 81,13.4 99,14.7 117,10.2 135,6.3" pathLength="100" stroke="currentColor"/><circle class="ltc6-hero_stat-dot" cx="9" cy="21.8" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot" cx="27" cy="24.4" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot" cx="45" cy="20.5" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot" cx="63" cy="17.3" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot" cx="81" cy="13.4" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot" cx="99" cy="14.7" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot" cx="117" cy="10.2" r="1.6" fill="currentColor"/><circle class="ltc6-hero_stat-dot is-last" cx="135" cy="6.3" r="2.6" fill="currentColor"/></svg></div><div class="ltc6-hero_stat-axis"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div class="ltc6-hero_stat-pill">8</div></div></div>
-      </div></div>
+      <div class="ltc6-hero_shot">
+        <div class="ltc6-hero_shot-frame"><div class="ltc6-hero_shot-pan"><img src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a38bbb71e1c5a2daff30c72_UI-03.webp" loading="eager" width="1120" height="680" alt="" class="ltc6-hero_shot-img"><div class="ltc6-hero_shot-tap"></div></div></div>
+        <div class="ltc6-hero_note"><div class="ltc6-hero_note-icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 8.5H4.5L6.3 4.5L9 12L10.8 8.5H14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ltc6-hero_note-text"><div class="ltc6-hero_note-top"><div>Jubo 照護平台</div><div>剛剛</div></div><div class="ltc6-hero_note-title">陳大山 量測已自動上傳</div><div class="ltc6-hero_note-sub">血壓 118/78・心跳 70・血氧 97%</div></div></div>
+        <div class="ltc6-hero_ai"><div class="ltc6-hero_ai-head"><div class="ltc6-hero_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#fff" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#fff" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div><div class="ltc6-hero_ai-title">AI 交班摘要</div><div class="ltc6-hero_ai-time">晚班</div></div><div class="ltc6-hero_ai-list"><div class="ltc6-hero_ai-item"><div class="ltc6-hero_ai-check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".14"/><path d="M4.8 8.2L7 10.3L11.2 5.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>生命徵象穩定，血壓 118/78</div></div><div class="ltc6-hero_ai-item"><div class="ltc6-hero_ai-check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".14"/><path d="M4.8 8.2L7 10.3L11.2 5.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>夜間睡眠安穩，無異常</div></div><div class="ltc6-hero_ai-item"><div class="ltc6-hero_ai-check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".14"/><path d="M4.8 8.2L7 10.3L11.2 5.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>家屬來電關心，已回覆</div></div></div></div>
+      </div>
     </div>
     <div class="ltc6-hero_content">
       <div class="ltc6-hero_tag">長照機構的數位夥伴</div>
@@ -995,14 +986,6 @@ function ring(r){
 }
 function fill(scope){qa('[data-ring]',scope).forEach(ring)}
 function play(el){fill(el)}
-
-/* 首屏手機小工具：數字從 0 跳到終值；看不到（桌機）或關閉動態效果時維持終值 */
-qa('[data-ltc-count]').forEach(function(el){
-  if(RM||!el.offsetParent)return;
-  var v=+el.getAttribute('data-ltc-count'),t0=null,dur=1800,delay=700;el.textContent='0';
-  function step(t){if(!t0)t0=t;var k=Math.min(1,Math.max(0,(t-t0-delay)/dur));el.textContent=Math.round(v*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(step)}
-  requestAnimationFrame(step);
-});
 
 /* 進場：加 .is-in */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('is-in');if(el.matches('[data-ltc-tabs]'))play(el.querySelector('[data-ltc-pane].is-ltc-on')||el);else play(el);io.unobserve(el)})},{threshold:.2});
