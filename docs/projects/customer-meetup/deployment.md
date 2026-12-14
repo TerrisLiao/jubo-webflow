@@ -178,3 +178,11 @@ QR 建議（2026-12-10 起）：`https://www.jubo-health.com/resources/customer-
 - 發布：使用者回覆「ok」授權。staging（task `ab759139-73cf-4939-8e1f-13eee322ff15`）先發布，和正式站比對 40 頁，文字差異只有 Footer「客戶見面會」、長照專業成長頁按鈕與本頁 Footer；共用 CSS 另有草稿頁 `weconnectcare` 的 `ltc6-*` 規則，公開頁面都沒用到。production task `31292bbf-2a12-4007-b40a-276f4c39b9ed`，www／apex 2026-12-10 09:38:59 GMT。
 - 正式站讀回（[讀回紀錄](../../../custom-code/meetup/2026-12-10-entrances-qa.json)）：本頁 1440／768／390／320 都有 Footer、沒有 Navbar、無橫向溢出、無頁面錯誤，LINE 連結 `data-meetup-line-slot` 還在；Footer「資源」的「客戶見面會」連到本頁；長照專業成長頁按鈕「了解更多客戶見面會」連到本頁。
 - 回退：見 [導覽部署](../navigation/deployment.md)「回退」。
+
+## 2026-12-14 打開搜尋收錄：Designer 已改、未發布
+
+- Designer：`update_page_sitemap_status` 把 page `6b17af538b547212ee505c1b` 改成 `includeInSitemap: true`，`get_page_sitemap_status` 讀回 true（原本 false）。
+- staging／production：都未發布，兩邊頁面仍是 `<meta name="robots" content="noindex">`。
+- 為什麼還沒發布：本站只能整站發布。上次正式發布（2026-12-10 09:38:59 GMT）之後，另一個工作階段在 Designer 直接改了正式頁 `/ai/amy`（i照護 12/22 上線改版：文案、額度卡、SEO、刪除與隱藏元素），那邊的紀錄寫「待審、production 未發布」（分支 `claude/upbeat-goodall-cy54e4`）。現在整站發布會把這些一起推上正式站。首頁 2026-12-11 也有修改，staging 與正式站文字相同，只差共用 CSS。
+- 發布後要讀回：`https://www.jubo-health.com/sitemap.xml` 有 `/resources/customer-event`、頁面沒有 robots noindex、title／description／og 不變。
+- 回退：`update_page_sitemap_status` 改回 false 後整站發布。

@@ -249,3 +249,8 @@
 - 本頁：`main-wrapper` 內容後加 Footer 實例；不加 Navbar。
 - 讀回與注入模擬見 [導覽部署](../navigation/deployment.md)。
 - 使用者回覆「ok」授權後整站發布：staging 先發布並和正式站比對 40 頁，差異只有這次的入口與本頁 Footer；production 2026-12-10 09:38:59 GMT，正式站讀回通過。
+
+## 2026-12-14 — 打開搜尋收錄（未發布）
+
+- 使用者要求本頁要被搜尋到。用 `data_sitemap_tool` 把本頁改成 `includeInSitemap: true` 並讀回。
+- 沒有發布：整站發布會一併帶上 `/ai/amy` 尚未審核的修改，先問使用者。
