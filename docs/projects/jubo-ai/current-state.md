@@ -1,12 +1,31 @@
 # 現況
 
 - 文件更新：2026-12-14（Asia/Taipei）。
-- **2026-12-14 Hub 架構提案（待審）**：星芒改為整個 Jubo AI 的標誌、N.Copilot 只留文字標；新增以 CMS 管理的 AI 功能目錄。[提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)與本機原型 `custom-code/poc/jubo-ai-hub-v12.html` 已提交；`tools/verify-jubo-ai-hub-v12.js` 在 1440／991／375 與減少動態全部通過。**只有 Git 與本機**：Webflow 頁面、CMS、樣式都沒有動。
-- 2026-12-14 讀回 Draft `/ai/jubo-ai-v2`：仍為 Draft，最後更新 2026-10-31，footer 仍指向 `db02b60`＋SRI，與下列紀錄一致。本機重建預覽在 1440×900 無 JS 錯誤；首屏思考列落在首屏下緣、頁面沒有 Jubo AI 標誌，兩點已列入提案 §2。
-- 待確認（提案 §10）：是否採用 Hub 架構；「Jubo AI」鎖定組合；是否新開 Collection「AI 功能」；各線 PM 的功能名稱、狀態與月份；研發與資安對「自家訓練」可對外說到哪。
-- **2026-10-31 產品畫面卡片（Draft 現行）**：資料、能力、Suite、Amy、iBee 改為原生卡片並重寫組裝動態；五個 section 已在 Webflow 替換並讀回，head 與 footer（`db02b60`＋SRI）已更新，**未 Publish**。[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#11-2026-10-31五個場景改為產品畫面卡片)
+- **現行：Jubo AI Hub（2026-12-14）**。Terris 採用 Hub 架構，指定「Jubo AI」橫式標誌，授權新開 CMS 並覆蓋現有 Draft。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+
+| 層次 | 狀態 |
+|---|---|
+| Git | 分支 `claude/inspiring-cori-j63698`；頁面原始碼、品牌星芒幾何、驗收腳本與文件已推送；未開 PR |
+| Webflow Designer | Draft `/ai/jubo-ai-v2`（`6a8e58aec01bc6cda7004324`）已覆蓋為 Hub：Navbar → `jubo-ai-hub_component`（8 個 section）→ 既有隱藏 legacy-archive → Footer。head、footer（jsDelivr `9593db8`＋SRI）、3 個 IX3、兩個 Collection List 與綁定皆讀回。**畫布未目視** |
+| Webflow CMS | 新 Collection「AI 功能」（`6b1fa17798f199ab3627c5b7`，slug `ai-features`）；11 筆，全部 Draft、未發布 |
+| staging | **未發布** |
+| production | **未發布**；正式 `/ai/jubo-ai` 未動 |
+
+- 頁面內容：首屏星芒層次構圖（WebGL）與「Jubo AI」橫式標誌 → 捲動潛入星芒，四句敘事（原生整合／同一套技術／資料是 AI 的地基／我們的原則）→ 示意操作「按一下 → AI 正在思考 → 文字結果 → 人員確認」→ 為什麼不一樣 → AI 功能目錄（CMS，依產品線篩選）→ 旗艦應用 → 最新上線（CMS）→ 資安與隱私 → 結尾 CTA（Aurora＋白色星芒）。
+- 驗收：`tools/verify-jubo-ai-hub.js` 八種情境全部通過（1440×900 釘選與 WebGL、1366×657、820×1180、390×844、360×640、減少動態、無 WebGL、無 JavaScript）。這是本機預覽：導覽列、頁尾與站上 CSS／GSAP 取自已發布頁面，IX3 由模擬器播放，兩個 Collection List 由種子資料模擬 Webflow 的輸出，WebGL 為軟體繪製。
+- Webflow 讀回：8 個 section 共 524 個節點的文字、class、屬性與 SVG 路徑和原始碼一致；128 個 class 選取器 963 條宣告一致；jsDelivr 上的 `motion.js` 與 repo 逐位元組相同。
+- **還沒驗證的**：Designer 畫布與預覽的實際畫面；Collection List 在 Webflow 上的實際輸出（日期格式、空欄位的 class、沒填日期的項目排在哪）；IX3 在 Webflow 上的實際播放；真機效能。這些要有人在 Designer 預覽或發布到 staging 才看得到。
+- 這次移除與移動的既有內容：舊版 `jubo-ai-film_component`（11 個場景）自 Draft 移除，原始碼仍在 `custom-code/jubo-ai-film/`；舊版結尾的 Glass Button（Component instance）移到 Hub 結尾，未改 Component 定義。舊版 3 個 IX3 改寫為 Hub 的 3 個（ID 不變）。`jubo-ai-film_*` class 留在樣式清單，沒有元素使用。
+- 沒有動的：共用 Component 定義、utility class、Variables、站層級互動與自訂程式碼、Slater、正式頁、其他 Collection。
+- 發布前要處理（細節在資料夾 README）：CMS 11 筆要和頁面一起發布；Collection 範本頁是空白的且不能設成 Draft，項目發布後 `/ai-features/<slug>` 會是公開空白頁，要先設計或設 noindex；頁面設定沒有改：內部標題仍是「Jubo AI（改版草稿・原生動態）」，SEO 標題與描述沿用前一版，發布前要檢查一次。
+- 待確認：Terris 在 Designer 預覽目視；各產品線確認 11 筆功能的名稱、狀態與三個上線月份（Amy 2026-08、iBee 2026-07、品監 AI 潤飾 2026-07）；「自家訓練」可對外說到哪（確認前頁面不寫）；「約 33 萬」截至月份（沿用 v9 待確認項）；Teal Air／Aurora 是否建立 Variable。
+- （同日稍早）Hub 架構提案與本機原型 `custom-code/poc/jubo-ai-hub-v12.html`；`tools/verify-jubo-ai-hub-v12.js` 通過。當時 Webflow 未操作。[提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)
+
+## 前一版：原生動態頁（2026-10-19 至 2026-10-31，已由 Hub 取代）
+
+- **2026-10-31 產品畫面卡片**：資料、能力、Suite、Amy、iBee 改為原生卡片並重寫組裝動態；五個 section 已在 Webflow 替換並讀回，head 與 footer（`db02b60`＋SRI）已更新，**未 Publish**。[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#11-2026-10-31五個場景改為產品畫面卡片)
 - **2026-10-31 產品影片情境**：Amy 加入示意個案人物開場與逐段堆疊；N.Copilot 回答旁展開來源卡片並連線；點擊光帶擴散點陣漣漪；內容密集場景降低光帶強度。Webflow head 與 footer（`10cf693`＋SRI）已讀回，元素與 IX3 未變，**未 Publish**。[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#10-2026-10-31帶入產品影片情境人物開場回答附來源點陣漣漪)
-- **主視覺（現行）**：長虹玻璃後的 S 形流動光帶（粉、藍、青），細密凹槽把光帶折射成階梯狀，無面板邊框；範圍取可見錨點的外框，在場景之間連續變形。footer 原固定在 `07e85d8`，2026-10-31 改為 `10cf693`。[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#9-2026-10-28主視覺改為長虹玻璃後的-s-形光帶)
+- **主視覺（前一版）**：長虹玻璃後的 S 形流動光帶（粉、藍、青），細密凹槽把光帶折射成階梯狀，無面板邊框；範圍取可見錨點的外框，在場景之間連續變形。footer 原固定在 `07e85d8`，2026-10-31 改為 `10cf693`。[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#9-2026-10-28主視覺改為長虹玻璃後的-s-形光帶)
 - （同日稍早，已取代）主視覺曾改為**光之花瓣**（WebGL 從共同根部長到各 `[data-fin]` 錨點；首屏直立花束、思考列在根部；白卡內粉彩光暈）。色調為青、天空、薄荷、蜜桃，無紫色、無圓球。[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#8-2026-10-28主視覺由長虹玻璃改為光之花瓣)
 - Webflow Draft `/ai/jubo-ai-v2`：head、footer（jsDelivr `c9d9086`＋SRI）、18 項 class 樣式更新、首屏提示文字皆已讀回；元素結構與 IX3 未變。**未 Publish**。
 - 驗收：`tools/verify-jubo-ai-film.js` 全部通過；Designer 預覽與真機尚未驗證。

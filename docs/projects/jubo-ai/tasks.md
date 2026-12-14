@@ -4,12 +4,19 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
-| P0 | **Hub 架構提案：統一標誌＋AI 功能目錄（Mobbin 參考、架構、優化清單、本機原型 v12）** | Claude | 提案附參考連結；原型四種情境驗收；Webflow 不動 | 完成 2026-12-14：[提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)、`custom-code/poc/jubo-ai-hub-v12.html`、`tools/verify-jubo-ai-hub-v12.js`。**待 Terris 審閱** |
-| P0 | 決定是否採用 Hub 架構、Jubo AI 鎖定組合、是否新開 Collection「AI 功能」 | Terris | 寫入 decisions | 待決定；見提案 §10。鎖定組合與長照廣告落地頁 v8.2 的四個選項一起定 |
-| P0 | 各產品線確認 AI 功能清單（對外名稱、上線狀態、月份、可否公開） | Terris／各線 PM | 目錄 11 筆逐筆確認；「語音輸入」狀態 | 待辦；原型資料取自 2026-10-14 研究彙整與 2026-12 會議 |
+| P0 | **Jubo AI Hub：覆蓋 Draft `/ai/jubo-ai-v2`（滿版敘事、星芒品牌動態、CMS 功能目錄）** | Claude | 原生元素與 class 讀回一致；head／footer／IX3／Collection List 讀回；CDN 內容與 SRI 一致；八種情境驗收；未 Publish | 完成 2026-12-14；[`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)、`tools/verify-jubo-ai-hub.js`。**待 Terris 在 Designer 預覽目視** |
+| P0 | **建立 CMS Collection「AI 功能」與 11 筆 Draft 項目** | Claude | 欄位、項目讀回；不發布 | 完成 2026-12-14；`6b1fa17798f199ab3627c5b7`；種子資料 `custom-code/jubo-ai-hub/features.json` |
+| P0 | 在 Designer 預覽目視 Hub 並測真機 | Terris | 首屏星芒、釘選敘事、示意操作、兩個 Collection List、IX3 進場；真機 FPS 與捲動 | 待辦 |
+| P0 | 各產品線確認 AI 功能清單（對外名稱、上線狀態、月份、可否公開） | Terris／各線 PM | CMS 11 筆逐筆確認；三個上線月份（Amy 2026-08、iBee 2026-07、品監 AI 潤飾 2026-07）；「語音輸入」狀態 | 待辦；資料取自 2026-10-14 研究彙整與 2026-12 會議，未經產品線確認 |
 | P0 | 確認「自家訓練」可對外說到哪 | 研發／資安窗口 | 回答提案 §5 四個問題 | 待辦；確認前頁面不寫訓練 |
-| P1 | 方向採用後：建立 Collection 與 Draft 頁，驗證目錄篩選與介紹頁範本 | 未認領 | 原生元素；讀回；未 Publish | 等上面三項 |
-| P1 | 改寫 `custom-code/brand/n-copilot/README.md`（星芒歸屬改為 Jubo AI） | 未認領 | 與設計確認後更新；不改 SVG 幾何 | 等鎖定組合定案 |
+| P0 | 發布前處理 Collection 範本頁 | 未認領 | 設計 `/ai-features/<slug>` 介紹頁，或關閉 Sitemap indexing 並加 noindex | 待辦；範本頁空白且不能設成 Draft，項目發布後會是公開空白頁 |
+| P1 | 發布時一併處理 | Terris 授權後 | CMS 11 筆與頁面一起發布；檢查頁面內部標題與 SEO 描述；iBee 頁發布後把卡片連結改為 `/ai/ibee` | 待授權；未取得明確授權不 Publish（含 staging） |
+| P1 | 在 Designer 為「最新上線」清單加上篩選（上線日期 is set）並把筆數改為 5 | 未認領 | 非必要：目前由 head 的 CSS 收斂，不靠 JavaScript | 可選；MCP 設定篩選被伺服器拒絕，只能手動 |
+| P1 | 決定 Teal Air／Aurora 是否建立 Webflow Variable | Terris | 寫入 decisions；建立後替換頁面上的色碼 | 待決定；位置見資料夾 README「尚未有 Variable 的品牌色」 |
+| P1 | 確認不回舊版後清掉 `jubo-ai-film_*` class | 未認領 | Style Manager 清除未使用樣式 | 待辦；原始碼保留在 `custom-code/jubo-ai-film/` |
+| P1 | 改寫 `custom-code/brand/n-copilot/README.md`（星芒歸屬改為 Jubo AI、橫式鎖定組合的用法） | 未認領 | 與設計確認後更新；不改 SVG 幾何 | 待辦；橫式已由 Terris 指定（2026-12-14），最小尺寸與留白待設計端提供 |
+| P0 | Hub 架構提案：統一標誌＋AI 功能目錄（Mobbin 參考、架構、優化清單、本機原型 v12） | Claude | 提案附參考連結；原型四種情境驗收 | 完成 2026-12-14，同日由 Terris 採用：[提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)、`custom-code/poc/jubo-ai-hub-v12.html` |
+| P0 | 決定是否採用 Hub 架構、Jubo AI 鎖定組合、是否新開 Collection「AI 功能」 | Terris | 寫入 decisions | 完成 2026-12-14：採用 Hub、橫式、新開 Collection（見 decisions） |
 | P0 | SharePoint／Teams AI 策略、AI 功能、Amy／iBee 研究 | Claude | 事實附出處；分可公開／需核准 | 完成：`reference/研究彙整_2026-10-14.md` |
 | P0 | Mobbin 參考 | Claude | 每項附連結與用途 | 完成（收藏連結待 Terris 提供） |
 | P0 | 設計方向與 Section Flow | Claude | 七項定義＋段落表 | 完成；7 題已裁決（2026-10-14，見 decisions） |
@@ -23,7 +30,7 @@
 | P0 | **五個場景改為產品畫面卡片（motion graphic 組裝）** | Claude | 資料、能力（含功能滾輪）、Suite、Amy、iBee；Webflow section 替換與讀回；驗收通過；未 Publish | 完成 2026-10-31；[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#11-2026-10-31五個場景改為產品畫面卡片) |
 | P0 | **主視覺改為長虹玻璃 S 形光帶（Terris 2026-10-28 參考）** | Claude | 細密凹槽階梯折射、S 形光帶呼吸與翻轉、游標與點擊互動、fallback、Webflow head／footer／樣式讀回、驗收通過、未 Publish | 完成 2026-10-28；[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#9-2026-10-28主視覺改為長虹玻璃後的-s-形光帶) |
 | P0 | **主視覺由長虹玻璃改為光之花瓣（Bloom／Verba 參考）** | Claude | 花瓣 shader、首屏花束、白卡粉彩光暈、fallback、Webflow head／footer／樣式讀回、驗收通過、未 Publish | 完成 2026-10-28，同日由 S 形光帶取代；[紀錄](reference/原生動態頁_IX3與GSAP_2026-10-19.md#8-2026-10-28主視覺由長虹玻璃改為光之花瓣) |
-| P1 | 在 Designer 預覽目視原生動態頁並測真機 | Terris | 鏡頭感、IX3 進場、字體、jsDelivr 載入；真機 FPS／捲動 | 待辦 |
+| P1 | 在 Designer 預覽目視原生動態頁並測真機 | Terris | 鏡頭感、IX3 進場、字體、jsDelivr 載入；真機 FPS／捲動 | 由 Hub 取代（2026-12-14），改看上方 Hub 的目視項目 |
 | P1 | 決定頁面腳本長期承載方式 | Terris | jsDelivr 固定 commit 或 Webflow hosted script | 待決定；目前 jsDelivr＋SRI |
 | P1 | 確認 v11 視覺、故事與真機效能 | Terris | 審閱 v11，真機測 FPS／捲動流暢度 | 由原生動態頁取代；v10 技術圖與面板式主視覺不採用 |
 | P1 | 確認 v9 待核准文案三項 | Terris／資安窗口 | 照護資料歸屬與資安防護說法、約 33 萬截至月份、iBee「第一個上線的 AI Agent」 | 待辦；見 v9 紀錄 §3 |

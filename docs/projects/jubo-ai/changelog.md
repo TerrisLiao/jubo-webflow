@@ -152,3 +152,17 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 新增[架構提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)：品牌架構、Hub 段落、CMS 欄位、兩個溝通重點的寫法、思考動態規格、優化清單、待確認事項。
 - 新增本機原型 `custom-code/poc/jubo-ai-hub-v12.html`：星芒 +「Jubo AI」頁內導覽、Hero 示範（idle → thinking → done）、三張理由卡、11 筆功能目錄與產品線篩選、功能介紹彈窗、旗艦應用分頁、最新上線、架構標註層。新增 `tools/verify-jubo-ai-hub-v12.js`，1440／991／375 與減少動態全部通過。
 - 分支：平台指定 `claude/inspiring-cori-j63698`，由 `claude/confident-ramanujan-fivatw` head `e6bddc1` 快轉後接續。Webflow 未寫入任何內容，staging／production 未發布。
+
+## 2026-12-14 — Terris 採用 Hub：覆蓋 Draft、新開 CMS、品牌動態
+
+- Terris 提供 N.Copilot Brand Style Guide 原檔並指示：改成 Hub、「Jubo AI」橫式、可以開 CMS 並蓋在現有 Draft、視覺要高級國際化並符合設計規範、增加像客戶見面會那樣的滿版敘述（釘選或捲動）、做一段完整的品牌動態。
+- 讀品牌規範原檔，轉出星芒層次構圖、四角星與白色星芒的幾何（`custom-code/brand/jubo-ai/`），形狀全部來自原稿。
+- 新增 `custom-code/jubo-ai-hub/`：8 個 section 的原生元素來源、class 樣式、head、`motion.js`、CMS 種子資料與建置腳本；新增 `tools/verify-jubo-ai-hub.js`。
+- 頁面：首屏星芒層次構圖（一個 WebGL canvas、一次 draw call）＋「Jubo AI」橫式標誌；桌機釘選，捲動時潛入星芒並依序出現四句敘事；示意操作「按一下 → AI 正在思考 → 文字結果 → 人員確認」跟著捲動，也可以直接按；後半是為什麼不一樣、AI 功能目錄、旗艦應用、最新上線、資安、結尾 CTA。
+- Webflow CMS：建立 Collection「AI 功能」與 11 筆 Draft 項目。
+- Webflow Draft `/ai/jubo-ai-v2`：插入 Hub 根元素與 8 個 section（讀回 524 個節點、128 個 class 選取器 963 條宣告與原始碼一致）；建立功能目錄與最新上線兩個 Collection List 並完成欄位綁定；把舊版結尾的 Glass Button 移到 Hub 結尾；移除舊版 `jubo-ai-film_component`；head 與 footer 換成 Hub 版（jsDelivr `9593db8`＋SRI，CDN 內容逐位元組一致）；三個 IX3 改寫為 Hub 版。全部讀回確認。**未 Publish。**
+- 過程中發現並處理：Webflow MCP 無法設定 Collection List 篩選（改由 CSS 收斂「最新上線」）；Webflow 預設日期格式是英文月份（`motion.js` 統一為 `2026.08`）；沒填連結的卡片仍會輸出連結元素（CSS 隱藏）。本機預覽與驗收腳本同步改為模擬這些輸出。
+- 驗收腳本八種情境全部通過。Designer 畫布、Collection List 與 IX3 在 Webflow 上的實際呈現、真機效能尚未驗證。
+- 讀回頁面清單時發現：Collection 範本頁「AI 功能 Template」空白，且 Webflow 不允許把範本頁設成 Draft（嘗試設定被拒絕，沒有變更）。已列入發布前待辦。
+- 未修改共用 Component 定義、utility、Variables、站層級互動與自訂程式碼、Slater；正式 `/ai/jubo-ai` 未動；staging／production 未發布。
+

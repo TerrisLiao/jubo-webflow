@@ -2,6 +2,11 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
+| Git（Jubo AI Hub） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR | 2026-12-14；`motion.js` 固定於 `9593db8` | 遠端 head 以 push 後讀回為準 |
+| 本機瀏覽器（Jubo AI Hub） | `tools/verify-jubo-ai-hub.js` 八種情境全部通過：1440×900（釘選、WebGL、敘事、示意操作、篩選）、1366×657、820×1180、390×844、360×640、減少動態、無 WebGL、無 JavaScript | 2026-12-14 | 本機預覽：站上外殼為已發布頁面的原始碼；IX3 為模擬器、Collection List 為種子資料模擬、WebGL 為軟體繪製。未做真機與 Lighthouse |
+| Webflow CMS（Jubo AI Hub） | 新 Collection「AI 功能」`6b1fa17798f199ab3627c5b7`（slug `ai-features`）；11 筆皆 Draft，未發布。範本頁「AI 功能 Template」空白（不能設成 Draft） | 2026-12-14 | 欄位與項目讀回；未呼叫發布項目 |
+| Webflow 頁面資料（Jubo AI Hub） | **Draft `/ai/jubo-ai-v2` 已覆蓋為 Hub**：8 個 section 的元素與 class 讀回和原始碼一致；兩個 Collection List（來源、排序、筆數 100、綁定）讀回；head、footer（jsDelivr `9593db8`＋SRI，CDN 逐位元組一致）讀回；IX3 `i-aaaf8f07`／`i-36b86400`／`i-266dec8e` 改寫並讀回；舊版 film 根元素已移除 | 2026-12-14；`6a8e58aec01bc6cda7004324`；頁面 `draft: true` | [Designer](https://jubo-health.design.webflow.com/?pageId=6a8e58aec01bc6cda7004324)；**畫布未目視** |
+| staging／production（Jubo AI Hub） | **未發布** | — | 未呼叫 Publish；正式 `/ai/jubo-ai` 未動 |
 | Git（Hub 架構提案與原型 v12） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR | 2026-12-14 | 遠端 head 以 push 後讀回為準 |
 | 本機瀏覽器（原型 v12） | `tools/verify-jubo-ai-hub-v12.js`：1440×900、991×800、375×812、減少動態全部通過 | 2026-12-14 | [提案 §9](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md#9-原型說明與驗收)；未做真機與 Lighthouse |
 | Webflow（Hub 架構提案） | **未操作**。只讀取：Draft `/ai/jubo-ai-v2` 頁面設定與 footer、CMS Collection 清單與欄位 | 2026-12-14 | Draft 最後更新仍為 2026-10-31；未 Publish |

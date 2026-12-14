@@ -99,7 +99,28 @@ Terris 要求以卡片呈現並有實際畫面。決定沒有真實產品截圖�
 |---|---|---|---|
 | N.Copilot 保留文字標；藍色星芒改為整個 Jubo AI 的標誌 | 採用（Terris） | 對話 2026-12-14；2026-12 會議「橫向整合為統一的 Jubo AI logo」 | 2026-10-14 v4「原 logo 幾何只用於 N.Copilot」 |
 | AI 功能陸續上線，需要一個地方歸納與介紹（科技感、SaaS） | 需求（Terris） | 對話 2026-12-14 | — |
-| `/ai/jubo-ai` 改為 Hub：功能目錄用新的 CMS Collection「AI 功能」，產品線沿用既有「產品類別」；不改共用的「功能介紹」Collection | 提案，待審 | [提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md) §4 | 每項功能一個手工釘選場景 |
-| 星芒三個狀態（idle／thinking／done）承擔「AI 正在思考」；Aurora 漸層只在思考與完成時出現 | 提案，待審 | 提案 §6；`custom-code/poc/n-copilot-logo-motion-v2.html` | 以背景光帶表現思考 |
-| 「自家訓練」在研發與資安確認前不寫；先寫「懂照護的格式與範本」與原生整合 | 建議，待審 | 2026-10-14 研究彙整 §5；提案 §5 | — |
+| `/ai/jubo-ai` 改為 Hub：功能目錄用新的 CMS Collection「AI 功能」；不改共用的「功能介紹」Collection（產品線的做法見下一節） | 採用（Terris，同日） | [提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md) §4 | 每項功能一個手工釘選場景 |
+| 星芒三個狀態（idle／thinking／done）承擔「AI 正在思考」；Aurora 漸層只在思考與完成時出現 | 採用，已實作於 Hub 示意操作 | 提案 §6；`custom-code/poc/n-copilot-logo-motion-v2.html` | 以背景光帶表現思考 |
+| 「自家訓練」在研發與資安確認前不寫；先寫「懂照護的格式與範本」與原生整合 | 沿用；Hub 頁面沒有寫訓練，待研發與資安確認 | 2026-10-14 研究彙整 §5；提案 §5 | — |
 | 提案階段只做本機原型，不操作 Webflow | 實作決定（Claude） | AGENTS.md：未授權不 Publish、不動共用資產；架構尚未確認 | — |
+
+## Jubo AI Hub 採用與實作（2026-12-14）
+
+Terris 看完提案與品牌規範後的指示（對話 2026-12-14，附 N.Copilot Brand Style Guide 原檔）：「ok 改成 hub」「Jubo AI 橫式」「可以開 CMS，蓋在現有的」「一定是要高級、國際化的視覺設計，同時符合我們的設計規範」「增加敘述，像是客戶見面會這樣滿版的設計，lock or scroll」「build a perfect motion animation for brand experience」。（標點略作整理；原文「滿本」依文意記為「滿版」。）
+
+| 決定 | 誰決定 | 依據／原因 | 取代的做法 |
+|---|---|---|---|
+| 採用 Hub 架構 | Terris | 上述指示 | 11 個場景的捲動影片（`jubo-ai-film`） |
+| 標誌用星芒＋「Jubo AI」橫式鎖定組合 | Terris | 上述指示 | 頁面上沒有 Jubo AI 標誌 |
+| 新開 CMS Collection「AI 功能」；覆蓋現有 Draft `/ai/jubo-ai-v2` | Terris 授權 | 上述指示。授權範圍是建立 CMS 與覆蓋 Draft，**不含 Publish** | 另開新 Draft 頁 |
+| 前半滿版敘事、桌機釘選（lock），其餘裝置一般捲動（scroll） | Terris 指定方向；釘選條件由 Claude 定 | 站上 GSAP 規範：手機不釘選、減少動態要有替代、沒有 JS 也要能讀 | 全頁一般捲動的 Hub 原型 v12 |
+| 品牌動態用品牌規範的 Star flare depth composition：捲動潛入星芒中心 | Claude 提出 | 規範的 Design elements 一節列為官方裝飾語彙；形狀全部來自原稿，沒有新設計的形狀 | 前一版的長虹玻璃 S 形光帶 |
+| 全頁淺色；結尾 CTA 用 Aurora 漸層配白色星芒 | Claude | 站上規範不允許深色滿版區塊；品牌規範要求白色標誌放在 Aurora 上 | — |
+| 產品線用 Collection 上的四個開關，不關聯共用的「產品類別」 | Claude | Webflow 原生的條件顯示可以直接綁開關；「專案導入」不在「產品類別」裡，不想為此改共用 Collection | 提案 §4-3 的關聯欄位 |
+| 功能卡片不做介紹彈窗；Collection 範本頁先留白 | Claude | 彈窗內容還沒有經過產品線確認；有「外部連結」的卡片直接連到既有頁面 | 原型 v12 的功能介紹彈窗 |
+| 「最新上線」由 CSS 決定顯示哪幾筆（有填日期、最多 5 筆），Collection List 只排序 | Claude | Webflow MCP 設定 Collection List 篩選被伺服器拒絕；CSS 做法不靠 JavaScript，Designer 之後手動加篩選也不衝突 | Collection List 篩選 |
+| Teal Air 與 Aurora 以色碼寫在頁面樣式與程式碼，不新增 Variable | Claude | AGENTS.md 不直接改共用 Variable；是否建立由 Terris 決定 | — |
+| 沿用舊版三個 IX3 的 ID，改寫成 Hub 的三個互動 | Claude | 三個都是只作用在這一頁的互動；其中兩個的內容與舊版相同，只需改名 | 刪除後重建 |
+| `motion.js` 以 jsDelivr 固定 commit＋SRI 載入 | 沿用 2026-10-19 的做法 | 內嵌過長；長期承載方式仍待 Terris 決定 | — |
+
+維持的界線：示意操作的畫面是原生元素、標示「示意」，內容是虛構資料；沒有生成人物影像；沒有寫「自家訓練」；沒有修改共用 Component、utility 或 Variable。

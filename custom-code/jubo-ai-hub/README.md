@@ -62,7 +62,7 @@ Collection ID `6b1fa17798f199ab3627c5b7`，slug `ai-features`。
 | 一句話 | `summary` | 文字（必填） | 卡片與清單的說明 |
 | 能力類型 | `capability` | 選項（必填） | 卡片左上、清單右側 |
 | 狀態 | `status` | 選項（必填） | 卡片右上；樣式由 `motion.js` 依文字加上 `data-status` |
-| 上線日期 | `launch-date` | 日期 | 有填才進「最新上線」，新到舊 |
+| 上線日期 | `launch-date` | 日期 | 有填才進「最新上線」，新到舊，最多 5 筆 |
 | 讀取的資料 | `reads` | 文字 | 卡片「讀取」 |
 | 人員確認 | `human-check` | 文字 | 卡片「確認」 |
 | 住宿型／日照型／居服型／專案導入 | `line-*` | 開關 | 卡片的產品線標籤（條件顯示）與篩選 |
@@ -76,6 +76,19 @@ Collection ID `6b1fa17798f199ab3627c5b7`，slug `ai-features`。
 
 Collection 的範本頁（`/ai-features/…`）目前是空白的，頁面上沒有連過去。要做功能介紹頁時再設計。
 
+### 兩個 Collection List 在 Webflow 上怎麼設定
+
+| 清單 | 元素 | 來源／排序／筆數 | 顯示哪些項目 |
+|---|---|---|---|
+| 功能目錄 | `jubo-ai-hub_catalog` 內的 Collection List，項目 class `jubo-ai-hub_catalog-item` | AI 功能／`排序` 小到大／100 | 全部 |
+| 最新上線 | `jubo-ai-hub_updates` 內的 Collection List，清單 class `jubo-ai-hub_updates-list` | AI 功能／`上線日期` 新到舊／100 | 由 `head.html` 的 CSS 決定：隱藏沒填上線日期的項目，只留前 5 筆 |
+
+- **「最新上線」沒有設 Collection List 篩選。** 2026-12-14 用 Webflow MCP 設定篩選時，每一種寫法都被伺服器拒絕，所以改成清單輸出全部、由 CSS 收斂（不靠 JavaScript）。在 Designer 手動加上篩選「上線日期 is set」並把筆數改成 5 也可以，兩者不衝突，CSS 留著當保險。
+- **日期格式**：Webflow 預設輸出 `August 1, 2026`，`motion.js` 的 `initUpdates()` 統一改成 `2026.08`。沒有 JavaScript 時會看到預設格式。Designer 的日期格式選項如果手動改過，只要輸出仍含英文月份或 `YYYY-MM-DD` 就會被轉換。
+- **「了解更多」**：連結綁定「外部連結」。沒填的項目 Webflow 仍會輸出連結元素，由 `head.html` 的 CSS 隱藏（`href="#"` 或沒有 `href`）。
+- **產品線標籤**：四個標籤各自綁定對應開關的條件顯示。`motion.js` 依實際輸出的標籤計算篩選數字。
+- 卡片與清單列的版型在 `sections.html` 的 `card`、`update` 片段；綁定是在 Webflow 上設的，repo 裡以 `data-hub-bind` 標出每個綁定點對應的欄位。
+
 ## 建置與預覽
 
 ```bash
@@ -88,7 +101,7 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 ```
 
 - `--shell` 是任一已發布頁面的原始碼（導覽列、頁尾、站上 CSS／GSAP／Lenis 都是真的）。
-- 預覽裡的 IX3 由模擬器播放，兩個 Collection List 由 `features.json` 產生；Webflow 上以 Designer 與 CMS 為準。
+- 預覽裡的 IX3 由模擬器播放，兩個 Collection List 由 `features.json` 產生，並模擬 Webflow 的輸出（預設日期格式、空欄位的 `w-dyn-bind-empty`、清單輸出全部項目）；Webflow 上以 Designer 與 CMS 為準。
 - `build.py` 會把 `../brand/jubo-ai/star-flare.json` 的輪廓寫進 `motion.js`（`profiles:start`～`profiles:end` 之間），不要手改那一段。
 - `--cdn <已推送的 commit>` 產出 Webflow 頁尾用的載入碼：jsDelivr 固定在該 commit，並附 SRI。
 
@@ -99,6 +112,17 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 3. `motion.js` 有改：commit 並 push，再用 `--cdn <commit>` 產生新的頁尾載入碼，貼回頁面自訂程式碼。
 4. `head.html` 有改：貼回頁面自訂程式碼（Inside `<head>`）。
 5. 紀錄寫回 `docs/projects/jubo-ai/deployment.md`。未取得明確授權不 Publish。
+
+用 `data_whtml_builder` 寫入時 Webflow 會做的轉換（比對回讀結果時不算差異）：`id` 存成元素的 ID 設定；SVG 的 `focusable` 會被丟掉；全形空白變成一般空白；`overflow` 拆成 `overflow-x`／`overflow-y`；`gap` 拆成 row／column；`font-family: Poppins,sans-serif` 只存 `Poppins`。
+
+IX3 三個互動的 ID：首屏進場 `i-aaaf8f07`、標題逐行 `i-36b86400`、柔和浮現 `i-266dec8e`（沿用舊版三個互動改寫，範圍只有這一頁）。定義在 `build.py` 產出的 `ix3.json`。
+
+## 發布前要一起處理的事
+
+- CMS「AI 功能」的 11 筆都是 Draft。頁面發布時要一起發布這些項目，否則兩個清單會是空的（顯示「功能資料整理中。」「新功能上線後會出現在這裡。」）。
+- Collection 範本頁「AI 功能 Template」是空白的，而且 Webflow 不允許把範本頁設成 Draft。CMS 項目一發布，`/ai-features/<slug>` 就會是 11 個公開的空白頁。發布前要先決定：設計範本頁，或在範本頁設定關閉 Sitemap indexing 並加上 noindex。
+- 頁面連到的 `/ai/amy`、`/security`、`/contact` 都是已發布頁面（2026-12-14 讀回）。`/ai/ibee` 仍是 Draft，所以 iBee 的卡片連到 `/contact`；iBee 頁發布後把 CMS 的「外部連結」改成 `/ai/ibee` 即可。
+- 舊版 `jubo-ai-film_*` class 已沒有元素使用，留在樣式清單裡沒有刪。確認不回舊版後可以在 Designer 的 Style Manager 清掉。
 
 ## 尚未有 Variable 的品牌色
 

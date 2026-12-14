@@ -1,25 +1,43 @@
 # Jubo AI：照護知識、資料與應用
 
-狀態：**2026-12-14 提出 Hub 架構改版提案與本機原型 v12（星芒改為整個 Jubo AI 的標誌、新增 AI 功能目錄），待 Terris 審閱，Webflow 未操作。** Draft 現況不變：**Webflow Draft `/ai/jubo-ai-v2` 為原生動態頁；2026-10-28 主視覺改為長虹玻璃後的 S 形流動光帶；2026-10-31 依 Plaud／What Ships 影片研究加入 Amy 人物開場、N.Copilot 來源卡片、點陣漣漪，未 Publish，待 Terris 在 Designer 預覽目視**。
+狀態：**2026-12-14 Terris 採用 Hub 架構並授權覆蓋 Draft：Webflow Draft `/ai/jubo-ai-v2` 已改為 Jubo AI Hub（滿版敘事＋星芒品牌動態＋CMS 功能目錄），新增 CMS Collection「AI 功能」（11 筆 Draft）。未 Publish，待 Terris 在 Designer 預覽目視。**
 
 - 工作分支：v1–v6 在 `claude/jubo-ai-agentic-redesign`（[Draft PR #24](https://github.com/TerrisLiao/jubo-webflow/pull/24)）；v7 在平台指定分支 `claude/confident-ramanujan-fivatw`，以 PR #24 head `e6a6c0e` 為基底接續，未改寫原分支。
 - 2026-12-14 起的架構提案在平台指定分支 `claude/inspiring-cori-j63698`，以 `claude/confident-ramanujan-fivatw` head `e6bddc1` 快轉後接續，未改寫原分支。
-- **架構提案（待審）**：[AI 功能目錄與統一標誌](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)；原型 `custom-code/poc/jubo-ai-hub-v12.html`；驗收 `tools/verify-jubo-ai-hub-v12.js`。
-- **現行版本：原生動態頁**，來源 `custom-code/jubo-ai-film/`（sections、page.css、head.html、motion.js、build.py）；[分鏡、Webflow 實作、驗收與限制](reference/原生動態頁_IX3與GSAP_2026-10-19.md)。驗收 `tools/verify-jubo-ai-film.js`。
+- **現行版本：Jubo AI Hub**，來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)（sections、page.css、head.html、motion.js、features.json、build.py）；品牌幾何 [`custom-code/brand/jubo-ai/`](../../../custom-code/brand/jubo-ai/README.md)；驗收 `tools/verify-jubo-ai-hub.js`。
+- 架構依據：[AI 功能目錄與統一標誌提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)（2026-12-14 採用）；提案階段原型 `custom-code/poc/jubo-ai-hub-v12.html`。
+- 前一版（已由 Hub 取代）：原生動態頁，來源 `custom-code/jubo-ai-film/`；[分鏡、Webflow 實作、驗收與限制](reference/原生動態頁_IX3與GSAP_2026-10-19.md)。驗收 `tools/verify-jubo-ai-film.js`。
 - 前一版原型 v11：`custom-code/poc/jubo-ai-agentic-v11.html`；[主視覺、技術圖與資安頁差異](reference/原型v11長虹玻璃思考光與技術圖_2026-10-19.md)。
 - v10（配色基礎）：`custom-code/poc/jubo-ai-agentic-v10.html`；[Mobbin 參考與視覺調整](reference/原型v10暖白底與Mobbin參考_2026-10-19.md)。
 - v9（故事與文案來源）：`custom-code/poc/jubo-ai-agentic-v9.html`；[故事線、文案來源、互動與驗收](reference/原型v9沉浸式中文敘事與驗收_2026-10-19.md)。
 - v8（同日，英文捲動展示）：`custom-code/poc/jubo-ai-agentic-v8.html`；[場景、參考與驗收](reference/原型v8捲動體驗與驗收_2026-10-19.md)。
 - v7（同日稍早，Terris 看完後改方向）：`custom-code/poc/jubo-ai-agentic-v7.html`；[原規劃對照、章節與驗收](reference/原型v7依原規劃精修與驗收_2026-10-19.md)。
-- **Webflow Draft**：[`/ai/jubo-ai-v2` Designer](https://jubo-health.design.webflow.com/?pageId=6a8e58aec01bc6cda7004324) 已依授權覆蓋為原生動態頁，未發布。隔離預覽 `/jubo-ai-v3-preview` 仍為 v6 iframe，未動。
+- **Webflow Draft**：[`/ai/jubo-ai-v2` Designer](https://jubo-health.design.webflow.com/?pageId=6a8e58aec01bc6cda7004324) 已依 2026-12-14 授權覆蓋為 Jubo AI Hub，未發布。隔離預覽 `/jubo-ai-v3-preview` 仍為 v6 iframe，未動。正式 `/ai/jubo-ai` 未動。
 - v6 紀錄：[架構、參考與驗收](reference/原型v6極簡質感與驗收_2026-10-15.md)。v2–v6 與品牌 SVG 保留未改；[v4 歷史驗收](reference/原型v4架構與驗收_2026-10-14.md)、[v3 原交接](reference/codex-v3-交接.md)、[原 Draft 承載紀錄](reference/Webflow原型預覽草稿_2026-10-14.md)。
 - 接手先讀 AGENTS.md → current-state → tasks → decisions。
 
-## Hub 架構提案（2026-12-14，待審）
+## Jubo AI Hub（2026-12-14，Draft 現行）
 
-Terris 指示：N.Copilot 保留文字標，藍色星芒改為整個 Jubo AI 的標誌；AI 功能會一項一項上線，要有一個地方歸納與介紹（科技感、SaaS）。現行 Draft 是 11 個場景的捲動影片，每加一項功能就要加一段動畫，也沒有索引。提案把 `/ai/jubo-ai` 改成 Hub：Hero 產品示意（按下 → 星芒思考 → 產出 → 人員確認）、三個理由、**AI 功能目錄（CMS，依產品線篩選）**、旗艦應用分頁（Amy／iBee／N.Copilot）、最新上線。桌機由約 39 個螢幕高縮到約 5 個。「自家訓練」的說法在研發與資安確認前不寫。[提案、Mobbin 參考、CMS 欄位、待確認事項](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)
+Terris 看完提案後指示：改成 Hub；標誌用「Jubo AI」橫式；可以開 CMS、蓋在現有的 Draft 上；視覺要高級、國際化並符合設計規範；增加敘述，像客戶見面會那樣的滿版設計，釘選或捲動；做一段完整的品牌動態。
 
-## 產品畫面卡片（2026-10-31，現行）
+頁面分兩半。前半是滿版敘事：首屏是品牌規範裡的星芒層次構圖（WebGL），捲動時鏡頭潛入星芒中心，依序講四句話（原生整合、每一套系統、照護資料、專業確認），接著是「按一下 → AI 正在思考 → 文字結果」的示意操作。後半是會持續更新的內容：為什麼不一樣、AI 功能目錄（CMS，依產品線篩選）、旗艦應用、最新上線、資安、結尾 CTA。
+
+| 項目 | 做法 |
+|---|---|
+| 標誌 | 星芒＋「Jubo AI」橫式鎖定組合；N.Copilot 只保留文字標 |
+| 主視覺 | 品牌規範的 Star flare depth composition，一個 WebGL canvas、一次 draw call；沒有 WebGL 時是同一構圖的靜態 SVG |
+| 敘事 | 桌機釘選兩段（敘事 460%、示意操作 150%）；平板、手機、矮視窗與減少動態改為一般捲動，內容完整 |
+| AI 正在思考 | 星芒標誌兩片開合、Aurora 色彩流過、面板邊緣一圈 Aurora 光，結果逐行浮現，最後停在「由人員確認」 |
+| 功能目錄 | CMS Collection「AI 功能」；新增一筆，卡片、篩選數字與「最新上線」自動更新 |
+| 底色 | 全頁淺色；結尾 CTA 用品牌 Aurora 漸層配白色星芒。沒有深色滿版區塊 |
+
+「自家訓練」在研發與資安確認前仍然沒有寫進頁面。功能清單、狀態與三個上線月份取自提案階段的整理，要請各產品線確認。[資料夾說明、CMS 欄位、更新 Webflow 的順序、發布前要處理的事](../../../custom-code/jubo-ai-hub/README.md)
+
+## Hub 架構提案（2026-12-14，已採用）
+
+Terris 指示：N.Copilot 保留文字標，藍色星芒改為整個 Jubo AI 的標誌；AI 功能會一項一項上線，要有一個地方歸納與介紹（科技感、SaaS）。前一版 Draft 是 11 個場景的捲動影片，每加一項功能就要加一段動畫，也沒有索引。提案把 `/ai/jubo-ai` 改成 Hub：產品示意（按下 → 星芒思考 → 產出 → 人員確認）、三個理由、**AI 功能目錄（CMS，依產品線篩選）**、旗艦應用（Amy／iBee／N.Copilot）、最新上線。[提案、Mobbin 參考、CMS 欄位、待確認事項](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)
+
+## 產品畫面卡片（2026-10-31，前一版）
 
 依 Terris「使用卡片呈現、要有實際畫面、像 motion graphic」：資料、能力、Suite、Amy、iBee 五個場景改為原生產品畫面卡片（紀錄卡、能力示意畫面、前後對照卡、一頁報告卡、同步卡），由 GSAP 以發牌、切換、逐項組裝的方式呈現。[細節](reference/原生動態頁_IX3與GSAP_2026-10-19.md#11-2026-10-31五個場景改為產品畫面卡片)
 
@@ -27,7 +45,7 @@ Terris 指示：N.Copilot 保留文字標，藍色星芒改為整個 Jubo AI 的
 
 研究 Plaud NotePin S 產品頁影片與 What Ships 上 9 支穿戴式 AI、照護與健康類發表影片後，帶入三個情境：Amy 先介紹示意個案「這是林奶奶，82 歲」再整理紀錄（Lifelong），N.Copilot 回答旁展開來源卡片並畫線連到回答（Auday），點擊光帶擴散點陣漣漪（Plaud 按鍵）。內容密集的場景降低光帶強度。[研究對照與細節](reference/原生動態頁_IX3與GSAP_2026-10-19.md#10-2026-10-31帶入產品影片情境人物開場回答附來源點陣漣漪)
 
-## 長虹玻璃 S 形光帶（2026-10-28，現行）
+## 長虹玻璃 S 形光帶（2026-10-28，前一版主視覺）
 
 Terris 指定主視覺動畫要像兩張參考：細密的長虹玻璃後方，一條粉、藍、青的 S 形柔光帶被折射成階梯狀，沒有面板邊框。WebGL 改為在可見錨點的範圍內畫這條光帶；光帶會呼吸、起伏，S 的方向會緩慢翻轉；游標會牽引光帶，點擊沿光帶送出波動。同日稍早的花瓣做法由此取代。[細節](reference/原生動態頁_IX3與GSAP_2026-10-19.md#9-2026-10-28主視覺改為長虹玻璃後的-s-形光帶)
 
