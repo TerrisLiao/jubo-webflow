@@ -1,8 +1,8 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v8.4 已套用到 Webflow Draft 頁，待 Terris 確認**。v8.4 只改手機首屏（app 歡迎頁：產品畫面、置中文案、滿寬底部按鈕），桌機與平板和 v8.3 相同。沒有發布：staging（僅 webflow.io）仍是 v8.1，production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 還在，待清除。
+狀態：**v8.4 已套用到 Webflow Draft 頁並發布到 staging，待 Terris 確認**。v8.4 只改手機首屏（app 歡迎頁：產品畫面、置中文案、滿寬底部按鈕），桌機與平板和 v8.3 相同。staging（僅 webflow.io）是 v8.4（2026-12-14），production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 還在，待清除。
 
-- Webflow 頁面（v8.4）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
+- Webflow 頁面（v8.4）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。staging：`https://jubo-health.webflow.io/weconnectcare`。
 - 舊頁（v4）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，Page ID `6b175d6e6a9881cbf650f486`。2026-12-14 已不在頁面列表（list_pages 共 69 頁，沒有這頁）。
 - v8.4 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 到 v8.4 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`，v8.3 版本在 commit `ad28cf7`）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
 - Jubo AI 卡設計選項（2026-12-14，待 Terris 挑選；v8.3 沒有動這張卡）：[preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)。
@@ -84,7 +84,7 @@ v6 之後都不用舊頁的三個 IX3。它們的範圍設定包含舊頁與現�
 
 - v8.3（2026-12-14，同一個 Draft 頁，沒有發布）：手機首屏約 460px 高、不是滿版，雙環擠在文字後面，機構小卡與數字膠囊在手機全部隱藏，按鈕依文字寬度置中。桌機與平板和 v8.4 相同。Terris 要求手機首屏滿版、有自己的設計，做 v8.4。
 - v8.2（2026-12-14，同一個 Draft 頁，沒有發布）：區塊標題是自製的「01 — 標題」，數字是自製數字卡，04 裡有 7 則見證跑馬燈，市佔環是 CSS conic-gradient，03 是舊辦公室照「正式成立」。Terris 要求回到官網規範，做 v8.3。
-- v8.1（2026-12-11，同一個 Draft 頁，目前 staging 上的版本）：首屏機構小卡只有文字「住宿／日照／居服」，主卡游標只上下浮動，Jubo AI 卡用 N.Copilot 標誌與標題。Terris 要求改回機構圖示並加上「住宿型／日照型／居服型」、游標來回點擊、改成 Jubo AI 標誌，做 v8.2。
+- v8.1（2026-12-11，同一個 Draft 頁，曾發布到 staging）：首屏機構小卡只有文字「住宿／日照／居服」，主卡游標只上下浮動，Jubo AI 卡用 N.Copilot 標誌與標題。Terris 要求改回機構圖示並加上「住宿型／日照型／居服型」、游標來回點擊、改成 Jubo AI 標誌，做 v8.2。
 - v8（2026-12-10，同一個 Draft 頁，曾發布到 staging）：首屏下方有四項服務列，平板與手機首屏有數字列；IoT 是設備類型的跑馬燈。Terris 看 staging 後反映捲動嚴重延遲、首屏資訊太多、IoT 沒有明確名稱且不好看，改成 v8.1。
 - v7.1（2026-12-10，同一個 Draft 頁，曾發布到 staging）：淺色版面、首屏沒有環圈、01 功能卡用漸層小圓點與 N.Copilot 標誌，主卡左右排版。v8 依 Terris 回饋把環圈用回來，功能卡改成上方畫面。
 - v6（2026-12-10，同一個 Draft 頁，曾發布到 staging）：深色首屏與白色 logo、背景漸層球、03 深色區、張麗君名片與秉心三則引言、六格服務。v7 依 Terris 回饋改成淺色、簡化、真實照片。

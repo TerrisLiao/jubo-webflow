@@ -2,11 +2,12 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 審 v8.4 手機首屏：Linktree 式 SaaS 歡迎頁（標誌置中、微傾的 Jubo App 手機加家屬血壓卡、文案置中、滿寬底部按鈕，捲動後由底部浮動按鈕接手）；雙環與機構小卡在手機收起 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），桌機與平板沒變；預覽截圖已交付 |
-| P0 | 發布 v8.4 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
+| P0 | Terris 審 v8.4 手機首屏：Linktree 式 SaaS 歡迎頁（標誌置中、微傾的 Jubo App 手機加家屬血壓卡、文案置中、滿寬底部按鈕，捲動後由底部浮動按鈕接手）；雙環與機構小卡在手機收起 | 回覆核可或修改意見 | 待審；Designer 已套用、staging 已發布（2026-12-14），桌機與平板沒變；預覽與 staging 截圖已交付 |
+| — | 發布 v8.4 到 staging 並給 Terris 連結 | Terris 明確授權 | 已完成（2026-12-14）：Terris 授權「go staging and give me links」。07:34:58 UTC 發布，僅 webflow.io，頁面已恢復 Draft；第一次發布後發現手機數字膠囊漏隱藏，補上後同輪重發，Playwright 讀回通過 |
+| P2 | 本機預覽改引用目前的 shared CSS，或補上 01 主卡的覆寫 | 預覽 01 主卡的產品畫面正常顯示，和 staging 一致 | 未做；預覽引用舊版 shared CSS（`2e089b1f8`），主卡畫面在預覽寬度是 0；staging 正常（2026-12-14 比對發現） |
 | — | v8.4 手機版首屏：滿版、有自己的設計與風格，和桌機區隔 | 先做本機預覽並截圖給 Terris，再套用到 Draft；不發布 | 已完成（2026-12-14）：依 Terris 補充的「參考 app 設計」「像 Linktree 那麼乾淨、有一些 UI、SaaS 風格」定案，預覽與 Draft 都已更新，見 current-state 的 v8.4 異動 |
-| P0 | Terris 審 v8.3：官網 section header 與 Section Tag、官網 Stats 數字卡、官網 testimonial 疊卡（3 則）、SVG 市佔環、新辦公室照、戴耳機麥克風的顧問照、教育平台 logo 位置 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），staging 仍是 v8.1；預覽截圖已交付 |
-| — | 發布 v8.3 到 staging | Terris 明確授權 | 不需要單獨發布：v8.4 包含 v8.3，要發布就發 v8.4 |
+| P0 | Terris 審 v8.3：官網 section header 與 Section Tag、官網 Stats 數字卡、官網 testimonial 疊卡（3 則）、SVG 市佔環、新辦公室照、戴耳機麥克風的顧問照、教育平台 logo 位置 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），已隨 v8.4 上 staging；預覽截圖已交付 |
+| — | 發布 v8.3 到 staging | Terris 明確授權 | 不需要單獨發布：已隨 v8.4 上 staging（2026-12-14） |
 | P0 | 提供卓越教育平台正式 logo（SVG 或透明 PNG），或允許沙箱連到教育平台網站 | logo 換掉佔位，Webflow 讀回 | 待提供；素材庫、repo、Notion 都沒有，網站被沙箱網路擋下 |
 | P0 | 確認「真人專屬顧問」卡的顧問照（/internship 輪播圖，asset `6a41d65aaec03e8e4d9ec33b`）是真人照片 | 負責人確認可用在廣告頁，或換成真人照片 | 待確認；Terris 指定這張，但檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成 |
 | P0 | Terris 從 Jubo AI 卡四個設計選項（A 置中直式、B 橫式、C 光暈、D 左對齊）挑一個 | Terris 選定後套用到 Webflow Draft 頁，MCP 讀回一致 | 待選（2026-12-14）：Terris 反映目前設計不好看，要 logo 大一點、文字小一點；選項頁 [preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)，桌機與手機截圖已交付。Webflow 還是原本的 v8.2 |

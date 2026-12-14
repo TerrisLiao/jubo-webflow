@@ -81,3 +81,6 @@
   - Webflow：WHTML 在 `ltc6-hero_orbit` 插入 `ltc6-hero_device`、`ltc6-hero_card` 兩組元素並綁既有 asset；新建 4 個 class；13 個本頁 class 的 small 斷點更新；head code 改成 v8.4（多矮螢幕規則與兩段進場動畫），footer 沒變。
   - 預覽修正：站台 shared CSS 還留著 v8.1 的小卡固定寬高，預覽裡的小卡被壓成正方形（桌機也是）；只在預覽加 `width:auto;height:auto` 蓋掉，Webflow v8.2 起已經沒有這些值。
   - 驗證：MCP 讀回 class 值、元素順序、asset、head code 一致；Playwright 在 iPhone 13／13 mini／SE（Safari 可視高度）／Pixel 7／15 Pro Max 首屏剛好一屏、按鈕在底部，1440 與 820 和 v8.3 相同，沒有橫向捲動與 script 錯誤。截圖已交付。
+- 2026-12-14：v8.4 發布到 staging（Terris 授權：「go staging and give me links」），僅 `jubo-health.webflow.io`，production 沒有動；v8.2、v8.3 也是第一次上 staging。
+  - 第一次發布（07:32:20 UTC）後讀回，手機首屏露出三個數字膠囊：套用 Webflow 時漏了 `ltc6-hero_pill` 的 small `display:none`（預覽有）。補上後同輪重發（07:34:58 UTC），兩次都在 curl 讀到新內容後才恢復 Draft。
+  - 驗證：Playwright 在 iPhone 13／13 mini／Pixel 7／舊款 SE、1440、820 讀回，結果和本機預覽相同；底部浮動按鈕接手位置一致；文字內容與預覽相同；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。比對時發現本機預覽 01 主卡畫面因舊版 shared CSS 而寬度為 0，staging 正常，列為 P2。staging 截圖已交付。

@@ -1,14 +1,14 @@
 # 現況
 
 - 文件更新日期：2026-12-14
-- 採用版本：v8.4，已套用到 v6 建立的同一個 Draft 頁，沒有發布。v8.4 只改手機（767px 以下）首屏，桌機與平板和 v8.3 相同。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`，v8.3 版本在 commit `ad28cf7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
-- staging 仍是 v8.1（2026-12-11 06:09 UTC，Terris 授權：「go staging and give me links」；2026-12-14 curl 讀回仍是 v8.1），頁面是 Draft。production 沒有發布（2026-12-14 正式網址仍回 404）。
+- 採用版本：v8.4，已套用到 v6 建立的同一個 Draft 頁，2026-12-14 發布到 staging（僅 webflow.io），頁面已恢復 Draft。v8.4 只改手機（767px 以下）首屏，桌機與平板和 v8.3 相同。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`，v8.2 版本在 commit `2a195df`，v8.3 版本在 commit `ad28cf7`）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- staging 是 v8.4（2026-12-14 07:34:58 UTC，Terris 授權：「go staging and give me links」），也是 v8.2、v8.3 第一次上 staging。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC；正式網址回 404）。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.4） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 是 v8.4，staging 是 v8.1；production 未發布 |
+| 現行頁（v8.4） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.4；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
@@ -141,9 +141,14 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - head（v8 之前）：reduced-motion 判斷加 `is-motion`，加上 `<style>`。v7 新增 `ltc6Flow` 漸層流動、見證跑馬燈、N.Copilot SVG 尺寸、手機 bento 滑動對齊。v8 拿掉產品圓點的流動，加上首屏雙環進場放大（`ltc6Pop`）、Jubo AI 提問框流動（`ltc6Flow`）、三個游標錯開浮動（`ltc6Float`）。
   - footer（v8.2 以前，約 4.2 KB）：`<script>`，功能與 v6 相同，見證跑馬燈沿用 `[data-dup]` 複製。
 
-## Staging（2026-12-10、12-11）
+## Staging（2026-12-10、12-11、12-14）
 
-- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 四次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1（v8、v8.1 只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 五次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1；2026-12-14 07:34 UTC 是 v8.4（v8、v8.1、v8.4 只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
+- v8.4 staging（2026-12-14）：
+  - 第一次發布（07:32:20 UTC）後讀回，手機首屏的手機畫面後面露出三個數字膠囊（「2,800+ 家長照機構使用」等）。原因：預覽的 small 斷點有 `.ltc6-hero_pill{display:none}`，套用 Webflow 時漏設；v8.3 以前整個 `ltc6-hero_orbit` 在手機隱藏，所以看不出來。補上 `ltc6-hero_pill` small `display:none`（MCP 讀回確認），同輪重發（07:34:58 UTC），兩次都在 curl 讀到新內容後才恢復 Draft。
+  - Playwright 讀回（第二次發布後）：iPhone 13 首屏 664＝螢幕高、按鈕 [20,592,350,52]，捲到 1500px 後底部浮動按鈕在同一位置；13 mini 629＝629；Pixel 7 839＝839；舊款 SE（320×568）578，多 10px，按鈕完整可見，和預覽相同。手機畫面與血壓卡的兩張圖都載入（naturalWidth 1120）；數字膠囊、機構小卡、雙環在手機都是 `display:none`。1440 桌機雙環 756、機構小卡 121×58、數字膠囊在；820 平板只有雙環。所有寬度沒有橫向捲動，`html` 的 `scroll-behavior` 是 auto，頁面 script 沒有錯誤（只有被沙箱擋下的 GTM 與 Cloudflare Turnstile 請求失敗）。
+  - 和本機預覽逐區比對：文字內容相同（只有空白差異，和 Stats 元件內嵌的 style 文字）。區塊高度只有三處不同：01 產品區（桌機 3,092 對 2,986、手機 4,969 對 4,875）、見證區（桌機 1,332 對 1,300）。01 的差異來自本機預覽：預覽引用舊版 shared CSS（`2e089b1f8`），主卡的產品畫面在預覽裡寬度是 0，staging 正常顯示，以 staging 為準；其餘是間距差異，目視版面相同。01 的 Stats 數字跳動在 staging 會執行，最後停在 1 天、50%、90%。
+  - staging 截圖：首屏與底部浮動按鈕（截圖時用 CSS 隱藏全站 cookie 提示）已交付。
 - v8.1 staging 讀回（Playwright，1440×900 與 iPhone 13，不注入任何 CSS）：
   - 捲動：滾輪後 46ms 內開始移動，頁面與 Lenis 落差 0（發布前 713px、約 1.1 秒才動）；手動觸發 ScrollTrigger refresh 後仍是 0。html 計算後 `scroll-behavior: auto`，沒有 inline style。
   - 錨點：點「預約系統展示」約 2 秒平滑捲到表單（發布前要等約 2.2 秒才開始動）。
@@ -220,9 +225,9 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
   - 頁面 head／footer code 寫入後讀回內容一致。
 - 已驗證（本機預覽，Playwright）：v7 在 1440 與 390 的全頁與分區截圖目視通過；v7.1 換照後 03、04 的裁切在 1440 與 390 正常。沙箱擋 Poppins 字型主機，截圖用的是替代字型。
 - 未驗證：
-  - v8.4 的 Webflow 實際輸出：沒有發布，沒有在 Designer 或 staging 看過手機首屏；預覽和 Webflow 用同一組 class 與 head code。實機 Safari 的 `svh` 高度與工具列收合時的表現沒有在真機上看過。
-  - v8.3 的 Webflow 實際輸出：沒有發布。Designer 元素快照在見證區、市佔環都逾時，Designer 裡沒有目視；Stats 元件的數字跳動與視差（Flowbase、Slater）只有在發布後才會執行。預覽和 Webflow 用同一組 class 與頁面程式碼。
-  - v8.2 的 Webflow 實際輸出：沒有發布，沒有看過 staging 上的小卡、游標循環與 Jubo AI 標誌；預覽和 Webflow 用同一組 class 與 head code。
+  - v8.4：staging 已用 Playwright（Chromium 模擬手機）讀回；實機 Safari 的 `svh` 高度與工具列收合時的表現沒有在真機上看過。Designer 畫面沒有目視。
+  - v8.3：2026-12-14 隨 v8.4 上 staging；01 的 Stats 數字跳動已確認，03、05 的數字跳動、視差與市佔環動畫沒有逐一檢查。Designer 元素快照在見證區、市佔環都逾時，Designer 裡沒有目視。
+  - v8.2：2026-12-14 隨 v8.4 上 staging；Jubo AI 標誌與桌機機構小卡（121×58）已在 staging 看到，主卡游標來回點擊的循環沒有逐格檢查。
   - v8.1 在實機（有 GPU 的手機與電腦）的捲動手感：沙箱量測已無延遲，待 Terris 在 staging 實際操作確認。
   - v8.1、v8 與 v7 的 Designer 畫面與四個斷點：元素快照一直失敗（回傳 status false）。
   - production：沒有發布。
