@@ -2,11 +2,12 @@
 
 | 優先 | 項目 | 驗收條件 |
 |---|---|---|
-| P0 | 明確授權 Publish | 只能整站發布：會連同其他頁面的未發布變更一起上線（2026-12-14 盤點：`customer-event`、`amy` 兩頁於 12-14 有修改，可能有人正在編輯，正式首頁於 12-11 有修改）。先 staging、Terris 在 staging 確認後再 production |
+| P0 | 明確授權 Publish（2026-12-14 Terris：先不要發布，正同步修改其他頁面） | 只能整站發布：會連同其他頁面的未發布變更一起上線（2026-12-14 盤點：`customer-event`、`amy` 兩頁於 12-14 有修改，可能有人正在編輯，正式首頁於 12-11 有修改）。先 staging、Terris 在 staging 確認後再 production |
 | P1 | Terris 在 Designer Preview 或 staging 看正式首頁的夥伴回饋區 | 進場、漸層漂移、hover、兩排移動都有播放；程式複製的卡片也有進場與 hover；四個斷點版面正常 |
 | P1 | 草稿頁善後 | 正式首頁版本確認後：刪除草稿頁、`i-01561aa9`、`i-c6a6fd0a`；`i-3516cd82` 的 scope 移除草稿頁（不刪）。需 Terris 確認 |
 | P1 | 新候選證言 1 則（2026Q4 最新故事表，住宿型機構主任：行政・公文作業／教育訓練積分同步／班表） | 客戶同意具名、機構正式名稱確認後才加卡；以替換為原則（建議換掉三則 AI 智慧交班之一），總數維持 14 則。由 Terris 決定 |
-| P2 | 夥伴回饋牆與 CMS（方案待 Terris 確認） | 建議：併入 `/customer-success-stories`（不另開頁），新建「夥伴回饋」CMS 集合，機構類型沿用「產品類別」集合；首頁改由 CMS 的「放首頁」開關與排序決定。見 [決策](decisions.md) 2026-12-14 |
+| P1 | Terris 確認夥伴回饋牆規劃 | [規劃文件](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) §10 七個待確認項目有答案 |
+| P2 | 夥伴回饋牆與 CMS 施工 | 依規劃 §8 分階段；每階段 Designer 讀回、staging 驗收、Terris 授權 production |
 | P2 | 功能名對比度 4.04:1 | Terris 決定是否加深 `home-notes_from` 顏色到 AA 4.5:1 |
 | P2 | 可見的暫停按鈕（WCAG 2.2.2） | Terris 決定是否加；可能涉及共用 Component |
 | P2 | 左右鍵 | 需要 Glass Button 的純圖示變體；涉及共用 Component，先問 Terris |

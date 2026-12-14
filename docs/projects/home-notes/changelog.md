@@ -28,6 +28,7 @@ Terris：首頁草稿頁的夥伴回饋區已確定可上線，搬進正式首�
 卡片牆與張數：
 16. Terris 詢問是否另做卡片牆（可篩選、一張張看）。參考 Mobbin（Contra、Retool、Tripadvisor 等）與「客戶見面會」頁，做了本機預覽：見面會風格開場、機構類型＋功能主題篩選（含各選項數量、網址記住篩選）、首頁同款卡片。Terris 先說不做，同日改為保留，要求規劃放置位置、首頁卡片管理方式、與客戶故事頁的整合。預覽未進 Webflow、未進 repo。
 17. 建議首頁維持 12–14 則（見 [待辦](tasks.md) 張數原則）。
+18. 寫[夥伴回饋牆與客戶故事頁整合規劃](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)：併入 `/customer-success-stories`、新建「夥伴回饋」CMS、首頁改由 CMS 開關決定、機構類型沿用「產品類別」集合。依 Terris 指示頁首改為簡潔版。讀回客戶成功案例集合欄位（含 `Pin on Slider`、`Slider Sorting Order`、`category` → 產品類別）與該頁結構（`_2col-sticky_*` ＋ `news-content_list is-2col`，24 篇）作為依據。
 
 ## 2026-11-11
 

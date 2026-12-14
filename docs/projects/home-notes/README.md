@@ -7,6 +7,7 @@
 - 工作分支：`claude/wizardly-euler-pkb3in`（2026-11-11，自 master `6b84235` 起）；`claude/eloquent-brahmagupta-imxgdo`（2026-12-14，合併前者後記錄搬進正式首頁）
 - 狀態：**已搬進正式首頁的 Designer，未發布**（2026-12-14）。草稿頁仍在，待刪除
 - 客製程式：[`custom-code/home-notes/`](../../../custom-code/home-notes/README.md)
+- 規劃（提案，待確認）：[夥伴回饋牆與客戶故事頁整合](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)
 
 ## 不放進 repo 的資料
 
