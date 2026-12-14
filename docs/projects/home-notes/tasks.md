@@ -2,9 +2,7 @@
 
 | 優先 | 項目 | 驗收條件 |
 |---|---|---|
-| P0 | 明確授權 production Publish | staging 已於 2026-12-14 07:53:55 UTC 發布（Terris 授權只上 staging）。production 只能整站發布，會一起帶上 2026-12-10 09:38 UTC 之後修改的非草稿頁：首頁、`customer-success-stories`、`customer-event`、`amy`（`amy` 12-14 07:49 UTC 仍有修改，可能有人正在編輯）。Terris 在 staging 確認後才發布 |
-| P1 | Terris 在 staging 看首頁夥伴回饋區（https://jubo-health.webflow.io/） | agent 已用 Playwright 確認：兩排反向移動、進場後卡片可見、hover 上抬 6px、手機改 scroll-snap、無溢出、無 JS 錯誤。剩 Terris 目視：漸層漂移、進場節奏、四個斷點觀感 |
-| P1 | Terris 在 staging 看客戶故事頁方案 E（https://jubo-health.webflow.io/customer-success-stories） | agent 已用 Playwright 確認分頁切換、白色玻璃目前分頁、`#partner-feedback`、藍底按鈕、三種寬度版面（見[現況](current-state.md)）。剩 Terris 目視，並確認[規劃 §10](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) 中代為決定的五項 |
+| P0 | 明確授權 production Publish | staging 已於 2026-12-14 07:53:55 UTC 發布（Terris 授權只上 staging）。production 只能整站發布，會一起帶上 2026-12-10 09:38 UTC 之後修改的非草稿頁：首頁、`customer-success-stories`、`customer-event`、`amy`（`amy` 12-14 07:49 UTC 仍有修改，可能有人正在編輯）。Terris 已在 staging 確認兩頁沒問題，但還沒有授權 production。另外首頁資安區上移（2026-12-14，Designer）還沒上 staging，production 發布會一起帶上 |
 | P1 | 草稿頁善後 | 正式首頁版本確認後：刪除草稿頁、`i-01561aa9`、`i-c6a6fd0a`；`i-3516cd82` 的 scope 移除草稿頁（不刪）。需 Terris 確認 |
 | P1 | 新候選證言 1 則（2026Q4 最新故事表，住宿型機構主任：行政・公文作業／教育訓練積分同步／班表） | 客戶同意具名、機構正式名稱確認後才加卡；以替換為原則（建議換掉三則 AI 智慧交班之一），總數維持 14 則。由 Terris 決定 |
 | P1 | Terris 確認夥伴回饋牆規劃其餘項目 | [規劃文件](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) §10「仍待確認」五項有答案 |
@@ -36,4 +34,6 @@ class 與專案資料夾仍叫 `home-notes`（小紙條時期的名字），文�
 | 2026-12-14 | 搬進正式首頁（Designer） | 見 [現況](current-state.md) 的位置與動畫；未發布 |
 | 2026-12-14 | 客戶故事頁改版方案 E（Designer） | 見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md) |
 | 2026-12-14 | staging 發布（首頁夥伴回饋區、客戶故事頁方案 E） | 07:53:55 UTC；正式網域未動。見[部署紀錄](deployment.md) |
+| 2026-12-14 | Terris 在 staging 驗收首頁與客戶故事頁 | Terris：「首頁跟客戶故事都沒問題」。agent 的 Playwright 驗收見[現況](current-state.md) |
+| 2026-12-14 | 首頁資安區移到產品區塊下方（Designer） | 見[歷程](changelog.md)；未發布 |
 | 2026-12-14 確認 | ISO/IEC 29191 徽章上線 | production 與 staging 首頁都讀到 `jubo-cert-iso-29191-slate-v3`（production 發布日早於本次檢查，確切日期未記錄） |

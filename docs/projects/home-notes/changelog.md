@@ -1,5 +1,15 @@
 # 歷程
 
+## 2026-12-14：Terris 驗收 staging；首頁資安區上移（Designer，未發布）
+
+1. Terris：首頁與客戶故事頁在 staging 都沒問題。這不是 production 授權。
+2. Terris：把首頁資安卡片往上移，放在產品區塊（`section_tab`，`#home-platform`，照護管理系統／Jubo AI 切換）下面，讓產品相關的內容集中。
+3. 移動前檢查：Slater 程式以 `#home-platform`、`#home-big-text`、`[data-tabs-trigger]` 加 IntersectionObserver 觸發，不依賴區塊順序，也沒有引用資安區；`section_home-security`、`section_tab`、`section_big-text` 都沒有背景色，移動後不會出現色塊接縫；資安區的 IX3 以元素為目標，移動不影響。
+4. `move_element`：`section_home-security`（`09443b2e-ec9e-3a43-1d47-474ad19d7547`）移到 `section_tab`（`4209bbdd-8cdf-a57c-0764-23f25a2ca545`）之後。讀回順序：…`section_client-logo` → `section_tab` → `section_home-security` → `section_big-text` → …→ `section_home-notes` → `section_faq`。沒有修改任何 class、Component 或 interaction。
+5. 預覽：用 staging 首頁 HTML 在載入前把資安區搬到新位置，以 Playwright 看 1440／900／390。桌機與平板：產品卡片 → 資安卡 → 大字跑馬燈，間距正常；夥伴回饋接 FAQ 沒有接縫；無溢出、無 JS 錯誤。
+6. 既有狀況（未改）：手機（≤479）`section_tab` 的內容是隱藏的，只剩上下 padding 約 96px；手機上資安卡會直接接在投資人 logo 之後。
+7. 未發布（staging、production 皆未）。
+
 ## 2026-12-14：staging 發布（首頁夥伴回饋區、客戶故事頁方案 E）
 
 1. Terris：「改完之後可以上到staging」。只授權 staging。
