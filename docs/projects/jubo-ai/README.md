@@ -1,8 +1,10 @@
 # Jubo AI：照護知識、資料與應用
 
-狀態：**Webflow Draft `/ai/jubo-ai-v2` 為原生動態頁；2026-10-28 主視覺改為長虹玻璃後的 S 形流動光帶；2026-10-31 依 Plaud／What Ships 影片研究加入 Amy 人物開場、N.Copilot 來源卡片、點陣漣漪，未 Publish，待 Terris 在 Designer 預覽目視**。
+狀態：**2026-12-14 提出 Hub 架構改版提案與本機原型 v12（星芒改為整個 Jubo AI 的標誌、新增 AI 功能目錄），待 Terris 審閱，Webflow 未操作。** Draft 現況不變：**Webflow Draft `/ai/jubo-ai-v2` 為原生動態頁；2026-10-28 主視覺改為長虹玻璃後的 S 形流動光帶；2026-10-31 依 Plaud／What Ships 影片研究加入 Amy 人物開場、N.Copilot 來源卡片、點陣漣漪，未 Publish，待 Terris 在 Designer 預覽目視**。
 
 - 工作分支：v1–v6 在 `claude/jubo-ai-agentic-redesign`（[Draft PR #24](https://github.com/TerrisLiao/jubo-webflow/pull/24)）；v7 在平台指定分支 `claude/confident-ramanujan-fivatw`，以 PR #24 head `e6a6c0e` 為基底接續，未改寫原分支。
+- 2026-12-14 起的架構提案在平台指定分支 `claude/inspiring-cori-j63698`，以 `claude/confident-ramanujan-fivatw` head `e6bddc1` 快轉後接續，未改寫原分支。
+- **架構提案（待審）**：[AI 功能目錄與統一標誌](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)；原型 `custom-code/poc/jubo-ai-hub-v12.html`；驗收 `tools/verify-jubo-ai-hub-v12.js`。
 - **現行版本：原生動態頁**，來源 `custom-code/jubo-ai-film/`（sections、page.css、head.html、motion.js、build.py）；[分鏡、Webflow 實作、驗收與限制](reference/原生動態頁_IX3與GSAP_2026-10-19.md)。驗收 `tools/verify-jubo-ai-film.js`。
 - 前一版原型 v11：`custom-code/poc/jubo-ai-agentic-v11.html`；[主視覺、技術圖與資安頁差異](reference/原型v11長虹玻璃思考光與技術圖_2026-10-19.md)。
 - v10（配色基礎）：`custom-code/poc/jubo-ai-agentic-v10.html`；[Mobbin 參考與視覺調整](reference/原型v10暖白底與Mobbin參考_2026-10-19.md)。
@@ -12,6 +14,10 @@
 - **Webflow Draft**：[`/ai/jubo-ai-v2` Designer](https://jubo-health.design.webflow.com/?pageId=6a8e58aec01bc6cda7004324) 已依授權覆蓋為原生動態頁，未發布。隔離預覽 `/jubo-ai-v3-preview` 仍為 v6 iframe，未動。
 - v6 紀錄：[架構、參考與驗收](reference/原型v6極簡質感與驗收_2026-10-15.md)。v2–v6 與品牌 SVG 保留未改；[v4 歷史驗收](reference/原型v4架構與驗收_2026-10-14.md)、[v3 原交接](reference/codex-v3-交接.md)、[原 Draft 承載紀錄](reference/Webflow原型預覽草稿_2026-10-14.md)。
 - 接手先讀 AGENTS.md → current-state → tasks → decisions。
+
+## Hub 架構提案（2026-12-14，待審）
+
+Terris 指示：N.Copilot 保留文字標，藍色星芒改為整個 Jubo AI 的標誌；AI 功能會一項一項上線，要有一個地方歸納與介紹（科技感、SaaS）。現行 Draft 是 11 個場景的捲動影片，每加一項功能就要加一段動畫，也沒有索引。提案把 `/ai/jubo-ai` 改成 Hub：Hero 產品示意（按下 → 星芒思考 → 產出 → 人員確認）、三個理由、**AI 功能目錄（CMS，依產品線篩選）**、旗艦應用分頁（Amy／iBee／N.Copilot）、最新上線。桌機由約 39 個螢幕高縮到約 5 個。「自家訓練」的說法在研發與資安確認前不寫。[提案、Mobbin 參考、CMS 欄位、待確認事項](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)
 
 ## 產品畫面卡片（2026-10-31，現行）
 

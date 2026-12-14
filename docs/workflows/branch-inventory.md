@@ -91,3 +91,4 @@
 ## 進行中分支登記（2026-10-19）
 
 - `claude/confident-ramanujan-fivatw`：平台指定分支，用於 Jubo AI 頁 v7–v11 精修與原生動態頁（Draft `/ai/jubo-ai-v2`，未發布）。以 `claude/jubo-ai-agentic-redesign`（PR #24）head `e6a6c0ec77761e1ef0c80e950f26aaa91ee183d1` 快轉後接續提交；原分支與 PR #24 未改寫。細節見 [Jubo AI 專案](../projects/jubo-ai/README.md)。
+- `claude/inspiring-cori-j63698`（2026-12-14 登記）：平台指定分支，用於 Jubo AI Hub 架構提案與本機原型 v12（統一標誌、AI 功能目錄）；Webflow 未操作。以 `claude/confident-ramanujan-fivatw` head `e6bddc147dd2380bb310d2bb42863b9ff3fa04ce` 快轉後接續提交，原分支未改寫。細節見 [Jubo AI 專案](../projects/jubo-ai/README.md)。

@@ -2,6 +2,9 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
+| Git（Hub 架構提案與原型 v12） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR | 2026-12-14 | 遠端 head 以 push 後讀回為準 |
+| 本機瀏覽器（原型 v12） | `tools/verify-jubo-ai-hub-v12.js`：1440×900、991×800、375×812、減少動態全部通過 | 2026-12-14 | [提案 §9](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md#9-原型說明與驗收)；未做真機與 Lighthouse |
+| Webflow（Hub 架構提案） | **未操作**。只讀取：Draft `/ai/jubo-ai-v2` 頁面設定與 footer、CMS Collection 清單與欄位 | 2026-12-14 | Draft 最後更新仍為 2026-10-31；未 Publish |
 | Git（產品畫面卡片） | 提交並推送至 `claude/confident-ramanujan-fivatw`；未開 PR | 2026-10-31；`motion.js` 固定於 `db02b60` | 遠端 head 以 push 後讀回為準 |
 | Webflow 頁面資料（產品畫面卡片） | Draft `/ai/jubo-ai-v2`：data、caps、suite、amy、ibee 五個 section 替換並讀回；81 個新 class；`sync`／`sync-fin` tiny 斷點；head、footer（jsDelivr `db02b60`＋SRI，CDN 逐位元組一致） | 2026-10-31 | 畫布未目視；未 Publish |
 | Git（產品影片情境） | 提交並推送至 `claude/confident-ramanujan-fivatw`；未開 PR | 2026-10-31；`motion.js` 固定於 `10cf693` | 遠端 head 以 push 後讀回為準 |

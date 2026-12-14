@@ -4,6 +4,12 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | **Hub 架構提案：統一標誌＋AI 功能目錄（Mobbin 參考、架構、優化清單、本機原型 v12）** | Claude | 提案附參考連結；原型四種情境驗收；Webflow 不動 | 完成 2026-12-14：[提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)、`custom-code/poc/jubo-ai-hub-v12.html`、`tools/verify-jubo-ai-hub-v12.js`。**待 Terris 審閱** |
+| P0 | 決定是否採用 Hub 架構、Jubo AI 鎖定組合、是否新開 Collection「AI 功能」 | Terris | 寫入 decisions | 待決定；見提案 §10。鎖定組合與長照廣告落地頁 v8.2 的四個選項一起定 |
+| P0 | 各產品線確認 AI 功能清單（對外名稱、上線狀態、月份、可否公開） | Terris／各線 PM | 目錄 11 筆逐筆確認；「語音輸入」狀態 | 待辦；原型資料取自 2026-10-14 研究彙整與 2026-12 會議 |
+| P0 | 確認「自家訓練」可對外說到哪 | 研發／資安窗口 | 回答提案 §5 四個問題 | 待辦；確認前頁面不寫訓練 |
+| P1 | 方向採用後：建立 Collection 與 Draft 頁，驗證目錄篩選與介紹頁範本 | 未認領 | 原生元素；讀回；未 Publish | 等上面三項 |
+| P1 | 改寫 `custom-code/brand/n-copilot/README.md`（星芒歸屬改為 Jubo AI） | 未認領 | 與設計確認後更新；不改 SVG 幾何 | 等鎖定組合定案 |
 | P0 | SharePoint／Teams AI 策略、AI 功能、Amy／iBee 研究 | Claude | 事實附出處；分可公開／需核准 | 完成：`reference/研究彙整_2026-10-14.md` |
 | P0 | Mobbin 參考 | Claude | 每項附連結與用途 | 完成（收藏連結待 Terris 提供） |
 | P0 | 設計方向與 Section Flow | Claude | 七項定義＋段落表 | 完成；7 題已裁決（2026-10-14，見 decisions） |

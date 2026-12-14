@@ -144,3 +144,11 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - page.css 清掉 30 個不再使用的 class 規則，head.html 改為卡片狀態規則。
 - Webflow Draft：五個 section 先插入新版、讀回後再移除舊版；新增 81 個 class；`sync`／`sync-fin` 的 tiny 斷點更新；head、footer（`db02b60`＋SRI）已讀回；未 Publish。驗收腳本全部通過。
 
+## 2026-12-14 — 檢查 Draft 現況，提出 Hub 架構提案與原型 v12
+
+- Terris 請檢查新版頁面並對照 2026-12 會議（統一 Jubo AI logo、強調自家訓練與原生整合、logo 思考動態）。讀回 Webflow：Draft `/ai/jubo-ai-v2` 自 2026-10-31 後未變更、未發布，footer 與 repo 紀錄一致；本機重建預覽在 1440×900 無 JS 錯誤。差距：頁面沒有 Jubo AI 標誌、一頁 7 個 AI 名稱、首屏思考列落在下緣、思考感沒有連到標誌。
+- Terris 決定：N.Copilot 保留文字標，星芒改為整個 Jubo AI 的標誌；並提出要有一個地方歸納陸續上線的 AI 功能（科技感、SaaS）。
+- 以 Mobbin 找功能目錄、套件分頁、更新紀錄、思考狀態、與外部 AI 對照五類參考；讀回站上 CMS（14 個 Collection；「功能介紹」23 筆皆屬三個產品線，沒有任何一筆掛在「Jubo AI」類別）。
+- 新增[架構提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)：品牌架構、Hub 段落、CMS 欄位、兩個溝通重點的寫法、思考動態規格、優化清單、待確認事項。
+- 新增本機原型 `custom-code/poc/jubo-ai-hub-v12.html`：星芒 +「Jubo AI」頁內導覽、Hero 示範（idle → thinking → done）、三張理由卡、11 筆功能目錄與產品線篩選、功能介紹彈窗、旗艦應用分頁、最新上線、架構標註層。新增 `tools/verify-jubo-ai-hub-v12.js`，1440／991／375 與減少動態全部通過。
+- 分支：平台指定 `claude/inspiring-cori-j63698`，由 `claude/confident-ramanujan-fivatw` head `e6bddc1` 快轉後接續。Webflow 未寫入任何內容，staging／production 未發布。
