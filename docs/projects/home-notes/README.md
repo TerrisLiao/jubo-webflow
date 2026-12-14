@@ -4,10 +4,10 @@
 
 讀取順序：[現況](current-state.md) → [待辦](tasks.md) → [部署](deployment.md) → [決策](decisions.md) → [歷程](changelog.md)。
 
-- 工作分支：`claude/wizardly-euler-pkb3in`（自 master `6b84235` 起）
-- 狀態：**已建在 Webflow 草稿頁，未發布，未進正式首頁**（2026-11-11）
+- 工作分支：`claude/wizardly-euler-pkb3in`（2026-11-11，自 master `6b84235` 起）；`claude/eloquent-brahmagupta-imxgdo`（2026-12-14，合併前者後記錄搬進正式首頁）
+- 狀態：**已搬進正式首頁的 Designer，未發布**（2026-12-14）。草稿頁仍在，待刪除
 - 客製程式：[`custom-code/home-notes/`](../../../custom-code/home-notes/README.md)
 
 ## 不放進 repo 的資料
 
-卡片上的客戶姓名、機構名與引言草稿**尚未取得客戶授權**，不提交到 Git。來源是 CS 的「The Jubo Story 故事收集區」試算表；2026 年四季的盤點表（60 則，A 級 41 則）由 Terris 保存。Webflow 草稿頁上已有 14 則的文字，取得授權前不得發布。
+卡片上的客戶姓名、機構名與引言草稿**尚未取得客戶授權**，不提交到 Git。來源是 CS 的「The Jubo Story 故事收集區」試算表；2026 年四季的盤點表（60 則，A 級 41 則）由 Terris 保存。Webflow 正式首頁（Designer）與草稿頁上各有同一份 14 則的文字。2026-12-14 Terris 表示已確定可上線；逐則授權紀錄以 Terris 保存的確認表為準。

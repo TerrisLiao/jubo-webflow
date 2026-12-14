@@ -92,4 +92,10 @@
 
 | 分支 | 基底 | 用途 | 狀態 |
 |---|---|---|---|
-| `claude/wizardly-euler-pkb3in` | master `6b84235` | [首頁現場小紙條](../projects/home-notes/README.md)：專案文件與 `custom-code/home-notes/` | 進行中；Webflow 內容在草稿頁，未發布 |
+| `claude/wizardly-euler-pkb3in` | master `6b84235` | [首頁現場小紙條](../projects/home-notes/README.md)：專案文件與 `custom-code/home-notes/` | 2026-12-14 已併入 `claude/eloquent-brahmagupta-imxgdo`（fast-forward） |
+
+## 2026-12-14 新增工作分支
+
+| 分支 | 基底 | 用途 | 狀態 |
+|---|---|---|---|
+| `claude/eloquent-brahmagupta-imxgdo` | master `6b84235`，fast-forward 合併 `claude/wizardly-euler-pkb3in` `ba2b092` | [首頁夥伴回饋](../projects/home-notes/README.md)搬進正式首頁的紀錄 | 進行中；Webflow 正式首頁 Designer 已放上，未發布；未開 PR |

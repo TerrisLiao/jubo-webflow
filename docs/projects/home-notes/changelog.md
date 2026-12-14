@@ -1,5 +1,30 @@
 # 歷程
 
+## 2026-12-14：搬進正式首頁（Designer，未發布）
+
+Terris：首頁草稿頁的夥伴回饋區已確定可上線，搬進正式首頁，搬之前檢查有沒有未解決的問題。
+
+上線前檢查：
+1. 讀 Git 與 Webflow。home-notes 文件只在未合併的 `claude/wizardly-euler-pkb3in`（另有整合分支 `claude/intelligent-heisenberg-jdd14j` 內容相同）；本分支 fast-forward 合併前者。
+2. 草稿頁讀回：14 則卡片、Embed code 與 repo 的 `home-notes-embed.html` 相同（去掉註解與縮排）。
+3. ISO/IEC 29191 徽章：production 與 staging 首頁都已有，原 P0 待辦已過時。
+4. 已發布 CSS（production `2e089b1f8`、staging `5170540c9`）已含全部 `home-notes_*` class；`mask-image` 帶 `-webkit-` 前綴輸出。原「未驗證」一項解決。
+5. production 與 staging 首頁 HTML 只差圖片 `sizes` 與 CSS hash，首頁沒有其他待上線的內容差異。
+6. 發布範圍：非 Enterprise，不能單頁發布。正式網域最後發布 2026-12-10 09:38 UTC、staging 2026-12-11 06:09 UTC；之後有修改的頁面：`customer-event`、`amy`（12-14）、正式首頁（12-11）。整站發布會一起帶上。
+7. Playwright 在 production 首頁注入本區：桌機 1440、手機 iPhone 13 都無溢出、無新增 console 錯誤，兩排反向移動，手機改 scroll-snap，字型 JuboFont。頁面原本就有的 GTM、Cloudflare 請求被 agent 代理擋下，與本區無關。
+8. 無障礙：功能名對比 4.04:1（低於 AA）、沒有可見暫停按鈕。屬設計決定，只列出。
+9. Slater 選擇器（`custom-code/slater-selectors.md`）沒有任何 `home-notes` 相關項目，不衝突。
+
+搬移：
+10. 從草稿頁區塊樹產生 HTML（含客戶資料，只放 agent 暫存區），在正式首頁 `section_cases-slider` 之後以 `data_whtml_builder` 重建；未帶 css，沒有新增或修改 class。
+11. 以 `data_element_builder` 建 HtmlEmbed（`8ca2c382-17e0-346e-151b-af2bda335a53`），讀回 code 與草稿頁相同。
+12. 讀回比對正式首頁與草稿頁：型別、class、屬性、標籤、標題層級、文字 0 差異（各 71 個文字節點、1 個 Embed）。
+13. IX3：新建 `i-a2c98656`（進場）、`i-205b1e3d`（漸層漂移），目標改為正式首頁 element；`i-3516cd82`（hover，class 目標）scope 加入正式首頁。
+14. 未 Publish（staging、production 皆未）。草稿頁與其 interaction 保留，待 Terris 確認後刪除。
+
+證言更新：
+15. Terris 貼上 CS 故事表最新版（2026Q4）。草稿上的 14 則都出自這份表，內容仍相符。其餘新列只有 1 則適合做卡片（住宿型機構主任，行政・公文作業等三項功能），需客戶同意具名與機構正式名稱後再加；其他列是 CS 導入紀錄、功能需求或客服說明，沒有客戶原話，不適合。客戶姓名與機構名不記在 repo。
+
 ## 2026-11-11
 
 1. 讀 CS 故事收集表（2025Q2–2026Q4，約 114 則）。2026 年 60 則分級：A 41、B 9、C 10。
