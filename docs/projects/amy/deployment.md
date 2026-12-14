@@ -3,8 +3,8 @@
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
 | Git commit／PR | 文件已提交到 `claude/upbeat-goodall-cy54e4`；第二輪（額度卡、FAQ 置中、Hero 捲動移出）與第三輪（官網規範、S4 步驟動畫原始碼 `custom-code/amy-mg/`）在 `claude/festive-brown-gzyo14`，無 PR | 2026-12-14 | 本目錄 |
-| Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出；第三輪：六個 Section Tag、顏色改綁 Variables、膠囊改 section_tag 規格、刻度條改原生流動層＋IX3（刪除 CSS embed）；S4 爆炸圖改成 Jubo／i照護 兩張步驟動畫卡＋兩個 IX3，刪除爆炸圖兩個 embed | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
-| staging | 已發布（使用者授權「上到 staging」）。整站發到 `jubo-health.webflow.io`，沒有發正式網域；Designer 裡其他頁面尚未發布的修改也一起上了 staging（例如首頁夥伴回饋區）。`/weconnectcare` 是草稿頁，staging 上為 404 | 2026-12-14 08:19:20 UTC（台灣 16:19） | 頁面 HTML 的 Last Published；`get_site` 正式網域仍是 2026-12-10；Playwright 開 staging `/ai/amy` 1440／390：S4 兩張步驟卡動畫會播放、h3 為 balance、S4 無 embed、無頁面錯誤 |
+| Webflow Designer | 正式頁 `/ai/amy` 已改文案、SEO、圖片、淺色額度流程、恢復報告動畫；A＋B 版面調整（爆炸圖內容、S5 截圖卡、手機比較表、Hero 圖、新段落、間距）；額度卡縮小＋平面流動刻度條＋膠囊改 section_tag 規格、移除「已內建」；FAQ 改回置中；Hero 浮動圖改跟著捲動、往中間靠、IX3 捲動移出；第三輪：六個 Section Tag、顏色改綁 Variables、膠囊改 section_tag 規格、刻度條改原生流動層＋IX3（刪除 CSS embed）；S4 爆炸圖改成 Jubo／i照護 兩張步驟動畫卡＋兩個 IX3，刪除爆炸圖兩個 embed；staging 發布後：i照護 卡片背景改綠（`is-amy-icare`），兩張卡 tag 的「01」「02」已在 Designer 拿掉（讀回為「Jubo 居服系統」「i照護 居服系統」） | 2026-12-14 | `get_all_elements`、`get_page_metadata` 讀回 |
+| staging | 已發布（使用者授權「上到 staging」）。整站發到 `jubo-health.webflow.io`，沒有發正式網域；Designer 裡其他頁面尚未發布的修改也一起上了 staging（例如首頁夥伴回饋區）。`/weconnectcare` 是草稿頁，staging 上為 404。**之後 Designer 又有修改（i照護 卡片綠色背景、tag 拿掉編號），staging 尚未更新** | 2026-12-14 08:19:20 UTC（台灣 16:19） | 頁面 HTML 的 Last Published；`get_site` 正式網域仍是 2026-12-10；Playwright 開 staging `/ai/amy` 1440／390：S4 兩張步驟卡動畫會播放、h3 為 balance、S4 無 embed、無頁面錯誤 |
 | production | 未發布 | — | 需 Terris 授權；下一次整站 Publish 會一併帶上 |
 
 - 修改範圍：`/ai/amy` 頁面元素文字與連結、component instance 的 prop 值（CTA Button、CTA Section、Section Tag）、圖片 alt、頁面 SEO／OG、頁面 JSON-LD schema markup（BreadcrumbList 不變；SoftwareApplication 移除 offers；FAQPage 與頁面 FAQ 一致）。
@@ -22,8 +22,8 @@
   - 刪除：HtmlEmbed `e093a663-6e02-d13b-1ced-12f1b350690e`（刻度條 CSS keyframes）。
   - 頁面上沒有元素使用、先不動的 class：`amy-lens_meta-tag`、`price-badge`、`compare-amy-bg`、`hero-content`、`hero-image`。
 - S4 步驟動畫（使用者 2026-12-14 確認 GIF 後寫入）：
-  - 新元素：`product-scroll-card_list` `5d314996-231b-dcd2-7dde-0c0d018c8c55`（S4 `product-features-cards_component` `f000ca8a-cf79-85ef-5795-db2f5fc035eb` 內，`stats_grid` 之後），內含兩張 `product-scroll-card_item`（combo `is-fl-2` `…8b7e`、`is-fl-3` `…8c54`，重用安心寶頁漸層），舞台外框 `image-wrapper.is-layered` `…8b7d`／`…8c53`。64 個動畫目標的 id 在 `custom-code/amy-mg/ids.txt`。
-  - 新 class：`amy-mg*` 130 個（舞台內元素）、`amy-mg_title`（兩個 h3 `…8a72`／`…8b83`，`text-wrap: balance`，避免標題最後一字單獨一行）。
+  - 新元素：`product-scroll-card_list` `5d314996-231b-dcd2-7dde-0c0d018c8c55`（S4 `product-features-cards_component` `f000ca8a-cf79-85ef-5795-db2f5fc035eb` 內，`stats_grid` 之後），內含兩張 `product-scroll-card_item`（卡片一 combo `is-fl-2` `…8b7e`，重用安心寶頁漸層；卡片二 `…8c54` 原本用 `is-fl-3`，2026-12-14 staging 發布後改成本頁 combo `is-amy-icare`），舞台外框 `image-wrapper.is-layered` `…8b7d`／`…8c53`。64 個動畫目標的 id 在 `custom-code/amy-mg/ids.txt`。
+  - 新 class：`amy-mg*` 130 個（舞台內元素）、`amy-mg_title`（兩個 h3 `…8a72`／`…8b83`，`text-wrap: balance`，避免標題最後一字單獨一行）、`product-scroll-card_item.is-amy-icare`（id `b3fd52ba-ab6b-7bda-02df-33e6727d721f`，i照護 卡片綠色背景，`radial-gradient` 三層結構照抄 `is-fl-3`，色票 `#a9e5c0`／`#b8efd8`／`#b3dec5`，small 斷點同樣照抄直向版；站上沒有綠色 Variable，比照 `is-fl-*` 直接寫色碼）。共用 combo `is-fl-3` 未修改。
   - IX3 `i-899adc6c`「Amy S4 · 01 Jubo 居服系統 步驟 (IX3)」（77 個 action）、`i-e033bed4`「Amy S4 · 02 i照護 居服系統 步驟 (IX3)」（58 個 action）：只套本頁，scroll 進入播放、離開暫停，12 秒一輪 repeat −1，減少動態 dont-animate。
   - 刪除：HtmlEmbed `36e9cac2-efb6-1262-2770-09b38703f385`、`cd50f668-e399-4d8b-ff3a-88ba3ee0a6c1`（報告爆炸圖）。讀回：S4 只剩 section header、`stats_grid`、步驟卡；全頁已沒有 HtmlEmbed。
 - 刪除元素：S6 卡片一原本的「／20 次」String（`79ec4dc3-0acb-39e0-ff93-27f1b52c6465`）。

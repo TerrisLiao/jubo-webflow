@@ -31,3 +31,4 @@
 | 2026-12-14 | 刻度條流動改用原生流動層＋IX3，刪除 CSS keyframes embed | 採用 | 鐵律：禁止用 HtmlEmbed 畫版面 | HtmlEmbed `<style>` |
 | 2026-12-14 | S4 報告爆炸圖改成 Jubo／i照護 兩張步驟動畫，版型沿用住宿型安心寶頁 scroll card，原生元素＋IX3 | 採用（使用者看過 GIF 後同意，已寫入 Designer） | 使用者提議參考住宿型安心寶頁 | 報告爆炸圖 HtmlEmbed（已刪除） |
 | 2026-12-14 | 步驟卡 h3 加本頁 class `amy-mg_title`（`text-wrap: balance`），文案不改 | 採用 | 套站上 CSS 檢查時，1440 寬兩個標題最後一字單獨一行 | 安心寶頁 h3 不掛 class |
+| 2026-12-14 | i照護 步驟卡背景改用 i照護 綠色漸層，新增本頁 combo `is-amy-icare`（漸層結構照抄 `is-fl-3`，只換色）；站上沒有綠色 Variable，比照 `is-fl-*` 直接寫色碼 | 採用 | 使用者：i照護 的顏色改成它的綠色（背景）。本地套站上 CSS 比較三組綠，選跟 Jubo 卡 `is-fl-2` 濃淡最接近的一組 | 沿用共用 `is-fl-3` 藍紫；直接改 `is-fl-3`（共用 combo，不可改）；新增綠色 Variable（動到站點 Variables） |

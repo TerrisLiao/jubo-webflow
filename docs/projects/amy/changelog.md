@@ -57,3 +57,7 @@
   - 套站上 CSS 截圖時發現兩個 h3 最後一字單獨一行，新增 `amy-mg_title`（`text-wrap: balance`）套在兩個 h3。
   - 未發布。
 - 使用者授權「上到 staging」：2026-12-14 08:19:20 UTC 整站發布到 `jubo-health.webflow.io`（不含正式網域），用 Playwright 在 staging 確認 S4 步驟動畫會播放；Notion 同步報告的 Amy 段落與各項 staging 狀態一併更新。
+- i照護 步驟卡背景改綠（staging 發布後，Designer 已改、未發布）：
+  - 新增本頁 combo `product-scroll-card_item.is-amy-icare`（`b3fd52ba-…`），main 與 small 漸層結構照抄 `is-fl-3`，色票 `#a9e5c0`／`#b8efd8`／`#b3dec5`；卡片二 item `…8c54` 改掛這個 combo，讀回確認，共用 `is-fl-3` 未修改。
+  - 本地套站上 CSS 跑 `sitecheck.js`（1440／991／390）：舞台都在卡內、無文字裁切、無錯誤。
+  - 讀回發現兩張卡 tag 已在 Designer 拿掉「01」「02」，`build_wf.py` 同步。

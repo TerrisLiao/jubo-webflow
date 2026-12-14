@@ -5,7 +5,7 @@
 舞台內容是**原生元素＋IX3**，不用 HtmlEmbed、不用自訂程式碼。
 
 - 卡片一（`amy-mg1`，combo `is-fl-2`）：Jubo 居服系統。下拉選個案 → 按「AI 生成訪前重點報告」→ Amy 取得並分析 → 五段重點報告。
-- 卡片二（`amy-mg2`，combo `is-fl-3`）：i照護 居服系統。個案頁按「AI特助」→ 右側開啟 Amy → 三段整理脈絡 → 出發前一頁看完。
+- 卡片二（`amy-mg2`，本頁 combo `is-amy-icare`，i照護 綠色漸層）：i照護 居服系統。個案頁按「AI特助」→ 右側開啟 Amy → 三段整理脈絡 → 出發前一頁看完。
 - 畫面是依 PPT／Figma 重繪的示意畫面，個案與機構都是虛構，舞台內標「示意畫面」。
 
 ## 狀態（2026-12-14）
@@ -13,7 +13,7 @@
 | 層次 | 狀態 |
 |---|---|
 | Git | 原始碼在本資料夾；產物（`spec.json`、`preview.html`、`wf_payload.json`、`wf_build.*`、`ix3_payload.json`、截圖）不進 Git |
-| Designer | 已寫入正式頁 `/ai/amy`（Page `6a7d2bb3988626e4f0d4c693`），爆炸圖 embed 已刪除；Designer 內未截圖（`element_snapshot_tool` 失敗） |
+| Designer | 已寫入正式頁 `/ai/amy`（Page `6a7d2bb3988626e4f0d4c693`），爆炸圖 embed 已刪除；Designer 內未截圖（`element_snapshot_tool` 失敗）。staging 發布後又改了一項：i照護 卡片背景改成綠色（combo `is-amy-icare`），這項還沒上 staging |
 | staging | 已發布：2026-12-14 08:19:20 UTC（台灣 16:19），使用者授權，整站發到 jubo-health.webflow.io。Playwright 在 staging 實測：兩張卡的動畫會播放、h3 為 balance、S4 沒有 embed、無頁面錯誤 |
 | production | 未發布 |
 
@@ -23,7 +23,7 @@ Designer 元素與互動：
 - 卡片一 item `…8b7e`、舞台外框 `image-wrapper.is-layered` `…8b7d`、h3 `…8a72`；卡片二 item `…8c54`、舞台外框 `…8c53`、h3 `…8b83`（前綴都是 `5d314996-231b-dcd2-7dde-0c0d018c`）。
 - 64 個動畫目標的 `data-mg` 對應 element id 記在 `ids.txt`。
 - IX3 `i-899adc6c`「Amy S4 · 01 Jubo 居服系統 步驟 (IX3)」（timeline `t-91106e23`，77 個 action）；IX3 `i-e033bed4`「Amy S4 · 02 i照護 居服系統 步驟 (IX3)」（timeline `t-500f1ff3`，58 個 action）。只套本頁；觸發是各自的舞台外框，scroll 進入（top 85%）播放、離開（bottom 15%）暫停；12 秒一輪、repeat −1；減少動態 dont-animate。
-- 新 class：`amy-mg*` 共 130 個（舞台內元素），加上 `amy-mg_title`（h3，`text-wrap: balance`）。重用但沒改的 class：`product-scroll-card_list`／`_item`／`_content-left`、`is-fl-2`、`is-fl-3`、`section_tag`、`text-size-tiny`、`List`、`text-size-medium`、`text-size-regular`、`image-wrapper.is-layered`。
+- 新 class：`amy-mg*` 共 130 個（舞台內元素），加上 `amy-mg_title`（h3，`text-wrap: balance`）與 `product-scroll-card_item.is-amy-icare`（卡片二背景，`radial-gradient` 三層結構照抄 `is-fl-3`，色票 `#a9e5c0`／`#b8efd8`／`#b3dec5`，small 斷點同樣照抄直向版）。卡片二原本用的共用 combo `is-fl-3` 沒有修改，本頁已不再使用。重用但沒改的 class：`product-scroll-card_list`／`_item`／`_content-left`、`is-fl-2`、`section_tag`、`text-size-tiny`、`List`、`text-size-medium`、`text-size-regular`、`image-wrapper.is-layered`。
 
 ## 檔案
 
