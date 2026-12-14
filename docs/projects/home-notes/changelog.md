@@ -1,5 +1,28 @@
 # 歷程
 
+## 2026-12-14：客戶故事頁改版方案 E（Designer，未發布）
+
+設計：
+1. Terris 不喜歡第一版卡片牆截圖，要求參考 Mobbin 的 SaaS／AI 公司版面。本機做了 A、B、C 三案，Terris 偏好 Replit 那種帶漸層的質感、B 案大小混排的社群感，但 C 案要柔和、完整故事仍是重點。
+2. D 案（柔和社群牆）後，Terris 修正方向：以完整故事為主；封面不能跑版、破圖；用 switch 切到小紙條；小紙條先不做篩選。做成 E 案。
+3. Terris 貼回頁首原文案，指示不要任意刪除、先不做篩選、可以做到頁面上。A–E 預覽只在 agent 暫存區，未進 repo、未進 Webflow。
+
+施工（`/customer-success-stories`，page `6a1cd470a75f99c148ea2cfe`）：
+4. 施工前確認該頁最後修改日 2026-10-21，沒有人同時在改；頁面 JSON-LD 在頁面設定，不受版面調整影響。
+5. 頁首：新建 `customer-story_header`，把原 `section-header_wrapper`（加 combo `is-align-left.is-compact`）與「我想分享故事」按鈕搬進去。標籤、H1、兩段說明為原元素，文字未動。
+6. 建 Webflow Tabs（兩個分頁，第三個預設分頁已刪），把原 CMS 列表整個搬進第一個分頁；列表設定讀回不變。列表、項目、卡片、封面框、封面、標題區、標題各加 combo；本元素拿掉 `is-2col`。
+7. 每張卡片在封面框內加一張綁 CMS 封面欄位的模糊底圖（先建 Image 再用 `set_settings` 綁 `assetId`；建立時直接綁會回「不在 CMS context」），標題區加「閱讀完整故事 →」。
+8. 刪除清空後的 `_2col-sticky_component`。
+9. 第二分頁：一行說明＋ 14 則首頁卡片（與首頁同 class，加 combo `home-notes_item.is-grid`）。從首頁讀回內容產生，客戶資料只在 agent 暫存區；讀回 14 則文字與首頁一致，沒有產生重複 class。
+10. HtmlEmbed：大卡節奏、分頁目前狀態、`#partner-feedback` 深層連結。深層連結的點擊延到下一個 tick，避免早於 Webflow Tabs 初始化。
+11. 新增 10 個 base class、9 個 combo，清單見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)。沒有修改共用 Component、Variable 或既有 class。
+
+驗證：
+12. Data API 讀回結構、class、文字、CMS 綁定、Embed code。
+13. Designer 截圖工具（`element_snapshot_tool`、`designer_tool`）逾時，推測 Designer 沒有開著；改用本機重建：以 production 頁面 HTML 套上依 Designer 設定手寫的 CSS 與同一段 Embed。桌機 1440、平板 900、手機 390 版面正確、無溢出、無 JS 錯誤；封面 24 張全部載入且完整顯示。
+14. 已發布的 `webflow.js` 不含 Tabs 模組（全站之前沒有用 Tabs），本機預覽加了模擬 Tabs 的小程式才能測切換與深層連結；正式切換要在 Preview 或發布後確認。
+15. 未 Publish（staging、production 皆未）。
+
 ## 2026-12-14：搬進正式首頁（Designer，未發布）
 
 Terris：首頁草稿頁的夥伴回饋區已確定可上線，搬進正式首頁，搬之前檢查有沒有未解決的問題。

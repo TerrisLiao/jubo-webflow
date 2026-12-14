@@ -1,6 +1,6 @@
 # 現況
 
-文件更新日：2026-12-14（搬進正式首頁）。Webflow 讀回日：2026-12-14（Data API 讀回正式首頁元素、文字、Embed、IX3；**未在 Designer Preview 或任何已發布環境驗收**）。
+文件更新日：2026-12-14（搬進正式首頁；客戶故事頁改版方案 E）。Webflow 讀回日：2026-12-14（Data API 讀回正式首頁元素、文字、Embed、IX3；**未在 Designer Preview 或任何已發布環境驗收**）。
 
 ## 位置
 
@@ -10,6 +10,8 @@
   - 與草稿頁逐節點比對：型別、class、屬性、標籤、標題層級、文字 0 差異（各 71 個文字節點、1 個 Embed）；Embed code 讀回與草稿頁相同。
   - 首頁區塊順序：… `section_home-news` → `section_cases-slider` → `section_home-notes` → `section_home-security` → `section_faq`。
 - **草稿頁**「首頁（現場小紙條草稿）」`/home-notes-draft`，page id `6af435313191d17e194df8e1`，`draft: true`。原區塊 `cbf93a91-5abb-368b-911e-3344fcfef756`、Embed `c85b8868-4624-6379-19d8-02c2b23fe785` 仍在，待刪除。
+
+- **客戶故事頁** `/customer-success-stories`（page id `6a1cd470a75f99c148ea2cfe`，Designer，未發布）：方案 E 已施工。頁首（原文案不變）＋「完整故事／夥伴真心話」分頁；完整故事為原 CMS 列表改大小卡；夥伴真心話為首頁 14 則的靜態複本（`customer-story_notes` `1e03b296-2e67-27c6-c402-9d1b1142d2f8`）；Embed `e0b84b4d-a409-f28c-6eba-7908153c1cdd`。結構、class、驗證細節見[規劃 §0](reference/夥伴回饋牆與客戶故事頁整合_規劃.md)。改 14 則任何一則時，首頁與本頁要一起改。
 
 站台不是 Enterprise 方案：頁面分支不可用（`create_branch` 回 403），也不能單頁發布；任何發布都是整站。
 
@@ -78,6 +80,7 @@ section_home-notes                      底色：上段 30% 白（同 section_ca
 ## 尚未驗證
 
 - 正式首頁版本沒有人在 Designer Preview 看過。
+- 客戶故事頁方案 E 沒有人在 Designer 或 Preview 看過（Designer 截圖工具逾時，只做了本機重建預覽）。Webflow Tabs 切換、`#partner-feedback` 深層連結、卡片 hover 上抬要在 Preview 或發布後確認。
 - IX3 建立成功不等於有播放。要看：程式複製出來的第二組卡片有沒有吃到進場與 hover（Embed 在頁面解析時就複製，理論上早於 IX3 初始化）；hover 的上抬與程式的捲動是否互不干擾。只有發布後才能真正確認。
 
 ## 無障礙（已知、未改）
