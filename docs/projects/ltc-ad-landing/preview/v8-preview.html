@@ -147,14 +147,7 @@
 .ltc6-product_toast-title{color:var(--neutral--black);font-size:.875rem;line-height:1.35;font-weight:500;white-space:nowrap}
 .ltc6-product_toast-sub{color:var(--neutral--black-60);font-size:.75rem;line-height:1.35;white-space:nowrap}
 .ltc6-type_tabs{position:relative;z-index:1}
-.ltc6-type_menu{display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1rem;margin-bottom:1.25rem}
-.ltc6-type_tab{display:flex;align-items:center;grid-column-gap:1rem;width:100%;padding:.625rem 1.25rem .625rem .625rem;border:1.5px solid rgba(21,23,23,.08);border-radius:80rem;background-color:rgba(255,255,255,.55);color:var(--neutral--black);font-size:1rem;text-align:left;cursor:pointer;transition:background-color .3s,border-color .3s,box-shadow .3s}
-.ltc6-type_tab:hover{background-color:rgba(255,255,255,.9)}
-.ltc6-type_tab.is-ltc-on{border-color:var(--primary--accent);background-color:var(--neutral--white);box-shadow:0 14px 30px -20px rgba(0,120,140,.55)}
-.ltc6-type_tab-img{flex-grow:0;flex-shrink:0;flex-basis:auto;width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover}
-.ltc6-type_tab-text{display:flex;flex-direction:column}
-.ltc6-type_tab-name{font-size:1.125rem;line-height:1.35;font-weight:500}
-.ltc6-type_tab-sub{font-size:.8125rem;line-height:1.4;opacity:.72}
+.ltc6-type_switch{display:flex;justify-content:center;margin-bottom:1.5rem}
 .ltc6-type_panes{display:grid}
 .ltc6-type_pane.is-ltc-on{display:grid}
 .ltc6-type_visual{position:relative;min-height:34rem}
@@ -262,8 +255,6 @@
 .ltc6-product_card.is-main{grid-column-start:span 6;grid-column-end:auto}
 .ltc6-product_card{grid-column-start:span 3;grid-column-end:auto}
 .ltc6-hero_rings{top:50%;width:40rem;max-width:none}
-.ltc6-type_tab{flex-direction:column;justify-content:center;grid-row-gap:.5rem;padding:1rem .75rem;border-radius:1.25rem;text-align:center}
-.ltc6-type_tab-text{align-items:center}
 .ltc6-type_pane{grid-template-columns:1fr}
 .ltc6-type_visual{min-height:22rem}
 .ltc6-type_info{padding:2.5rem}
@@ -300,6 +291,7 @@
 .ltc6-hero_sub-line{display:inline}
 .ltc6-product_card{border-radius:1.5rem;grid-column-start:span 6;grid-column-end:auto}
 .ltc6-type_pane{border-radius:1.25rem}
+.ltc6-type_switch{display:block;margin-bottom:1rem}
 .ltc6-type_share{border-radius:1.25rem;left:.75rem;right:.75rem;bottom:.75rem;grid-template-columns:5rem 1fr;grid-column-gap:.875rem;padding:.75rem 1rem .75rem .75rem}
 .ltc6-book_card{border-radius:1.25rem;margin:-3rem .5rem 0;padding:1.75rem 1.25rem}
 .ltc6-product_card.is-main{grid-column-start:span 6;grid-column-end:auto}
@@ -318,22 +310,18 @@
 .ltc6-product_tiles-num{font-size:2.125rem}
 .ltc6-product_tiles-label{font-size:.875rem}
 .ltc6-product_logo-tile{width:3.5rem;height:1.875rem;padding:.3125rem .4375rem;border-radius:.4375rem}
-.ltc6-type_menu{grid-column-gap:.5rem}
-.ltc6-type_tab-img{width:2.75rem;height:2.75rem}
-.ltc6-type_tab-name{font-size:.9375rem}
-.ltc6-type_tab-sub{display:none}
 .ltc6-type_visual{min-height:17rem}
 .ltc6-type_share-title{font-size:1rem}
 .ltc6-type_share-text{font-size:.8125rem}
 .ltc6-type_info{padding:1.75rem 1.5rem}
 .ltc6-type_title{font-size:1.75rem}
 .ltc6-type_item{font-size:1rem}
-.ltc6-about_photo{min-height:16rem}
+.ltc6-about_photo{min-height:14rem}
 .ltc6-about_strengths{margin-top:3.5rem}
 .ltc6-about_quote{margin-top:3.5rem}
 .ltc6-about_logo{width:10rem}
 .ltc6-about_quote-text{font-size:1.625rem}
-.ltc6-team_photo{aspect-ratio:4/4.2}
+.ltc6-team_photo{aspect-ratio:4/3}
 .ltc6-team_step-title{font-size:1.25rem}
 .ltc6-service_edu-body{padding:1.75rem 1.5rem}
 .ltc6-service_edu-title{font-size:1.5rem}
@@ -363,8 +351,6 @@
 .ltc6-hero_bar-link{display:none}
 .ltc6_chips.is-hide-mobile{display:none}
 .ltc6-type_mods.is-hide-mobile{display:none}
-.ltc6-type_tab-img{display:none}
-.ltc6-type_tab{border-radius:80rem;padding:.75rem .375rem}
 .ltc6-about_card{flex-grow:0;flex-shrink:0;flex-basis:78%;border-radius:1.25rem;padding:1.5rem}
 .ltc6-about_cards{display:flex;grid-column-gap:.875rem;margin-left:-1.25rem;margin-right:-1.25rem;padding:0 1.25rem 1.5rem;overflow-x:auto}
 .ltc6-team_step{grid-column-gap:1rem;padding-bottom:2rem}
@@ -522,6 +508,29 @@
 .is-motion .ltc6-hero_stat-line{stroke-dasharray:100 100;animation:ltc6Line 8s .9s ease-in-out infinite both}
 .is-motion .ltc6-hero_stat-dot{animation:ltc6Dot 8s .9s ease-out infinite both}
 .is-motion .ltc6-hero_stat-dot.is-last{animation-name:ltc6DotLast}
+/* 機構類型切換用官網 top-switcher（is-product）；手機上三個按鈕平分一排、文字不換行 */
+@media screen and (max-width:767px){.ltc6-type_switch .top-switcher_item{padding-left:.5rem;padding-right:.5rem}.ltc6-type_switch .tab-switcher_item-text{white-space:nowrap}}
+/* 手機：本頁各區標題與內容的間距從 75px 收到 2.5rem（只在本頁，不改共用 class） */
+@media screen and (max-width:767px){[class*="section_ltc6-"] .section-header_wrapper{margin-bottom:2.5rem}}
+/* 手機數字卡：只在本頁三組數字（01 導入成效、03 關於智齡、05 教育課程）把官網 Stats 元件排得更緊湊；不改元件本身。01、03 改成左邊數字、右邊標題與說明；05 改成三格並排 */
+@media screen and (max-width:767px){
+:is(.ltc6-product_proof,.ltc6-about_numbers) ._3col-grid{grid-row-gap:.625rem}
+:is(.ltc6-product_proof,.ltc6-about_numbers,.ltc6-service_edu-numbers) .single-stats_wrapper{height:auto;padding:1rem 1.125rem}
+:is(.ltc6-product_proof,.ltc6-about_numbers) .stats-content_wrapper{display:grid;grid-template-columns:auto 1fr;align-items:center;grid-column-gap:1rem;height:auto}
+:is(.ltc6-product_proof,.ltc6-about_numbers,.ltc6-service_edu-numbers) .stats-unit_wrapper{align-items:baseline;grid-column-gap:.25rem;height:auto}
+:is(.ltc6-product_proof,.ltc6-about_numbers) .stats-unit_wrapper{min-width:5.25rem}
+.ltc6-about_numbers .stats-unit_wrapper{min-width:8rem}
+:is(.ltc6-product_proof,.ltc6-about_numbers) .stats-numbers{font-size:2.5rem;line-height:1}
+:is(.ltc6-product_proof,.ltc6-about_numbers,.ltc6-service_edu-numbers) .stats-unit{font-size:.9375rem;line-height:1}
+:is(.ltc6-product_proof,.ltc6-about_numbers) .stats-headline_wrap{grid-row-gap:.25rem}
+:is(.ltc6-product_proof,.ltc6-about_numbers) .stats-h3{font-size:1.0625rem;line-height:1.35}
+:is(.ltc6-product_proof,.ltc6-about_numbers,.ltc6-service_edu-numbers) .stats-headline_wrap p{font-size:.8125rem;line-height:1.55}
+.ltc6-service_edu-numbers .stats_grid{grid-template-columns:repeat(3,1fr);grid-column-gap:.5rem}
+.ltc6-service_edu-numbers .single-stats_wrapper{padding:.875rem .75rem}
+.ltc6-service_edu-numbers .stats-content_wrapper{height:auto;grid-row-gap:.375rem}
+.ltc6-service_edu-numbers .stats-numbers{font-size:1.875rem;line-height:1}
+.ltc6-service_edu-numbers .stats-unit{font-size:.8125rem}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 [data-reveal]{opacity:1;transform:none}
@@ -734,11 +743,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
       <p class="text-size-medium text-align-center max-width-large align-center">三種服務型態，三套專屬系統。點選你的機構類型，看看導入智齡之後，每天的工作會有哪些不同。</p>
     </div>
     <div class="ltc6-type_tabs" data-ltc-tabs data-reveal>
-      <div class="ltc6-type_menu" role="tablist" aria-label="機構類型">
-        <div class="ltc6-type_tab is-ltc-on" role="tab" tabindex="0" aria-selected="true" aria-controls="ltc6-pane-0" data-ltc-tab="0"><img class="ltc6-type_tab-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="" loading="lazy"><div class="ltc6-type_tab-text"><div class="ltc6-type_tab-name">住宿型機構</div><div class="ltc6-type_tab-sub">護理之家・養護・安養</div></div></div>
-        <div class="ltc6-type_tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="ltc6-pane-1" data-ltc-tab="1"><img class="ltc6-type_tab-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="" loading="lazy"><div class="ltc6-type_tab-text"><div class="ltc6-type_tab-name">日間照顧中心</div><div class="ltc6-type_tab-sub">日照・接送・家屬聯絡</div></div></div>
-        <div class="ltc6-type_tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="ltc6-pane-2" data-ltc-tab="2"><img class="ltc6-type_tab-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="" loading="lazy"><div class="ltc6-type_tab-text"><div class="ltc6-type_tab-name">居家服務單位</div><div class="ltc6-type_tab-sub">派班・居服員・督導</div></div></div>
-      </div>
+      <div class="ltc6-type_switch"><div class="top-switcher_wrapper is-product" role="tablist" aria-label="機構類型"><div data-stagger-button class="top-switcher_item is-active" role="tab" tabindex="0" aria-selected="true" aria-controls="ltc6-pane-0" data-ltc-tab="0"><span data-stagger-text class="tab-switcher_item-text">住宿機構</span></div><div data-stagger-button class="top-switcher_item" role="tab" tabindex="-1" aria-selected="false" aria-controls="ltc6-pane-1" data-ltc-tab="1"><span data-stagger-text class="tab-switcher_item-text">日照中心</span></div><div data-stagger-button class="top-switcher_item" role="tab" tabindex="-1" aria-selected="false" aria-controls="ltc6-pane-2" data-ltc-tab="2"><span data-stagger-text class="tab-switcher_item-text">居服單位</span></div></div></div>
       <div class="ltc6-type_panes">
         <div id="ltc6-pane-0" class="ltc6-type_pane is-ltc-on" role="tabpanel" data-ltc-pane="0">
           <div class="ltc6-type_visual">
@@ -1007,7 +1012,7 @@ qa('[data-reveal]').forEach(function(el){io.observe(el)});
 qa('[data-ltc-tabs]').forEach(function(root){
   var tabs=qa('[data-ltc-tab]',root),panes=qa('[data-ltc-pane]',root);
   function set(k,focus){
-    tabs.forEach(function(t){var on=t.getAttribute('data-ltc-tab')===String(k);t.classList.toggle('is-ltc-on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+    tabs.forEach(function(t){var on=t.getAttribute('data-ltc-tab')===String(k);t.classList.toggle('is-active',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
     panes.forEach(function(p){var on=p.getAttribute('data-ltc-pane')===String(k);p.classList.toggle('is-ltc-on',on);p.setAttribute('aria-hidden',!on);if(on&&root.classList.contains('is-in'))play(p)});
   }
   tabs.forEach(function(t,i){
