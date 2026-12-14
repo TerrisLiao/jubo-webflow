@@ -60,3 +60,9 @@
   - 舊 v4 頁已不在頁面列表（應是 Terris 手動刪除）。它的三個 IX3 還在，範圍含現行頁但現行頁沒有對應元素；刪除被工作環境的權限檢查擋下，留待 Terris 同意。
   - Terris 指正 Jubo AI 的標誌就是 N.Copilot 的幾何圖形，要放在「Jubo AI」字樣上方。同日補上：WHTML 插入 `ltc6-product_ai-icon`（品牌檔 `n-copilot-mark` 的兩條 path）與 `ltc6-product_ai-name`，把 Jubo 字標與「AI」移進 `ltc6-product_ai-name`，`ltc6-product_ai-logo` 改直排置中；手機縮小圖形與間距；head code 的 SVG 尺寸規則加上新圖形。
   - 驗證：MCP 讀回元素、文字、樣式與 head code 一致；本機首屏 1440／1200／1024、游標各時間點（桌機、手機）與 Jubo AI 卡（1440、820、iPhone 13）截圖目視通過，錄了 13 秒游標影片。Designer 快照仍失敗，Webflow 實際輸出沒有看過（未發布）。
+- 2026-12-14：Terris 反映 Jubo AI 卡「有點不好看」，要 logo 大一點、文字小一點，並要幾個設計挑選。做了四個選項，都只改卡片上方畫面，提問框、三個 AI 功能標籤與下方文字不變：
+  - A 置中直式：星芒圖形 9rem（手機 7.5rem），下方「Jubo AI」1.125rem 深色字（`--neutral--black`）。
+  - B 橫式：圖形 6.5rem 在左，「Jubo AI」1.5rem 漸層字在右，比照 N.Copilot 橫式標誌。
+  - C 光暈：圖形 10rem（手機 8rem）加白色柔光與青綠陰影，下方「JUBO AI」小標籤字（.8125rem、字距加寬、青綠）；底色改成中央偏白的淡紫漸層。
+  - D 左對齊：圖形 8rem（手機 6.5rem），下方縮小的 Jubo 字標加漸層「AI」，提問框與標籤都靠左。
+  - 選項頁：`preview/v8.2-jubo-ai-options.html`（套正式站 shared CSS 與 v8 預覽的樣式，字型從 Google Fonts 載入 Poppins 與 Noto Sans TC）。Playwright 量測 1440 與 iPhone 13：四個選項內容都在畫面內。截圖交付 Terris，Webflow 沒有改，等選定後再套用。

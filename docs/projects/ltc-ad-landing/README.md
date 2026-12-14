@@ -5,6 +5,7 @@
 - Webflow 頁面（v8.2）：「Google Ad 廣告 Landing Page」，slug `weconnectcare`，Page ID `6b1a402d93e96b9d3e8d9012`，Draft。
 - 舊頁（v4）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，Page ID `6b175d6e6a9881cbf650f486`。2026-12-14 已不在頁面列表（list_pages 共 69 頁，沒有這頁）。
 - v8.2 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8、v8.1、v8.2 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 版本在 commit `896903e`）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
+- Jubo AI 卡設計選項（2026-12-14，待 Terris 挑選）：[preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)。
 - 舊預覽：[v7](preview/v7-preview.html)（v7.1）、[v6](preview/v6-preview.html)、[v5](preview/v5-preview.html)（未建置）、[v4](preview/mobile-preview.html)（舊 Draft 頁的依據）。
 - 數字出處：[reference/v5-數據來源.md](reference/v5-數據來源.md)；v6 之後新增的出處列在 v8 預覽的「審稿附註」與[現況](current-state.md)。
 - [現況](current-state.md)｜[待辦](tasks.md)｜[決策](decisions.md)｜[歷程](changelog.md)｜[部署](deployment.md)

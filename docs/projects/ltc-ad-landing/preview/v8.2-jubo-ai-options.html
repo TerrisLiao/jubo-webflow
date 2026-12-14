@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jubo AI 卡片設計選項（審稿用）</title>
+<!-- 正式站 shared CSS：Variables、section_tag、cta-button、padding-global、container-large、gradient-headline 等 Tier A 樣式 -->
+<link href="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/css/jubo-health.webflow.shared.8c36733d2.min.css" rel="stylesheet">
+<style>
+/* ============================================================
+   A. Webflow class 樣式（本頁新 class，前綴 ltc6）
+   這一段原封不動貼進 Webflow（data_whtml_builder 的 css）。規則：每個元素一個基礎 class，
+   變化只用 is-* combo；不用後代選擇器、偽元素與 -webkit-；inset／grid-column／flex 寫成 longhand。
+   ============================================================ */
+.section_ltc6-products{position:relative;z-index:0;overflow:clip}
+.section_ltc6-types{position:relative;z-index:0;overflow:clip}
+.section_ltc6-consultants{position:relative;z-index:0;overflow:clip}
+.section_ltc6-services{position:relative;z-index:0;overflow:clip}
+.section_ltc6-book{position:relative;z-index:0;overflow:clip}
+.ltc6-product_card{position:relative;z-index:1;display:flex;flex-direction:column;grid-column-start:span 2;grid-column-end:auto;overflow:hidden;padding:.5rem;border:1px solid var(--neutral--line);border-radius:1.75rem;background-color:var(--neutral--white);box-shadow:0 24px 48px -34px rgba(20,33,61,.32)}
+.ltc6-product_proof{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;align-items:stretch;margin-top:1.25rem;padding:0}
+.ltc6-type_pane{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:none;grid-template-columns:1fr 1.08fr;overflow:hidden;padding:0}
+.ltc6-type_share{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);left:1.5rem;right:1.5rem;bottom:1.5rem;display:grid;grid-template-columns:7rem 1fr;grid-column-gap:1.25rem;align-items:center;padding:1rem 1.5rem 1rem 1rem}
+.ltc6-service_card{position:relative;z-index:1;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:1.5rem;background-color:var(--neutral--white);box-shadow:0 26px 50px -32px rgba(20,33,61,.32);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ltc6-service_edu{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;margin-top:1.25rem;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:1.5rem;background-color:var(--neutral--white);box-shadow:0 26px 50px -32px rgba(20,33,61,.32)}
+.ltc6-book_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:1.25rem;min-width:0;margin-left:-7rem;padding:2.75rem}
+.ltc6-about_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:.875rem;padding:2rem 1.75rem}
+.ltc6_head{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;grid-column-gap:4rem;align-items:end;margin-bottom:4rem;padding-top:2rem;border-top:1px solid rgba(21,23,23,.1)}
+.ltc6_head-main{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:1.75rem}
+.ltc6_index{display:flex;align-items:center;grid-column-gap:.875rem;color:var(--primary--tag-text);font-size:.875rem;letter-spacing:.1em}
+.ltc6_index-no{color:var(--primary--accent);font-weight:500}
+.ltc6_index-line{width:2.5rem;height:1px;background-color:currentColor;opacity:.5}
+.ltc6_h2{margin:0;color:var(--neutral--black);font-size:3.5rem;line-height:1.22;font-weight:300;letter-spacing:.01em;word-break:keep-all}
+.ltc6_lead{margin:0;padding-bottom:.375rem;color:var(--neutral--black-60);font-size:1.125rem;line-height:1.85}
+.ltc6_note{position:relative;z-index:1;margin:1.5rem 0 0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.6}
+.ltc6_chips{display:flex;flex-wrap:wrap;grid-column-gap:.375rem;grid-row-gap:.375rem}
+.ltc6_chip{display:inline-flex;align-items:center;padding:.3125rem .8125rem;border:1px solid rgba(21,23,23,.1);border-radius:80rem;background-color:rgba(255,255,255,.72);color:var(--neutral--black);font-size:.8125rem;line-height:1.4;white-space:nowrap}
+.ltc6_btn-wrap{display:flex;flex-grow:0;flex-shrink:0;flex-basis:auto}
+.section_ltc6-hero{position:relative;z-index:0;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;color:var(--neutral--black)}
+.ltc6-hero_wash{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;background-image:linear-gradient(180deg,rgba(248,248,248,0) 78%,#f8f8f8 100%),linear-gradient(125deg,#bff3f7 0%,#d7ecff 40%,#e6e0ff 72%,#f3edff 100%)}
+.ltc6-hero_rings{position:absolute;left:50%;top:50%;z-index:0;width:50rem;max-width:84svh;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none}
+.ltc6-hero_ring{position:absolute;border-radius:50%}
+.ltc6-hero_ring.is-outer{top:0;right:0;bottom:0;left:0;border:1px solid rgba(255,255,255,.95);background-image:radial-gradient(closest-side,rgba(255,255,255,0) 76%,rgba(255,255,255,.34) 100%);box-shadow:0 40px 110px -60px rgba(59,88,255,.4)}
+.ltc6-hero_ring.is-inner{top:15%;right:15%;bottom:15%;left:15%;border:1px solid var(--neutral--white);background-image:radial-gradient(circle at 32% 24%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.4) 55%,rgba(255,255,255,.2) 100%);box-shadow:inset 0 0 60px rgba(255,255,255,.6),0 30px 80px -40px rgba(0,150,170,.5)}
+.ltc6-hero_bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;padding-bottom:1rem}
+.ltc6-hero_logo{display:block;width:12rem;color:var(--primary--accent);text-decoration:none}
+.ltc6-hero_bar-link{display:flex;align-items:center;padding:.5rem 1.25rem;border:1px solid rgba(21,23,23,.12);border-radius:80rem;background-color:rgba(255,255,255,.7);backdrop-filter:blur(10px);color:var(--neutral--black);font-size:.9375rem;line-height:1.4;text-decoration:none;transition:background-color .3s}
+.ltc6-hero_bar-link:hover{background-color:var(--neutral--white)}
+.ltc6-hero_stage{position:relative;flex-grow:1;flex-shrink:1;flex-basis:0%;display:flex;align-items:center;justify-content:center;padding:2rem 2rem 2.5rem}
+.ltc6-hero_orbit{position:absolute;left:50%;top:50%;width:50rem;max-width:84svh;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none}
+.ltc6-hero_pill{position:absolute;display:flex;align-items:center;grid-column-gap:.75rem;padding:.4375rem 1.375rem .4375rem .4375rem;border:1px solid rgba(255,255,255,.95);border-radius:80rem;background-image:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.68));backdrop-filter:blur(14px);box-shadow:0 18px 40px -22px rgba(20,33,61,.38);white-space:nowrap}
+.ltc6-hero_pill.is-1{left:-4%;top:22%;transform:rotate(-8deg)}
+.ltc6-hero_pill.is-2{left:-14%;top:62%;transform:rotate(6deg)}
+.ltc6-hero_pill.is-3{left:76%;top:70%;transform:rotate(-6deg)}
+.ltc6-hero_pill-dot{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2.625rem;height:2.625rem;border-radius:50%;background-image:linear-gradient(120deg,#9df8ff,#00b2c0,#3b58ff,#9df8ff);background-size:300% 300%}
+.ltc6-hero_pill-dot.is-violet{background-image:linear-gradient(120deg,#9df8ff,#3b58ff,#b15dff,#9df8ff)}
+.ltc6-hero_pill-dot.is-light{background-image:linear-gradient(120deg,#d9fcff,#4fd6e0,#00b2c0,#d9fcff)}
+.ltc6-hero_pill-text{display:flex;flex-direction:column}
+.ltc6-hero_pill-num{font-size:1.375rem;line-height:1.1;font-weight:500}
+.ltc6-hero_pill-label{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.3}
+.ltc6-hero_tile{position:absolute;display:flex;align-items:center;justify-content:center;padding:.375rem;border:1px solid rgba(255,255,255,.95);border-radius:1.25rem;background-image:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(14px);box-shadow:0 16px 34px -20px rgba(20,33,61,.35)}
+.ltc6-hero_tile.is-1{left:22%;top:1%}
+.ltc6-hero_tile.is-2{left:88%;top:22%}
+.ltc6-hero_tile.is-3{left:12%;top:84%}
+.ltc6-hero_tile-in{display:flex;align-items:center;grid-column-gap:.5rem;padding:.375rem 1rem .375rem .375rem;border-radius:.875rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.9375rem;font-weight:500;line-height:1.2;box-shadow:0 6px 14px -8px rgba(20,33,61,.3)}
+.ltc6-hero_tile-icon{flex-grow:0;flex-shrink:0;flex-basis:auto;width:2rem;height:2rem}
+.ltc6-hero_tile-text{white-space:nowrap}
+.ltc6-hero_content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:44rem;text-align:center;grid-row-gap:1.5rem}
+.ltc6-hero_tag{padding:.375rem 1.125rem;border:1px solid rgba(0,178,192,.35);border-radius:80rem;background-color:rgba(255,255,255,.7);color:var(--primary--accent);font-size:.9375rem;letter-spacing:.06em}
+.ltc6-hero_h1{margin:0;color:var(--neutral--black);font-size:5.5rem;line-height:1.16;font-weight:300;letter-spacing:.05em}
+.ltc6-hero_sub{margin:0;max-width:36rem;color:var(--neutral--black-60);font-size:1.1875rem;line-height:1.85;letter-spacing:.03em}
+.ltc6-hero_sub-line{display:block}
+.ltc6-hero_cta{display:flex;justify-content:center;margin-top:.75rem}
+.ltc6-product_bento{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem}
+.ltc6-product_card.is-main{grid-column-start:span 4;grid-column-end:auto}
+.ltc6-product_body{display:flex;flex-direction:column;grid-row-gap:.625rem;padding:1.5rem 1.5rem 1.75rem}
+.ltc6-product_kicker{color:var(--primary--accent);font-size:.875rem;font-weight:500;letter-spacing:.08em}
+.ltc6-product_title{margin:0;font-size:1.375rem;line-height:1.4;font-weight:500}
+.ltc6-product_text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-product_visual{position:relative;z-index:0;flex-grow:0;flex-shrink:0;flex-basis:auto;height:19rem;overflow:hidden;border-radius:1.375rem;background-color:var(--neutral--bg-grey)}
+.ltc6-product_visual.is-center{display:flex;align-items:center;justify-content:center}
+.ltc6-product_visual.is-ai{display:flex;align-items:center;justify-content:center;background-image:radial-gradient(circle at 50% 118%,#c9b6ff 0%,#e5ddff 40%,#f5f2ff 78%)}
+.ltc6-product_cursor{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start}
+.ltc6-product_cursor.is-1{left:56%;top:30%}
+.ltc6-product_cursor.is-2{left:22%;top:70%}
+.ltc6-product_cursor.is-3{left:80%;top:64%}
+.ltc6-product_cursor-arrow{width:.875rem;height:.875rem;border-top-left-radius:0;border-top-right-radius:50%;border-bottom-right-radius:50%;border-bottom-left-radius:50%;background-color:var(--primary--accent);box-shadow:0 4px 10px -4px rgba(20,33,61,.5)}
+.ltc6-product_cursor-arrow.is-ocean{background-color:var(--primary--ocean)}
+.ltc6-product_cursor-arrow.is-violet{background-color:var(--gradient--announce-bar-purple)}
+.ltc6-product_cursor-name{margin-top:.125rem;margin-left:.75rem;padding:.25rem .75rem;border-radius:80rem;background-color:var(--primary--accent);color:var(--neutral--white);font-size:.8125rem;line-height:1.4;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(20,33,61,.45)}
+.ltc6-product_cursor-name.is-ocean{background-color:var(--primary--ocean)}
+.ltc6-product_cursor-name.is-violet{background-color:var(--gradient--announce-bar-purple)}
+.ltc6-product_grid{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-image:linear-gradient(180deg,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 1px),linear-gradient(90deg,rgba(255,255,255,.7) 1px,rgba(255,255,255,0) 1px);background-size:1.75rem 1.75rem;background-position:-1px -1px}
+.ltc6-product_ai{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;grid-row-gap:1.25rem;padding:1.5rem}
+.ltc6-product_prompt{display:flex;padding:2px;border-radius:80rem;background-image:linear-gradient(90deg,#9df8ff,#00b2c0,#3b58ff,#b15dff,#9df8ff);background-size:200% 100%;box-shadow:0 0 0 6px rgba(255,255,255,.5),0 16px 40px -10px rgba(93,117,255,.6)}
+.ltc6-product_prompt-in{display:flex;align-items:center;grid-column-gap:.5rem;padding:.75rem 1.375rem;border-radius:80rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:1rem;font-weight:500;line-height:1.4;white-space:nowrap}
+.ltc6-product_ai-tags{display:flex;flex-wrap:wrap;justify-content:center;grid-column-gap:.375rem;grid-row-gap:.375rem}
+.ltc6-product_img{position:absolute;left:-15%;top:0;z-index:1;width:130%;max-width:none}
+.ltc6-product_img.is-app{top:-.75rem}
+.ltc6-product_img.is-line{left:-25%;top:-1.5rem;width:150%}
+.ltc6-product_img.is-system{left:4%;top:.25rem;width:104%}
+.ltc6-product_panel{position:relative;z-index:1;width:84%;padding:1.125rem;border:1px solid var(--neutral--white);border-radius:1.25rem;background-image:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.74));backdrop-filter:blur(14px);box-shadow:0 24px 48px -28px rgba(20,33,61,.42)}
+.ltc6-product_panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.ltc6-product_panel-title{font-size:.9375rem;line-height:1.4;font-weight:500}
+.ltc6-product_panel-badge{display:flex;align-items:center;grid-column-gap:.375rem;padding:.1875rem .625rem;border-radius:80rem;background-color:var(--gradient--teal);color:var(--primary--accent);font-size:.75rem;line-height:1.4}
+.ltc6-product_panel-live{width:.375rem;height:.375rem;border-radius:50%;background-color:var(--primary--accent)}
+.ltc6-product_panel-grid{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:.5rem;grid-row-gap:.5rem}
+.ltc6-product_panel-cell{display:flex;flex-direction:column;grid-row-gap:.125rem;padding:.625rem .875rem;border-radius:.75rem;background-color:var(--neutral--bg-grey)}
+.ltc6-product_panel-label{color:var(--neutral--black-60);font-size:.75rem;line-height:1.4}
+.ltc6-product_panel-num{font-size:1.25rem;line-height:1.3;font-weight:500;white-space:nowrap}
+.ltc6-product_panel-unit{margin-left:.25rem;color:var(--neutral--black-60);font-size:.75rem;font-weight:400}
+.ltc6-product_panel-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.75rem;padding-top:.625rem;border-top:1px solid var(--neutral--line);color:var(--neutral--black-60);font-size:.75rem;line-height:1.4}
+.ltc6-product_proof-head{display:flex;flex-direction:column;justify-content:center;grid-row-gap:.625rem;padding:2.25rem 2.5rem}
+.ltc6-product_proof-title{margin:0;font-size:1.625rem;line-height:1.4;font-weight:400}
+.ltc6-product_proof-text{margin:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.6}
+.ltc6-product_stat{display:flex;flex-direction:column;justify-content:center;grid-row-gap:.5rem;padding:2.25rem 2rem;border-left:1px solid rgba(21,23,23,.08)}
+.ltc6-product_stat-num{color:var(--neutral--black);font-size:3.25rem;line-height:1;font-weight:300;letter-spacing:-.01em;white-space:nowrap}
+.ltc6-product_stat-unit{margin-left:.125rem;font-size:1.5rem}
+.ltc6-product_stat-label{font-size:1rem;line-height:1.5}
+.ltc6-product_stat-src{color:var(--primary--tag-text);font-size:.8125rem;line-height:1.5}
+.ltc6-iot_grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);grid-column-gap:1rem;grid-row-gap:1rem;margin-top:.5rem}
+.ltc6-iot_col{display:flex;flex-direction:column;padding:.5rem;border:1px solid var(--neutral--line);border-radius:1.5rem;background-color:var(--neutral--white);box-shadow:0 24px 48px -36px rgba(20,33,61,.3)}
+.ltc6-iot_top{position:relative;overflow:hidden;display:flex;flex-direction:column;grid-row-gap:.25rem;padding:1.125rem 1.125rem 1.25rem;border-radius:1.125rem}
+.ltc6-iot_cat{position:relative;z-index:1;color:var(--neutral--black);font-size:1.125rem;line-height:1.4;font-weight:500}
+.ltc6-iot_desc{position:relative;z-index:1;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5}
+.ltc6-iot_list{margin:0;padding:.25rem 1rem .5rem;list-style-type:none}
+.ltc6-iot_item{display:flex;flex-direction:column;grid-row-gap:.125rem;padding:.8125rem 0;border-bottom:1px solid var(--neutral--line)}
+.ltc6-iot_item.is-last{border-bottom-style:none}
+.ltc6-iot_name{color:var(--neutral--black);font-size:.9375rem;line-height:1.45;font-weight:500}
+.ltc6-iot_vendor{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.4}
+.ltc6-product_iot{position:relative;z-index:1;display:flex;flex-direction:column;grid-row-gap:.875rem;margin-top:4rem}
+.ltc6-product_iot-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.5rem}
+.ltc6-product_iot-title{margin:0;font-size:1.25rem;line-height:1.4;font-weight:500}
+.ltc6-product_iot-src{color:var(--primary--tag-text);font-size:.8125rem}
+.ltc6-type_tabs{position:relative;z-index:1}
+.ltc6-type_menu{display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1rem;margin-bottom:1.25rem}
+.ltc6-type_tab{display:flex;align-items:center;grid-column-gap:1rem;width:100%;padding:.625rem 1.25rem .625rem .625rem;border:1.5px solid rgba(21,23,23,.08);border-radius:80rem;background-color:rgba(255,255,255,.55);color:var(--neutral--black);font-size:1rem;text-align:left;cursor:pointer;transition:background-color .3s,border-color .3s,box-shadow .3s}
+.ltc6-type_tab:hover{background-color:rgba(255,255,255,.9)}
+.ltc6-type_tab.is-ltc-on{border-color:var(--primary--accent);background-color:var(--neutral--white);box-shadow:0 14px 30px -20px rgba(0,120,140,.55)}
+.ltc6-type_tab-img{flex-grow:0;flex-shrink:0;flex-basis:auto;width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover}
+.ltc6-type_tab-text{display:flex;flex-direction:column}
+.ltc6-type_tab-name{font-size:1.125rem;line-height:1.35;font-weight:500}
+.ltc6-type_tab-sub{font-size:.8125rem;line-height:1.4;opacity:.72}
+.ltc6-type_panes{display:grid}
+.ltc6-type_pane.is-ltc-on{display:grid}
+.ltc6-type_visual{position:relative;min-height:34rem}
+.ltc6-type_photo{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-type_share-copy{display:flex;flex-direction:column;grid-row-gap:.25rem}
+.ltc6-type_share-title{margin:0;font-size:1.125rem;line-height:1.4;font-weight:500}
+.ltc6-type_share-text{margin:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.5}
+.ltc6-type_info{display:flex;flex-direction:column;justify-content:center;grid-row-gap:1.5rem;padding:3rem 3.25rem}
+.ltc6-type_title{margin:0;font-size:2.25rem;line-height:1.32;font-weight:400}
+.ltc6-type_list{display:flex;flex-direction:column;grid-row-gap:1rem;margin:0;padding:0;list-style:none}
+.ltc6-type_item{display:flex;align-items:flex-start;grid-column-gap:.875rem;font-size:1.0625rem;line-height:1.7}
+.ltc6-type_check{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.375rem;height:1.375rem;margin-top:.25rem;border:1.5px solid var(--primary--accent);border-radius:50%;color:var(--primary--accent);font-size:.6875rem;line-height:1}
+.ltc6-type_mods{display:flex;flex-direction:column;grid-row-gap:.625rem;padding-top:1.25rem;border-top:1px solid rgba(21,23,23,.08)}
+.ltc6-type_mods-label{color:var(--primary--tag-text);font-size:.8125rem;letter-spacing:.06em}
+.ltc6_ring{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;background-color:rgba(255,255,255,.85);box-shadow:0 12px 28px -16px rgba(0,178,192,.75)}
+.ltc6_ring-core{position:absolute;top:12%;right:12%;bottom:12%;left:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.95);border-radius:50%;background-image:radial-gradient(circle at 35% 25%,rgba(255,255,255,.98),rgba(255,255,255,.72));box-shadow:0 10px 24px -14px rgba(20,33,61,.35)}
+.ltc6_ring-num{color:var(--neutral--black);font-size:1.5rem;line-height:1;font-weight:500}
+.ltc6_ring-unit{font-size:.875rem;font-weight:400}
+.section_ltc6-about{position:relative;z-index:0;overflow:clip}
+.ltc6-about_grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;grid-column-gap:3rem;align-items:stretch}
+.ltc6-about_photo{position:relative;min-height:30rem;overflow:hidden;border-radius:1.5rem}
+.ltc6-about_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-about_side{display:flex;flex-direction:column;justify-content:space-between;grid-row-gap:2rem}
+.ltc6-about_text{margin:0;color:var(--neutral--black-60);font-size:1.0625rem;line-height:1.85}
+.ltc6-about_stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(21,23,23,.1)}
+.ltc6-about_stat{display:flex;flex-direction:column;grid-row-gap:.5rem;padding:1.75rem 0 1.75rem 0;border-bottom:1px solid rgba(21,23,23,.1)}
+.ltc6-about_stat.is-right{padding-left:2rem;border-left:1px solid rgba(21,23,23,.1)}
+.ltc6-about_num{color:var(--neutral--black);font-size:3.25rem;line-height:1;font-weight:300;letter-spacing:-.01em}
+.ltc6-about_num-unit{margin-left:.125rem;font-size:1.5rem}
+.ltc6-about_label{color:var(--neutral--black-60);font-size:.9375rem}
+.ltc6-about_partners{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;color:var(--neutral--black-60);font-size:.875rem}
+.ltc6-about_strengths{position:relative;z-index:1;margin-top:5rem}
+.ltc6-about_strengths-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:2rem;grid-row-gap:.5rem;margin-bottom:1.5rem}
+.ltc6-about_h3{margin:0;color:var(--neutral--black);font-size:1.75rem;line-height:1.4;font-weight:400}
+.ltc6-about_strengths-sub{color:var(--neutral--black-60);font-size:.9375rem}
+.ltc6-about_cards{display:grid;grid-template-columns:repeat(4,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem}
+.ltc6-about_card-no{color:var(--primary--accent);font-size:.875rem;letter-spacing:.1em}
+.ltc6-about_card-title{margin:0;color:var(--neutral--black);font-size:1.375rem;line-height:1.4;font-weight:500}
+.ltc6-about_card-text{margin:0;color:var(--neutral--black-60);font-size:.9375rem;line-height:1.75}
+.ltc6-about_quote{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;grid-column-gap:4rem;align-items:center;margin-top:5rem;padding-top:3rem;border-top:1px solid rgba(21,23,23,.1)}
+.ltc6-about_logo{width:13rem;color:var(--primary--accent)}
+.ltc6-about_quote-body{display:flex;flex-direction:column;grid-row-gap:1rem}
+.ltc6-about_quote-text{margin:0;color:var(--neutral--black);font-size:2.25rem;line-height:1.5;font-weight:300;letter-spacing:.02em}
+.ltc6-about_quote-who{color:var(--neutral--black-60);font-size:.9375rem}
+.ltc6-team_grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;grid-column-gap:4.5rem;align-items:center}
+.ltc6-team_photo{position:relative;overflow:hidden;aspect-ratio:4/4.4;border-radius:1.5rem}
+.ltc6-team_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.ltc6-team_journey{display:flex;flex-direction:column}
+.ltc6-team_step{position:relative;display:grid;grid-template-columns:1.5rem 1fr;grid-column-gap:1.5rem;padding-bottom:2.75rem}
+.ltc6-team_step.is-last{padding-bottom:0}
+.ltc6-team_line{position:absolute;left:.75rem;top:1.75rem;bottom:-.25rem;width:1px;background-image:linear-gradient(180deg,rgba(0,178,192,.55),rgba(59,88,255,.12))}
+.ltc6-team_dot{position:relative;width:1.5rem;height:1.5rem;margin-top:.125rem;border-radius:50%;background-image:linear-gradient(120deg,#9df8ff,#00b2c0,#3b58ff,#9df8ff);background-size:300% 300%;box-shadow:0 0 0 6px rgba(0,178,192,.12)}
+.ltc6-team_step-body{display:flex;flex-direction:column;grid-row-gap:.5rem;padding-top:.25rem}
+.ltc6-team_phase{color:var(--primary--accent);font-size:.8125rem;letter-spacing:.1em}
+.ltc6-team_step-title{margin:0;font-size:1.5rem;line-height:1.4;font-weight:500}
+.ltc6-team_step-text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-service_grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:1.25rem;grid-row-gap:1.25rem}
+.ltc6-service_card:hover{transform:translateY(-4px);box-shadow:0 36px 60px -32px rgba(20,33,61,.4)}
+.ltc6-service_title{margin:0;font-size:1.375rem;line-height:1.4;font-weight:500}
+.ltc6-service_text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-service_edu-photo{position:relative;min-height:24rem}
+.ltc6-service_edu-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-service_edu-body{display:flex;flex-direction:column;justify-content:center;grid-row-gap:1.5rem;padding:2.75rem 3rem}
+.ltc6-service_edu-title{margin:0;font-size:1.875rem;line-height:1.4;font-weight:400}
+.ltc6-service_edu-text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
+.ltc6-service_edu-stats{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:2rem;grid-row-gap:1.5rem}
+.ltc6-service_edu-stat{display:flex;flex-direction:column;grid-row-gap:.375rem}
+.ltc6-service_edu-num{font-size:2.5rem;line-height:1;font-weight:300}
+.ltc6-service_edu-unit{margin-left:.125rem;font-size:1.125rem}
+.ltc6-service_edu-label{color:var(--neutral--black-60);font-size:.875rem}
+.ltc6-book_grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;align-items:center}
+.ltc6-book_photo{position:relative;min-width:0;overflow:hidden;aspect-ratio:5/5.8;border-radius:1.5rem}
+.ltc6-book_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-book_h2{margin:0;font-size:2.625rem;line-height:1.3;font-weight:300;word-break:keep-all}
+.ltc6-book_steps{display:flex;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;margin:0;padding:0;list-style:none}
+.ltc6-book_step{display:flex;align-items:center;grid-column-gap:.5rem;padding:.3125rem .875rem .3125rem .375rem;border-radius:80rem;background-color:rgba(157,248,255,.28);font-size:.875rem}
+.ltc6-book_step-no{display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background-color:var(--primary--accent);color:var(--neutral--white);font-size:.75rem;font-weight:500}
+.ltc6-book_form{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:.875rem;grid-row-gap:.875rem}
+.ltc6-book_trust{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.75rem;grid-row-gap:.5rem;padding-top:1.25rem;border-top:1px solid rgba(21,23,23,.08);color:var(--neutral--black-60);font-size:.8125rem}
+.ltc6-book_badge{width:auto;height:2.25rem}
+.ltc6-foot{position:relative;padding-top:3rem;padding-bottom:3rem;background-color:#0b3439;color:rgba(255,255,255,.7)}
+.ltc6-foot_row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;grid-column-gap:2rem;grid-row-gap:1.25rem}
+.ltc6-foot_brand{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.75rem}
+.ltc6-foot_logo{display:block;width:10.5rem;color:var(--neutral--white);text-decoration:none}
+.ltc6-foot_tagline{font-size:.875rem}
+.ltc6-foot_links{display:flex;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.5rem;font-size:.8125rem}
+.ltc6-foot_link{color:rgba(255,255,255,.8);text-decoration:none}
+.ltc6-foot_link:hover{color:var(--neutral--white)}
+.ltc6-sticky{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:50;display:none;justify-content:center;pointer-events:none;transition:transform .4s,opacity .4s}
+.ltc6-sticky.is-hidden{transform:translateY(140%);opacity:0}
+.ltc6_ring.is-violet{box-shadow:0 12px 28px -16px rgba(59,88,255,.75)}
+.ltc6_ring.is-ocean{box-shadow:0 12px 28px -16px rgba(23,94,94,.75)}
+.ltc6-book_form-wrap{margin-bottom:0}
+.ltc6-book_field{display:flex;flex-direction:column;grid-row-gap:.375rem;min-width:0}
+.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_label{margin-bottom:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.4;font-weight:400}
+.ltc6-book_input{width:100%;min-width:0;height:3rem;margin-bottom:0;padding:0 1rem;border:1px solid rgba(21,23,23,.12);border-radius:.75rem;background-color:rgba(255,255,255,.9);color:var(--neutral--black);font-size:1rem;line-height:1.4}
+.ltc6-book_input:focus{border-color:var(--primary--accent);outline:2px solid rgba(0,178,192,.35);outline-offset:0}
+.ltc6-book_consent{display:flex;align-items:flex-start;grid-column-start:1;grid-column-end:-1;grid-column-gap:.5rem;margin-bottom:0;padding-left:0}
+.ltc6-book_check{flex-grow:0;flex-shrink:0;flex-basis:auto;margin:.2rem 0 0 0}
+.ltc6-book_consent-text{margin-bottom:0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5;font-weight:400}
+.ltc6-book_submit{grid-column-start:1;grid-column-end:-1;width:100%;padding:1rem 1.75rem;border-radius:80rem;background-color:var(--primary--accent);color:var(--neutral--white);font-size:1rem;line-height:1;text-align:center;transition:background-color .3s}
+.ltc6-book_submit:hover{background-color:var(--primary--ocean)}
+.ltc6-book_done{padding:1.5rem;border-radius:1rem;background-color:rgba(157,248,255,.28);color:var(--neutral--black);text-align:left}
+.ltc6-book_fail{margin-top:.75rem;padding:.75rem 1rem;border-radius:.75rem;background-color:#ffe9e4;color:#9b2c0e;font-size:.875rem}
+.ltc6_btn-wrap.is-hero{border-radius:80rem;box-shadow:0 18px 36px -18px rgba(0,120,140,.7)}
+.ltc6-product_ai-logo{display:flex;flex-direction:column;align-items:center;grid-row-gap:.625rem}
+.ltc6-product_ai-icon{width:5rem}
+.ltc6-product_ai-name{display:flex;align-items:flex-end;grid-column-gap:.5rem}
+.ltc6-product_ai-mark{width:7.5rem;color:var(--primary--accent)}
+.ltc6-product_ai-word{font-size:2.5rem;line-height:.8;font-weight:500}
+.ltc6-voice{position:relative;z-index:1;display:flex;flex-direction:column;grid-row-gap:1.25rem;margin-top:5rem}
+.ltc6-voice_head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.5rem}
+.ltc6-voice_title{margin:0;font-size:1.75rem;line-height:1.4;font-weight:400}
+.ltc6-voice_sub{color:var(--neutral--black-60);font-size:.9375rem}
+.ltc6-voice_marquee{margin-left:-3rem;margin-right:-3rem;padding-top:.5rem;padding-bottom:2rem;overflow:hidden}
+.ltc6-voice_row{display:flex;width:max-content;grid-column-gap:1.25rem}
+.ltc6-voice_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;justify-content:space-between;grid-row-gap:1.5rem;width:22rem;padding:1.75rem 1.75rem 1.5rem;white-space:normal}
+.ltc6-voice_text{margin:0;font-size:1.125rem;line-height:1.7}
+.ltc6-voice_who{display:flex;flex-direction:column;padding-top:1rem;border-top:1px solid rgba(21,23,23,.08);color:var(--neutral--black-60);font-size:.875rem;line-height:1.5}
+.ltc6-voice_org{color:var(--neutral--black);font-weight:500}
+.ltc6-service_media{position:relative;display:flex;align-items:flex-end;justify-content:center;height:13.5rem;padding:1.5rem 1.75rem 0;overflow:hidden}
+.ltc6-service_img{position:relative;z-index:1;width:100%;height:100%;border-top-left-radius:.875rem;border-top-right-radius:.875rem;object-fit:cover;box-shadow:0 18px 36px -20px rgba(20,33,61,.45)}
+.ltc6-service_img.is-top{object-position:50% 30%}
+.ltc6-service_body{display:flex;flex-direction:column;grid-row-gap:.625rem;padding:1.5rem 1.75rem 2rem}
+.ltc6_btn-wrap.is-sticky{border-radius:80rem;box-shadow:0 16px 32px -14px rgba(0,110,130,.7);pointer-events:auto}
+@media screen and (max-width:991px){
+.ltc6-iot_grid{grid-template-columns:1fr 1fr}
+.ltc6-hero_stage{flex-direction:column;justify-content:center;padding:2.5rem 2rem 4rem}
+.ltc6-hero_content{order:1}
+.ltc6-hero_h1{font-size:4.5rem}
+.ltc6_head{grid-template-columns:1fr;grid-row-gap:1.5rem;margin-bottom:3rem}
+.ltc6_h2{font-size:2.75rem}
+.ltc6-product_card.is-main{grid-column-start:span 6;grid-column-end:auto}
+.ltc6-product_card{grid-column-start:span 3;grid-column-end:auto}
+.ltc6-hero_rings{top:50%;width:40rem;max-width:none}
+.ltc6-product_proof{grid-template-columns:1fr 1fr 1fr}
+.ltc6-product_proof-head{grid-column-start:1;grid-column-end:-1;padding-bottom:0}
+.ltc6-product_stat.is-first{border-left-style:none}
+.ltc6-type_tab{flex-direction:column;justify-content:center;grid-row-gap:.5rem;padding:1rem .75rem;border-radius:1.25rem;text-align:center}
+.ltc6-type_tab-text{align-items:center}
+.ltc6-type_pane{grid-template-columns:1fr}
+.ltc6-type_visual{min-height:22rem}
+.ltc6-type_info{padding:2.5rem}
+.ltc6-about_grid{grid-template-columns:1fr;grid-row-gap:2.5rem}
+.ltc6-about_photo{min-height:24rem}
+.ltc6-about_cards{grid-template-columns:1fr 1fr}
+.ltc6-about_quote{grid-template-columns:1fr;grid-row-gap:2rem}
+.ltc6-team_grid{grid-template-columns:1fr;grid-row-gap:3rem}
+.ltc6-team_photo{aspect-ratio:16/11}
+.ltc6-service_grid{grid-template-columns:1fr 1fr}
+.ltc6-service_edu{grid-template-columns:1fr}
+.ltc6-service_edu-photo{min-height:18rem}
+.ltc6-book_grid{grid-template-columns:1fr}
+.ltc6-book_photo{aspect-ratio:16/10}
+.ltc6-book_card{margin:-5rem 1.25rem 0}
+.ltc6-hero_orbit{display:none}
+.ltc6-hero_tile{display:none}
+.ltc6-voice_marquee{margin-left:-2rem;margin-right:-2rem}
+}
+@media screen and (max-width:767px){
+.ltc6-iot_grid{display:flex;grid-column-gap:.875rem;margin-left:-1.25rem;margin-right:-1.25rem;padding:0 1.25rem 1.5rem;overflow-x:auto}
+.ltc6-iot_col{flex-grow:0;flex-shrink:0;flex-basis:78%;border-radius:1.25rem}
+.ltc6-hero_bar{padding-top:1.25rem}
+.ltc6-hero_logo{width:9.5rem}
+.ltc6-hero_bar-link{padding:.375rem .875rem;font-size:.8125rem}
+.ltc6-hero_stage{padding:2rem 1.25rem 1.5rem}
+.ltc6-hero_content{grid-row-gap:1.125rem}
+.ltc6-hero_tag{font-size:.8125rem}
+.ltc6-hero_h1{font-size:3.5rem}
+.ltc6-hero_sub{font-size:1rem}
+.ltc6-hero_sub-line{display:inline}
+.ltc6_head{margin-bottom:2.25rem;padding-top:1.5rem}
+.ltc6_h2{font-size:2.125rem;line-height:1.3}
+.ltc6_lead{font-size:1rem}
+.ltc6-product_card{border-radius:1.5rem;grid-column-start:span 6;grid-column-end:auto}
+.ltc6-product_proof{border-radius:1.25rem;grid-template-columns:1fr}
+.ltc6-type_pane{border-radius:1.25rem}
+.ltc6-type_share{border-radius:1.25rem;left:.75rem;right:.75rem;bottom:.75rem;grid-template-columns:5rem 1fr;grid-column-gap:.875rem;padding:.75rem 1rem .75rem .75rem}
+.ltc6-book_card{border-radius:1.25rem;margin:-3rem .5rem 0;padding:1.75rem 1.25rem}
+.ltc6-product_card.is-main{grid-column-start:span 6;grid-column-end:auto}
+.ltc6-product_body{padding:1.25rem 1.125rem 1.5rem}
+.ltc6-product_title{font-size:1.25rem}
+.ltc6-product_visual{height:16rem;border-radius:1.125rem}
+.ltc6-product_img.is-system{left:-4%;top:.5rem;width:150%}
+.ltc6-product_cursor.is-1{left:52%;top:24%}
+.ltc6-product_cursor.is-2{left:10%;top:68%}
+.ltc6-product_cursor.is-3{left:62%;top:74%}
+.ltc6-product_prompt-in{padding:.625rem 1.125rem;font-size:.9375rem}
+.ltc6-product_ai{grid-row-gap:.875rem;padding:1rem}
+.ltc6-product_ai-icon{width:4rem}
+.ltc6-product_panel{width:90%;padding:.875rem}
+.ltc6-hero_rings{top:36%;width:28rem}
+.ltc6-product_proof-head{padding:1.75rem 1.5rem 0}
+.ltc6-product_stat{flex-direction:row;flex-wrap:wrap;align-items:baseline;grid-column-gap:1rem;padding:1.25rem 1.5rem;border-left-style:none;border-top:1px solid rgba(21,23,23,.08)}
+.ltc6-product_stat.is-first{flex-direction:row;flex-wrap:wrap;align-items:baseline;grid-column-gap:1rem;padding:1.25rem 1.5rem;border-left-style:none;border-top:1px solid rgba(21,23,23,.08)}
+.ltc6-product_stat-num{font-size:2.5rem}
+.ltc6-type_menu{grid-column-gap:.5rem}
+.ltc6-type_tab-img{width:2.75rem;height:2.75rem}
+.ltc6-type_tab-name{font-size:.9375rem}
+.ltc6-type_tab-sub{display:none}
+.ltc6-type_visual{min-height:17rem}
+.ltc6-type_share-title{font-size:1rem}
+.ltc6-type_share-text{font-size:.8125rem}
+.ltc6_ring-num{font-size:1.125rem}
+.ltc6-type_info{padding:1.75rem 1.5rem}
+.ltc6-type_title{font-size:1.75rem}
+.ltc6-type_item{font-size:1rem}
+.ltc6-about_photo{min-height:16rem}
+.ltc6-about_num{font-size:2.5rem}
+.ltc6-about_stat.is-right{padding-left:1.25rem}
+.ltc6-about_strengths{margin-top:3.5rem}
+.ltc6-about_quote{margin-top:3.5rem}
+.ltc6-about_logo{width:10rem}
+.ltc6-about_quote-text{font-size:1.625rem}
+.ltc6-team_photo{aspect-ratio:4/4.2}
+.ltc6-team_step-title{font-size:1.25rem}
+.ltc6-service_edu-body{padding:1.75rem 1.5rem}
+.ltc6-service_edu-title{font-size:1.5rem}
+.ltc6-service_edu-num{font-size:2rem}
+.ltc6-book_h2{font-size:1.875rem}
+.ltc6-book_form{grid-template-columns:1fr}
+.ltc6-foot{padding-bottom:6.5rem}
+.ltc6-sticky{display:flex}
+.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_field{grid-column-start:1;grid-column-end:-1}
+.section_ltc6-hero{min-height:auto}
+.ltc6-hero_bar-link{display:none}
+.ltc6_chips.is-hide-mobile{display:none}
+.ltc6-type_mods.is-hide-mobile{display:none}
+.ltc6-type_tab-img{display:none}
+.ltc6-type_tab{border-radius:80rem;padding:.75rem .375rem}
+.ltc6-about_card{flex-grow:0;flex-shrink:0;flex-basis:78%;border-radius:1.25rem;padding:1.5rem}
+.ltc6-about_cards{display:flex;grid-column-gap:.875rem;margin-left:-1.25rem;margin-right:-1.25rem;padding:0 1.25rem 1.5rem;overflow-x:auto}
+.ltc6-team_step{grid-column-gap:1rem;padding-bottom:2rem}
+.ltc6-voice{margin-top:3.5rem}
+.ltc6-voice_title{font-size:1.375rem}
+.ltc6-voice_marquee{margin-left:-1.25rem;margin-right:-1.25rem}
+.ltc6-voice_card{width:17rem;border-radius:1.25rem;padding:1.25rem}
+.ltc6-voice_text{font-size:1rem}
+.ltc6-service_grid{display:flex;grid-column-gap:.875rem;margin-left:-1.25rem;margin-right:-1.25rem;padding:0 1.25rem 1.5rem;overflow-x:auto}
+.ltc6-service_card{flex-grow:0;flex-shrink:0;flex-basis:82%;border-radius:1.25rem}
+.ltc6-service_media{height:11rem;padding:1.25rem 1.25rem 0}
+.ltc6-service_body{padding:1.25rem 1.25rem 1.5rem}
+.ltc6-service_edu{border-radius:1.25rem}
+}
+@media screen and (max-width:479px){
+.ltc6-hero_h1{font-size:3rem}
+.ltc6_h2{font-size:1.875rem}
+}
+</style>
+
+<style>
+/* B. Webflow 頁面自訂程式碼（Head）原文 */
+/* 智齡 v8.1 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
+/* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
+[data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].is-in{opacity:1;transform:none}
+.ltc6-hero_logo svg,.ltc6-about_logo svg,.ltc6-foot_logo svg,.ltc6-product_ai-icon svg,.ltc6-product_ai-mark svg{display:block;width:100%;height:auto}
+@property --ltc6-p{syntax:'<number>';inherits:false;initial-value:0}
+.ltc6_ring{--ltc6-a:#9df8ff;--ltc6-b:#00b2c0;--ltc6-c:#3b58ff;background-image:conic-gradient(var(--ltc6-a) 0%,var(--ltc6-b) calc(var(--ltc6-p)*.55%),var(--ltc6-c) calc(var(--ltc6-p)*1%),transparent calc(var(--ltc6-p)*1%));transition:--ltc6-p 1.8s cubic-bezier(.3,.8,.2,1)}
+.ltc6_ring.is-violet{--ltc6-b:#3b58ff;--ltc6-c:#b15dff}
+.ltc6_ring.is-ocean{--ltc6-c:#175e5e}
+.ltc6_ring::before{content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;z-index:-1;border-radius:50%;background-image:inherit;filter:blur(7px);opacity:.6}
+[data-ltc-tab]:focus-visible{outline:2px solid #00b2c0;outline-offset:3px}
+@keyframes ltc6Float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes ltc6Pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes ltc6Rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ltc6Fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ltc6Marq{to{transform:translateX(-50%)}}
+/* 本頁每一區都有自己的底色，看不到站台共用的 Page Gradient BG；它整頁模糊加動畫會拖慢捲動，所以本頁隱藏 */
+.home-gradient-bg{display:none}
+/* 圓形漸層只做顏色流動，不放文字或圖示 */
+@keyframes ltc6Flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.is-motion .ltc6-hero_pill,.is-motion .ltc6-hero_tile{animation:ltc6Pop .9s cubic-bezier(.3,1.4,.5,1) both,ltc6Float 6s ease-in-out infinite}
+.is-motion .ltc6-hero_pill.is-1{animation-delay:1s,2s}.is-motion .ltc6-hero_pill.is-2{animation-delay:1.14s,2.6s}.is-motion .ltc6-hero_pill.is-3{animation-delay:1.28s,3.1s}
+.is-motion .ltc6-hero_tile.is-1{animation-delay:1.4s,2.2s}.is-motion .ltc6-hero_tile.is-2{animation-delay:1.5s,3.3s}.is-motion .ltc6-hero_tile.is-3{animation-delay:1.6s,2.7s}
+.is-motion .ltc6-hero_content>*{animation:ltc6Rise 1s cubic-bezier(.2,.7,.2,1) both}
+.is-motion .ltc6-hero_content>*:nth-child(2){animation-delay:.12s}.is-motion .ltc6-hero_content>*:nth-child(3){animation-delay:.28s}.is-motion .ltc6-hero_content>*:nth-child(4){animation-delay:.42s}
+.is-motion .ltc6-type_pane.is-ltc-on{animation:ltc6Fade .6s cubic-bezier(.2,.7,.2,1) both}
+.is-motion .ltc6-hero_pill-dot,.is-motion .ltc6-team_dot{animation:ltc6Flow 7s ease-in-out infinite}
+.is-motion .ltc6-hero_ring.is-outer{animation:ltc6Pop 1.2s cubic-bezier(.2,.8,.2,1) both}
+.is-motion .ltc6-hero_ring.is-inner{animation:ltc6Pop 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
+.is-motion .ltc6-product_prompt{animation:ltc6Flow 6s ease-in-out infinite}
+/* 主卡三個游標：移到兩個位置各點一下，再回原位點一下，9 秒一輪，三人錯開。位移用卡片畫面寬度（cqw）計算，畫面縮放時仍點在同一個位置 */
+.ltc6-product_visual:has(>.ltc6-product_cursor){container-type:inline-size}
+.ltc6-product_cursor.is-1{--ltc6-p1:-29cqw 2.5cqw;--ltc6-p2:6cqw 7cqw}
+.ltc6-product_cursor.is-2{--ltc6-p1:22cqw -2.5cqw;--ltc6-p2:-6cqw 5.5cqw}
+.ltc6-product_cursor.is-3{--ltc6-p1:-6cqw 3cqw;--ltc6-p2:-20cqw 1.6cqw}
+.ltc6-product_cursor::before{content:"";position:absolute;left:-.5rem;top:-.5rem;z-index:-1;width:1rem;height:1rem;border-radius:50%;background-color:var(--primary--accent);opacity:0;pointer-events:none}
+.ltc6-product_cursor.is-2::before{background-color:var(--primary--ocean)}
+.ltc6-product_cursor.is-3::before{background-color:var(--gradient--announce-bar-purple)}
+@keyframes ltc6CurMove{0%,6%{translate:0 0}18%,36%{translate:var(--ltc6-p1)}48%,66%{translate:var(--ltc6-p2)}78%,100%{translate:0 0}}
+@keyframes ltc6CurPress{0%,20%,23.5%,50%,53.5%,80%,83.5%,100%{scale:1}21.5%,51.5%,81.5%{scale:.7}}
+@keyframes ltc6CurRipple{0%,21%,31%,51%,61%,81%,91%,100%{opacity:0;scale:.3}21.5%,51.5%,81.5%{opacity:.7;scale:.3}30%,60%,90%{opacity:0;scale:3.2}}
+.is-motion .ltc6-product_cursor{animation:ltc6CurMove 9s ease-in-out infinite}
+.is-motion .ltc6-product_cursor::before{animation:ltc6CurRipple 9s ease-out infinite}
+.is-motion .ltc6-product_cursor-arrow{transform-origin:0 0;animation:ltc6CurPress 9s ease-in-out infinite}
+.is-motion .ltc6-product_cursor.is-2,.is-motion .ltc6-product_cursor.is-2::before,.is-motion .ltc6-product_cursor.is-2 .ltc6-product_cursor-arrow{animation-delay:-3s}
+.is-motion .ltc6-product_cursor.is-3,.is-motion .ltc6-product_cursor.is-3::before,.is-motion .ltc6-product_cursor.is-3 .ltc6-product_cursor-arrow{animation-delay:-6s}
+.ltc6-voice_marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.is-motion .ltc6-voice_row{animation:ltc6Marq 90s linear infinite}
+.ltc6-voice_marquee:hover .ltc6-voice_row{animation-play-state:paused}
+@media screen and (max-width:767px){.ltc6-product_cursor.is-1{--ltc6-p1:-23cqw 3cqw;--ltc6-p2:14cqw 16cqw}.ltc6-product_cursor.is-2{--ltc6-p1:30cqw -16cqw;--ltc6-p2:15cqw -6cqw}.ltc6-product_cursor.is-3{--ltc6-p1:-22cqw 5cqw;--ltc6-p2:8cqw -2cqw}}
+@media screen and (max-width:767px){.ltc6-service_grid,.ltc6-about_cards,.ltc6-iot_grid{scroll-snap-type:x mandatory;scroll-padding-left:1.25rem;scrollbar-width:none}.ltc6-service_grid::-webkit-scrollbar,.ltc6-about_cards::-webkit-scrollbar,.ltc6-iot_grid::-webkit-scrollbar{display:none}.ltc6-service_card,.ltc6-about_card,.ltc6-iot_col{scroll-snap-align:start}}
+@media screen and (min-width:992px) and (max-height:820px){
+.ltc6-hero_h1{font-size:4.25rem}
+.ltc6-hero_sub{font-size:1.0625rem;line-height:1.75}
+.ltc6-hero_content{grid-row-gap:1.125rem}
+.ltc6-hero_stage{padding-top:1rem;padding-bottom:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-reveal]{opacity:1;transform:none}
+}
+body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
+.ltc-review{max-width:64rem;margin:4rem auto;overflow-x:auto;padding:2rem 2.25rem;border:1px dashed rgba(111,127,156,.6);border-radius:1rem;background-color:#fff;font-size:.875rem;line-height:1.7}
+.ltc-review h2{margin:0 0 .75rem;font-size:1.25rem;font-weight:500}
+.ltc-review table{width:100%;border-collapse:collapse}
+.ltc-review th,.ltc-review td{padding:.5rem;border-bottom:1px solid var(--neutral--line);text-align:left;vertical-align:top}
+.ltc-review .is-warn{color:#b4540a;font-weight:500}
+@media screen and (max-width:767px){.ltc-review{margin:3rem 1rem;padding:1.25rem}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{background:#eef0f4;margin:0}
+.opt-page{padding:2rem 1.5rem 3rem}
+.opt-page h1{margin:0 0 .25rem;font-size:1.375rem;font-weight:600;color:var(--neutral--black)}
+.opt-page>p{margin:0 0 1.5rem;color:#5b6170;font-size:.9375rem}
+.opt-row{display:flex;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:2rem;align-items:flex-start}
+.opt-col{width:422px;flex:none}
+.opt-col.is-now{opacity:.92}
+.opt-label{margin:0 0 .625rem;font-size:1rem;font-weight:600;color:var(--neutral--black)}
+.opt-col .ltc6-product_card{display:flex}
+@media screen and (max-width:767px){.opt-page{padding:1.25rem 0 2rem}.opt-page>h1,.opt-page>p{padding:0 1.25rem}.opt-col{width:364px;margin:0 auto}}
+/* 共用：字樣 */
+.jai-text{font-family:Poppins,sans-serif;line-height:1;white-space:nowrap}
+/* A 置中直式 */
+.opt-a .ltc6-product_ai-logo{grid-row-gap:.75rem}
+.opt-a .ltc6-product_ai-icon{width:9rem}
+.opt-a .jai-text{font-size:1.125rem;font-weight:600;letter-spacing:.06em;color:var(--neutral--black)}
+/* B 橫式 */
+.opt-b .ltc6-product_ai-logo{flex-direction:row;align-items:center;grid-column-gap:.875rem}
+.opt-b .ltc6-product_ai-icon{width:6.5rem}
+.opt-b .jai-text{font-size:1.5rem;font-weight:600}
+/* C 光暈 */
+.opt-c .ltc6-product_ai-logo{grid-row-gap:.625rem}
+.opt-c .jai-halo{position:relative;display:flex;justify-content:center}
+.opt-c .jai-halo::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:15rem;height:9rem;border-radius:50%;background-image:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 100%);transform:translate(-50%,-50%)}
+.opt-c .ltc6-product_ai-icon{width:10rem;filter:drop-shadow(0 10px 18px rgba(0,178,192,.35))}
+.opt-c .jai-text{font-size:.8125rem;font-weight:600;letter-spacing:.28em;color:var(--primary--accent)}
+.opt-c .ltc6-product_visual.is-ai{background-image:radial-gradient(circle at 50% 30%,#ffffff 0%,#eef9ff 35%,#e5ddff 75%,#d9ccff 100%)}
+/* D 左對齊 */
+.opt-d .ltc6-product_ai{align-items:flex-start;padding:1.75rem}
+.opt-d .ltc6-product_ai-logo{align-items:flex-start;grid-row-gap:.625rem}
+.opt-d .ltc6-product_ai-icon{width:8rem}
+.opt-d .ltc6-product_ai-mark{width:4.25rem}
+.opt-d .ltc6-product_ai-word{font-size:1.375rem}
+.opt-d .ltc6-product_ai-name{grid-column-gap:.3rem}
+.opt-d .ltc6-product_ai-tags{justify-content:flex-start}
+@media screen and (max-width:767px){
+.opt-c .ltc6-product_ai-icon{width:8rem}
+.opt-c .jai-halo::before{width:12rem;height:7.5rem}
+.opt-d .ltc6-product_ai{padding:1.25rem}
+.opt-d .ltc6-product_ai-icon{width:6.5rem}
+.opt-a .ltc6-product_ai-icon{width:7.5rem}
+}
+</style>
+</head>
+<body><div class="page-wrapper"><div class="opt-page"><h1>Jubo AI 卡片設計選項</h1><p>四個選項都把星芒圖形放大、「Jubo AI」字縮小；提問框、三個 AI 功能標籤與下方文字不變。最右邊是目前 Webflow 草稿上的版本，對照用。</p><div class="opt-row"><div class="opt-col opt-a" id="opt-a"><div class="opt-label">A｜置中直式：大圖形＋深色小字</div><article class="ltc6-product_card">
+        <div class="ltc6-product_visual is-ai">
+          <div class="ltc6-product_grid"></div>
+          <div class="ltc6-product_ai">
+            <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="ltc6-product_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#20EDF1" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#20EDF1" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div><div class="jai-text">Jubo AI</div></div>
+            <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
+            <div class="ltc6-product_ai-tags"><div class="ltc6_chip">智慧交班 AI</div><div class="ltc6_chip">家庭聯絡簿 AI</div><div class="ltc6_chip">Amy 透鏡</div></div>
+          </div>
+        </div>
+        <div class="ltc6-product_body">
+          <div class="ltc6-product_kicker">照護 AI 技術</div>
+          <h3 class="ltc6-product_title">Jubo AI</h3>
+          <p class="ltc6-product_text">建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+        </div>
+      </article></div><div class="opt-col opt-b" id="opt-b"><div class="opt-label">B｜橫式：圖形在左、漸層字在右</div><article class="ltc6-product_card">
+        <div class="ltc6-product_visual is-ai">
+          <div class="ltc6-product_grid"></div>
+          <div class="ltc6-product_ai">
+            <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="ltc6-product_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#20EDF1" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#20EDF1" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div><div class="jai-text"><span class="gradient-headline">Jubo AI</span></div></div>
+            <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
+            <div class="ltc6-product_ai-tags"><div class="ltc6_chip">智慧交班 AI</div><div class="ltc6_chip">家庭聯絡簿 AI</div><div class="ltc6_chip">Amy 透鏡</div></div>
+          </div>
+        </div>
+        <div class="ltc6-product_body">
+          <div class="ltc6-product_kicker">照護 AI 技術</div>
+          <h3 class="ltc6-product_title">Jubo AI</h3>
+          <p class="ltc6-product_text">建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+        </div>
+      </article></div><div class="opt-col opt-c" id="opt-c"><div class="opt-label">C｜光暈：放大圖形加柔光，小標籤字</div><article class="ltc6-product_card">
+        <div class="ltc6-product_visual is-ai">
+          <div class="ltc6-product_grid"></div>
+          <div class="ltc6-product_ai">
+            <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="jai-halo"><div class="ltc6-product_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#20EDF1" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#20EDF1" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div></div><div class="jai-text">JUBO AI</div></div>
+            <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
+            <div class="ltc6-product_ai-tags"><div class="ltc6_chip">智慧交班 AI</div><div class="ltc6_chip">家庭聯絡簿 AI</div><div class="ltc6_chip">Amy 透鏡</div></div>
+          </div>
+        </div>
+        <div class="ltc6-product_body">
+          <div class="ltc6-product_kicker">照護 AI 技術</div>
+          <h3 class="ltc6-product_title">Jubo AI</h3>
+          <p class="ltc6-product_text">建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+        </div>
+      </article></div><div class="opt-col opt-d" id="opt-d"><div class="opt-label">D｜左對齊：大圖形＋縮小的 Jubo 字標</div><article class="ltc6-product_card">
+        <div class="ltc6-product_visual is-ai">
+          <div class="ltc6-product_grid"></div>
+          <div class="ltc6-product_ai">
+            <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="ltc6-product_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#20EDF1" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#20EDF1" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div><div class="ltc6-product_ai-name"><div class="ltc6-product_ai-mark"><svg width="100%" height="100%" viewBox="0 0 110 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/></svg></div><div class="ltc6-product_ai-word"><span class="gradient-headline">AI</span></div></div></div>
+            <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
+            <div class="ltc6-product_ai-tags"><div class="ltc6_chip">智慧交班 AI</div><div class="ltc6_chip">家庭聯絡簿 AI</div><div class="ltc6_chip">Amy 透鏡</div></div>
+          </div>
+        </div>
+        <div class="ltc6-product_body">
+          <div class="ltc6-product_kicker">照護 AI 技術</div>
+          <h3 class="ltc6-product_title">Jubo AI</h3>
+          <p class="ltc6-product_text">建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+        </div>
+      </article></div><div class="opt-col is-now" id="opt-now"><div class="opt-label">目前（v8.2 草稿）</div><article class="ltc6-product_card">
+        <div class="ltc6-product_visual is-ai">
+          <div class="ltc6-product_grid"></div>
+          <div class="ltc6-product_ai">
+            <div class="ltc6-product_ai-logo" role="img" aria-label="Jubo AI"><div class="ltc6-product_ai-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247.84 119.69" aria-hidden="true"><path fill="#20EDF1" d="M112.3 59.74L112.39 59.68C115.63 57.55 117.38 53.76 116.91 49.91L115.29 36.45L122.76 47.77C124.89 51.01 128.68 52.76 132.53 52.29L133.13 52.22C139.85 50.18 215.56 22.27 246.79 10.78C247.84 10.4 247.37 8.82 246.27 9.07C134.64 33.84 110.15 21.11 107.2 0.15C107.18 0.04 107.04 0 106.97 0.09L30.19 90.05C30.93 89.57 111.58 60.66 112.07 59.87C112.15 59.83 112.22 59.79 112.3 59.74"/><path fill="#20EDF1" d="M135.54 59.95L135.45 60.01C132.21 62.14 130.46 65.93 130.92 69.78L132.55 83.24L125.08 71.92C122.94 68.68 119.16 66.93 115.31 67.4L114.7 67.47C107.99 69.51 32.28 97.42 1.05 108.91C0 109.29 0.47 110.86 1.56 110.62C113.2 85.85 137.68 98.58 140.64 119.54C140.66 119.65 140.79 119.69 140.87 119.6L217.64 29.64C216.91 30.12 136.26 59.03 135.77 59.82C135.69 59.86 135.61 59.9 135.54 59.95"/></svg></div><div class="ltc6-product_ai-name"><div class="ltc6-product_ai-mark"><svg width="100%" height="100%" viewBox="0 0 110 29" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img"><path d="M97.3 28.7C90.3 28.7 84.7 23.2 84.7 16.5C84.7 9.9 90.3 4.4 97.3 4.4C104.3 4.4 110 9.9 110 16.5C110 23.2 104.3 28.7 97.3 28.7ZM97.3 9.9C93.1 9.9 89.7 12.9 89.7 16.5C89.7 20.2 93.1 23.2 97.3 23.2C101.5 23.2 104.9 20.2 104.9 16.5C104.9 12.9 101.5 9.9 97.3 9.9Z" fill="currentColor"/><path d="M12.4 28.4C6.4 28.4 0.1 24.6 0 15.8L5.3 15.3C5.4 20.1 8 23 12.4 23C15.9 23 19.6 20.7 19.6 14.5V2L24.9 2V15.1C24.9 22.9 19.7 28.4 12.4 28.4L12.4 28.4Z" fill="currentColor"/><path d="M69.7 28.7C63.3 28.7 56.4 24.4 56.4 16.5V0L61.7 0V5.7C61.7 5.9 61.8 6.1 61.9 6.2C62 6.3 62.2 6.4 62.3 6.4C62.4 6.4 62.6 6.3 62.6 6.3C64.8 5.1 67.2 4.4 69.7 4.4C77 4.4 82.9 9.9 82.9 16.6C82.9 23.2 77 28.7 69.7 28.7L69.7 28.7ZM69.7 9.9C65.3 9.9 61.7 12.9 61.7 16.5C61.7 20.2 65.3 23.2 69.7 23.2C74.1 23.2 77.6 20.2 77.6 16.5C77.6 12.9 74.1 9.9 69.7 9.9Z" fill="currentColor"/><path d="M40.6 28.7C33 28.7 27.8 23.5 27.8 15.8V8.2L33.1 8.2V15.8C33.1 20 36.3 23.2 40.6 23.2C44.9 23.2 48.2 19.9 48.2 15.8V8.2L53.5 8.2V15.8C53.5 23.5 48.3 28.6 40.6 28.6L40.6 28.7Z" fill="currentColor"/></svg></div><div class="ltc6-product_ai-word"><span class="gradient-headline">AI</span></div></div></div>
+            <div class="ltc6-product_prompt" aria-hidden="true"><div class="ltc6-product_prompt-in"><span class="gradient-headline">✦</span>幫我整理今天的交班重點</div></div>
+            <div class="ltc6-product_ai-tags"><div class="ltc6_chip">智慧交班 AI</div><div class="ltc6_chip">家庭聯絡簿 AI</div><div class="ltc6_chip">Amy 透鏡</div></div>
+          </div>
+        </div>
+        <div class="ltc6-product_body">
+          <div class="ltc6-product_kicker">照護 AI 技術</div>
+          <h3 class="ltc6-product_title">Jubo AI</h3>
+          <p class="ltc6-product_text">建立在長照實務資料上的 AI，用在每一套系統裡：智慧交班 AI 彙整各班重點，家庭聯絡簿 AI 協助寫給家屬的話，Amy 透鏡幫主管看見照護趨勢。</p>
+        </div>
+      </article></div></div></div></div></body></html>

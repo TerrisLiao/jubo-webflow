@@ -2,6 +2,7 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
+| P0 | Terris 從 Jubo AI 卡四個設計選項（A 置中直式、B 橫式、C 光暈、D 左對齊）挑一個 | Terris 選定後套用到 Webflow Draft 頁，MCP 讀回一致 | 待選（2026-12-14）：Terris 反映目前設計不好看，要 logo 大一點、文字小一點；選項頁 [preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)，桌機與手機截圖已交付。Webflow 還是原本的 v8.2 |
 | P0 | Terris 審 v8.2：首屏機構小卡改回官網機構圖示並加上「住宿型／日照型／居服型」、主卡三個游標來回點擊的循環、Jubo AI 標誌（N.Copilot 幾何圖形在「Jubo AI」字樣上方）與標題 | 回覆核可或修改意見 | 待審；幾何圖形已依 Terris 指正補上；Designer 已套用（2026-12-14），staging 仍是 v8.1；預覽首屏與 Jubo AI 卡截圖、游標循環影片已交付 |
 | P0 | 發布 v8.2 到 staging | Terris 明確授權 | 未授權；這輪只改 Draft |
 | P0 | 確認 Jubo AI 標誌下方「Jubo AI」字樣的寫法（目前 Jubo 字標青綠＋漸層「AI」），或提供正式的 Jubo AI 直式標誌檔 | 負責人確認，或換成正式檔 | 待確認；上方標誌已依 Terris 指定改用 N.Copilot 幾何圖形（2026-12-14） |
