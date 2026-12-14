@@ -38,3 +38,8 @@
   - B Hero 浮動圖換成 i照護 三分頁面板（移除舊圖的 `{個案姓名}` 佔位字），主視覺區上移；FAQ 改左標題右問答兩欄；新增「AI 整理，督導判斷」雙卡段落；六個段落間距用 combo `is-amy-tight` 收緊。
   - FAQ Q4 改寫（去掉「不是 A 而是 B」句型）、Q5 加「資安與隱私」頁連結；JSON-LD FAQPage 同步。
   - 刪除隱藏的舊價格卡 `amy-lens_price-grid` 元素。讀回確認。
+- 第二輪回饋（未發布）：
+  - 額度區：卡片縮小、移除兩個「已內建」標籤、刻度條改液態流動漸層（HtmlEmbed CSS 動畫，含減少動態保護）、「每位督導」與三個膠囊改用 `section_tag` 規格。
+  - FAQ 改回置中單欄。
+  - Hero 左右浮動圖改跟著 Hero 捲動、往中間靠；新增 IX3 `i-7feac3b9` 捲動時往兩側滑出淡出。
+  - 以 Webflow MCP 回傳確認；版面在正式站 HTML 注入 CSS 用 Playwright 量測。
