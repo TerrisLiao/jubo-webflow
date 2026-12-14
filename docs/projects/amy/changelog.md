@@ -61,3 +61,4 @@
   - 新增本頁 combo `product-scroll-card_item.is-amy-icare`（`b3fd52ba-…`），main 與 small 漸層結構照抄 `is-fl-3`，色票 `#a9e5c0`／`#b8efd8`／`#b3dec5`；卡片二 item `…8c54` 改掛這個 combo，讀回確認，共用 `is-fl-3` 未修改。
   - 本地套站上 CSS 跑 `sitecheck.js`（1440／991／390）：舞台都在卡內、無文字裁切、無錯誤。
   - 讀回發現兩張卡 tag 已在 Designer 拿掉「01」「02」，`build_wf.py` 同步。
+- 新聞文章 CMS 草稿 `6b1f7e1a6c940064f67bd86a` 改為宣傳說明會：標題、摘要、內文、FAQ 改寫，放兩場 YouTube 直播連結（上午場 `z2COp5SbGEo`、下午場 `aW2uE_4qGRY`）；讀回確認 isDraft true，未發布。
