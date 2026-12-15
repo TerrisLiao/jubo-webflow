@@ -257,18 +257,21 @@ async function step(name, fn) {
     await page.waitForTimeout(500);
     const c5 = await current(page, 'data');
     assert(c5.card === 2 && c5.tabs === '00100', `tab click: ${JSON.stringify(c5)}`);
-    // think → answer: burst once, then the star loop; the three steps stay lit
+    // think → answer: burst once, then the star loop; the three steps stay lit; then the repeating spark → glow → burst → four lights
     await toScene(page, 4, 0.5, 2600);
     await toScene(page, 5, 0.5, 500);
     const mid = await st(page);
     await shot(page, '3-answer-burst');
     await page.waitForTimeout(6800);
     const a = await typed(page, 'answer');
-    const hands = await page.evaluate(() => { const hs = [...document.querySelectorAll('[data-hub-scene="answer"] [data-hub-hand]')];
+    // pinned: every 5.4 s the star sparks, the rim glows, the orb bursts and four lights go to the four cards at once (no single current card)
+    const hands = await page.evaluate(() => { const sc = document.querySelector('[data-hub-scene="answer"]'), hs = [...sc.querySelectorAll('[data-hub-hand]')], rays = [...sc.querySelectorAll('.jah-ray')];
       return { out: hs.filter(h => !h.hasAttribute('data-hub-wait') && +getComputedStyle(h).opacity > 0.99).length, current: hs.filter(h => h.hasAttribute('data-current')).length,
-        faces: hs.filter(h => { const i = h.querySelector('img'); return i.complete && i.naturalWidth > 0; }).length }; });
+        faces: hs.filter(h => { const i = h.querySelector('img'); return i.complete && i.naturalWidth > 0; }).length,
+        pulse: sc.getAttribute('data-hub-pulse'), rays: rays.length, aimed: rays.filter(r => parseFloat(r.style.width) > 20 && parseFloat(r.style.getPropertyValue('--jah-run')) === parseFloat(r.style.width) && r.getAttribute('aria-hidden') === 'true').length,
+        spark: sc.querySelectorAll('.jah-spark[aria-hidden="true"]').length }; });
     assert(mid.orb === 'answer' && a.typed === a.total && !a.thinking, `answer scene: ${JSON.stringify({ orb: mid.orb, a })}`);
-    assert(hands.out === 4 && hands.current === 1 && hands.faces === 4, `hand-off cards: ${JSON.stringify(hands)}`);
+    assert(hands.out === 4 && hands.current === 0 && hands.faces === 4 && /^[ab]$/.test(hands.pulse || '') && hands.rays === 4 && hands.aimed === 4 && hands.spark === 1, `hand-off cards and burst: ${JSON.stringify(hands)}`);
     await shot(page, '3-answer-star');
     // people: the photos come out of the white as the light sweeps over them, then one at a time is brought forward
     await toScene(page, 6, 0.5, 600);

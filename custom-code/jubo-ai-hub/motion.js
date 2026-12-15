@@ -109,7 +109,7 @@
    * 畫面：一張 canvas 播放某個狀態的循環，換狀態時溶接。釘住的大球與一般捲動時每個場景的小球都是同一套
    *   a 是底層、b 是正在溶入的那一層；循環的格數由全域時間決定，所以所有循環、所有畫面永遠同相位
    * ------------------------------------------------------------------ */
-  function Screen(canvas, crop) { this.c = canvas; this.x = canvas.getContext('2d'); this.crop = crop; this.a = null; this.b = null; this.t0 = 0; this.dur = 0; this.snap = null; this.target = ''; this.going = ''; this.burst = false; this.chain = false; this.warm = 0; }
+  function Screen(canvas, crop) { this.c = canvas; this.x = canvas.getContext('2d'); this.crop = crop; this.a = null; this.b = null; this.t0 = 0; this.dur = 0; this.snap = null; this.target = ''; this.going = ''; this.burst = false; this.chain = false; this.warm = 0; this.replay = 0; }
   function blit(scr, im, alpha) {
     var x = scr.x, W = scr.c.width, H = scr.c.height;
     x.globalAlpha = alpha;
@@ -132,19 +132,20 @@
     scr.snap.getContext('2d').drawImage(scr.c, 0, 0);
     scr.a = { frozen: true }; scr.b = null;
   }
-  function warm(c, now) {                        // 換過去之前先把眼前兩格解碼好，第一格就不必在畫的當下同步解碼（那會卡一下）
+  function warm(c, now, from) {                  // 換過去之前先把眼前兩格解碼好，第一格就不必在畫的當下同步解碼（那會卡一下）
     if (!canBitmap) return true;
-    var k = c.loop ? Math.floor(now / 1000 * FPS) % c.n : 0, k1 = c.loop ? (k + 1) % c.n : Math.min(1, c.n - 1);
+    var k = c.loop ? Math.floor(now / 1000 * FPS) % c.n : from || 0, k1 = c.loop ? (k + 1) % c.n : Math.min(k + 1, c.n - 1);
     c.used = tickId; ensure(c, k);
     return !!c.bmp[k] && !!c.bmp[k1];
   }
-  function show(scr, name, now, dur) {
+  function show(scr, name, now, dur, from) {     // from：一次播完的段落（迸發）從第幾格開始
     var c = clips[name]; if (!c || !c.ready) return false;
-    if (!warm(c, now)) { if (!scr.warm) scr.warm = now; if (now - scr.warm < 250) return false; }   // 最多等四分之一秒
+    if (!warm(c, now, from)) { if (!scr.warm) scr.warm = now; if (now - scr.warm < 250) return false; }   // 最多等四分之一秒
     scr.warm = 0;
-    if (!scr.a) { scr.a = { clip: c, t0: now }; return true; }
+    var t0 = now - (from || 0) * 1000 / FPS;
+    if (!scr.a) { scr.a = { clip: c, t0: t0 }; return true; }
     if (scr.b) freeze(scr);
-    scr.b = { clip: c, t0: now }; scr.t0 = now; scr.dur = dur;
+    scr.b = { clip: c, t0: t0 }; scr.t0 = now; scr.dur = dur;
     return true;
   }
   function tickScreen(scr, now) {
@@ -155,6 +156,11 @@
       else want(t, true);
     }
     if (!scr.a) return false;
+    // 產出的每一輪：蓄力到最亮的那一刻，從迸發段的白色光核（第 PULSE_FROM 格）重播，播完再溶回星芒的循環
+    if (scr.replay && now >= scr.replay) {
+      if (now - scr.replay > 600 || scr.going !== 'answer' || scr.chain || !clips.burst || !clips.burst.ready) scr.replay = 0;
+      else if (show(scr, 'burst', now, 160, PULSE_FROM)) { scr.replay = 0; scr.chain = true; }
+    }
     if (scr.chain) {                             // 迸發播完前一點開始溶進品牌星芒的循環
       var top = scr.b || scr.a;
       warm(clips.answer, now);                   // 迸發還在播的時候，接在後面的循環先解碼好
@@ -189,12 +195,20 @@
   });
   // 每一幕的光：run 是光束／掃光第一次出現的時間與之後每隔幾秒再來一次；orbAt 是這一幕裡球換成哪一段循環
   scenes.forEach(function (sc) {
-    // 比較（head.html 的光束）：1.5 秒光射進球、約 2.3 秒抵達球緣 → 光沿球緣繞到右邊 → 3.0 秒從右邊送出、約 3.8 秒抵達，卡片在抵達前一刻彈出
+    // 比較（head.html 的光束）：1.5 秒光射進球、2.22 秒光頭碰到球緣（同一刻球緣亮起、球脹大）→ 光沿上緣繞到右邊 → 2.9 秒從右邊送出、3.62 秒抵達，卡片同時彈出
     if (sc.name === 'compare') { sc.run = { el: sc.beams, first: 1.5, every: 6 }; sc.orbAt = [[2.2, 'read'], [5.2, 'idle']]; sc.revealAt = 3.6; }
-    if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };
+    if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };   // 一般捲動（手機、平板）：輪流強調一張卡
+    if (sc.hands.length && sc.beams && sc.slot) {   // 釘住時：每 PULSE 秒迸發一次，四道光同時送給四個人（head.html 的 jah-ray、jah-spark）
+      sc.rays = sc.hands.map(function () { var r = doc.createElement('div'); r.className = 'jah-ray'; r.setAttribute('aria-hidden', 'true'); sc.beams.appendChild(r); return r; });
+      var sp = doc.createElement('div'); sp.className = 'jah-spark'; sp.setAttribute('aria-hidden', 'true'); sc.slot.appendChild(sp);
+    }
     if (sc.persons.length) sc.run = { el: sc.crowd, first: 0.8, every: 7 };
   });
   var HAND_ORDER = [0, 2, 1, 3];   // 交給人員確認：左上、右上、左下、右下
+  var PULSE = 5.4;                 // 產出：星芒閃光 → 球緣亮起 → 迸發 → 光送到四個人，每幾秒一輪（Terris：每次 spark 之後 glow，再像爆炸一樣把知識給其他人）
+  var PULSE_FROM = 8;              // 迸發段的第 8 格是白色光核：星芒閃光、球緣亮起蓄力之後才接上去
+  var REPLAY_AT = 800;             // 一輪開始後幾毫秒換成迸發段（head.html：0 閃光、0.3–0.85 蓄力、0.92 迸開；第 12 格起是往外的光芒）
+  var RIM = 1.02;                  // 看得到的球緣＝slot 半徑的 1.02 倍（影格量出來的）；光從這裡出去、在這裡碰到球
   function spanify(el) {                         // 每個字（英數字以一個詞為單位）包成 span，--i 是第幾個；換行（br）留著
     var frag = doc.createDocumentFragment(), tokens = [], spans = [], text = '';
     Array.prototype.forEach.call(el.childNodes, function (node) {
@@ -268,9 +282,31 @@
   function setRun(sc, k, side) {                 // 光束／掃光：a、b 輪流換，CSS 動畫才會每次重播
     if (!sc.run || !sc.run.el || k === sc.runK) return;
     sc.runK = k;
-    if (k < 0) { sc.run.el.removeAttribute('data-hub-run'); sc.run.el.removeAttribute('data-hub-side'); return; }
-    sc.run.el.setAttribute('data-hub-run', k % 2 ? 'b' : 'a');
+    var ab = k % 2 ? 'b' : 'a', pulse = state.mode === 'pin' && (sc.name === 'compare' || sc.rays);
+    if (k < 0) {
+      sc.run.el.removeAttribute('data-hub-run'); sc.run.el.removeAttribute('data-hub-side'); sc.el.removeAttribute('data-hub-pulse');
+      if (host && (host.getAttribute('data-hub-pulse') || '').indexOf(sc.name + '-') === 0) host.removeAttribute('data-hub-pulse');
+      return;
+    }
+    if (sc.rays && pulse) aim(sc);
+    sc.run.el.setAttribute('data-hub-run', ab);
     if (side) sc.run.el.setAttribute('data-hub-side', side); else sc.run.el.removeAttribute('data-hub-side');
+    if (!pulse) return;
+    if (host) host.setAttribute('data-hub-pulse', sc.name + '-' + ab);   // 球跟著光脹大、回彈（head.html 的 jah-gulp、jah-charge）
+    if (sc.rays) { sc.el.setAttribute('data-hub-pulse', ab); if (pin) pin.replay = performance.now() + REPLAY_AT; }
+  }
+  function aim(sc) {                             // 四道光：從球緣（RIM）指向每張卡朝向球的那一邊的中點
+    var b = sc.beams.getBoundingClientRect(), s = sc.slot.getBoundingClientRect();
+    var cx = s.left + s.width / 2, cy = s.top + s.height / 2, R = s.width / 2 * RIM;
+    sc.rays.forEach(function (ray, i) {
+      var h = sc.hands[i].getBoundingClientRect(), tx = h.left > cx ? h.left : h.right, ty = h.top + h.height / 2;
+      var dx = tx - cx, dy = ty - cy, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx);
+      ray.style.left = (cx - b.left + R * Math.cos(a)).toFixed(1) + 'px';
+      ray.style.top = (cy - b.top + R * Math.sin(a)).toFixed(1) + 'px';
+      var run = Math.max(24, d - R).toFixed(1) + 'px';
+      ray.style.width = run; ray.style.setProperty('--jah-run', run);   // 光頭從球緣走到卡片邊
+      ray.style.transform = 'rotate(' + a.toFixed(4) + 'rad)';
+    });
   }
   function settleParts(sc, wait) {               // 比較的 Jubo AI 卡、交給人員確認、照片：wait 是進場前，否則直接顯示
     setVerb(sc, -1); setRun(sc, -1); sc.orbK = 0; sc.lit = -2;
@@ -331,7 +367,10 @@
     // 照片：掃光經過時亮起，之後輪流強調其中一張
     for (i = 0; i < sc.persons.length; i++) if (e >= sc.persons[i]._at && sc.persons[i].hasAttribute('data-hub-wait')) sc.persons[i].removeAttribute('data-hub-wait');
     if (sc.persons.length) { var pk = e < 3.4 ? -1 : Math.floor((e - 3.4) / 3.2) % sc.persons.length; if (pk !== sc.lit) { sc.lit = pk; lightUp(sc.persons, pk); } }
-    if (sc.run) {
+    if (sc.rays && state.mode === 'pin') {       // 產出（釘住）：卡片都出來之後，每 PULSE 秒迸發一次，四張卡同時收到
+      var p0 = sc.handAt + sc.hands.length * 0.25 + 0.9;
+      setRun(sc, e < p0 ? -1 : Math.floor((e - p0) / PULSE));
+    } else if (sc.run) {
       var first = sc.hands.length ? sc.handAt - 0.2 : sc.run.first, rk = e < first ? -1 : Math.floor((e - first) / sc.run.every);
       var hk = sc.hands.length && rk >= 1 ? HAND_ORDER[(rk - 1) % sc.hands.length] : -1;
       setRun(sc, rk, hk < 0 ? null : hk < 2 ? 'l' : 'r');

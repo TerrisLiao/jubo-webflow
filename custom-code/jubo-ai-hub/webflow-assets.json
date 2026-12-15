@@ -464,15 +464,15 @@
   "orb-read.webp": "6b21454dc3ffef6a41e58171",
   "orb-think-s.webp": "6b21417add3ade4c85ca76d7",
   "orb-think.webp": "6b21417a378619330ba74de7",
-  "light-comet.webp": "6b2172232dc53396aa0d8244",
-  "light-thread.webp": "6b21722339cbebf44a129483",
-  "light-corona.webp": "6b2172233dc1b71a3753b597"
+  "light-comet.webp": "6b217f6c006a046c7ed82db5",
+  "light-thread.webp": "6b217f6ce3ae8620817c7d51",
+  "light-corona.webp": "6b217f6ce3ae8620817c7d5f"
  },
  "mark": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b21374662fdda314eb691a2_jubo-ai-mark.svg",
  "mark_asset": "6b21374662fdda314eb691a2",
  "light": {
-  "comet": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b2172232dc53396aa0d8244_jubo-ai-light-comet.webp",
-  "thread": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b21722339cbebf44a129483_jubo-ai-light-thread.webp",
-  "corona": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b2172233dc1b71a3753b597_jubo-ai-light-corona.webp"
+  "comet": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b217f6c006a046c7ed82db5_jubo-ai-light-comet.webp",
+  "thread": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b217f6ce3ae8620817c7d51_jubo-ai-light-thread.webp",
+  "corona": "https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b217f6ce3ae8620817c7d5f_jubo-ai-light-corona.webp"
  }
 }
