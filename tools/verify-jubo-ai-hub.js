@@ -68,6 +68,25 @@ const toScene = async (page, i, q = 0.5, wait = 1700) => { const b = await box(p
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name + '.png') });
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const navOpacity = page => page.evaluate(() => +getComputedStyle(document.querySelector('.section_nav')).opacity);
+// The site's own page background (fixed, 50px blur, gradients that never stop moving) is rested while the stage covers the viewport.
+const siteBg = page => page.evaluate(() => { const e = document.querySelector('.home-gradient-bg'); const cs = e && getComputedStyle(e);
+  return { cover: document.documentElement.hasAttribute('data-hub-cover'), vis: cs ? cs.visibility : 'none', play: cs ? cs.animationPlayState.split(',')[0].trim() : 'none' }; });
+// Proof that resting it changes nothing on screen: paint that background two loud colours and compare the four corners of the viewport.
+// The orb canvases are hidden and CSS animations paused meanwhile, so the only thing that can differ between the two shots is that background.
+// Returns how many corners let the page background show through.
+const seeThrough = async page => {
+  const { width, height } = page.viewportSize(), s = Math.max(24, Math.round(Math.min(width, height) * 0.12)), grabs = [];
+  for (const colour of ['#ff00ff', '#00ff00']) {
+    await page.evaluate(c => { let t = document.getElementById('jah-probe'); if (!t) { t = document.createElement('style'); t.id = 'jah-probe'; document.head.appendChild(t); }
+      t.textContent = `.home-gradient-bg{visibility:visible!important;animation:none!important;filter:none!important;background:${c}!important}canvas{visibility:hidden!important}*,*::before,*::after{animation-play-state:paused!important}`; }, colour);
+    await page.waitForTimeout(150);
+    const set = [];
+    for (const [x, y] of [[0, 0], [width - s, 0], [0, height - s], [width - s, height - s]]) set.push(await page.screenshot({ clip: { x, y, width: s, height: s } }));
+    grabs.push(set);
+  }
+  await page.evaluate(() => { const t = document.getElementById('jah-probe'); if (t) t.remove(); });
+  return grabs[0].filter((b, i) => !b.equals(grabs[1][i])).length;
+};
 const loaded = page => page.waitForFunction(n => Object.keys(window.__jahState.ready).length >= n, 5, { timeout: 60000 });
 // The pinned stage right now: active scenes, where the orb's bubble is against the active scene's slot, and whether the bubble covers any text.
 const stage = page => page.evaluate(B => {
@@ -163,14 +182,18 @@ async function step(name, fn) {
     const same = diff(a, b), far = diff(a, half);
     assert(same < 1.2, `the loop does not come back to the same picture after 4 s (mean difference ${same.toFixed(2)})`);
     assert(far > same * 4 && far > 1.5, `the orb is not moving: half a loop apart differs by only ${far.toFixed(2)}`);
+    const bg = await siteBg(page);
+    assert(bg.cover && bg.vis === 'hidden' && bg.play === 'paused', `the site's page background is not resting behind the stage: ${JSON.stringify(bg)}`);
     const pace = await pacing(page, 3000);                    // no scrolling during these 3 s
     assert(pace.drawn >= pace.frames * 0.9, `orb drew ${pace.drawn} times in ${pace.frames} display frames without any scrolling`);
     assert(pace.median <= 20 && pace.p95 <= 34 && pace.long <= 2, `frame pacing: ${JSON.stringify(pace)}`);
     await toScene(page, 4, 0.7, 700);                        // scroll within the same scene
     const s = await st(page), after = await page.evaluate(() => document.querySelector('[data-hub-orb]').style.transform);
     assert(s.idx === 4 && after === before, 'scrolling inside a scene moved the orb or changed the scene');
+    const leak = await seeThrough(page);
+    assert(leak === 0, `the page background shows through the stage in ${leak} corner(s), so hiding it would change the picture`);
     await context.close();
-    return { loop: +same.toFixed(2), halfLoop: +far.toFixed(2), pace };
+    return { loop: +same.toFixed(2), halfLoop: +far.toFixed(2), pace, siteBackground: 'rested, invisible behind the stage' };
   });
 
   if (STEPS.includes('3')) await step('3 scene timelines: statement lights up and tags pop one by one, comparison rows, typing thinking mode, cards cycle, burst then star', async () => {
@@ -245,6 +268,9 @@ async function step(name, fn) {
     assert((await st(page)).nav === 'show' && await navOpacity(page) > 0.95, `navbar did not come back at the top: ${JSON.stringify(await st(page))} opacity ${await navOpacity(page)}`);
     await go(page, b.top + b.height + 200, 1200);
     await shot(page, '4-after-film');
+    const bg = await siteBg(page);
+    assert(!bg.cover && bg.vis === 'visible' && bg.play === 'running', `the site's page background did not come back after the film: ${JSON.stringify(bg)}`);
+    assert(await seeThrough(page) > 0, 'the see-through probe found nothing after the film, where the page background is in plain view');
     assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
     await context.close();
     // a fresh visit: the pointer at the top edge brings the navbar back
@@ -276,6 +302,9 @@ async function step(name, fn) {
       const { page, context, errors } = await open(browser, w, h);
       const s = await st(page);
       assert(s.mode === 'flow' && s.nav === 'hide', `${w}×${h}: ${JSON.stringify(s)}`);
+      const bg0 = await siteBg(page);
+      assert(bg0.cover && bg0.vis === 'hidden', `${w}×${h}: the site's page background is not resting behind the film: ${JSON.stringify(bg0)}`);
+      assert(await seeThrough(page) === 0, `${w}×${h}: the page background shows through the film`);
       await page.waitForFunction(() => window.__jahState.ready.idle, null, { timeout: 60000 });
       const names = await page.evaluate(() => [...document.querySelectorAll('[data-hub-scene]')].map(e => e.dataset.hubScene));
       for (const name of names) {

@@ -13,6 +13,11 @@
 [data-hub-nav="hide"] .section_nav{opacity:0;transform:translate3d(0,-1.5rem,0);pointer-events:none}
 [data-hub-nav="hide"] .section_nav:focus-within{opacity:1;transform:none;pointer-events:auto}
 
+/* 站上的頁面背景（Page Gradient BG：固定滿版、50px 模糊、漸層位置持續變動）躲在舞台不透明的天空後面看不到，
+   卻讓瀏覽器每一格都重畫整個畫面，球的播放因此掉格。舞台蓋滿畫面時（motion.js 設 data-hub-cover）先藏起來並暫停，
+   舞台一離開畫面就恢復；只用這一頁的 CSS，不動共用元件本身。沒有 JS 時不會有這個屬性，背景照常。 */
+[data-hub-cover] .home-gradient-bg{visibility:hidden;animation-play-state:paused}
+
 /* 舞台滑到導覽列底下；motion.js 量導覽列高度寫進 --jah-nav。 */
 .section_ai-hub-film{margin-top:calc(-1*var(--jah-nav,0px))}
 .jubo-ai-hub_scene[data-hub-scene="hero"]{padding-top:calc(var(--jah-nav,0px) + 3rem)}

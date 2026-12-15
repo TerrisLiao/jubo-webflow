@@ -421,6 +421,7 @@
       if (state.reduced || !('IntersectionObserver' in window)) scenes.forEach(function (sc) { rest(sc); if (sc.slot) sc.slot.removeAttribute('data-hub-live'); });
       else { scenes.forEach(function (sc) { sc.on = false; sc.el.removeAttribute('data-on'); if (sc.seen) rest(sc); else arm(sc); sc.step = -2; setSteps(sc, -1); }); setupFlow(); }
     }
+    cover();
     kick();
   }
 
@@ -434,6 +435,18 @@
     window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && e.clientY < 64 && window.pageYOffset < (nav ? nav.offsetHeight : 0)) showNav(); }, { passive: true });
     if (nav) nav.addEventListener('focusin', showNav);
   }
+
+  /* ------------------------------------------------------------------ *
+   * 站上的頁面背景：舞台蓋滿畫面時讓它休息
+   * 那一層是固定滿版、50px 模糊、漸層位置持續變動，躲在舞台不透明的天空後面看不到，
+   * 卻讓瀏覽器每一格都重畫整個畫面。這裡只加屬性，樣式在這一頁的 head；不動共用元件本身。
+   * ------------------------------------------------------------------ */
+  var covered = null;
+  function cover() {
+    var r = stage.getBoundingClientRect(), on = r.top < 1 && r.bottom > window.innerHeight - 1;
+    if (on !== covered) { covered = on; flag(html, 'data-hub-cover', on); }
+  }
+  window.addEventListener('scroll', cover, { passive: true });
 
   /* ------------------------------------------------------------------ *
    * 產品目錄：篩選、選取、「讀資料 → 思考 → 產出」
