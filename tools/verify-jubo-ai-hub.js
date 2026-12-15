@@ -222,13 +222,16 @@ async function step(name, fn) {
     // comparison: rows arrive in pairs
     await toScene(page, 2, 0.5, 1400);
     const rowsEarly = await page.evaluate(() => [...document.querySelectorAll('[data-hub-row]')].filter(r => !r.hasAttribute('data-hub-wait')).length);
-    await page.waitForTimeout(4400);   // the Jubo AI column follows the beam: card at 3.6 s, last row fades in by about 5.05 s
+    await page.waitForTimeout(5400);   // the Jubo AI column follows the beam through the orb: card at 4.35 s, last row fades in by about 6 s
     const rows = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-hub-row]')].filter(r => +getComputedStyle(r).opacity > 0.99).length, chips: [...document.querySelectorAll('[data-hub-scene="compare"] .jubo-ai-hub_chip')].map(c => c.textContent.trim()) }));
     assert(rowsEarly > 0 && rowsEarly < 8 && rows.shown === 8, `comparison rows: ${rowsEarly} early, ${rows.shown} at the end`);
     const cmp = await page.evaluate(() => { const c = document.querySelector('[data-hub-scene="compare"] [data-hub-reveal]'), img = c.querySelector('.jubo-ai-hub_logo-mark');
       return { open: !c.hasAttribute('data-hub-wait') && +getComputedStyle(c).opacity > 0.99, logo: c.querySelector('.jubo-ai-hub_logo').textContent.trim(), mark: img.complete && img.naturalWidth > 0,
-        run: document.querySelector('[data-hub-scene="compare"] [data-hub-beams]').getAttribute('data-hub-run') }; });
+        run: document.querySelector('[data-hub-scene="compare"] [data-hub-beams]').getAttribute('data-hub-run'),
+        through: [...document.querySelectorAll('[data-hub-scene="compare"] [data-hub-slot] > .jah-pass, [data-hub-scene="compare"] [data-hub-slot] > .jah-core')].filter(e => e.getAttribute('aria-hidden') === 'true').length,
+        pulse: document.querySelector('[data-hub-scene="compare"]').getAttribute('data-hub-pulse') }; });
     assert(cmp.open && cmp.logo === 'Jubo AI' && cmp.mark && /^[ab]$/.test(cmp.run || ''), `comparison: the Jubo AI card with its logo should be out after the beam: ${JSON.stringify(cmp)}`);
+    assert(cmp.through === 2 && /^[ab]$/.test(cmp.pulse || ''), `comparison: the light should pass through the orb (pass + core, aria-hidden) and hand over to the card: ${JSON.stringify(cmp)}`);
     assert(rows.chips.join() === '依據資料整理,重視資料保護,配合工作流程,由專業人員確認', `comparison tags: ${rows.chips}`);
     // data: counter counts up, the trace types out token by token, cards follow the words, then keep cycling
     await toScene(page, 3, 0.5, 500);

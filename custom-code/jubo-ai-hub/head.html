@@ -138,8 +138,9 @@
    光的圖固定 16rem × 6rem（不跟盒子一起縮放，光頭在任何寬度都一樣大），光頭在圖寬的 80%，放在盒子的右緣；
    --jah-run＝光頭要走的距離（盒子寬），動畫從 -run 走到 0，光頭剛好停在球緣（產出的四道光由 motion.js 依卡片位置算好）。
    光頭抵達後原地被吸收（尾巴收進光頭再淡出），不往球裡走。盒子比光暈高（16rem），光暈上下不會被切成一條線。
-   比較（data-hub-run 由 motion.js 在 a、b 間切換，動畫才會每次重播）：光加速飛向球，0.72 秒光頭碰到左緣 → 同一刻球緣亮起、
-   球脹大 6% 再回彈 → 光暈沿上緣繞到右緣 → 1.4 秒細光從右緣送出，2.1 秒抵達 Jubo AI 的卡片。
+   比較（data-hub-run 由 motion.js 在 a、b 間切換，動畫才會每次重播；第五輪：光從左到右直直穿過球心，放慢）：光加速飛向球，
+   1.0 秒光頭碰到左緣 → 同一刻左緣亮起、球脹大 6% → 光從左緣穿過球心（jah-pass），1.47 秒經過球心時球心亮起（jah-core）→
+   1.86 秒到右緣、右緣亮起 → 1.9 秒細光從右緣送出，2.84 秒抵達 Jubo AI 的卡片，卡片外框亮起（光交給卡片）。一輪 3.2 秒。
    產出（motion.js 每 5.4 秒一輪，一輪 2.6 秒）：0 秒星芒閃一下（spark）→ 0.3–0.85 秒整圈球緣亮起、球慢慢脹大（glow）→
    0.8 秒影格換成迸發段的白色光核 → 0.92 秒再閃一次、球迸開（爆炸）：衝擊波往外擴、四道光同時射向四個人 →
    1.67 秒抵達，卡片亮起、頭像輕輕彈一下 → 2.3 秒收回星芒。 ---------- */
@@ -150,6 +151,14 @@
 [data-hub-mode="pin"] .jubo-ai-hub_beam.is-out::after,.jah-ray::after{background-image:url("{{LIGHT:thread}}")}
 [data-hub-mode="pin"] [data-hub-beams]>.jubo-ai-hub_slot::before,[data-hub-mode="pin"] [data-hub-beams]>.jubo-ai-hub_slot::after{content:"";position:absolute;top:-37.5%;left:-37.5%;z-index:1;width:175%;height:175%;background:url("{{LIGHT:corona}}") 0 0/100% 100% no-repeat;opacity:0;pointer-events:none;transform-origin:50% 50%}
 [data-hub-mode="pin"] [data-hub-beams]>.jubo-ai-hub_slot::before{transform:scaleX(-1)}
+/* 比較：穿過球心的光與球心的亮光（motion.js 加進比較幕 slot 的裝飾元素，aria-hidden）。光的盒子從左緣到右緣（slot 寬的 102%），
+   --jah-run 是同一段距離（slot 在釘住時是 min(38vh,28vw)）；光頭從左緣走到右緣 */
+.jah-pass,.jah-core{display:none}
+[data-hub-mode="pin"] .jah-pass{position:absolute;top:50%;left:-1%;z-index:2;display:block;width:102%;height:16rem;margin-top:-8rem;pointer-events:none;--jah-run:calc(min(38vh,28vw) * 1.02);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 88%,transparent)}
+[data-hub-mode="pin"] .jah-pass::after{content:"";position:absolute;top:50%;right:-3.2rem;width:16rem;height:6rem;background:url("{{LIGHT:comet}}") 0 0/100% 100% no-repeat;opacity:0;transform:translate3d(calc(-1 * var(--jah-run)),-50%,0);transform-origin:80% 50%}
+[data-hub-mode="pin"] .jah-core{position:absolute;top:15%;left:15%;z-index:2;display:block;width:70%;height:70%;border-radius:50%;background-image:radial-gradient(closest-side,var(--neutral--white),var(--neutral--white) 14%,var(--gradient--light-teal) 40%,transparent 72%);opacity:0;pointer-events:none}
+[data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_versus.is-jubo{position:relative}
+[data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_versus.is-jubo::after{content:"";position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:inherit;box-shadow:0 0 0 1px var(--gradient--light-teal),0 0 3rem var(--gradient--light-teal);opacity:0;pointer-events:none}
 /* 產出的迸發：motion.js 加進去的裝飾元素（aria-hidden）。四道光的位置、角度與長度（--jah-run）由 motion.js 依卡片位置算好 */
 .jah-ray,.jah-spark{display:none}
 [data-hub-mode="pin"] .jah-ray{position:absolute;display:block;height:16rem;margin-top:-8rem;transform-origin:0 50%;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent)}
@@ -167,11 +176,7 @@
 @keyframes jah-send-a{0%{opacity:0;transform:translate3d(calc(-1 * var(--jah-run,3rem)),-50%,0) scaleX(.4);animation-timing-function:cubic-bezier(.25,.6,.35,1)}8%{opacity:1}72%{opacity:1;transform:translate3d(0,-50%,0) scaleX(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}88%{opacity:0}100%{opacity:0;transform:translate3d(0,-50%,0) scaleX(.2)}}
 @keyframes jah-send-b{0%{opacity:0;transform:translate3d(calc(-1 * var(--jah-run,3rem)),-50%,0) scaleX(.4);animation-timing-function:cubic-bezier(.25,.6,.35,1)}8%{opacity:1}72%{opacity:1;transform:translate3d(0,-50%,0) scaleX(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}88%{opacity:0}100%{opacity:0;transform:translate3d(0,-50%,0) scaleX(.2)}}
 /* 比較：光頭（連同它的光暈）碰到球緣的那一刻（33–37%＝0.66–0.74 秒）球緣亮起，跟著球一起脹大，再沿上緣繞到右緣 */
-@keyframes jah-catch-a{0%,33%{opacity:0;transform:rotate(0deg) scale(.99)}37%{opacity:1;transform:rotate(0deg) scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}44%{opacity:1;transform:rotate(0deg) scale(1.06);animation-timing-function:cubic-bezier(.55,0,.35,1)}70%{opacity:1;transform:rotate(180deg) scale(1)}78%{opacity:1}100%{opacity:0;transform:rotate(180deg) scale(1.01)}}
-@keyframes jah-catch-b{0%,33%{opacity:0;transform:rotate(0deg) scale(.99)}37%{opacity:1;transform:rotate(0deg) scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}44%{opacity:1;transform:rotate(0deg) scale(1.06);animation-timing-function:cubic-bezier(.55,0,.35,1)}70%{opacity:1;transform:rotate(180deg) scale(1)}78%{opacity:1}100%{opacity:0;transform:rotate(180deg) scale(1.01)}}
 /* 比較：球接住光，脹大 6% 再回彈 */
-@keyframes jah-gulp-a{0%,34%{transform:scale(1);animation-timing-function:cubic-bezier(.2,.7,.35,1)}44%{transform:scale(1.06);animation-timing-function:cubic-bezier(.45,0,.4,1)}58%{transform:scale(.985)}68%{transform:scale(1.006)}80%,100%{transform:scale(1)}}
-@keyframes jah-gulp-b{0%,34%{transform:scale(1);animation-timing-function:cubic-bezier(.2,.7,.35,1)}44%{transform:scale(1.06);animation-timing-function:cubic-bezier(.45,0,.4,1)}58%{transform:scale(.985)}68%{transform:scale(1.006)}80%,100%{transform:scale(1)}}
 /* 產出（2.6 秒）：慢慢脹大蓄力 → 迸開前一縮 → 爆開 → 回彈 */
 @keyframes jah-charge-a{0%,11.5%{transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}31%{transform:scale(1.05);animation-timing-function:cubic-bezier(.4,0,.6,1)}35.5%{transform:scale(1.03);animation-timing-function:cubic-bezier(.2,.8,.3,1)}39%{transform:scale(1.08);animation-timing-function:cubic-bezier(.4,0,.4,1)}52%{transform:scale(.99)}65%{transform:scale(1.004)}75%,100%{transform:scale(1)}}
 @keyframes jah-charge-b{0%,11.5%{transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}31%{transform:scale(1.05);animation-timing-function:cubic-bezier(.4,0,.6,1)}35.5%{transform:scale(1.03);animation-timing-function:cubic-bezier(.2,.8,.3,1)}39%{transform:scale(1.08);animation-timing-function:cubic-bezier(.4,0,.4,1)}52%{transform:scale(.99)}65%{transform:scale(1.004)}75%,100%{transform:scale(1)}}
@@ -189,14 +194,35 @@
 @keyframes jah-recv-b{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
 @keyframes jah-nod-a{0%{transform:scale(1)}22%{transform:scale(1.08)}60%,100%{transform:scale(1)}}
 @keyframes jah-nod-b{0%{transform:scale(1)}22%{transform:scale(1.08)}60%,100%{transform:scale(1)}}
-[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_beam::after{animation:jah-dart-a 1s linear both}
-[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_beam::after{animation:jah-dart-b 1s linear both}
-[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_beam.is-out::after{animation:jah-send-a 1s linear 1.4s both}
-[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_beam.is-out::after{animation:jah-send-b 1s linear 1.4s both}
-[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_slot::after{animation:jah-catch-a 2s linear both}
-[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_slot::after{animation:jah-catch-b 2s linear both}
-[data-hub-pulse="compare-a"] canvas{animation:jah-gulp-a 2s linear both}
-[data-hub-pulse="compare-b"] canvas{animation:jah-gulp-b 2s linear both}
+/* 比較（第五輪）：左緣接住 → 穿過球心、球心亮 → 右緣亮、送出 → 卡片亮；球跟著脹縮 */
+@keyframes jah-catch-a{0%,30%{opacity:0;transform:scale(.99)}32%{opacity:1;transform:scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}38%{opacity:1;transform:scale(1.06)}62%,100%{opacity:0;transform:scale(1.01)}}
+@keyframes jah-catch-b{0%,30%{opacity:0;transform:scale(.99)}32%{opacity:1;transform:scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}38%{opacity:1;transform:scale(1.06)}62%,100%{opacity:0;transform:scale(1.01)}}
+@keyframes jah-catch-r-a{0%,56%{opacity:0;transform:scale(-.99,.99)}59%{opacity:1;transform:scale(-1.02,1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}64%{opacity:1;transform:scale(-1.05,1.05)}86%,100%{opacity:0;transform:scale(-1.01,1.01)}}
+@keyframes jah-catch-r-b{0%,56%{opacity:0;transform:scale(-.99,.99)}59%{opacity:1;transform:scale(-1.02,1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}64%{opacity:1;transform:scale(-1.05,1.05)}86%,100%{opacity:0;transform:scale(-1.01,1.01)}}
+@keyframes jah-pass-a{0%,31%{opacity:0;transform:translate3d(calc(-1 * var(--jah-run)),-50%,0) scaleX(.6);animation-timing-function:cubic-bezier(.45,.05,.4,1)}35%{opacity:.95}58%{opacity:.95;transform:translate3d(0,-50%,0) scaleX(1)}66%,100%{opacity:0;transform:translate3d(0,-50%,0) scaleX(.3)}}
+@keyframes jah-pass-b{0%,31%{opacity:0;transform:translate3d(calc(-1 * var(--jah-run)),-50%,0) scaleX(.6);animation-timing-function:cubic-bezier(.45,.05,.4,1)}35%{opacity:.95}58%{opacity:.95;transform:translate3d(0,-50%,0) scaleX(1)}66%,100%{opacity:0;transform:translate3d(0,-50%,0) scaleX(.3)}}
+@keyframes jah-core-a{0%,36%{opacity:0;transform:scale(.4)}46%{opacity:.95;transform:scale(1);animation-timing-function:cubic-bezier(.3,0,.3,1)}58%{opacity:.55;transform:scale(1.12)}72%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes jah-core-b{0%,36%{opacity:0;transform:scale(.4)}46%{opacity:.95;transform:scale(1);animation-timing-function:cubic-bezier(.3,0,.3,1)}58%{opacity:.55;transform:scale(1.12)}72%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes jah-gulp-a{0%,30%{transform:scale(1);animation-timing-function:cubic-bezier(.2,.7,.35,1)}37%{transform:scale(1.06);animation-timing-function:cubic-bezier(.45,0,.4,1)}46%{transform:scale(1.035)}58%{transform:scale(1.05)}70%{transform:scale(.99)}80%{transform:scale(1.004)}90%,100%{transform:scale(1)}}
+@keyframes jah-gulp-b{0%,30%{transform:scale(1);animation-timing-function:cubic-bezier(.2,.7,.35,1)}37%{transform:scale(1.06);animation-timing-function:cubic-bezier(.45,0,.4,1)}46%{transform:scale(1.035)}58%{transform:scale(1.05)}70%{transform:scale(.99)}80%{transform:scale(1.004)}90%,100%{transform:scale(1)}}
+@keyframes jah-card-a{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+@keyframes jah-card-b{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_beam::after{animation:jah-dart-a 1.4s linear both}
+[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_beam::after{animation:jah-dart-b 1.4s linear both}
+[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_beam.is-out::after{animation:jah-send-a 1.3s linear 1.9s both}
+[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_beam.is-out::after{animation:jah-send-b 1.3s linear 1.9s both}
+[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_slot::after{animation:jah-catch-a 3.2s linear both}
+[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_slot::before{animation:jah-catch-r-a 3.2s linear both}
+[data-hub-run="a"] .jah-pass::after{animation:jah-pass-a 3.2s linear both}
+[data-hub-run="a"] .jah-core{animation:jah-core-a 3.2s linear both}
+[data-hub-mode="pin"] [data-hub-scene="compare"][data-hub-pulse="a"] .jubo-ai-hub_versus.is-jubo::after{animation:jah-card-a 2.2s ease-out 2.75s both}
+[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_slot::after{animation:jah-catch-b 3.2s linear both}
+[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_slot::before{animation:jah-catch-r-b 3.2s linear both}
+[data-hub-run="b"] .jah-pass::after{animation:jah-pass-b 3.2s linear both}
+[data-hub-run="b"] .jah-core{animation:jah-core-b 3.2s linear both}
+[data-hub-mode="pin"] [data-hub-scene="compare"][data-hub-pulse="b"] .jubo-ai-hub_versus.is-jubo::after{animation:jah-card-b 2.2s ease-out 2.75s both}
+[data-hub-pulse="compare-a"] canvas{animation:jah-gulp-a 3.2s linear both}
+[data-hub-pulse="compare-b"] canvas{animation:jah-gulp-b 3.2s linear both}
 [data-hub-pulse="answer-a"] canvas{animation:jah-charge-a 2.6s linear both}
 [data-hub-pulse="answer-b"] canvas{animation:jah-charge-b 2.6s linear both}
 [data-hub-scene="answer"] [data-hub-run="a"]>.jubo-ai-hub_slot::after{animation:jah-ring-a 2.6s linear both}

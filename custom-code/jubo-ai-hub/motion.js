@@ -195,8 +195,12 @@
   });
   // 每一幕的光：run 是光束／掃光第一次出現的時間與之後每隔幾秒再來一次；orbAt 是這一幕裡球換成哪一段循環
   scenes.forEach(function (sc) {
-    // 比較（head.html 的光束）：1.5 秒光射進球、2.22 秒光頭碰到球緣（同一刻球緣亮起、球脹大）→ 光沿上緣繞到右邊 → 2.9 秒從右邊送出、3.62 秒抵達，卡片同時彈出
-    if (sc.name === 'compare') { sc.run = { el: sc.beams, first: 1.5, every: 6 }; sc.orbAt = [[2.2, 'read'], [5.2, 'idle']]; sc.revealAt = 3.6; }
+    // 比較（head.html 的光束；第五輪）：1.5 秒光射向球、2.5 秒光頭碰到左緣（同一刻左緣亮起、球脹大）→ 光從左到右穿過球心、球心亮起 →
+    // 3.36 秒到右緣、右緣亮起 → 3.4 秒從右邊送出、4.34 秒抵達，Jubo AI 卡片同時彈出（之後每一輪卡片外框亮起）；每 7.5 秒一輪
+    if (sc.name === 'compare') {
+      sc.run = { el: sc.beams, first: 1.5, every: 7.5 }; sc.orbAt = [[2.5, 'read'], [6.6, 'idle']]; sc.revealAt = 4.35;
+      if (sc.slot) ['jah-pass', 'jah-core'].forEach(function (c) { var d = doc.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); sc.slot.appendChild(d); });
+    }
     if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };   // 一般捲動（手機、平板）：輪流強調一張卡
     if (sc.hands.length && sc.beams && sc.slot) {   // 釘住時：每 PULSE 秒迸發一次，四道光同時送給四個人（head.html 的 jah-ray、jah-spark）
       sc.rays = sc.hands.map(function () { var r = doc.createElement('div'); r.className = 'jah-ray'; r.setAttribute('aria-hidden', 'true'); sc.beams.appendChild(r); return r; });
@@ -293,7 +297,8 @@
     if (side) sc.run.el.setAttribute('data-hub-side', side); else sc.run.el.removeAttribute('data-hub-side');
     if (!pulse) return;
     if (host) host.setAttribute('data-hub-pulse', sc.name + '-' + ab);   // 球跟著光脹大、回彈（head.html 的 jah-gulp、jah-charge）
-    if (sc.rays) { sc.el.setAttribute('data-hub-pulse', ab); if (pin) pin.replay = performance.now() + REPLAY_AT; }
+    sc.el.setAttribute('data-hub-pulse', ab);      // 產出：四張卡同時收到；比較：Jubo AI 卡片外框亮起
+    if (sc.rays && pin) pin.replay = performance.now() + REPLAY_AT;
   }
   function aim(sc) {                             // 四道光：從球緣（RIM）指向每張卡朝向球的那一邊的中點
     var b = sc.beams.getBoundingClientRect(), s = sc.slot.getBoundingClientRect();
