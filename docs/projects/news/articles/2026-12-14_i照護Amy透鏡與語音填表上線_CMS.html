@@ -1,14 +1,13 @@
-<!--
-  /news 文章 CMS Content（Rich Text）v3｜2026-12-15 從 Webflow CMS 讀回同步
-  主題：宣傳 i照護 AI 新功能 YouTube 線上說明會（12/22 上午場 z2COp5SbGEo、12/23 下午場 aW2uE_4qGRY），附兩項功能簡介
-  CMS Item：6b1f7e1a6c940064f67bd86a（Draft）
-  v3 與 v2 差異（使用者在 Webflow 修改）：導言改寫、表格改兩欄並加樣式、Amy 段加「每月 100 次免費」、FAQ 由 3 題改 2 題。
-  狀態：Webflow CMS Draft，未 Publish。
+<!-- /news CMS 文章 v4 | 2026-12-15
+slug: icare-ai-update-webinar-2026-12
+前言改為功能用途；FAQ 6 題（依使用者要求），script 移交新聞模板統一處理。
+移除答案預設 height:0；未執行 JS 時依原生 details 展開。標準透明底漸層加號。
+Webflow Draft=true，未 Publish；圖片、首頁顯示與排定發布日保留人工最新值。
 -->
 
-<p>i照護 居服系統 12 月 22 日起推出督導訪視語音填表與 Amy 全人脈絡透鏡。兩場 YouTube 線上說明會分別在 12 月 22 日（二）上午 11:00 與 12 月 23 日（三）下午 3:00 舉行。每場一小時，示範功能入口與操作。</p>
+<p>i照護 居服系統 12 月 22 日起新增「督導訪視語音填表」與「Amy 全人脈絡透鏡」：填訪視紀錄時，用說的整理內容；準備家訪時，先看個案近三個月的紀錄重點。AI 協助草擬，督導確認後再使用。</p>
 
-<p>說明會適合 i照護 居服系統的居服督導，以及負責系統設定的機構管理者。選一個方便的時段，點下方連結就能進入直播。</p>
+<p>12 月 22 日、23 日的 YouTube 線上說明會，將示範兩項功能的入口與操作。每場一小時，適合 i照護 居服督導與機構管理者參加，選一個方便的時段即可觀看。</p>
 
 <h2>兩場說明會時間與直播連結</h2>
 
@@ -66,55 +65,33 @@
 
 <h2>常見問題</h2>
 
-<div class="w-embed w-script">
-<div class="aeo-faq">
-  <style>
-    .aeo-faq,.aeo-faq *,.aeo-faq *::before,.aeo-faq *::after{box-sizing:border-box}
-    .aeo-faq{display:grid;gap:1rem;margin:2rem 0}
-    .aeo-faq details{overflow:hidden;margin:0;border:0;border-radius:2rem;background:var(--neutral--white);box-shadow:none}
-    .aeo-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:2rem;color:var(--neutral--black);font-size:1.125rem;font-weight:400;line-height:1.5;cursor:pointer;list-style:none}
-    .aeo-faq summary::-webkit-details-marker{display:none}
-    .aeo-faq__icon{position:relative;flex:0 0 2rem;width:2rem;height:2rem;border-radius:999px;background:var(--gradient--announce-bar-purple)}
-    .aeo-faq__icon::before,.aeo-faq__icon::after{position:absolute;top:50%;left:50%;width:.75rem;height:2px;border-radius:999px;background:var(--neutral--black);content:"";transform:translate(-50%,-50%);transition:transform 240ms ease}
-    .aeo-faq__icon::after{transform:translate(-50%,-50%) rotate(90deg)}
-    .aeo-faq details[open] .aeo-faq__icon::after{transform:translate(-50%,-50%) rotate(0deg)}
-    .aeo-faq__answer{overflow:hidden;height:0}
-    .aeo-faq__answer-inner{padding:0 2rem 2rem;color:var(--neutral--black);font-size:1rem;line-height:1.75}
-    .aeo-faq__answer-inner>:first-child{margin-top:0}
-    .aeo-faq__answer-inner>:last-child{margin-bottom:0}
-    .aeo-faq__answer-inner a{color:var(--primary--accent);text-decoration:underline}
-    @media (max-width:767px){.aeo-faq summary{gap:1rem;padding:1.5rem;font-size:1rem}.aeo-faq__answer-inner{padding:0 1.5rem 1.5rem}}
-    @media (prefers-reduced-motion:reduce){.aeo-faq__icon::before,.aeo-faq__icon::after{transition:none}}
-  </style>
-
-  <details>
-    <summary>
-      <span>Amy 透鏡和語音填表是同一個功能嗎？</span>
-      <span class="aeo-faq__icon" aria-hidden="true"></span>
-    </summary>
-    <div class="aeo-faq__answer">
-      <div class="aeo-faq__answer-inner">
-        <p>不是。Amy 透鏡讀取系統裡既有的紀錄，在家訪前產生一頁訪前重點；語音填表是在督導訪視紀錄總表填寫訪視紀錄時，把督導說的話整理進表單。兩者入口不同，Amy 透鏡的每月 100 次額度也只計算 Amy 的報告。</p>
-      </div>
-    </div>
-  </details>
-
-  <details>
-    <summary>
-      <span>語音填表會錄下我的聲音嗎？</span>
-      <span class="aeo-faq__icon" aria-hidden="true"></span>
-    </summary>
-    <div class="aeo-faq__answer">
-      <div class="aeo-faq__answer-inner">
-        <p>不會。說話內容由瀏覽器即時轉成文字，系統只保留轉出來的文字，不保存錄音檔。轉出來的文字在按「開始填表」前都可以先修改。</p>
-      </div>
-    </div>
-  </details>
-
-  <script>
-    (function(){var s=document.currentScript;var root=s.closest(".aeo-faq");if(!root)return;var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;root.querySelectorAll("details").forEach(function(item){var summary=item.querySelector("summary");var answer=item.querySelector(".aeo-faq__answer");if(!summary||!answer)return;var anim=null,closing=false,expanding=false;summary.setAttribute("aria-expanded",item.open?"true":"false");answer.style.height=item.open?"auto":"0px";summary.addEventListener("click",function(e){e.preventDefault();if(reduce){item.open=!item.open;answer.style.height=item.open?"auto":"0px";summary.setAttribute("aria-expanded",item.open?"true":"false");return}if(closing||!item.open){openItem()}else if(expanding||item.open){closeItem()}});function closeItem(){closing=true;expanding=false;summary.setAttribute("aria-expanded","false");if(anim)anim.cancel();var a=item.offsetHeight+"px",b=summary.offsetHeight+"px";anim=item.animate({height:[a,b]},{duration:320,easing:"cubic-bezier(0.4, 0, 0.2, 1)"});anim.onfinish=function(){item.open=false;answer.style.height="0px";item.style.height="";item.style.overflow="";closing=false;anim=null};anim.oncancel=function(){closing=false};item.style.overflow="hidden"}function openItem(){expanding=true;closing=false;item.open=true;summary.setAttribute("aria-expanded","true");answer.style.height="auto";if(anim)anim.cancel();var a=summary.offsetHeight+"px",b=item.offsetHeight+"px";item.style.height=a;item.style.overflow="hidden";anim=item.animate({height:[a,b]},{duration:360,easing:"cubic-bezier(0.2, 0.8, 0.2, 1)"});anim.onfinish=function(){item.style.height="";item.style.overflow="";answer.style.height="auto";expanding=false;anim=null};anim.oncancel=function(){expanding=false}}})})();
-  </script>
+<div class="w-embed">
+<div class="aeo-faq icare-release-faq">
+<style>
+/* Article-local FAQ: one template runtime; native details work without JavaScript. */
+.icare-release-faq,.icare-release-faq *{box-sizing:border-box}
+.icare-release-faq{display:grid;gap:1rem;margin:2rem 0}
+.icare-release-faq details{margin:0;background:var(--neutral--white);border:1px solid var(--neutral--line);border-radius:1rem;overflow:hidden}
+.icare-release-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;list-style:none;padding:1.5rem 1.75rem;font-size:1.125rem;font-weight:400;line-height:1.5;cursor:pointer;color:var(--neutral--black)}
+.icare-release-faq summary::-webkit-details-marker{display:none}
+.icare-release-faq .aeo-faq__answer{height:auto;overflow:hidden}
+.icare-release-faq .aeo-faq__answer-inner{padding:0 1.75rem 1.5rem;font-size:1rem;line-height:1.75;color:var(--neutral--black)}
+.icare-release-faq .aeo-faq__answer-inner p{margin:0}
+.icare-release-faq .aeo-faq__icon{position:relative;display:block;flex:0 0 1.5rem;width:1.5rem;height:1.5rem;background:transparent;border:0;border-radius:0;font-size:0;transition:transform 400ms ease}
+.icare-release-faq .aeo-faq__icon::before,.icare-release-faq .aeo-faq__icon::after{content:"";position:absolute;top:50%;left:50%;width:1rem;height:2px;border-radius:1px;background:linear-gradient(90deg,var(--primary--accent),var(--gradient--announce-bar-purple));transform:translate(-50%,-50%)}
+.icare-release-faq .aeo-faq__icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.icare-release-faq details[open] .aeo-faq__icon{transform:rotate(45deg)}
+.icare-release-faq summary:focus-visible{outline:2px solid var(--primary--accent);outline-offset:-.25rem}
+@media(max-width:767px){.icare-release-faq summary{gap:1rem;padding:1.25rem;font-size:1rem}.icare-release-faq .aeo-faq__answer-inner{padding:0 1.25rem 1.25rem}}
+@media(prefers-reduced-motion:reduce){.icare-release-faq .aeo-faq__icon{transition:none}}
+</style>
+<details style="margin:0;border:1px solid var(--neutral--line);border-radius:1rem;background:var(--neutral--white);overflow:hidden;"><summary style="display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem;font-size:1.125rem;font-weight:400;line-height:1.5;color:var(--neutral--black);"><span>督導訪視語音填表和 Amy 全人脈絡透鏡有什麼不同？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner" style="padding:0 1.5rem 1.5rem;color:var(--neutral--black);line-height:1.75;"><p style="margin:0;">語音填表是在填寫訪視紀錄時，把督導說的話整理進表單；Amy 透鏡則讀取系統既有紀錄，在家訪前整理個案近三個月的重點。兩項功能各有入口，可以依工作需要使用。</p></div></div></details>
+<details style="margin:0;border:1px solid var(--neutral--line);border-radius:1rem;background:var(--neutral--white);overflow:hidden;"><summary style="display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem;font-size:1.125rem;font-weight:400;line-height:1.5;color:var(--neutral--black);"><span>Amy 透鏡每月 100 次怎麼計算？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner" style="padding:0 1.5rem 1.5rem;color:var(--neutral--black);line-height:1.75;"><p style="margin:0;">每位督導每月有 100 次免費使用額度。當天已產生的報告再次打開，不另外計次；按「重新產製」會再計 1 次。這項額度只計算 Amy 報告，不代表語音填表也有相同額度。</p></div></div></details>
+<details style="margin:0;border:1px solid var(--neutral--line);border-radius:1rem;background:var(--neutral--white);overflow:hidden;"><summary style="display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem;font-size:1.125rem;font-weight:400;line-height:1.5;color:var(--neutral--black);"><span>AI 整理的內容可以直接當成正式紀錄嗎？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner" style="padding:0 1.5rem 1.5rem;color:var(--neutral--black);line-height:1.75;"><p style="margin:0;">使用前仍需由督導核對。Amy 報告供訪前參考，評估與判斷由督導負責；語音填表產生的欄位會標上「✦ AI」，沒提到的內容會留白，也不會自動存檔，督導逐欄確認後再按儲存。</p></div></div></details>
+<details style="margin:0;border:1px solid var(--neutral--line);border-radius:1rem;background:var(--neutral--white);overflow:hidden;"><summary style="display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem;font-size:1.125rem;font-weight:400;line-height:1.5;color:var(--neutral--black);"><span>找不到「語音填寫」按鈕，該怎麼辦？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner" style="padding:0 1.5rem 1.5rem;color:var(--neutral--black);line-height:1.75;"><p style="margin:0;">請先在「督導訪視紀錄總表」新增訪視紀錄並選好個案。若仍看不到右下角的「語音填寫」，請機構管理者到「平台管理 → 版本功能設定」確認「語音辨識」已開啟。用手機操作時，也要允許瀏覽器使用麥克風。</p></div></div></details>
+<details style="margin:0;border:1px solid var(--neutral--line);border-radius:1rem;background:var(--neutral--white);overflow:hidden;"><summary style="display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem;font-size:1.125rem;font-weight:400;line-height:1.5;color:var(--neutral--black);"><span>語音填表會保存錄音檔嗎？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner" style="padding:0 1.5rem 1.5rem;color:var(--neutral--black);line-height:1.75;"><p style="margin:0;">不會。說話內容由瀏覽器即時轉成文字，系統只保留文字，不保存錄音檔。轉出的文字在按「開始填表」前，都可以先修改。</p></div></div></details>
+<details style="margin:0;border:1px solid var(--neutral--line);border-radius:1rem;background:var(--neutral--white);overflow:hidden;"><summary style="display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:1.5rem;font-size:1.125rem;font-weight:400;line-height:1.5;color:var(--neutral--black);"><span>使用 Amy 透鏡需要另外申請嗎？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner" style="padding:0 1.5rem 1.5rem;color:var(--neutral--black);line-height:1.75;"><p style="margin:0;">12 月 22 日起，i照護 居服督導用自己的帳號登入即可使用，不必另外申請。進入個案頁後，按右上角的「AI特助」，就能開啟 Amy 面板。</p></div></div></details>
 </div>
 </div>
 
-<p><em>本文依據智齡科技 i照護 產品說明整理，更新於 2026 年 12 月 14 日。</em></p>
+<p><em>本文依據智齡科技 i照護 產品說明整理，更新於 2026 年 12 月 15 日。</em></p>
