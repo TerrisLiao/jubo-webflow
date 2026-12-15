@@ -19,6 +19,8 @@
 | [Webflow MCP Starter Kit ／ webflow-skills](#二webflow-mcp-starter-kit--部分採用) | 🟡 **機制採用，skill 本階段不裝** |
 | [Lucide 開源圖示](#三lucide-開源圖示--採用) | ✅ **採用**（只取 SVG 路徑，不載入套件） |
 | [視覺參考：Aeline／Legend／Twingate／Jasper／Bento Grids](#四視覺參考網站與模板--只參考不引入) | 👀 **只參考，不引入任何程式或素材** |
+| [Mobbin MCP](#mobbin-mcp--採用限定為版面研究) | ✅ **採用**（限定為版面研究） |
+| [iart-ai 動畫技能庫（motion-skills 等三個 repo）](#iart-ai-動畫技能庫--部分採用22-個裡裝-5-個) | 🟡 **部分採用**（22 個技能裡裝 5 個） |
 
 ---
 
@@ -286,6 +288,7 @@ Jubo 的鐵律是（`CLAUDE.md` 核心原則、`00` §5 檢查清單、站上規
 |---|---|
 | 2026-08-27 | 建立。評估 SML skill（不採用）與 Webflow MCP Starter Kit（機制採用、skill 不裝） |
 | 2026-10-05 | 新增 Lucide（採用）與第六輪視覺參考（只參考） |
+| 2026-12-15 | 新增 iart-ai 動畫技能庫（部分採用：5 個技能，另寫 `motion-jubo-context` 約束層）；目錄補上 Mobbin MCP |
 
 
 # Mobbin MCP — 採用（限定為版面研究）
@@ -337,3 +340,62 @@ Mobbin **不寫入 Webflow、不產生 class、不引入第二套設計系統**�
 - 語意搜尋，同樣的 query 不保證回傳同樣的結果；要重現某個參考，記 `mobbin_url` 而不是記 query。
 - 資料庫以歐美 SaaS 與消費性產品為主，**沒有台灣長照／醫療、也沒有 B2G 公部門標案型網站的樣本**。
   這類頁面（例如智齡數位）只能借它的骨架，內容策略仍要回到 `15` §4 的 Section Flow 矩陣。
+
+
+# iart-ai 動畫技能庫 — 部分採用（22 個裡裝 5 個）
+
+## 基本資料
+
+| 項目 | 內容 |
+|---|---|
+| 名稱 | iart-ai 的三個開源技能 repo：`motion-skills`、`web-animation-skills`、`webgl-animation-skills` |
+| 來源 | <https://github.com/iart-ai/motion-skills>、<https://github.com/iart-ai/web-animation-skills>、<https://github.com/iart-ai/webgl-animation-skills> |
+| 取得日期 | 2026-12-15（Terris 提供介紹文並詢問能否安裝） |
+| 檢查的版本 | `motion-skills` `eaa7341`、`web-animation-skills` `4aeef54`、`webgl-animation-skills` `e4430a8`（皆為 2026-12-08 的 HEAD；淺層 clone，未檢查歷史） |
+| 授權 | 三個都是 MIT，Copyright (c) 2026 iart.ai |
+| 檢查範圍 | 186 個檔案。網頁與 WebGL 兩個 repo 的技能、腳本、manifest、README 全部讀過；`motion-skills` 的影片技能與 `packages/iart-local` 以關鍵字掃描 |
+| 是否收進 repo | 只收 5 個技能資料夾到 `.claude/skills/`，原樣複製 |
+
+## 結論
+
+**裝 5 個、其餘不裝；不使用它的安裝指令。** 手動複製已讀過的資料夾，另寫 `motion-jubo-context` 蓋掉與本站衝突的前提。
+
+### ✅ 採用（5 個，共約 172 KB）
+
+| 技能 | 採用理由 | 與本站衝突、已由約束層處理的地方 |
+|---|---|---|
+| `glassmorphism` | Jubo AI 頁新方向需要玻璃質感；有鏡面邊、雜訊防色帶、層數限制與透明度備援 | 以深色底為前提、寫死色碼、對 `backdrop-filter`／`box-shadow`／`left` 做動畫 |
+| `60fps-animation` | 與「只動 transform／opacity」一致，有量測方法 | 全域 `* { … !important }` 重設 |
+| `accessible-animation` | reduced-motion 的分級做法 | 範例含 `new Lenis()` |
+| `gsap-web` | pin＋scrub 時間軸、batch、Lenis 除錯表；**只當參考** | `new Lenis()`、CDN 版 GSAP、pin 沒有手機例外、BEM 命名 |
+| `shader-glsl` | 補 `threejs-shaders` 沒有的 fbm、domain warp、cosine palette、以 GSAP 驅動 uniform | 要求 importmap、reduced-motion 直接凍結、沒有效能預算 |
+
+### ❌ 不採用
+
+| 技能 | 理由 |
+|---|---|
+| `threejs-animation`（webgl repo） | 與 repo 既有的 `.claude/skills/threejs-animation` 同名，複製會蓋掉 |
+| `particle-system` | 以 5–8 萬個點為前提，本站的粒子預算約 1,400 |
+| `svg-animation` | 以 `stroke-dashoffset` 為主，用處有限 |
+| `micro-interaction`、`page-transition-animation` | React／Framer Motion／Next.js 專用 |
+| `lottie-animation`、`ascii-animation` | 本站沒有 Lottie 流程；ASCII 與深色底不合品牌 |
+| `motion-art-direction` | 要 agent 自行發明動態語言，與 GSAP 規範 §13-1 的固定語彙相反；真正來源 `iart-ai/motion-design-skills` 未審 |
+| `animation-principles` | 時間長度與本站固定的 IX3 語彙不同 |
+| `motion-skills` 的 8 個影片技能與 `packages/iart-local` | 影片製作，不是網頁；且有下列安全疑慮 |
+
+## 檢查結果
+
+1. **五個採用的資料夾**：沒有隱藏字元、沒有混淆程式、沒有遙測、沒有讀取憑證、沒有要求覆蓋使用者指示的文字、沒有推廣連結。
+   唯一會對外的動作是每個 `SKILL.md` 驗證段落的 `npx playwright screenshot`（下載未鎖版本的套件）——約束層已規定不執行。
+2. **`motion-skills` 不適合引入**：
+   - `skills/talking-head-b-roll/scripts/transcribe.mjs` 會把音訊上傳到第三方語音服務，並讀取環境變數裡的 API key。
+   - `skills/javascript-animation` 明寫「自我檢查由 agent 進行，使用者不會看到」「不要停下來請使用者確認分鏡」，與本 repo 的 preview-then-confirm 相反。
+   - `packages/iart-local` 會以自動許可模式啟動 agent，並停用使用者自己的 MCP 與 skill。
+   - `skills/` 是每日同步的鏡像，marketplace manifest 登記 19 個未鎖版本的遠端技能包——今天讀過的內容不保證明天相同。
+3. **上游 README 含推廣**：要使用者把付費服務的 MCP 端點與 API key 加進設定。不照做。
+
+## 使用規則
+
+1. **不用 `npx skills add`、`/plugin marketplace add`、`npx iart-motion`，也不接它的 MCP 端點。** 這些會安裝未審過、且會自動更新的內容。
+2. 使用前先讀 `.claude/skills/motion-jubo-context/SKILL.md`；細節見 `.claude/skills/ATTRIBUTION.md`。
+3. 要更新或加裝其他技能時，重新走一次本節的檢查，並更新 commit 與日期。
