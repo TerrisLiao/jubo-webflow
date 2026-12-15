@@ -90,6 +90,19 @@ python3 custom-code/brand/jubo-ai/blender/light_sprites.py out/light --post --we
 - WebP 上傳到 Webflow Assets 之後，網址與 id 記在 `../../jubo-ai-hub/webflow-assets.json` 的 `light`；`head.html` 用 `{{LIGHT:comet}}` 這類記號引用，由 `build.py` 換成網址。
 - 算圖與輸出的檔案都不進 repo。
 
+### 第四輪：直接畫的柔光（`--paint`）
+
+Terris 第四輪覺得光「還是有點粗糙」：Cycles 算出的光頭在頁面上只有約 28px 寬，放大後變成一顆扁平的飽和青色膠囊。
+comet 與 thread 改成不經 Blender、用 numpy 在線性光空間直接疊高斯光：外圍薄霧、泛光、往後漸淡的尾巴（淡青 → Teal Air → Jubo 青 → 天藍）、
+兩條收進光頭的細絲、Teal Air 光暈、白色光核；最後套 Jubo 青調色與抖色（避免色帶），輸出 1024×384。corona 仍用上面的算圖。
+
+```bash
+python3 custom-code/brand/jubo-ai/blender/light_sprites.py out/light --paint --only comet,thread --webp out/light/webp
+```
+
+- 不需要 Blender（只用 numpy、Pillow）；光頭在圖寬 80% 的位置，頁面以固定 16rem×6rem 顯示、靠 `--jah-run` 決定走多遠，光頭不會被拉長。
+- 成品：comet 約 57 KB、thread 約 36 KB。上傳與 `webflow-assets.json` 的步驟同上。
+
 ## 實測數字（4 核心 CPU，無顯示卡）
 
 - 960×720、24 fps：主影片 288 格＋收尾段 96 格（含測試共 388 格），平均每格 14.8 秒，合計約 96 分鐘。

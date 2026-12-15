@@ -258,3 +258,13 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 首頁 hero 提案：Terris 問要不要把球放到首頁 hero（現在的照片「太老年」）。做了本機模擬 `tools/mock-homepage-orb-hero.js`（core、horizon、rise 三種），建議「日出」版：進頁時球放大、從標題下方升起，只露出上緣一道呼吸的光；往下捲時球升到四張產品畫面卡片中間，卡片的紀錄化成光流進球。首頁沒有動。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有發布；首頁沒有任何修改；沒有刪除 Assets 或樣式。
 
+## 2026-12-15 — 第四輪：光在球緣接觸、球跟著脹縮、產出改為迸發循環
+
+- 光：`light_sprites.py` 新增 `--paint`，用 numpy 直接畫 comet 與 thread 兩張柔光（白色光核、青色光暈、漸淡尾巴、細絲），取代第三輪 Cycles 算出、在頁面上變成扁平膠囊的光頭。頁面上光頭固定 16rem×6rem，CSS 變數 `--jah-run` 控制要走多遠。
+- 比較幕：光束終點改在看得到的球緣（slot 半徑 1.02 倍）；光頭加速接近，2.22 秒碰到球緣的同一刻球緣亮、球脹到約 1.06 倍再彈回；2.9 秒從右邊送出、3.62 秒抵達。
+- 產出幕：重新設計循環，每 5.4 秒一輪：星芒閃光 → 球緣亮起蓄力（球脹到約 1.08 倍）→ 從迸發影格第 8 格重播、迸開 → 四道光同時射向四張卡 → 四張卡同時亮起、人點頭。`motion.js` 新增 `Screen.replay`、`aim()`（四道光從球緣指向每張卡）、`jah-ray`／`jah-spark` 元素與 `data-hub-pulse`。
+- `tools/verify-jubo-ai-hub.js`：產出幕檢查改為四張卡同時收到、四道光都瞄準（寬度與 `--jah-run` 相同、`aria-hidden`）、有閃光元素。
+- Webflow：三張新光影上傳到 Assets 根目錄；Draft `/ai/jubo-ai-v2` 的 head（33,698 字元）與 footer（jsDelivr `29c6a3c`＋SRI）寫入並逐字讀回一致。元素、樣式、CMS 沒有動。
+- 首頁 hero：依 Terris 指示在 Webflow 建立首頁的 Draft 副本 `home-orb-hero-draft`（`6b2178265aaa149127c2ac96`）；球還沒有放上去。
+- **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有發布；正式首頁與 `/ai/jubo-ai` 沒有動；第三輪的三張光影與更早的影格沒有刪。
+

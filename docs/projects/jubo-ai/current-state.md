@@ -1,18 +1,21 @@
 # 現況
 
 - 文件更新：2026-12-15（Asia/Taipei）。
-- **現行：Jubo AI 頁第三輪（Blender 光束與球緣光、標題去逗號、產出幕改標題），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。依 Terris 第三輪回饋修改（決策見 [decisions.md](decisions.md)「第三輪：光束精修、標題去逗號、首頁 hero 提案」）。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- **現行：Jubo AI 頁第四輪（光在球緣接觸、球跟著脹縮、產出改為閃光→蓄力→迸發→送給四個人），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。依 Terris 第四輪回饋修改（決策見 [decisions.md](decisions.md)「第四輪：光在球緣接觸、產出的迸發循環」）。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- 首頁 hero 測試：Terris 同意「copy a front page and test it there」。已在 Webflow 複製一頁首頁草稿 `home-orb-hero-draft`（id `6b2178265aaa149127c2ac96`，Draft），球還沒有放上去；正式首頁沒有動。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；程式最後一個提交 `bee7f6e`（Webflow 頁尾固定在這裡）；之後的提交只有 `page.css`（與 Webflow class 同步）、驗收腳本的文案、首頁模擬腳本與文件；未開 PR |
-| 本機預覽 | `tools/verify-jubo-ai-hub.js` 六個步驟在代管建置（影格與三張光影來自 Webflow CDN、程式來自 jsDelivr `bee7f6e`＋SRI，即 Draft 上的版本）全部通過：播放節奏每格中位數 16.7 毫秒、沒有超過 50 毫秒的格；比較幕的列與 Jubo AI 卡片在新光束之後出現；新標題在、舊標題不在；1920×1080、1366×680、1280×720、1024×768 放得下；平板與手機每一幕各自播放；減少動態與無 JavaScript 是完整的靜態頁。本機建置步驟 1、2、3、5 通過（循環接縫 0，超過 50 毫秒的格 1 格／178 格）；步驟 4、6 當時因驗收腳本仍在找舊標題而失敗，改腳本後只在代管建置重跑（通過）。比較列改為只在標點換行後，步驟 4、6 在代管建置再重跑一次，通過 |
-| Webflow Designer | Draft `/ai/jubo-ai-v2`：比較、運用、產出三幕標題與 Suite 小標的字串改寫並讀回（`<br>` 與漸層字保留）；head 27,328 字元、footer 665 字元（jsDelivr `bee7f6e`＋SRI），兩者以寫入回應和建置檔逐字比對一致；class `jubo-ai-hub_versus-row` 加 `word-break:keep-all`、`overflow-wrap:anywhere` 並讀回。Assets 根目錄新增三張光影：`jubo-ai-light-comet.webp` `6b2172232dc53396aa0d8244`、`…-thread.webp` `6b21722339cbebf44a129483`、`…-corona.webp` `6b2172233dc1b71a3753b597`（CDN 取回與原檔逐位元組相同）。**畫布沒有人目視過** |
+| Git | 分支 `claude/inspiring-cori-j63698`；程式最後一個提交 `29c6a3c`（Webflow 頁尾固定在這裡）；之後的提交只有文件；未開 PR |
+| 本機預覽 | `tools/verify-jubo-ai-hub.js` 六個步驟在本機建置與代管建置（影格與光影來自 Webflow CDN、程式來自 jsDelivr `29c6a3c`＋SRI，即 Draft 上的版本）都全部通過：本機循環接縫 0、播放節奏每格中位數 16.7 毫秒、沒有超過 50 毫秒的格（代管建置的影格跨網域，接縫讀不到，和前幾輪相同）；比較幕的列與 Jubo AI 卡片在光束之後出現；產出幕四道光都瞄準卡片、有閃光元素、四張卡同時收到；1920×1080、1366×680、1280×720、1024×768 放得下；平板與手機每一幕各自播放；減少動態與無 JavaScript 是完整的靜態頁。另以固定時間點截圖檢查比較幕在 1440×900、1745×957、1920×1080 下光頭碰到球緣的那一刻球緣亮起、球放大 |
+| Webflow Designer | Draft `/ai/jubo-ai-v2`：第四輪只改頁面程式碼與光影圖：head 33,698 字元、footer 665 字元（jsDelivr `29c6a3c`＋SRI），兩者以寫入回應和建置檔逐字比對一致。Assets 根目錄新增三張光影：`jubo-ai-light-comet.webp` `6b217f6c006a046c7ed82db5`、`…-thread.webp` `6b217f6ce3ae8620817c7d51`、`…-corona.webp` `6b217f6ce3ae8620817c7d5f`（CDN 取回的 MD5 與原檔相同）；第三輪的三張已不使用、沒有刪。元素、樣式、CMS 第四輪都沒有動。**畫布沒有人目視過** |
 | Webflow CMS | 「AI 功能」10 筆的卡片標題去掉全形逗號（另一筆本來就沒有），讀回一致；**全部仍是 Draft、未發布** |
 | staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
-| 首頁 hero 提案 | **只有本機模擬**：[`tools/mock-homepage-orb-hero.js`](../../../tools/mock-homepage-orb-hero.js) 用 Playwright 載入正式首頁，在瀏覽器裡把 hero 照片換成球與光影（建議的「日出」版是 `rise`）。Webflow 首頁沒有動，等 Terris 決定 |
+| 首頁 hero 測試 | Terris 同意在首頁副本上測。Webflow 已建立 Draft 頁 `home-orb-hero-draft`（「首頁（球形 hero 測試草稿）」，id `6b2178265aaa149127c2ac96`，以首頁複製元素；SEO 標題註明「請勿發布」）；head 程式碼（首頁的漸層 SVG 與 FAQ schema）還沒複製、球還沒放。正式首頁（`69ec2b03daa2e79f1da8772e`）與另一頁草稿 `home-notes-draft` 沒有動。本機模擬仍在 [`tools/mock-homepage-orb-hero.js`](../../../tools/mock-homepage-orb-hero.js)（建議的「日出」版是 `rise`） |
 
-- 光束（第三輪）：原本 2px 的光點與硬邊青色光圈，換成 Blender 算出來的三張透明光影（[`light_sprites.py`](../../../custom-code/brand/jubo-ai/blender/light_sprites.py)）：射進球的彗星光（光頭、漸淡尾巴、兩條細絲）、從球送出的細光線、貼著泡泡邊緣的光暈。比較幕：1.5 秒光從左射進球 → 約 2.3 秒抵達球緣、球緣亮起 → 光暈沿上緣繞到右邊 → 3 秒從右邊送出 → 3.6 秒 Jubo AI 卡片彈出，每 6 秒一輪。產出幕：送光那一側的球緣亮起，再分送左右卡片。只動 transform 與 opacity。
+- 光（第四輪）：Terris 說光「還是有點粗糙」、球要跟著變大變小、「碰到的地方是要視邊緣，現在有超過邊緣才會有 animation」。光頭與尾巴改成用數值直接畫的柔光（[`light_sprites.py --paint`](../../../custom-code/brand/jubo-ai/blender/light_sprites.py)：白色光核、青色光暈、漸淡尾巴與兩條細絲），不再是第三輪那顆扁平的青色膠囊；光頭固定 16rem×6rem，不隨光束長度拉伸。
+- 比較幕（第四輪）：1.5 秒光從左邊加速射向球 → **2.22 秒光頭碰到看得到的球緣（泡泡半徑的 1.02 倍）的同一刻**，球緣亮起、球脹大到約 1.06 倍再彈回 → 光暈沿上緣繞到右邊 → 2.9 秒從右邊送出 → 3.62 秒抵達，Jubo AI 卡片彈出；每 6 秒一輪。
+- 產出幕（第四輪）：Terris 要「每次 spark 之後再 glow，然後再跑一次 animation，很像是爆炸一樣，然後把他的知識給其他人」。四張交接卡都出來之後，每 5.4 秒一輪：0 秒星芒中心一下白色閃光（沿星芒的方向出現兩道光芒）→ 0.3–0.85 秒球緣亮起、球脹到約 1.08 倍蓄力 → 0.8 秒球接上迸發影格的白色光核、0.92 秒迸開 → 四道光同時從球緣射向四張卡 → 約 1.6 秒四張卡同時亮起、人點頭 → 收回星芒循環。只動 transform 與 opacity。
 - 標題：可見標題都沒有全形逗號了（比較「為照護工作設計／從日常需求出發」、運用「從查找紀錄／到掌握工作重點」、產出改為「AI 是你的得力助理／專業判斷交給你」）。N.Copilot 標題的頓號「、」保留。隱藏的舊頁內容封存區（`aria-hidden`）裡兩個有逗號的舊標題沒動。
 - 比較列換行：中文只在標點處換行，「紀錄」「照顧」不再被拆成兩行；1024 寬時第三列會在「進行／核對」換行。
 - 頁面順序：影片段（桌機釘住，七幕）→ N.Copilot → Jubo AI Suite → CTA → Footer。產品清單與最新進展仍設為隱藏。
@@ -22,7 +25,7 @@
 - 平滑捲動：Slater 的 Lenis 在 `load` 之後才啟動；球的影格改成等 `load`（最多 6 秒）才下載，`load` 不再被拖慢。本機量測 `load` 約 1 秒、Lenis 隨即啟動。
 - 被 Codex 稿取代的原頁文字（記錄用）：N.Copilot 標題「專為照護工作打造的 AI 智慧助理」；介紹「N-Copilot 是 Jubo AI 的旗艦應用之一，從 A 個管與照護計畫撰寫情境出發…」；「它不是一般聊天機器人，而是建立在照護資料、專業流程與實際工作情境上的 AI 助理。透過檔案上傳、語音轉文字、Prompt 管理與個人化模板設定…」與「N-Copilot 目前以專案型應用為主，會依據組織資料、系統環境、使用流程與資安需求進行規劃，並非標準化單一產品。若有相關需求可與智齡團隊洽詢專案合作。」；Suite 標題「Jubo AI Suite」與說明「以照護場域資料與既有產品為基礎…」；CTA「想了解更多 Jubo AI？」／「聯繫我們」。原頁 `/ai/jubo-ai` 沒有動，全文仍在那裡。
 - Codex 稿沒有做的部分（待 Terris 決定）：首屏兩個按鈕；第 7 段「最新應用」；第 11 段「資料保護與使用原則」；N.Copilot 段「洽談 N.Copilot 專案合作」按鈕；CTA 次要連結「洽談 AI 專案合作」。產品清單與最新進展的版型文字只改在 repo（Webflow 上這兩段隱藏，元素文字仍是前一版）。
-- **還沒驗證的**：Designer 畫布與預覽的實際樣子；IX3 在 Webflow 的播放；真機與 Safari 的流暢度；影格在一般網路與手機上的載入時間；導覽列隱藏與 Slater 並存時的實際表現。Designer 的預覽模式會執行頁面程式碼，不必發布就能看動畫。
+- **還沒驗證的**：第四輪的光與迸發在 Designer 預覽裡的實際樣子；Designer 畫布與預覽的實際樣子；IX3 在 Webflow 的播放；真機與 Safari 的流暢度；影格在一般網路與手機上的載入時間；導覽列隱藏與 Slater 並存時的實際表現。Designer 的預覽模式會執行頁面程式碼，不必發布就能看動畫。
 - 待核對的事實：「30 億筆照護資料」的統計口徑與截止日期；各功能正式名稱、適用系統與開放狀態（Codex 註記）。
 - 既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬手機上，Jubo AI Suite 段的分頁內容沒有顯示；新版沿用同一段。
 - Draft 上留下的東西：前幾版留下、已沒有元素使用的樣式約 140 個；Assets 根目錄裡前一版的 190 個影格檔已不使用。刪除與整理都等 Terris 決定。
@@ -48,8 +51,8 @@
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；頁面原始碼、品牌星芒幾何、驗收腳本與文件已推送；未開 PR |
-| Webflow Designer | Draft `/ai/jubo-ai-v2`（`6a8e58aec01bc6cda7004324`）已覆蓋為 Hub：Navbar → `jubo-ai-hub_component`（8 個 section）→ 既有隱藏 legacy-archive → Footer。head、footer（jsDelivr `9593db8`＋SRI）、3 個 IX3、兩個 Collection List 與綁定皆讀回。**畫布未目視** |
+| Git | 分支 `claude/inspiring-cori-j63698`；程式最後一個提交 `29c6a3c`（Webflow 頁尾固定在這裡）；之後的提交只有文件；未開 PR |
+| Webflow Designer | Draft `/ai/jubo-ai-v2`：第四輪只改頁面程式碼與光影圖：head 33,698 字元、footer 665 字元（jsDelivr `29c6a3c`＋SRI），兩者以寫入回應和建置檔逐字比對一致。Assets 根目錄新增三張光影：`jubo-ai-light-comet.webp` `6b217f6c006a046c7ed82db5`、`…-thread.webp` `6b217f6ce3ae8620817c7d51`、`…-corona.webp` `6b217f6ce3ae8620817c7d5f`（CDN 取回的 MD5 與原檔相同）；第三輪的三張已不使用、沒有刪。元素、樣式、CMS 第四輪都沒有動。**畫布沒有人目視過** |
 | Webflow CMS | 新 Collection「AI 功能」（`6b1fa17798f199ab3627c5b7`，slug `ai-features`）；11 筆，全部 Draft、未發布 |
 | staging | **未發布** |
 | production | **未發布**；正式 `/ai/jubo-ai` 未動 |
@@ -57,7 +60,7 @@
 - 頁面內容：首屏星芒層次構圖（WebGL）與「Jubo AI」橫式標誌 → 捲動潛入星芒，四句敘事（原生整合／同一套技術／資料是 AI 的地基／我們的原則）→ 示意操作「按一下 → AI 正在思考 → 文字結果 → 人員確認」→ 為什麼不一樣 → AI 功能目錄（CMS，依產品線篩選）→ 旗艦應用 → 最新上線（CMS）→ 資安與隱私 → 結尾 CTA（Aurora＋白色星芒）。
 - 驗收：`tools/verify-jubo-ai-hub.js` 八種情境全部通過（1440×900 釘選與 WebGL、1366×657、820×1180、390×844、360×640、減少動態、無 WebGL、無 JavaScript）。這是本機預覽：導覽列、頁尾與站上 CSS／GSAP 取自已發布頁面，IX3 由模擬器播放，兩個 Collection List 由種子資料模擬 Webflow 的輸出，WebGL 為軟體繪製。
 - Webflow 讀回：8 個 section 共 524 個節點的文字、class、屬性與 SVG 路徑和原始碼一致；128 個 class 選取器 963 條宣告一致；jsDelivr 上的 `motion.js` 與 repo 逐位元組相同。
-- **還沒驗證的**：Designer 畫布與預覽的實際畫面；Collection List 在 Webflow 上的實際輸出（日期格式、空欄位的 class、沒填日期的項目排在哪）；IX3 在 Webflow 上的實際播放；真機效能。這些要有人在 Designer 預覽或發布到 staging 才看得到。
+- **還沒驗證的**：第四輪的光與迸發在 Designer 預覽裡的實際樣子；Designer 畫布與預覽的實際畫面；Collection List 在 Webflow 上的實際輸出（日期格式、空欄位的 class、沒填日期的項目排在哪）；IX3 在 Webflow 上的實際播放；真機效能。這些要有人在 Designer 預覽或發布到 staging 才看得到。
 - 這次移除與移動的既有內容：舊版 `jubo-ai-film_component`（11 個場景）自 Draft 移除，原始碼仍在 `custom-code/jubo-ai-film/`；舊版結尾的 Glass Button（Component instance）移到 Hub 結尾，未改 Component 定義。舊版 3 個 IX3 改寫為 Hub 的 3 個（ID 不變）。`jubo-ai-film_*` class 留在樣式清單，沒有元素使用。
 - 沒有動的：共用 Component 定義、utility class、Variables、站層級互動與自訂程式碼、Slater、正式頁、其他 Collection。
 - 發布前要處理（細節在資料夾 README）：CMS 11 筆要和頁面一起發布；Collection 範本頁是空白的且不能設成 Draft，項目發布後 `/ai-features/<slug>` 會是公開空白頁，要先設計或設 noindex；頁面設定沒有改：內部標題仍是「Jubo AI（改版草稿・原生動態）」，SEO 標題與描述沿用前一版，發布前要檢查一次。

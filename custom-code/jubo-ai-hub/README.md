@@ -155,6 +155,16 @@ Webflow 會在每個檔名前加上各自的 id，網址無法用編號推出來
 
 每一幕的光暈強弱在 `head.html` 的 `[data-hub-at="…"]`。
 
+### 光：比較幕的接觸與產出幕的迸發（第四輪）
+
+光束、光暈、閃光都是 `head.html` 的 CSS（偽元素＋keyframes），`motion.js` 只決定什麼時候開始一輪（`data-hub-run`、`data-hub-pulse` 在 `a`／`b` 之間切換，讓同一組動畫重新播放）。
+
+- 光頭與尾巴是兩張直接畫的柔光（`jubo-ai-light-comet.webp`、`-thread.webp`，見 `../brand/jubo-ai/blender/README.md` 的 `--paint`），固定 16rem×6rem；光束元素的寬度就是要走的距離，寫在 `--jah-run`。
+- **接觸點是看得到的球緣**：影格裡泡泡的可見邊緣是 slot 半徑的 1.02 倍（`motion.js` 的 `RIM`）。光束停在那裡，光頭加速接近、在動畫 72% 時抵達，同一刻球緣光暈亮起、canvas 脹大。
+- 比較幕（每 6 秒）：1.5 秒射出 → 2.22 秒碰到球緣、球脹到約 1.06 倍再彈回 → 光暈沿上緣繞到右邊 → 2.9 秒從右邊送出 → 3.62 秒抵達、Jubo AI 卡片彈出。
+- 產出幕（釘住時，四張卡都出來之後每 5.4 秒，`PULSE`）：0 秒星芒中心白色閃光（`jah-spark`，兩道光芒對齊星芒方向）→ 0.3–0.85 秒球緣亮起、球脹到約 1.08 倍 → 0.8 秒（`REPLAY_AT`）canvas 改播 `burst` 段、從第 8 格（`PULSE_FROM`，白色光核）開始 → 迸開 → 四道光（`jah-ray`，`aim()` 從球緣指向每張卡朝向球那一邊的中點）同時射出 → 約 1.6 秒四張卡同時亮起、人點頭 → 溶回 `answer` 循環。
+- 手機、平板（不釘住）：四道光與閃光的元素在，但 `display:none`（只有 `[data-hub-mode="pin"]` 才顯示），仍是一張一張輪流強調。
+
 ## 用到的官網 class 與元件
 
 站上既有的：`padding-global`、`padding-section-large`、`container-large`、`section_tag`、`gradient-headline`、`category-tag`、`text-size-*`、
