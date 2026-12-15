@@ -132,31 +132,47 @@
 }
 
 /* ---------- 光束與光暈（比較、產出）。data-hub-run 由 motion.js 在 a、b 之間切換，動畫才會每次重播。
-   比較：光從左邊（自行使用 AI 工具）射進球裡 → 球亮一下 → 從右邊射出，Jubo AI 的卡片接著彈出。產出：星芒迸發後，光往兩側送到負責的人。 ---------- */
-[data-hub-mode="pin"] .jubo-ai-hub_beam{display:block;right:88%;width:calc(var(--jah-gap,3rem) + 12%);height:18px;margin-top:-9px;overflow:visible}
-[data-hub-mode="pin"] .jubo-ai-hub_beam.is-out{right:auto;left:88%}
-[data-hub-mode="pin"] .jubo-ai-hub_beam::before{content:"";position:absolute;top:8px;right:0;left:0;height:2px;border-radius:2px;background-image:linear-gradient(90deg,transparent,var(--primary--accent) 70%,var(--gradient--announce-bar-purple));opacity:0}
-[data-hub-mode="pin"] .jubo-ai-hub_beam.is-out::before{background-image:linear-gradient(90deg,var(--gradient--announce-bar-purple),var(--primary--accent) 30%,transparent)}
-[data-hub-mode="pin"] .jubo-ai-hub_beam::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;border-radius:50%;background-image:radial-gradient(closest-side,var(--neutral--white) 12%,var(--primary--accent) 40%,transparent);opacity:0}
-[data-hub-mode="pin"] .jubo-ai-hub_beam{clip-path:inset(-4px 0 -4px 0)}
-[data-hub-mode="pin"] .jubo-ai-hub_glow{display:block;width:175%;height:175%;background-image:radial-gradient(closest-side,var(--neutral--white),transparent 40%),radial-gradient(closest-side,transparent 54%,var(--gradient--light-teal) 60%,var(--primary--accent) 63%,transparent 74%);opacity:0;transform:translate3d(-50%,-50%,0) scale(.7)}
-@keyframes jah-dart-a{0%{opacity:0;transform:translate3d(-100%,0,0)}18%,82%{opacity:1}100%{opacity:0;transform:translate3d(222%,0,0)}}
-@keyframes jah-dart-b{0%{opacity:0;transform:translate3d(-100%,0,0)}18%,82%{opacity:1}100%{opacity:0;transform:translate3d(222%,0,0)}}
-@keyframes jah-track-a{0%,100%{opacity:0}30%,70%{opacity:.85}}
-@keyframes jah-track-b{0%,100%{opacity:0}30%,70%{opacity:.85}}
-@keyframes jah-flare-a{0%{opacity:0;transform:translate3d(-50%,-50%,0) scale(.62)}30%{opacity:.55}100%{opacity:0;transform:translate3d(-50%,-50%,0) scale(1.08)}}
-@keyframes jah-flare-b{0%{opacity:0;transform:translate3d(-50%,-50%,0) scale(.62)}30%{opacity:.55}100%{opacity:0;transform:translate3d(-50%,-50%,0) scale(1.08)}}
-[data-hub-run="a"]>.jubo-ai-hub_beam::after{animation:jah-dart-a .9s cubic-bezier(.45,0,.25,1) both}
-[data-hub-run="b"]>.jubo-ai-hub_beam::after{animation:jah-dart-b .9s cubic-bezier(.45,0,.25,1) both}
-[data-hub-run="a"]>.jubo-ai-hub_beam::before{animation:jah-track-a 1.1s ease both}
-[data-hub-run="b"]>.jubo-ai-hub_beam::before{animation:jah-track-b 1.1s ease both}
-[data-hub-run="a"]>.jubo-ai-hub_glow{animation:jah-flare-a 1.3s ease-out .55s both}
-[data-hub-run="b"]>.jubo-ai-hub_glow{animation:jah-flare-b 1.3s ease-out .55s both}
-[data-hub-run]>.jubo-ai-hub_beam.is-out::after,[data-hub-run]>.jubo-ai-hub_beam.is-out::before{animation-delay:1s}
-[data-hub-run]>.jubo-ai-hub_beam.is-back::after{animation-direction:reverse}
-[data-hub-scene="answer"] [data-hub-run]>.jubo-ai-hub_glow{animation-delay:0s}
+   光和球一樣是 Blender 算出來的圖（custom-code/brand/jubo-ai/blender/light_sprites.py），這裡只用 transform 與 opacity 讓它們移動：
+   comet＝射進球的光（光頭、漸淡的尾巴、兩條收進光頭的細絲），thread＝從球送出的一道光，corona＝泡泡邊緣接住光的光暈（疊在球上，跟著球漂浮）。
+   比較：光從左邊射進球 → 球緣亮起，光沿著球緣繞到右邊 → 從右邊送出，Jubo AI 的卡片接著彈出。產出：球緣亮起，光送往負責的人。
+   光頭抵達時尾巴收進光頭再淡出；兩端用遮罩淡入淡出，看起來是從卡片後面出來、被球吸進去。
+   釘住時球的直徑＝slot 的寬（motion.js place()），所以光束停在 slot 邊緣往內 3%（球緣）；光頭的圖比光束長 30%，尾巴從卡片後面就開始。 ---------- */
+[data-hub-mode="pin"] .jubo-ai-hub_beam{display:block;right:97%;width:calc(var(--jah-gap,3rem) + 3% + 2rem);height:3rem;margin-top:-1.5rem;border-radius:0;overflow:visible;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent)}
+[data-hub-mode="pin"] .jubo-ai-hub_beam.is-out,[data-hub-mode="pin"] .jubo-ai-hub_beam.is-back{width:calc(var(--jah-gap,3rem) + 3%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent)}
+[data-hub-mode="pin"] .jubo-ai-hub_beam.is-out{right:auto;left:97%}
+[data-hub-mode="pin"] .jubo-ai-hub_beam.is-back{transform:scaleX(-1);transform-origin:50% 50%}
+[data-hub-mode="pin"] .jubo-ai-hub_beam::before{content:"";position:absolute;top:50%;left:0;width:100%;height:2px;margin-top:-1px;border-radius:2px;background-image:linear-gradient(90deg,transparent,var(--gradient--light-teal) 45%,var(--primary--accent));opacity:0;transform:scaleX(0);transform-origin:0 50%}
+[data-hub-mode="pin"] .jubo-ai-hub_beam::after{content:"";position:absolute;top:50%;left:0;width:130%;aspect-ratio:4/1;background:url("{{LIGHT:comet}}") 0 0/100% 100% no-repeat;opacity:0;transform:translate3d(-82%,-50%,0);transform-origin:82% 50%}
+[data-hub-mode="pin"] .jubo-ai-hub_beam.is-out::after,[data-hub-mode="pin"] .jubo-ai-hub_beam.is-back::after{background-image:url("{{LIGHT:thread}}")}
+[data-hub-mode="pin"] [data-hub-beams]>.jubo-ai-hub_slot::before,[data-hub-mode="pin"] [data-hub-beams]>.jubo-ai-hub_slot::after{content:"";position:absolute;top:-37.5%;left:-37.5%;z-index:1;width:175%;height:175%;background:url("{{LIGHT:corona}}") 0 0/100% 100% no-repeat;opacity:0;pointer-events:none;transform-origin:50% 50%}
+[data-hub-mode="pin"] [data-hub-beams]>.jubo-ai-hub_slot::before{transform:scaleX(-1)}
+/* 光頭（在圖寬的 82%）：起點在光束開頭，到光束 0.92 處減速抵達，尾巴收進光頭（transform-origin 在光頭）再淡出。細線跟著光頭畫出來，停留一下再淡出（同一條曲線，時間按比例對齊）。 */
+@keyframes jah-dart-a{0%{opacity:0;transform:translate3d(-82%,-50%,0) scaleX(.5);animation-timing-function:cubic-bezier(.52,0,.28,1)}12%{opacity:1}76%{opacity:1;transform:translate3d(-11%,-50%,0) scaleX(1);animation-timing-function:cubic-bezier(.5,0,.75,.5)}100%{opacity:0;transform:translate3d(-9%,-50%,0) scaleX(.1)}}
+@keyframes jah-dart-b{0%{opacity:0;transform:translate3d(-82%,-50%,0) scaleX(.5);animation-timing-function:cubic-bezier(.52,0,.28,1)}12%{opacity:1}76%{opacity:1;transform:translate3d(-11%,-50%,0) scaleX(1);animation-timing-function:cubic-bezier(.5,0,.75,.5)}100%{opacity:0;transform:translate3d(-9%,-50%,0) scaleX(.1)}}
+@keyframes jah-track-a{0%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.52,0,.28,1)}8%{opacity:.55}50%{transform:scaleX(.92)}62%{opacity:.55}100%{opacity:0;transform:scaleX(.92)}}
+@keyframes jah-track-b{0%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.52,0,.28,1)}8%{opacity:.55}50%{transform:scaleX(.92)}62%{opacity:.55}100%{opacity:0;transform:scaleX(.92)}}
+/* 比較：光進到球緣（9 點鐘）亮起，沿著上緣繞到 3 點鐘，再從右邊送出 */
+@keyframes jah-orbit-a{0%{opacity:0;transform:rotate(0deg) scale(.97)}16%{opacity:1;transform:rotate(0deg) scale(1);animation-timing-function:cubic-bezier(.6,0,.3,1)}64%{opacity:1;transform:rotate(180deg) scale(1)}100%{opacity:0;transform:rotate(180deg) scale(1.03)}}
+@keyframes jah-orbit-b{0%{opacity:0;transform:rotate(0deg) scale(.97)}16%{opacity:1;transform:rotate(0deg) scale(1);animation-timing-function:cubic-bezier(.6,0,.3,1)}64%{opacity:1;transform:rotate(180deg) scale(1)}100%{opacity:0;transform:rotate(180deg) scale(1.03)}}
+/* 產出：送光的那一側球緣亮起（::after 在左、鏡像的 ::before 在右） */
+@keyframes jah-rim-a{0%{opacity:0;transform:scale(.97)}24%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+@keyframes jah-rim-b{0%{opacity:0;transform:scale(.97)}24%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+@keyframes jah-rim-m-a{0%{opacity:0;transform:scaleX(-1) scale(.97)}24%{opacity:1;transform:scaleX(-1) scale(1)}100%{opacity:0;transform:scaleX(-1) scale(1.04)}}
+@keyframes jah-rim-m-b{0%{opacity:0;transform:scaleX(-1) scale(.97)}24%{opacity:1;transform:scaleX(-1) scale(1)}100%{opacity:0;transform:scaleX(-1) scale(1.04)}}
+[data-hub-run="a"]>.jubo-ai-hub_beam::after{animation:jah-dart-a 1s linear both}
+[data-hub-run="b"]>.jubo-ai-hub_beam::after{animation:jah-dart-b 1s linear both}
+[data-hub-run="a"]>.jubo-ai-hub_beam::before{animation:jah-track-a 1.52s linear both}
+[data-hub-run="b"]>.jubo-ai-hub_beam::before{animation:jah-track-b 1.52s linear both}
+[data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_slot::after{animation:jah-orbit-a 1.7s ease-out .6s both}
+[data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_slot::after{animation:jah-orbit-b 1.7s ease-out .6s both}
+[data-hub-scene="compare"] [data-hub-run]>.jubo-ai-hub_beam.is-out::after,[data-hub-scene="compare"] [data-hub-run]>.jubo-ai-hub_beam.is-out::before{animation-delay:1.5s}
+[data-hub-scene="answer"] [data-hub-run="a"]>.jubo-ai-hub_slot::after{animation:jah-rim-a 1.4s ease-out both}
+[data-hub-scene="answer"] [data-hub-run="b"]>.jubo-ai-hub_slot::after{animation:jah-rim-b 1.4s ease-out both}
+[data-hub-scene="answer"] [data-hub-run="a"]>.jubo-ai-hub_slot::before{animation:jah-rim-m-a 1.4s ease-out both}
+[data-hub-scene="answer"] [data-hub-run="b"]>.jubo-ai-hub_slot::before{animation:jah-rim-m-b 1.4s ease-out both}
 [data-hub-scene="answer"] [data-hub-run]>.jubo-ai-hub_beam::after,[data-hub-scene="answer"] [data-hub-run]>.jubo-ai-hub_beam::before{animation-delay:.25s}
-[data-hub-side="l"]>.jubo-ai-hub_beam.is-out::after,[data-hub-side="l"]>.jubo-ai-hub_beam.is-out::before,[data-hub-side="r"]>.jubo-ai-hub_beam.is-back::after,[data-hub-side="r"]>.jubo-ai-hub_beam.is-back::before{animation:none}
+/* 產出：只送往一側時，另一側的光與球緣不動（放在最後、選擇器同樣以場景開頭，才蓋得過上面的動畫） */
+[data-hub-scene="answer"] [data-hub-side="l"]>.jubo-ai-hub_beam.is-out::after,[data-hub-scene="answer"] [data-hub-side="l"]>.jubo-ai-hub_beam.is-out::before,[data-hub-scene="answer"] [data-hub-side="l"]>.jubo-ai-hub_slot::before,[data-hub-scene="answer"] [data-hub-side="r"]>.jubo-ai-hub_beam.is-back::after,[data-hub-scene="answer"] [data-hub-side="r"]>.jubo-ai-hub_beam.is-back::before,[data-hub-scene="answer"] [data-hub-side="r"]>.jubo-ai-hub_slot::after{animation:none}
 /* 比較：Jubo AI 的卡片在光束穿過之後彈出 */
 [data-hub-reveal]{transition:opacity .8s ease,transform 1.05s cubic-bezier(.34,1.45,.64,1)}
 [data-hub-reveal][data-hub-wait]{opacity:0;transform:translate3d(-1.5rem,0,0) scale(.9)}

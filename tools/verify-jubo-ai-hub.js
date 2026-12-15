@@ -222,7 +222,7 @@ async function step(name, fn) {
     // comparison: rows arrive in pairs
     await toScene(page, 2, 0.5, 1400);
     const rowsEarly = await page.evaluate(() => [...document.querySelectorAll('[data-hub-row]')].filter(r => !r.hasAttribute('data-hub-wait')).length);
-    await page.waitForTimeout(3600);
+    await page.waitForTimeout(4400);   // the Jubo AI column follows the beam: card at 3.6 s, last row fades in by about 5.05 s
     const rows = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-hub-row]')].filter(r => +getComputedStyle(r).opacity > 0.99).length, chips: [...document.querySelectorAll('[data-hub-scene="compare"] .jubo-ai-hub_chip')].map(c => c.textContent.trim()) }));
     assert(rowsEarly > 0 && rowsEarly < 8 && rows.shown === 8, `comparison rows: ${rowsEarly} early, ${rows.shown} at the end`);
     const cmp = await page.evaluate(() => { const c = document.querySelector('[data-hub-scene="compare"] [data-hub-reveal]'), img = c.querySelector('.jubo-ai-hub_logo-mark');

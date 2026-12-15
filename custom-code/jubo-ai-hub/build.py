@@ -146,6 +146,13 @@ cms = [{'slug': it['slug'], 'name': it['name'], '卡片標題': it['title'], '�
 
 # ---- head / footer ----
 head = (HERE / 'head.html').read_text()
+# The beams' light (Blender sprites, custom-code/brand/jubo-ai/blender/light_sprites.py): {{LIGHT:name}} in the head's CSS.
+LIGHTS = ('comet', 'thread', 'corona')
+if man:
+    assert set(man.get('light', {})) == set(LIGHTS) and all(u.startswith(man['base']) for u in man['light'].values()), 'manifest: light sprites missing or not on Webflow Assets'
+light_url = {n: man['light'][n] if man else f'{args.media_url}jubo-ai-light-{n}.webp' for n in LIGHTS}
+assert set(re.findall(r'\{\{LIGHT:(\w+)\}\}', head)) == set(LIGHTS), 'head.html: every light sprite is used once or more, and no other'
+head = re.sub(r'\{\{LIGHT:(\w+)\}\}', lambda m: light_url[m.group(1)], head)
 # Webflow keeps var() on plain properties but, on import, replaces var() inside a gradient with the colour it has that day.
 # So every gradient in page.css that uses a variable is repeated here, in the head, where var() survives; the published page follows the variables.
 media_re = r'@media[^{]+\{(?:[^{}]+\{[^{}]*\})+\}'

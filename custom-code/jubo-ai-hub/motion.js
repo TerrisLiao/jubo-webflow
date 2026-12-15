@@ -189,7 +189,8 @@
   });
   // 每一幕的光：run 是光束／掃光第一次出現的時間與之後每隔幾秒再來一次；orbAt 是這一幕裡球換成哪一段循環
   scenes.forEach(function (sc) {
-    if (sc.name === 'compare') { sc.run = { el: sc.beams, first: 1.5, every: 5.5 }; sc.orbAt = [[2.05, 'read'], [3.6, 'idle']]; sc.revealAt = 2.75; }
+    // 比較（head.html 的光束）：1.5 秒光射進球、約 2.3 秒抵達球緣 → 光沿球緣繞到右邊 → 3.0 秒從右邊送出、約 3.8 秒抵達，卡片在抵達前一刻彈出
+    if (sc.name === 'compare') { sc.run = { el: sc.beams, first: 1.5, every: 6 }; sc.orbAt = [[2.2, 'read'], [5.2, 'idle']]; sc.revealAt = 3.6; }
     if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };
     if (sc.persons.length) sc.run = { el: sc.crowd, first: 0.8, every: 7 };
   });
