@@ -220,6 +220,7 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 - **匯入後要手動補的**：`<img>` 要另外指定 Asset（匯入時只是外部網址）；元素的 `id` 不能用屬性設，要用「DOM id」設定。
 - **原頁的十個圖示**：同一批 HtmlEmbed，從前一版的玻璃卡搬到這一版的玻璃卡上。
 - **停用的段落**：產品目錄、最新進展用元素的「顯示」設定關掉（發布時不會輸出），位置不動；Terris 要開時在 Designer 把顯示打開，並把 `build.py` 的 `FLOW` 加回去重建程式碼。
+- **在哪裡看得到動態**：Designer 的預覽模式（Preview）會在 `*.canvas.webflow.com` 執行頁面的自訂程式碼（Webflow 文件「Custom code in preview mode」），所以不必發布就能看到球與各幕的動態；設計畫布（非預覽）不執行，只看得到靜態版面。預覽模式比正式站多一層編輯器的負擔，流暢度以發布後的 staging 為準。
 - **頁面程式碼**：head 貼 `head.html`、footer 貼 `footer.html`（都來自 `--manifest … --cdn <commit>` 的輸出）。改 `motion.js` 或 `orb-frames.js` 之後要 commit、push，重建並更新頁尾的 commit 與 integrity（兩個 `<script>` 用同一個 commit）。
 - **IX3**：首屏進場（`i-aaaf8f07`）兩步：標誌（`[data-ix-intro="logo"]`）、標題逐行（`[data-ix-intro="title"]`）。另外兩個頁面互動（標題逐行、柔和浮現）只有停用的段落在用。
 
