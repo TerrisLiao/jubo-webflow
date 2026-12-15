@@ -124,3 +124,22 @@ Terris 看完提案與品牌規範後的指示（對話 2026-12-14，附 N.Copil
 | `motion.js` 以 jsDelivr 固定 commit＋SRI 載入 | 沿用 2026-10-19 的做法 | 內嵌過長；長期承載方式仍待 Terris 決定 | — |
 
 維持的界線：示意操作的畫面是原生元素、標示「示意」，內容是虛構資料；沒有生成人物影像；沒有寫「自家訓練」；沒有修改共用 Component、utility 或 Variable。
+
+## 退回 Hub，改用官網元件＋走讀敘事重做（2026-12-15）
+
+Terris 看過 Draft 上的 Hub 後的回饋（對話 2026-12-15）：「你設計的風格和顏色跟 component 都不符合官網規範，hero 的部分也很糟，上一個版本還比較好」「可以完全去 copy 一些高級的 SaaS AI 網頁的設計嗎？」「原來的邏輯你也沒有放到裡面，我們原來的 Jubo AI 的內容都要放進去：關於我們收集哪些資料、哪些資料會變成什麼樣的產品等等，然後實際上有哪些產品」，並指定參考 `https://www.contentarchitecture.dev/`：「參考這個，完整的 go through」。
+
+| 決定 | 誰決定 | 依據／原因 | 取代的做法 |
+|---|---|---|---|
+| 2026-12-14 的 Hub 視覺不採用 | Terris | 上述回饋 | 星芒 WebGL 首屏、自訂配色與元件 |
+| 原頁 `/ai/jubo-ai` 的內容全部保留，順序為「收集哪些資料 → 資料變成什麼 → 實際有哪些產品」 | Terris | 上述回饋 | Hub 重寫的四句敘事與示意操作 |
+| 版面與動態參考 contentarchitecture.dev：左文右圖首屏、捲動潛入、釘選大數字與逐列清單、編號條列、可操作的總覽、左側固定標題的清單 | Terris 指定參考站 | 上述回饋 | Mobbin 參考的 Hub 版型 |
+| 只參考版面、結構與動態，不取用參考站的素材、標誌、程式碼、字體與文案；視覺一律用官網既有的 class、元件與變數 | Claude | 著作權與品牌一致；Terris 要求符合官網規範 | — |
+| 參考站的深色段落改用官網的淺色漸層底 | Claude，**待 Terris 確認是否要例外** | `docs/inventories/設計變數與色彩.md` §6-1：除 Footer 外不得有深色滿版區塊 | 深色段落 |
+| 原頁四段（Suite、N-Copilot、同樣是 AI、CTA）直接沿用已發布的元素，一字不改 | Claude | 「原來的內容都要放進去」；不重刻既有段落 | 重寫 |
+| 先交本機預覽、Section Flow 與元件對照表，Terris 確認後才動 Designer | Claude | `docs/standards/設計權威分層與頁面選擇矩陣.md` §1；前一版直接覆蓋 Draft 後被退回 | 做完直接覆蓋 Draft |
+| 產品總覽標題寫「做進產品裡的 Jubo AI」，不寫「已經上線」 | Claude | CMS 裡有「即將推出」的項目 | — |
+
+維持的界線：沒有寫「自家訓練」；沒有生成假的產品畫面、人物或客戶標誌（流程圖是文字與標籤，不是仿製 UI）；沒有修改共用 Component、utility、Variable 或 Slater 依賴的 class；未 Publish。
+
+環境變更：為了讀參考站，Terris 核准把 `www.contentarchitecture.dev` 與 `contentarchitecture.dev` 加入雲端環境 `jubo_webflow` 的網路允許清單（2026-12-15）。

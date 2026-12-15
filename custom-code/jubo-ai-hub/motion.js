@@ -1,392 +1,327 @@
-/*! Jubo AI Hub 頁面動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
- * 使用站上已載入的 GSAP 3.15＋ScrollTrigger，不重複載入、不初始化 Lenis。沒有 GSAP 或 WebGL 時，頁面仍是完整的靜態版面。
- * 星芒層次：一個 WebGL1 canvas、一次 draw call，形狀取自品牌規範的星芒外框（custom-code/brand/jubo-ai/star-flare.json）。
- * 狀態機是下方的純物件 state；DOM 只透過 data-hub-* 屬性反映狀態。 */
+/*! Jubo AI 頁（走讀版）動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
+ * 不載入任何函式庫、不碰 Lenis 與 Slater：捲動進度直接由區段位置算出，只在區段看得到時才跑 requestAnimationFrame。
+ * 沒有 JS、不支援 canvas 或使用者要求減少動態時，頁面是完整的靜態版面（靜態資料環、30 億、全部清單與產品說明）。
+ * 狀態集中在下方的 state；DOM 只透過 data-hub-* 屬性與少數 inline transform 反映狀態。 */
 (function () {
   'use strict';
-  var root = document.querySelector('[data-hub-root]');
-  if (!root || root.hasAttribute('data-hub-ready')) return;
-  root.setAttribute('data-hub-ready', '');
+  var doc = document, html = doc.documentElement;
+  var hero = doc.querySelector('[data-hub="dive"]');
+  if (!hero || html.hasAttribute('data-hub-ready')) return;
+  html.setAttribute('data-hub-ready', '');
 
-  var gsap = window.gsap, ST = window.ScrollTrigger;
-  if (gsap && ST) gsap.registerPlugin(ST); else gsap = null;
   var mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var PIN_QUERY = '(min-width: 992px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)';
+  var PIN_QUERY = '(min-width: 992px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
+  var mqPin = window.matchMedia(PIN_QUERY);
 
-  function $(s, el) { return (el || root).querySelector(s); }
-  function $$(s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); }
+  function $(s, el) { return (el || doc).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function smooth(t, a, b) { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function onChange(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+  function press(el, fn) {
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
+  }
 
   var state = {
-    mode: 'flow',                      // 'pin'（桌機釘選）或 'flow'（一般捲動）
+    mode: 'flow',                 // 'pin'（桌機釘住）或 'flow'（一般捲動）
     reduced: mqReduced.matches,
-    stage: { progress: 0, dive: 0, beat: 'hero' },
-    portal: { reveal: 0, pop: 0, drift: 0, x: 0, y: 0, tx: 0, ty: 0, visible: true, activeUntil: 0 },
-    demo: { step: 3, live: false, played: false, hold: false, holdAt: 0 },
-    filter: 'all'
+    dive: 0,                      // 首屏潛入進度 0–1
+    ledger: -1,                   // 資料清單進度 0–1（-1：尚未開始）
+    filter: 'all',
+    current: null                 // 目前選取的產品項目
   };
-  root.setAttribute('data-hub-mode', 'flow');
 
   /* ------------------------------------------------------------------ *
-   * 星芒層次（Star flare depth composition）
+   * 版面模式與導覽列高度
    * ------------------------------------------------------------------ */
-  /* profiles:start — 由 build.py --sync-profiles 依 custom-code/brand/jubo-ai/star-flare.json 寫入，勿手改 */
-  var RHO = { frame: '8pOCkh2Rxo96jjmNBIzZirmJoYiVh5GGloWkhLuD2oIBgjCBZoCkf+h+NX6IfeF8QXynexV7h3oAen95A3mOeB14sndNd+12knY9dux1oHVZdRh123SidG90QXQXdPFz0XO1c55zi3N8c3JzbXNsc3BzeHOFc5ZzrXPIc+ZzCnQzdGB0k3TKdAV1RnWMddZ1JnZ7dtV2NHeZdwR4dHjqeGZ56Hlvev56knsufNB8eX0pfuB+oH9ogDeBEILygt2D04TThd+G+IcgiVqKq4sjjcV9hnXJcFNtkGpEaEtmkmQLY61hcGBRX0teW11+XLNb91pKWqpZFlmNWA9YmlcvV8xWcVYfVtRVkFVTVRxV7VTDVJ9UglRqVFhUS1RFVENUR1RQVF5UclSKVKhUzFT0VCJVVVWNVctVDlZWVqRW+FZRV7BXFVh/WPBYZ1nlWWpa9VqHWyBcwVxpXRle0l6SX1xgLmELYvFi4WPcZOJl9GYSaD1pdWq8axJtd27tb3RxD3O9dIB2WXhLelZ8fH7AgCKDp4VQiCGLHI5HkaSUOpgMnCKgg6Q3qUeuv7OruRzAJMfYzlXXu+Az6/L2iv+a9jDx7uvp5h7ijd0y2QnVENFDzaHJJ8bTwqK/kryjudG2HLSCsQKvmqxJqg+o6qXZo9uh8J8Wnk6clZrsmFKXxpVIlNeSc5EbkM+Ojo1ZjC6LDYr3iOmH5obrhfmEEIQvg1WChIG6gPh/PX+Jftx9NX2VfPx7aXvcelV603lYeeJ4cngHeKJ3QnfodpJ2Qnb2dbB1bnUxdfp0xnSYdG50SXQpdA109nPjc9Vzy3PHc8Zzy3PTc+Bz83MJdCR0RHRodJF0v3TydCl1ZnWnde11OXaJdt92OneadwB4a3jceFJ5z3lSett6ansAfJx8P33pfZt+VH8UgN6Ar4GJgmyDWoRRhVSGYod+iKmJ54pAjMyN5HqIdFNwGm12ajloSGaRZAljqGFoYEVfOV5EXWJcklvRWh9aelnhWFRY0VdZV+pWhFYmVtFVg1U+Vf9Ux1SVVGtUR1QpVBFU/1P0U+1T7VPyU/1TDlQkVEBUYVSIVLVU51QeVVtVnlXmVTNWhlbfVj1XoVcLWHtY8VhuWfFZeloLW6JbQFzmXJRdSV4GX8xfmmByYVNiPWMyZDJlPGZTZ3VopGngaitshG3sbmZw8HGNcz51A3feeNB623wCf0WBpoMphs+InYuUjriRD5WcmGWcb6DDpGipZq7Ls6O5/b/sxojO7dY+4Knqafb//1L24vCf65jmzeE73d/YtdS70O/MTMnSxX3CTL88vEy5e7bFsyuxq65DrPOpuaeTpYOjhaGan8Cd95s/mpaY/JZwlQ==', star: 'j28lbtFsj2tfakBpMWgwZzxmVWV8ZK9j7WI3Yoxh7GBVYMhfRV/KXlhe712OXTZd5VycXFpcIFztW8FbnVuAW2lbWltRW1BbVltjW3hbk1u3W+JbFVxPXJJc3VwwXYtd8F1dXtNeU1/cX29gDmG2YWtiKmP3Y8dkm2V8ZmpnZmhyaYxquGv1bEVuqW8hcbFyWXQadvh39HkQfFB+toBFgwOG8ogYjKGPeZOXlwGcwaDepWSrX7Hdt+2+o8YTz1bYq+J77m33//+58lzmQNs+0TfICsCguOGxuasYpu+gMJzQl8aTCZCRjFeJV4aKg+yAeX4ufAh6AngcdlN0pHIOcY9vJW7RbI9rX2pAaTFoMGc8ZlVlfGSvY+1iN2KMYexgVWDIX0Vfyl5YXu9djl02XeVcnFxaXCBc7VvBW51bgFtpW1pbUVtQW1ZbY1t4W5Nbt1viWxVcT1ySXN1cMF2LXfBdXV7TXlNf3F9vYA5htmFrYipj92PHZJtlfGZqZ2ZocmmMarhr9WxFbqlvIXGxcll0Gnb4d/R5EHxQfraARYMDhvKIGIyhj3mTl5cBnMGg3qVkq1+x3bftvqPGE89W2Kvie+5t9///ufJc5kDbPtE3yArAoLjhsbmrGKbvoDCc0JfGkwmQkYxXiVeGioPsgHl+LnwIegJ4HHZTdKRyDnGPbyVu0WyPa19qQGkxaDBnPGZVZXxkr2PtYjdijGHsYFVgyF9FX8peWF7vXY5dNl3lXJxcWlwgXO1bwVudW4BbaVtaW1FbUFtWW2NbeFuTW7db4lsVXE9cklzdXDBdi13wXV1e015TX9xfb2AOYbZha2IqY/djx2SbZXxmamdmaHJpjGq4a/VsRW6pbyFxsXJZdBp2+Hf0eRB8UH62gEWDA4byiBiMoY95k5eXAZzBoN6lZKtfsd237b6jxhPPVtir4nvubff//7nyXOZA2z7RN8gKwKC44bG5qxim76AwnNCXxpMJkJGMV4lXhoqD7IB5fi58CHoCeBx2U3Skcg5xj28lbtFsj2tfakBpMWgwZzxmVWV8ZK9j7WI3Yoxh7GBVYMhfRV/KXlhe712OXTZd5VycXFpcIFztW8FbnVuAW2lbWltRW1BbVltjW3hbk1u3W+JbFVxPXJJc3VwwXYtd8F1dXtNeU1/cX29gDmG2YWtiKmP3Y8dkm2V8ZmpnZmhyaYxquGv1bEVuqW8hcbFyWXQadvh39HkQfFB+toBFgwOG8ogYjKGPeZOXlwGcwaDepWSrX7Hdt+2+o8YTz1bYq+J77m33//+58lzmQNs+0TfICsCguOGxuasYpu+gMJzQl8aTCZCRjFeJV4aKg+yAeX4ufAh6AngcdlN0pHIOcQ==' };
-  /* profiles:end */
-
-  var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FRAG = [
-    '#ifdef GL_OES_standard_derivatives',
-    '#extension GL_OES_standard_derivatives : enable',
-    '#endif',
-    'precision highp float;',
-    'uniform vec2 uC;uniform vec3 uTop;uniform float uR,uZoom,uStar,uStarA,uEnv,uAurora,uReveal,uGain,uH,uBot;uniform sampler2D uP;',
-    'const float N=512.;const float PI=3.14159265;const float LR=.2776317;', // LR = ln(1.32)：相鄰兩層的比例
-    'float gRv;',
-    'float tx(float i,float row){vec4 t=texture2D(uP,vec2((mod(i,N)+.5)/N,row));return (t.r*65280.+t.g*255.)/65535.;}',
-    'float rho(float th,float row){float u=(th+PI)/(2.*PI)*N-.5;float i=floor(u);return mix(tx(i,row),tx(i+1.,row),u-i);}',
-    // 愈靠中心愈亮（品牌規範的星芒層次）：淺色階 → Teal Air → Jubo Teal
-    'vec3 ramp(float s){vec3 c=mix(vec3(.875,.992,.992),vec3(.737,.980,.984),smoothstep(.2,.5,s));',
-    'c=mix(c,vec3(.533,.965,.973),smoothstep(.5,.9,s));c=mix(c,vec3(.227,.937,.953),smoothstep(.9,1.4,s));',
-    'c=mix(c,vec3(.125,.929,.945),smoothstep(1.4,2.,s));return mix(c,vec3(0.,.698,.753),smoothstep(2.,4.6,s));}',
-    // 一層：整層同一個顏色與透明度，邊緣是清楚的；愈外層愈透明，最後只剩細線
-    'vec4 band(float bi,float bf,float th){float so=exp((bi+1.-uZoom)*LR);vec3 c=ramp(so);',
-    'float w=.5+.5*sin(th+bi*1.7+.6);vec3 au=mix(vec3(.682,.827,.325),vec3(.827,.843,.188),w);', // Aurora 的兩個黃綠色
-    'c=mix(c,au,uAurora*smoothstep(.4,1.15,so)*(.25+.75*w));',
-    'c+=.04*cos(2.*(th+.41));',                    // 沿長軸方向略亮，和品牌原圖每一層的光澤一致
-    'c*=1.-.07*pow(1.-bf,3.)*smoothstep(.2,.5,so);', // 內層落在外層上的柔和陰影；中心收成一整片，不再細分
-    'float a=(1.-smoothstep(uEnv*.36,uEnv,so))*(1.-smoothstep(gRv*.6,gRv+1e-3,so));return vec4(c*a,a);}',
-    'void main(){vec2 d=gl_FragCoord.xy-uC;d.y=-d.y;float r=length(d)+1e-4;float th=atan(d.y,d.x);',
-    'gRv=uReveal*(uEnv*2.2+.8);',
-    'float s=r/(uR*rho(th,.25));float k=log(s)/LR+uZoom;float bi=floor(k);float bf=k-bi;',
-    '#ifdef GL_OES_standard_derivatives',
-    'float w=fwidth(k)*1.25;',
-    '#else',
-    'float w=1.6/(r*LR);',
-    '#endif',
-    'w=clamp(w,1e-4,.5);',
-    'vec4 px=mix(band(bi-1.,1.,th),band(bi,bf,th),smoothstep(0.,w,bf));',
-    'float ln=1.-smoothstep(w*.35,w*1.1,min(bf,1.-bf));',                                   // 每一層邊界上的細線
-    'float la=smoothstep(.3,.62,s)*(1.-smoothstep(uEnv*.9,uEnv*2.,s))*(1.-smoothstep(gRv*.6,gRv+1e-3,s));',
-    'float l=ln*la*mix(.26,.5,px.a);px=px*(1.-l)+vec4(mix(vec3(0.,.698,.753),vec3(1.),px.a),1.)*l;',
-    'float ss=r/(max(uStar,1e-3)*rho(th,.75));',
-    '#ifdef GL_OES_standard_derivatives',
-    'float sw=fwidth(ss)*.9;',
-    '#else',
-    'float sw=1.6/max(uStar,1.);',
-    '#endif',
-    'float sm=(1.-smoothstep(1.-sw,1.+sw,ss))*uStarA;float g=clamp(exp(-max(ss-1.,0.)*3.4)*.5*uStarA,0.,1.);',
-    'px=px*(1.-g)+vec4(g);px=px*(1.-sm)+vec4(sm);',
-    'gl_FragColor=px*uGain*mix(1.,smoothstep(uTop.x,uTop.y,uH-gl_FragCoord.y),uTop.z)*smoothstep(0.,max(uBot,1e-3),gl_FragCoord.y);}' // 桌機首屏靠近導覽列處淡出；手機底部淡出
-  ].join('\n');
-
-  function decode(b64) {
-    var bin = window.atob(b64), n = bin.length >> 1, out = new Uint8Array(n * 2);
-    for (var i = 0; i < n; i++) { out[i * 2] = bin.charCodeAt(i * 2 + 1); out[i * 2 + 1] = bin.charCodeAt(i * 2); } // 高位元組、低位元組
-    return out;
+  var nav = $('.section_nav');
+  function measure() {
+    html.style.setProperty('--jah-nav', (nav ? nav.offsetHeight : 0) + 'px');
+    state.mode = mqPin.matches ? 'pin' : 'flow';
+    state.reduced = mqReduced.matches;
+    html.setAttribute('data-hub-mode', state.mode);
   }
-
-  function createPortal(mount) {
-    var canvas = document.createElement('canvas');
-    canvas.className = 'jah-canvas'; canvas.setAttribute('aria-hidden', 'true');
-    var opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' };
-    var gl; try { gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts); } catch (e) { gl = null; }
-    if (!gl) return null;
-    var hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
-    if (!hp || !hp.precision) return null;
-    gl.getExtension('OES_standard_derivatives');
-    function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-    var vs = shader(gl.VERTEX_SHADER, VERT), fs = shader(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return null;
-    var prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-    gl.useProgram(prog);
-    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var N = 512, rows = [decode(RHO.frame), decode(RHO.star)], data = new Uint8Array(N * 2 * 4);
-    for (var row = 0; row < 2; row++) for (var i = 0; i < N; i++) { var o = (row * N + i) * 4; data[o] = rows[row][i * 2]; data[o + 1] = rows[row][i * 2 + 1]; data[o + 3] = 255; }
-    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    var U = {}; ['uC', 'uTop', 'uH', 'uBot', 'uR', 'uZoom', 'uStar', 'uStarA', 'uEnv', 'uAurora', 'uReveal', 'uGain', 'uP'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-    gl.uniform1i(U.uP, 0);
-    gl.disable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
-    mount.appendChild(canvas);
-    var self = { canvas: canvas, w: 0, h: 0, dpr: 1, lost: false };
-    self.resize = function () {
-      var r = mount.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      dpr = Math.min(dpr, Math.sqrt(3.2e6 / (w * h)));                 // 像素總量上限，避免大螢幕過重
-      var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
-      if (cw !== canvas.width || ch !== canvas.height) { canvas.width = cw; canvas.height = ch; gl.viewport(0, 0, cw, ch); }
-      self.w = w; self.h = h; self.dpr = cw / w;
-    };
-    self.draw = function (p) {
-      if (self.lost) return;
-      var d = self.dpr;
-      gl.uniform2f(U.uC, p.cx * d, (self.h - p.cy) * d); gl.uniform3f(U.uTop, 24 * d, 184 * d, p.top); gl.uniform1f(U.uH, canvas.height); gl.uniform1f(U.uBot, p.bottom * d);
-      gl.uniform1f(U.uR, p.R * d); gl.uniform1f(U.uZoom, p.zoom); gl.uniform1f(U.uStar, p.star * d); gl.uniform1f(U.uStarA, p.starA);
-      gl.uniform1f(U.uEnv, p.env); gl.uniform1f(U.uAurora, p.aurora); gl.uniform1f(U.uReveal, p.reveal); gl.uniform1f(U.uGain, p.gain);
-      gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    self.coverage = function (p) {                                      // 驗收用：重畫一次，取 8×8 個點，回傳有畫到的比例
-      self.draw(p); var px = new Uint8Array(4), n = 0;
-      for (var i = 0; i < 64; i++) { gl.readPixels(Math.floor((i % 8 + .5) / 8 * canvas.width), Math.floor((Math.floor(i / 8) + .5) / 8 * canvas.height), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 8) n++; }
-      return n / 64;
-    };
-    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.lost = true; root.removeAttribute('data-hub-gl'); });
-    return self;
-  }
-
-  // 桌機：首屏往上貼齊頁面頂端（導覽列疊在上面），第一個畫面才是滿版。導覽列高度量一次，寫進 CSS 變數。
-  function fitNav() {
-    root.style.setProperty('--jah-nav', '0px');
-    var top = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || 0));
-    root.style.setProperty('--jah-nav', (top > 0 && top < 240 ? top : 0) + 'px');
-  }
-  fitNav();
-  if (ST) ST.addEventListener('refreshInit', fitNav); else window.addEventListener('resize', fitNav);
-
-  var stageEl = $('[data-hub-stage]'), stagePin = stageEl && $('[data-hub-pin]', stageEl), mount = $('[data-hub-portal]');
-  var portal = mount ? createPortal(mount) : null;
-  var last = {};
-
-  // 畫面參數：由 state 推導，沒有其他隱藏狀態。
-  function params() {
-    var W = portal.w, H = portal.h, wide = W >= 992, s = state.portal;
-    var d = state.mode === 'pin' ? state.stage.dive : 0;
-    // 桌機：星芒在右側；平板與手機：星芒在文字下方，貼齊首屏底部（與 page.css 的 portal-origin 一致）
-    var R0 = wide ? Math.min(W * .27, H * .5) : Math.min(W * .58, 520);
-    var x0 = wide ? W * .73 : W * .5, y0 = wide ? H * .52 : H - R0 * .95;
-    var R1 = Math.max(W, H * 1.6);                                     // 潛入後：畫面裡只剩靠中心的淺色層
-    var e = smooth(d, 0, 1), p = state.mode === 'pin' ? state.stage.progress : 0;
-    return {
-      cx: lerp(x0, W * .5, e) + s.x, cy: lerp(y0, H * .5, e) + s.y,
-      R: R0 * Math.pow(R1 / R0, d),
-      star: R0 * .11 * Math.pow(10, d) * s.pop, starA: 1 - smooth(d, .3, .75),
-      zoom: s.drift - 5 * state.stage.progress,
-      env: lerp(wide ? 2.4 : 1.9, 3.2, smooth(d, 0, .7)), gain: lerp(1, .86, e), aurora: .5 * smooth(p, .5, .95), reveal: s.reveal,
-      top: wide ? 1 - smooth(d, .05, .5) : 0, bottom: wide ? 0 : R0 * .5
-    };
-  }
-  function render() { if (!portal) return; last = params(); portal.draw(last); }
-
-  var raf = 0, prevT = 0, frameNo = 0;
-  function tick(t) {
-    raf = 0;
-    if (!portal || portal.lost || !state.portal.visible || document.hidden) return;
-    var dt = prevT ? Math.min((t - prevT) / 1000, .05) : 0; prevT = t;
-    var s = state.portal, busy = t < s.activeUntil;
-    if (!state.reduced) {
-      s.drift -= dt * .04;                                              // 靜止時各層極慢地向外流動
-      s.x += (s.tx - s.x) * Math.min(1, dt * 4); s.y += (s.ty - s.y) * Math.min(1, dt * 4);
-    }
-    if (busy || (frameNo++ & 1) === 0) render();                        // 沒有互動時降到約 30fps
-    if (!state.reduced) raf = window.requestAnimationFrame(tick);
-  }
-  function wake() { if (!raf && portal && !portal.lost) { prevT = 0; raf = window.requestAnimationFrame(tick); } }
-  function touch() { state.portal.activeUntil = window.performance.now() + 250; if (state.reduced) render(); else wake(); }
-
-  function initPortal() {
-    if (!portal) return;
-    portal.resize(); root.setAttribute('data-hub-gl', 'on');
-    var s = state.portal;
-    if (state.reduced || !gsap) { s.reveal = 1; s.pop = 1; render(); }
-    else {
-      gsap.to(s, { pop: 1, duration: 1.2, ease: 'back.out(1.7)', delay: .15, onUpdate: touch });
-      gsap.to(s, { reveal: 1, duration: 2.6, ease: 'expo.out', delay: .3, onUpdate: touch });
-    }
-    var rt = 0;
-    function fit() { window.clearTimeout(rt); rt = window.setTimeout(function () { portal.resize(); touch(); }, 120); }
-    window.addEventListener('resize', fit);
-    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mount);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { state.portal.visible = es[0].isIntersecting; if (state.portal.visible) wake(); }, { rootMargin: '10% 0px' }).observe(stageEl);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
-    if (mqFine.matches) stageEl.addEventListener('pointermove', function (e) {
-      if (state.reduced) return;
-      var r = stageEl.getBoundingClientRect();
-      state.portal.tx = ((e.clientX - r.left) / r.width - .5) * 22; state.portal.ty = ((e.clientY - r.top) / Math.max(r.height, 1) - .5) * 14; wake();
-    }, { passive: true });
-    wake();
-  }
+  measure();
 
   /* ------------------------------------------------------------------ *
-   * 示意操作：按一下 → AI 正在思考 → 文字結果（等專業確認）
+   * 資料環：把靜態 SVG 裡的每一圈文字畫到 2D canvas，沿圓周慢慢轉。
+   * 桌機釘住時（pin）：右側面板隨捲動展開成滿版，資料環朝圓心放大，白色圓心最後蓋滿畫面，接到下一段。
    * ------------------------------------------------------------------ */
-  var demoEl = $('[data-hub-demo]'), demoPin = demoEl && $('[data-hub-pin]', demoEl);
-  var STATUS = ['按一下，整理這一班的重點', '收到，開始整理', 'AI 正在思考', '已整理 3 個重點，每一行都標明來源'];
-  var demo = {
-    timers: [],
-    status: demoEl && $('[data-hub-status]', demoEl),
-    items: demoEl ? $$('[data-hub-step-item]', demoEl) : [],
-    set: function (n) {
-      state.demo.step = n; demoEl.setAttribute('data-hub-step', n);
-      if (this.status && this.status.textContent !== STATUS[n]) this.status.textContent = STATUS[n];
-      this.items.forEach(function (el) { if (+el.getAttribute('data-hub-step-item') === Math.max(n, 1)) el.setAttribute('data-on', ''); else el.removeAttribute('data-on'); });
-    },
-    clear: function () { this.timers.forEach(window.clearTimeout); this.timers = []; },
-    play: function () {
-      var self = this; self.clear(); self.set(1);
-      self.timers.push(window.setTimeout(function () { self.set(2); }, 450), window.setTimeout(function () { self.set(3); }, 450 + 2400));
-    },
-    live: function (on) {
-      state.demo.live = on; this.clear();
-      if (on) { demoEl.setAttribute('data-hub-live', ''); this.set(0); } else { demoEl.removeAttribute('data-hub-live'); this.set(3); }
-    }
-  };
-  function initDemo() {
-    if (!demoEl) return;
-    var run = $('[data-hub-run]', demoEl);
-    if (run) run.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (!state.demo.live) return;
-      state.demo.hold = true; state.demo.holdAt = state.demo.progress || 0; state.demo.played = true; demo.play();
+  var stage = $('[data-hub-stage]', hero), slot = $('[data-hub-slot]', hero), ringsBox = $('[data-hub-rings]', hero), core = $('[data-hub-core]', hero);
+  var copy = $('[data-hub-copy]', hero), hint = $('[data-hub-hint]', hero);
+  var rings = $$('[data-ring]', ringsBox).map(function (t, i) {
+    return { text: t.textContent, r: +t.getAttribute('data-r'), size: +t.getAttribute('data-size'), tone: t.getAttribute('data-tone') === '1',
+             alpha: +t.getAttribute('data-alpha'), speed: (i % 2 ? -1 : 1) * (0.012 + 0.006 * ((i * 7) % 5)), glyphs: null };
+  });
+  var FONT = 'Poppins, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif', CORE_BASE = 128;   // 圓心在桌機的半徑（16rem 的一半）
+  var canvas = null, ctx = null, dpr = 1, W = 0, H = 0, K = 1, coreR = CORE_BASE, colours = null, heroVisible = true, raf = 0, spin = 0, lastT = 0, clipWas = null;
+  var rest = { l: 0, t: 0, r: 0, b: 0, cx: 0, cy: 0 };   // 面板在首屏裡的原位（距離四邊）與圓心
+
+  function setupCanvas() {
+    if (!ringsBox || !slot || !rings.length) return;
+    canvas = doc.createElement('canvas'); canvas.className = 'jah-canvas';
+    ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) { canvas = null; return; }
+    ringsBox.insertBefore(canvas, ringsBox.firstChild);
+    html.setAttribute('data-hub-canvas', 'on');
+  }
+  function sizeCanvas() {
+    if (!canvas) return;
+    var st = stage.getBoundingClientRect(), s = slot.getBoundingClientRect();
+    if (state.mode === 'pin') { rest.l = s.left - st.left; rest.t = s.top - st.top; rest.r = st.right - s.right; rest.b = st.bottom - s.bottom; W = Math.round(st.width); H = Math.round(st.height); }
+    else { rest.l = rest.t = rest.r = rest.b = 0; W = Math.round(s.width); H = Math.round(s.height); }
+    rest.cx = rest.l + s.width / 2; rest.cy = rest.t + s.height / 2;
+    dpr = Math.min(window.devicePixelRatio || 1, W > 1600 ? 1.5 : 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    coreR = core && core.offsetWidth ? core.offsetWidth / 2 : CORE_BASE; K = coreR / CORE_BASE;
+    var cs = getComputedStyle(html);
+    colours = { ink: (cs.getPropertyValue('--neutral--black') || '#151717').trim(), accent: (cs.getPropertyValue('--primary--accent') || '#00b2c0').trim() };
+    // 每一圈的字距（以圓心角表示），與字級成正比，所以放大時不必重算。
+    rings.forEach(function (g) {
+      ctx.font = '300 100px ' + FONT;
+      var chars = Array.from(g.text), widths = chars.map(function (c) { return ctx.measureText(c).width / 100; });
+      var total = widths.reduce(function (a, b) { return a + b; }, 0), acc = 0;
+      g.glyphs = chars.map(function (c, i) { var a = (acc + widths[i] / 2) / total * Math.PI * 2; acc += widths[i]; return { c: c, a: a }; });
     });
-    if (state.reduced) return;                                          // 減少動態：直接顯示完成狀態
-    demo.live(true);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) {
-      if (!es[0].isIntersecting || state.mode === 'pin' || state.demo.played) return;
-      state.demo.played = true; demo.play(); io.disconnect();
-    }, { threshold: .55 }).observe($('.jubo-ai-hub_screen', demoEl) || demoEl);
   }
-
-  /* ------------------------------------------------------------------ *
-   * 桌機釘選：首屏潛入星芒，敘事一句一句出現；示意操作隨捲動推進
-   * ------------------------------------------------------------------ */
-  function markBeat(name) {
-    if (state.stage.beat === name) return; state.stage.beat = name;
-    $$('[data-hub-dot]').forEach(function (el) { if (el.getAttribute('data-hub-dot') === name) el.setAttribute('data-on', ''); else el.removeAttribute('data-on'); });
-  }
-  function buildPin() {
-    var beats = $$('[data-hub-beat]', stageEl), hero = beats[0], rest = beats.slice(1), marks = [[0, 'hero']];
-    var tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: stagePin, start: 'top top', end: '+=' + (rest.length * 100 + 60) + '%', pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true
-      },
-      onUpdate: function () {                                           // 跟著補間後的時間走，畫面與狀態才會一致
-        var t = tl.time(), name = 'hero'; state.stage.progress = tl.progress();
-        marks.forEach(function (m) { if (t >= m[0] - .05) name = m[1]; }); markBeat(name); touch();
+  function drawRings() {
+    if (!ctx) return;
+    var pin = state.mode === 'pin', p = pin ? state.dive : 0;
+    var open = smooth(p, 0.04, 0.42);                       // 面板展開成滿版
+    var wl = rest.l * (1 - open), wt = rest.t * (1 - open), wr = W - rest.r * (1 - open), wb = H - rest.b * (1 - open);
+    var cx = lerp(rest.cx, W / 2, open), cy = lerp(rest.cy, H / 2, open);
+    var zEnd = Math.hypot(W / 2, H / 2) / coreR * 1.06;     // 圓心蓋滿畫面所需的倍率
+    var zoom = 1 + (zEnd - 1) * Math.pow(clamp((p - 0.1) / 0.86, 0, 1), 2.6);
+    var fadeAll = 1 - smooth(p, 0.78, 0.95), lift = 1 + 1.4 * smooth(p, 0.06, 0.45);
+    if (pin) {
+      var clip = 'inset(' + wt.toFixed(1) + 'px ' + (W - wr).toFixed(1) + 'px ' + (H - wb).toFixed(1) + 'px ' + wl.toFixed(1) + 'px round ' + (32 * (1 - open)).toFixed(1) + 'px)';
+      if (clip !== clipWas) { ringsBox.style.clipPath = clip; ringsBox.style.webkitClipPath = clip; clipWas = clip; }
+    } else if (clipWas !== null) { ringsBox.style.clipPath = ''; ringsBox.style.webkitClipPath = ''; clipWas = null; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var far = Math.hypot(Math.max(cx - wl, wr - cx), Math.max(cy - wt, wb - cy));
+    for (var k = 0; k < rings.length && fadeAll > 0.01; k++) {
+      var g = rings[k], R = g.r * K * zoom, f = g.size * K * zoom;
+      if (R - f > far || f < 4) continue;
+      var alpha = clamp(g.alpha * lift, 0, 0.9) * fadeAll;
+      if (alpha < 0.01) continue;
+      ctx.font = '300 ' + (f * dpr).toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = g.tone ? colours.accent : colours.ink; ctx.globalAlpha = alpha;
+      var rot = spin * g.speed, m = f * 0.8;
+      for (var i = 0; i < g.glyphs.length; i++) {
+        var gl = g.glyphs[i], a = gl.a + rot, sn = Math.sin(a), cs2 = Math.cos(a), x = cx + R * sn, y = cy - R * cs2;
+        if (x < wl - m || x > wr + m || y < wt - m || y > wb + m) continue;
+        ctx.setTransform(cs2 * dpr, sn * dpr, -sn * dpr, cs2 * dpr, x * dpr, y * dpr);
+        ctx.fillText(gl.c, 0, 0);
       }
-    });
-    var art = !portal && $('.jubo-ai-hub_portal-origin', stageEl);      // 沒有 WebGL：靜態星芒圖用位移與縮放做同一段潛入
-    if (art) tl.to(art, { x: function () { return -stagePin.offsetWidth * .23; }, y: function () { return -stagePin.offsetHeight * .02; }, scale: 3.4, opacity: .5, duration: 2.2, ease: 'power2.inOut' }, .4);
-    tl.to(state.stage, { dive: 1, duration: 2.2, ease: 'power2.inOut' }, .4)
-      .to(hero, { autoAlpha: 0, y: -48, duration: .7, ease: 'power2.in' }, .3);
-    var at = 2.3;
-    rest.forEach(function (b, i) {
-      var parts = $$('.jubo-ai-hub_beat-inner > *', b);
-      marks.push([at, b.getAttribute('data-hub-beat')]);
-      tl.set(b, { autoAlpha: 1 }, at)
-        .fromTo(parts, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .08, ease: 'power3.out' }, at);
-      if (i < rest.length - 1) tl.to(b, { autoAlpha: 0, y: -36, duration: .4, ease: 'power2.in' }, at + 1.85);
-      at += 2.3;
-    });
-    tl.to({}, { duration: .7 });
-    markBeat('hero'); $$('[data-hub-dot="hero"]').forEach(function (el) { el.setAttribute('data-on', ''); });
-
-    if (demoPin) ST.create({
-      trigger: demoPin, start: 'top top', end: '+=150%', pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: function (self) {
-        var p = self.progress; state.demo.progress = p;
-        if (state.demo.hold && Math.abs(p - state.demo.holdAt) < .07) return;
-        state.demo.hold = false; demo.clear(); demo.set(p < .08 ? 0 : p < .24 ? 1 : p < .58 ? 2 : 3);
-      },
-      onLeaveBack: function () { state.demo.hold = false; demo.clear(); demo.set(0); }
-    });
+    }
+    ctx.globalAlpha = 1;
+    // 圓心（白色圓盤）跟著同一個中心點與倍率；裡面的標誌先淡出，圓盤最後蓋滿畫面。
+    if (core) {
+      core.style.transform = pin ? 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) scale(' + zoom.toFixed(4) + ')' : '';
+      var inner = (1 - smooth(p, 0.16, 0.36)).toFixed(3);
+      for (var n = 0; n < core.children.length; n++) core.children[n].style.opacity = inner;
+    }
+    if (copy) { var out = smooth(p, 0.02, 0.2); copy.style.opacity = (1 - out).toFixed(3); copy.style.transform = out ? 'translate3d(' + (-48 * out).toFixed(1) + 'px,0,0)' : ''; copy.style.pointerEvents = out > 0.6 ? 'none' : ''; }
+    if (hint) hint.style.visibility = p > 0.04 ? 'hidden' : '';
   }
-  function initModes() {
-    if (!gsap || !stagePin) return;
-    gsap.matchMedia().add(PIN_QUERY, function () {
-      state.mode = 'pin'; root.setAttribute('data-hub-mode', 'pin');
-      if (portal) portal.resize();
-      buildPin(); touch();
-      return function () {
-        state.mode = 'flow'; root.setAttribute('data-hub-mode', 'flow');
-        state.stage.progress = 0; state.stage.dive = 0; state.stage.beat = '';
-        $$('[data-hub-dot]').forEach(function (el) { el.removeAttribute('data-on'); });
-        if (state.demo.live) { demo.clear(); demo.set(state.demo.played ? 3 : 0); }
-        window.requestAnimationFrame(function () { if (portal) { portal.resize(); touch(); } });
-      };
+  function heroProgress() {
+    if (state.mode !== 'pin') return 0;
+    var r = hero.getBoundingClientRect(), span = r.height - window.innerHeight;
+    return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+  }
+  function frame(now) {
+    raf = 0;
+    if (!heroVisible || doc.hidden) return;
+    if (!state.reduced) { spin += Math.min(64, now - (lastT || now)) / 1000; }
+    lastT = now;
+    state.dive = heroProgress();
+    drawRings();
+    if (!state.reduced) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && ctx) { lastT = 0; raf = requestAnimationFrame(frame); } }
+
+  /* ------------------------------------------------------------------ *
+   * 資料：捲動時從 00 數到 30，資料清單逐列印出（釘住時跟著捲動，其餘情況進場時播一次）
+   * ------------------------------------------------------------------ */
+  var ledger = $('[data-hub="ledger"]'), countEl = ledger && $('[data-hub-count]', ledger), rows = ledger ? $$('[data-hub-row]', ledger) : [];
+  var target = countEl ? parseInt(countEl.getAttribute('data-hub-count'), 10) || 0 : 0, ledgerVisible = false, ledgerRaf = 0, played = false;
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function renderLedger(q) {
+    if (!ledger) return;
+    state.ledger = q;
+    if (countEl) countEl.textContent = pad(Math.round(target * smooth(q, 0.02, 0.82)));
+    var last = -1;
+    rows.forEach(function (row, i) {
+      var on = q >= 0.05 + i * 0.165;
+      if (on) { row.setAttribute('data-on', ''); last = i; } else row.removeAttribute('data-on');
     });
+    rows.forEach(function (row, i) { if (i === last && q < 0.94) row.setAttribute('data-current', ''); else row.removeAttribute('data-current'); });
+  }
+  function ledgerFrame() {
+    ledgerRaf = 0;
+    if (!ledgerVisible || state.mode !== 'pin') return;
+    var r = ledger.getBoundingClientRect(), span = r.height - window.innerHeight;
+    renderLedger(span > 0 ? clamp(-r.top / span, 0, 1) : 1);
+    ledgerRaf = requestAnimationFrame(ledgerFrame);
+  }
+  function playLedgerOnce() {           // flow 模式：進場時播一次
+    if (played) return; played = true;
+    if (state.reduced) { renderLedger(1); return; }
+    var start = performance.now();
+    (function step(now) { var q = clamp((now - start) / 2200, 0, 1); renderLedger(q); if (q < 1) requestAnimationFrame(step); })(start);
+  }
+  function setupLedger() {
+    if (!ledger) return;
+    if (state.reduced) { ledger.removeAttribute('data-hub-live'); renderLedger(1); return; }
+    ledger.setAttribute('data-hub-live', '');
+    renderLedger(state.mode === 'pin' ? 0 : (played ? 1 : 0));
   }
 
   /* ------------------------------------------------------------------ *
-   * 最新上線：把 CMS 輸出的日期統一顯示成 2026.08。
-   * 沒有 JS 時保留 Webflow 輸出的日期文字，內容一樣可讀。
+   * 產品目錄：篩選、選取、「讀資料 → 思考 → 產出」
    * ------------------------------------------------------------------ */
-  function initUpdates() {
-    $$('[data-hub-list="updates"] [data-hub-bind="date"]').forEach(function (el) {
-      var raw = el.textContent.trim();
-      if (!raw || !(/[A-Za-z]{3}/.test(raw) || /^\d{4}-\d{2}-\d{2}/.test(raw))) return;   // 只轉換不會誤判月日順序的格式
-      var d = new Date(raw); if (isNaN(d.getTime())) return;
-      var m = d.getMonth() + 1;
-      el.setAttribute('data-date', raw);
-      el.textContent = d.getFullYear() + '.' + (m < 10 ? '0' : '') + m;
+  var explorer = $('[data-hub="explorer"]'), panel = explorer && $('[data-hub-panel]', explorer), countLabel = explorer && $('[data-hub-count-label]', explorer);
+  var products = explorer ? $$('[data-hub-product-row]', explorer).map(function (row) {
+    var item = row.parentElement, detail = $('[data-hub-product-detail]', item);
+    var lines = $$('.category-tag[data-hub-show]', detail).filter(function (t) { return !t.classList.contains('w-condition-invisible'); }).map(function (t) { return t.getAttribute('data-hub-show'); });
+    return { item: item, row: row, detail: detail, lines: lines, name: ($('[data-hub-bind="name"]', row) || row).textContent.trim(), type: ($('[data-hub-bind="type"]', row) || row).textContent.trim() };
+  }) : [];
+  var MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+  function formatDates(scope) {         // Webflow 的日期欄位印成「August 1, 2026」，這裡改成 2026.08
+    $$('[data-hub-date]', scope).forEach(function (el) {
+      var m = /^([A-Za-z]+)\s+\d{1,2},\s*(\d{4})$/.exec(el.textContent.trim()), iso = /^(\d{4})-(\d{2})/.exec(el.textContent.trim());
+      if (m && MONTHS[m[1].toLowerCase()]) el.textContent = m[2] + '.' + pad(MONTHS[m[1].toLowerCase()]);
+      else if (iso) el.textContent = iso[1] + '.' + iso[2];
     });
+  }
+  function chipify(scope) {             // 「讀取的資料」以頓號分開，排成一顆顆標籤
+    $$('[data-hub-chips]', scope).forEach(function (el) {
+      if (el.firstElementChild) return;
+      var parts = el.textContent.split(/[、,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (!parts.length) return;
+      el.textContent = '';
+      parts.forEach(function (p, i) { var c = doc.createElement('div'); c.className = 'jubo-ai-hub_chip'; c.style.setProperty('--i', i); c.textContent = p; el.appendChild(c); });
+    });
+  }
+  var thinkTimers = [];
+  function think(scope) {
+    thinkTimers.forEach(clearTimeout); thinkTimers = [];
+    var pipe = $('.jubo-ai-hub_pipe', scope), label = $('.jubo-ai-hub_pipe-state', scope);
+    if (!pipe) return;
+    if (state.reduced) { pipe.removeAttribute('data-hub-think'); if (label) label.textContent = 'Jubo AI'; return; }
+    pipe.setAttribute('data-hub-think', '1'); if (label) label.textContent = '讀取資料';
+    thinkTimers.push(setTimeout(function () { pipe.setAttribute('data-hub-think', '2'); if (label) label.textContent = 'AI 正在思考'; }, 620));
+    thinkTimers.push(setTimeout(function () { pipe.setAttribute('data-hub-think', '3'); if (label) label.textContent = 'Jubo AI'; }, 1750));
+  }
+  function select(p, opts) {
+    if (!p) return;
+    opts = opts || {};
+    var same = state.current === p;
+    if (same && window.innerWidth <= 991 && !opts.keep) { p.item.removeAttribute('data-current'); p.row.setAttribute('aria-pressed', 'false'); state.current = null; return; }
+    products.forEach(function (o) { o.item.removeAttribute('data-current'); o.row.setAttribute('aria-pressed', 'false'); });
+    p.item.setAttribute('data-current', ''); p.row.setAttribute('aria-pressed', 'true'); state.current = p;
+    var wide = panel && window.innerWidth > 991;      // 桌機：說明放進右側面板；平板以下：在清單裡展開
+    if (panel) {
+      var clone = p.detail.cloneNode(true); clone.removeAttribute('data-hub-product-detail');
+      panel.textContent = ''; panel.appendChild(clone);
+    }
+    if (!opts.quiet) think(wide ? panel : p.detail);
+  }
+  function applyFilter(key) {
+    state.filter = key;
+    var shown = [];
+    products.forEach(function (p) { var ok = key === 'all' || p.lines.indexOf(key) > -1; p.item.hidden = !ok; if (ok) shown.push(p); });
+    $$('[data-hub-filter]', explorer).forEach(function (b) { var on = b.getAttribute('data-hub-filter') === key; b.classList.toggle('is-current', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (countLabel) countLabel.textContent = key === 'all' ? '共 ' + products.length + ' 項' : shown.length + ' 項';
+    if (shown.length && shown.indexOf(state.current) < 0 && window.innerWidth > 991) select(shown[0]);
+  }
+  function setupExplorer() {
+    if (!explorer || !products.length) return;
+    formatDates(explorer); chipify(explorer);
+    $$('.jubo-ai-hub_status', explorer).forEach(function (s) { s.setAttribute('data-status', s.textContent.trim()); });
+    explorer.setAttribute('data-hub-enhanced', '');
+    products.forEach(function (p) { press(p.row, function () { select(p); }); });
+    $$('[data-hub-filter]', explorer).forEach(function (b) {
+      var key = b.getAttribute('data-hub-filter');
+      if (key !== 'all' && !products.some(function (p) { return p.lines.indexOf(key) > -1; })) { b.hidden = true; return; }
+      press(b, function () { applyFilter(key); });
+    });
+    applyFilter('all');
+    if (window.innerWidth > 991) select(products[0], { quiet: true });
   }
 
   /* ------------------------------------------------------------------ *
-   * AI 功能目錄：依產品線篩選（資料來自 CMS Collection List）
+   * 能力清單：依 CMS 的「能力類型」把對應的產品列在每一項底下（產品只維護在 CMS 一處）
    * ------------------------------------------------------------------ */
-  function initCatalog() {
-    var wrap = $('[data-hub-catalog]'); if (!wrap) return;
-    var cards = $$('[data-hub-card]', wrap); if (!cards.length) return;
-    var rows = cards.map(function (card) {
-      var st = $('[data-hub-bind="status"]', card); if (st) st.setAttribute('data-status', st.textContent.trim());
-      var link = $('[data-hub-bind="link"]', card); if (link && /^(#|)$/.test(link.getAttribute('href') || '')) link.hidden = true;
-      var lines = $$('[data-hub-line]', card).filter(function (el) { return !el.classList.contains('w-condition-invisible'); }).map(function (el) { return el.getAttribute('data-hub-line'); });
-      return { item: card.closest('.w-dyn-item') || card.parentElement, card: card, lines: lines };
+  function setupAbilities() {
+    var items = $$('[data-hub-ability]'), explorerBox = explorer && $('.jubo-ai-hub_explorer', explorer);
+    items.forEach(function (el) {
+      var type = el.getAttribute('data-hub-ability'), box = $('[data-hub-ability-products]', el);
+      if (!type || !box) return;
+      products.filter(function (p) { return p.type === type; }).forEach(function (p) {
+        var a = doc.createElement('a'); a.className = 'jubo-ai-hub_chip is-link'; a.href = '#' + (explorerBox && explorerBox.id ? explorerBox.id : 'ai-products'); a.textContent = p.name;
+        a.addEventListener('click', function () { applyFilter('all'); select(p, { keep: true }); });
+        box.appendChild(a);
+      });
     });
-    var chips = $$('[data-hub-filter-key]', wrap);
-    var live = document.createElement('div'); live.className = 'jah-sr'; live.setAttribute('aria-live', 'polite'); wrap.appendChild(live);
-    function match(row, key) { return key === 'all' || row.lines.indexOf(key) > -1; }
-    chips.forEach(function (chip) {
-      var key = chip.getAttribute('data-hub-filter-key'), n = rows.filter(function (r) { return match(r, key); }).length;
-      var c = $('[data-hub-count]', chip); if (c) c.textContent = n;
-      if (!n) chip.hidden = true;
-      chip.addEventListener('click', function (e) { e.preventDefault(); apply(key); });
-    });
-    function apply(key) {
-      if (state.filter === key) return; state.filter = key;
-      chips.forEach(function (chip) { chip.setAttribute('aria-pressed', chip.getAttribute('data-hub-filter-key') === key ? 'true' : 'false'); });
-      var shown = [];
-      rows.forEach(function (r) { var on = match(r, key); r.item.hidden = !on; if (on) shown.push(r.card); });
-      live.textContent = '顯示 ' + shown.length + ' 項功能';
-      if (gsap && !state.reduced) gsap.fromTo(shown, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .04, ease: 'power2.out', overwrite: true, clearProps: 'opacity,visibility,transform' });
-      if (ST) ST.refresh();
-    }
-    if (gsap && !state.reduced) {
-      gsap.set(cards, { autoAlpha: 0, y: 28 });
-      ST.batch(cards, { start: 'top 90%', once: true, onEnter: function (batch) { gsap.to(batch, { autoAlpha: 1, y: 0, duration: .8, stagger: .07, ease: 'power3.out', overwrite: true, clearProps: 'opacity,visibility,transform' }); } });
-    }
+    if (!items.length || state.reduced || !('IntersectionObserver' in window)) return;
+    var wrap = items[0].parentElement; wrap.setAttribute('data-hub-live', '');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.setAttribute('data-on', ''); else e.target.removeAttribute('data-on'); }); }, { rootMargin: '-30% 0px -30% 0px' });
+    items.forEach(function (el) { io.observe(el); });
   }
 
-  initPortal(); initDemo(); initUpdates(); initModes(); initCatalog();
-  if (ST) { ST.sort(); ST.refresh(); }                                  // 釘選段落在前，後面的觸發點才會算對位置
-  if (mqReduced.addEventListener) mqReduced.addEventListener('change', function () { window.location.reload(); });
+  /* ------------------------------------------------------------------ *
+   * 章節指示（桌機）
+   * ------------------------------------------------------------------ */
+  function setupRail() {
+    var rail = $('[data-hub-rail]'), chapters = $$('[data-hub-chapter]').filter(function (s) { return s.id; });
+    if (!rail || chapters.length < 2 || !('IntersectionObserver' in window)) return;
+    var links = chapters.map(function (s) {
+      var a = doc.createElement('a'); a.className = 'jubo-ai-hub_rail-item'; a.href = '#' + s.id;
+      var l = doc.createElement('span'); l.className = 'jubo-ai-hub_rail-label'; l.textContent = s.getAttribute('data-hub-chapter');
+      var d = doc.createElement('span'); d.className = 'jubo-ai-hub_rail-dot';
+      a.appendChild(l); a.appendChild(d); rail.appendChild(a); return a;
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var i = chapters.indexOf(e.target); links.forEach(function (a, j) { if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    chapters.forEach(function (s) { io.observe(s); });
+    var first = chapters[0], last = chapters[chapters.length - 1];
+    function toggle() { var a = first.getBoundingClientRect().top < window.innerHeight * 0.5, b = last.getBoundingClientRect().bottom > window.innerHeight * 0.4; if (a && b) rail.setAttribute('data-on', ''); else rail.removeAttribute('data-on'); }
+    window.addEventListener('scroll', toggle, { passive: true }); toggle();
+  }
 
-  // 驗收與除錯用：讀取狀態、跳到釘選段落的指定進度。
-  window.__juboAiHub = {
-    state: state,
-    snapshot: function () {                                             // GSAP 會在被補間的物件上掛 _gsap，這裡只取資料欄位
-      var o = {}; Object.keys(state).forEach(function (k) {
-        var v = state[k]; if (v && typeof v === 'object') { o[k] = {}; Object.keys(v).forEach(function (j) { if (j !== '_gsap') o[k][j] = v[j]; }); } else o[k] = v;
-      }); return o;
-    },
-    portal: function () { return portal ? { w: portal.w, h: portal.h, dpr: portal.dpr, lost: portal.lost, last: last, coverage: portal.coverage(params()) } : null; },
-    demo: demo,
-    goTo: function (which, p) {
-      if (!ST) return false;
-      var el = which === 'demo' ? demoPin : stagePin, t = ST.getAll().filter(function (x) { return x.trigger === el; })[0]; if (!t) return false;
-      var y = t.start + (t.end - t.start) * p;
-      if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-      ST.update(); return true;
+  /* ------------------------------------------------------------------ *
+   * 啟動
+   * ------------------------------------------------------------------ */
+  setupCanvas(); sizeCanvas();
+  setupExplorer(); setupAbilities(); formatDates(doc); setupLedger(); setupRail();
+  if (ctx) drawRings();
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; if (heroVisible) kick(); }).observe(hero);
+    if (ledger) new IntersectionObserver(function (es) {
+      ledgerVisible = es[0].isIntersecting;
+      if (!ledgerVisible) return;
+      if (state.mode === 'pin') { if (!ledgerRaf) ledgerRaf = requestAnimationFrame(ledgerFrame); } else playLedgerOnce();
+    }, { threshold: [0, 0.35] }).observe(state.mode === 'pin' ? ledger : ($('.jubo-ai-hub_ledger', ledger) || ledger));
+    if (explorer && panel) {
+      var seen = false;
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !seen) { seen = true; if (state.current) { think(panel); } } }, { threshold: 0.35 }).observe(panel);
     }
-  };
+  } else { renderLedger(1); }
+  kick();
+
+  var resizeT = 0;
+  function relayout() { measure(); sizeCanvas(); setupLedger(); if (ctx) { state.dive = heroProgress(); drawRings(); } kick(); if (ledgerVisible && state.mode === 'pin' && !ledgerRaf) ledgerRaf = requestAnimationFrame(ledgerFrame); }
+  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(relayout, 150); });
+  onChange(mqReduced, relayout); onChange(mqPin, relayout);
+  doc.addEventListener('visibilitychange', function () { if (!doc.hidden) kick(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { sizeCanvas(); if (ctx) drawRings(); });
+
+  window.__jahState = state;       // 驗收腳本讀取用
 })();

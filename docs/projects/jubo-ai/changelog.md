@@ -166,3 +166,14 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 讀回頁面清單時發現：Collection 範本頁「AI 功能 Template」空白，且 Webflow 不允許把範本頁設成 Draft（嘗試設定被拒絕，沒有變更）。已列入發布前待辦。
 - 未修改共用 Component 定義、utility、Variables、站層級互動與自訂程式碼、Slater；正式 `/ai/jubo-ai` 未動；staging／production 未發布。
 
+
+## 2026-12-15 — Hub 被退回；以官網元件＋參考站走讀敘事重做（本機預覽）
+
+- Terris 退回 2026-12-14 的 Hub（風格、顏色、元件不符官網規範，首屏不好，原頁的內容與邏輯沒有放進去），指定參考 contentarchitecture.dev 並完整走讀。
+- 對照已發布頁面的 CSS 與規範，整理官網實際使用的 class、字級、間距與元件；完整走讀參考站（首屏、潛入、釘選計數、編號條列、總覽、清單、FAQ、結尾）。
+- 重寫 `custom-code/jubo-ai-hub/`（`sections.html`、`page.css`、`head.html`、`motion.js`、`build.py`、README）與 `tools/verify-jubo-ai-hub.js`。`features.json` 未改。
+- 新頁順序：首屏（左文右圖，資料環）→ 我們收集哪些資料（30 億筆計數＋五類資料）→ 資料變成什麼（001–005 五種能力）→ 實際有哪些產品（CMS 總覽，選一項看「讀取的資料 → Jubo AI → 產出／人員確認」）→ 原頁的 Jubo AI Suite、N-Copilot、「同樣是 AI」→ 最新進展（CMS）→ 原頁 CTA。
+- `motion.js` 不再使用 WebGL、GSAP 或星芒幾何：資料環是 2D canvas，釘選用 CSS sticky；`build.py` 改為把新段落和已發布原頁的段落組成預覽，並檢查原頁文字沒有遺漏。
+- 過程中修正：首屏由置中改為左文右圖（資料環原本壓到文字）；潛入尾段的空白畫面；1366×657 筆電無法釘選；沒有 JavaScript 時產品說明被擠在窄欄；思考動畫停在第一步；1024 寬時首屏按鈕被拉滿、資料區標題斷行不佳。
+- **Webflow 未操作**：Draft `/ai/jubo-ai-v2` 仍是 2026-12-14 的 Hub，頁尾仍載入 `motion.js@9593db8`。CMS、staging、production 都沒有變更。
+- 發現一個既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬的手機上，Jubo AI Suite 那一段只有約 96px 高、分頁內容沒有顯示。已回報 Terris，沒有動共用 class。

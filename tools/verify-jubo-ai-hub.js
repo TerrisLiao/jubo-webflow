@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Browser acceptance for the Jubo AI Hub page (custom-code/jubo-ai-hub): Webflow DOM + IX3 + GSAP pin + WebGL star-flare portal.
+// Browser acceptance for the Jubo AI page preview (custom-code/jubo-ai-hub): official-site components + scroll walkthrough.
 // Usage: node tools/verify-jubo-ai-hub.js <preview.html> [output-directory]
-// Build the preview first: python3 custom-code/jubo-ai-hub/build.py --shell <published page html> --cta <glass button html> --out <dir>
-// (the shell is a saved copy of a published jubo-health.com page, so navbar, footer, site CSS, GSAP, Lenis and Slater are real).
+// Build the preview first: python3 custom-code/jubo-ai-hub/build.py --shell <published /ai/jubo-ai html> --site-css <site css> --out <dir>
+// (the shell is a saved copy of the published page, so navbar, footer, site CSS, the kept original sections, Lenis and Slater are real).
 // Limits: IX3 runs through the preview's emulator, not the Webflow runtime; the two Collection Lists are rendered from
 // features.json, not from the CMS; SwiftShader is not real GPU performance.
 const { chromium } = require('playwright');
@@ -14,195 +14,191 @@ const OUT = path.resolve(process.argv[3] || '/tmp/jubo-ai-hub');
 if (!PREVIEW || !fs.existsSync(PREVIEW)) { console.error('Usage: node tools/verify-jubo-ai-hub.js <preview.html> [out]'); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
 
-const BEATS = ['hero', 'native', 'suite', 'data', 'principle'];
-const SECTIONS = ['stage', 'demo', 'why', 'catalog', 'flagship', 'updates', 'trust', 'close'];
-const COUNTS = { all: 11, residential: 6, daycare: 2, homecare: 4, project: 1 };
-const UPDATES = ['2026.08', '2026.07', '2026.07'];   // dated items in features.json, newest first
-const LINKED = 3;                                      // items in features.json with a link
+const FEATURES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'custom-code', 'jubo-ai-hub', 'features.json'), 'utf8')).items;
+const COUNTS = { all: FEATURES.length };
+for (const key of ['residential', 'daycare', 'homecare', 'project']) COUNTS[key] = FEATURES.filter(f => f.lines.includes(key)).length;
+const DATED = Math.min(5, FEATURES.filter(f => f.date).length);
+// Section order inside .all-sections-wrapper: data → what it becomes → products, then the original sections, verbatim.
+const ORDER = ['section_ai-hub-hero', 'ai-data', 'ai-abilities', 'ai-products', 'ai-suite', 'ai-copilot', 'ai-why', 'ai-updates', 'section_cta', 'section_footer'];
+// Copy that must survive from the published /ai/jubo-ai page.
+const ORIGINAL = ['30 億', '照護紀錄', '生命徵象', '交班紀錄', '家訪紀錄', '家屬訊息', '快速查詢', '自動摘要', '異常提醒', '內容生成', '管理洞察',
+  'Jubo AI Suite', '專為照護工作打造的 AI 智慧助理', '同樣是', '減少幻覺設計', '個資合規', '系統資料整合', '專業人員主導', '想了解更多 Jubo AI'];
 const BANNED = ['自家訓練', '不用於訓練', '多因子', 'AES', '去識別化'];   // claims not yet confirmed by R&D / security
 const report = [];
-const STEPS = (process.env.STEPS || '1,2,3,4,5,6').split(',');   // STEPS=5,6 runs only those parts
+const STEPS = (process.env.STEPS || '1,2,3,4,5').split(',');   // STEPS=3,4 runs only those parts
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
-const launch = extra => chromium.launch({ executablePath: process.env.POC_CHROMIUM_PATH || undefined, proxy, args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', ...extra] });
 
 async function open(browser, width, height, options = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: options.reduced ? 'reduce' : 'no-preference', javaScriptEnabled: options.js !== false, deviceScaleFactor: options.dpr || 1 });
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: options.reduced ? 'reduce' : 'no-preference', javaScriptEnabled: options.js !== false, hasTouch: width < 992, isMobile: width < 768 });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  page.on('console', m => { if (m.type() === 'error' && !/GPU stall|WebGL|Failed to load resource|ERR_/.test(m.text())) errors.push(m.text()); });
-  await page.goto('file://' + PREVIEW, { waitUntil: options.js === false ? 'load' : 'networkidle', timeout: 90000 });
-  if (options.js !== false) await page.addStyleTag({ content: '[fs-cc="banner"]{display:none!important}' });
-  await page.waitForTimeout(options.js === false ? 500 : 4200);
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_/.test(m.text())) errors.push(m.text()); });
+  await page.goto('file://' + PREVIEW, { waitUntil: options.js === false ? 'load' : 'networkidle', timeout: 90000 }).catch(() => {});
+  if (options.js !== false) await page.addStyleTag({ content: '[fs-cc="banner"],[fs-cc]{display:none!important}' }).catch(() => {});
+  await page.waitForTimeout(options.js === false ? 800 : 2600);
   return { page, context, errors };
 }
-const hub = page => page.evaluate(() => ({ ...window.__juboAiHub.snapshot(), gl: document.querySelector('[data-hub-root]').getAttribute('data-hub-gl'), portal: window.__juboAiHub.portal() }));
-const scrollTo = (page, y) => page.evaluate(y => { if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }, y);
-const toSel = async (page, sel, offset = 80) => { await page.evaluate(([s, o]) => { const y = document.querySelector(s).getBoundingClientRect().top + window.scrollY - o; if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }, [sel, offset]); await page.waitForTimeout(1500); };
+const html = page => page.evaluate(() => ({ mode: document.documentElement.dataset.hubMode, canvas: document.documentElement.dataset.hubCanvas || null }));
+const go = async (page, y, wait = 900) => { await page.evaluate(y => { if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }, y); await page.waitForTimeout(wait); };
+const box = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), height: Math.round(r.height) }; }, sel);
+// Progress 0–1 through a pinned section (its height minus one viewport).
+const pin = async (page, sel, p) => { const b = await box(page, sel); const vh = page.viewportSize().height; await go(page, b.top + (b.height - vh) * p); };
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name + '.png') });
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-// Share of sampled canvas points the shader painted (read back right after a draw).
-const painted = async page => { const p = await page.evaluate(() => window.__juboAiHub.portal()); return p ? p.coverage : 0; };
+const ledger = page => page.evaluate(() => ({ count: document.querySelector('[data-hub-count]').textContent.trim(), rows: document.querySelectorAll('[data-hub-row]').length, on: document.querySelectorAll('[data-hub-row][data-on]').length }));
+const shown = page => page.evaluate(() => [...document.querySelectorAll('.jubo-ai-hub_product')].filter(e => !e.hidden).length);
 
 (async () => {
-  const browser = await launch([]);
+  const browser = await chromium.launch({ executablePath: process.env.POC_CHROMIUM_PATH || undefined, proxy, args: ['--use-gl=swiftshader'] });
 
-  // 1. Desktop: pinned narrative, WebGL on, every beat reachable, demo follows scroll and click, catalog filters.
+  // 1. Desktop: structure, original content, dive, pinned counter, explorer, chips, rail, kept sections.
   if (STEPS.includes('1')) {
     const { page, context, errors } = await open(browser, 1440, 900);
-    const s = await hub(page);
-    assert(s.mode === 'pin', `desktop mode ${s.mode}`);
-    assert(s.gl === 'on' && s.portal && !s.portal.lost, `desktop WebGL ${s.gl}`);
-    const dom = await page.evaluate(() => {
-      const root = document.querySelector('[data-hub-root]');
-      return { lang: root.lang, text: root.innerText, sections: [...root.children].map(x => x.className.replace('section_ai-hub-', '')),
-        beats: [...root.querySelectorAll('[data-hub-beat]')].map(x => x.dataset.hubBeat), cards: root.querySelectorAll('[data-hub-card]').length,
-        canvases: document.querySelectorAll('canvas').length, h1: document.querySelectorAll('h1').length,
-        updates: [...root.querySelectorAll('.jubo-ai-hub_updates-list > .w-dyn-item')].filter(x => x.offsetParent).map(x => x.querySelector('[data-hub-bind="date"]').textContent.trim()),
-        cardLinks: [...root.querySelectorAll('.jubo-ai-hub_card-link')].filter(x => getComputedStyle(x).display !== 'none').map(a => a.getAttribute('href')),
-        cta: [...root.querySelectorAll('[data-hub-close-actions] a')].map(a => a.getAttribute('href')), stageTop: Math.round(root.querySelector('[data-hub-stage]').getBoundingClientRect().top + window.scrollY) };
-    });
-    assert(dom.lang === 'zh-Hant-TW', 'root lang');
-    assert(dom.sections.join() === SECTIONS.join(), `section order ${dom.sections}`);
-    assert(dom.beats.join() === BEATS.join(), `beat order ${dom.beats}`);
-    assert(dom.cards === COUNTS.all, `catalog cards ${dom.cards}`);
-    assert(dom.updates.join() === UPDATES.join(), `updates should list only dated items, newest first, as YYYY.MM: ${dom.updates}`);
-    assert(dom.cardLinks.length === LINKED && dom.cardLinks.every(h => h && h !== '#'), `card links ${dom.cardLinks}`);
-    assert(dom.canvases === 1, `WebGL canvases ${dom.canvases}`);
+    const s = await html(page);
+    assert(s.mode === 'pin' && s.canvas === 'on', `desktop mode ${s.mode}, canvas ${s.canvas}`);
+    const dom = await page.evaluate(() => ({
+      order: [...document.querySelectorAll('.all-sections-wrapper > *')].map(e => e.id || e.className.split(' ')[0]),
+      text: document.querySelector('.all-sections-wrapper').innerText, h1: document.querySelectorAll('h1').length,
+      tags: [...document.querySelectorAll('.section_ai-hub-data .section_tag, .section_ai-hub-abilities .section_tag, .section_ai-hub-products .section_tag')].map(e => e.textContent.trim()),
+      products: document.querySelectorAll('.jubo-ai-hub_product').length,
+      updates: [...document.querySelectorAll('.section_ai-hub-updates .w-dyn-item')].filter(e => e.offsetParent).length,
+      cta: document.querySelector('.section_ai-hub-hero .cta-button').getAttribute('href'),
+    }));
+    assert(dom.order.join() === ORDER.join(), `section order ${dom.order}`);
     assert(dom.h1 === 1, `h1 count ${dom.h1}`);
-    assert(dom.stageTop === 0, `stage should start at the top of the page under the navbar, got ${dom.stageTop}`);
-    assert(dom.cta.includes('/contact') && dom.cta.includes('/security'), `close actions ${dom.cta}`);
+    assert(dom.tags.join() === '我們收集哪些資料,資料變成什麼,實際有哪些產品', `narrative tags ${dom.tags}`);
+    for (const t of ORIGINAL) assert(dom.text.includes(t), `original content missing: ${t}`);
     for (const w of BANNED) assert(!dom.text.includes(w), `unapproved claim on page: ${w}`);
+    assert(dom.products === COUNTS.all, `products ${dom.products}`);
+    assert(dom.updates === DATED, `updates should list the ${DATED} dated items, got ${dom.updates}`);
+    assert(dom.cta === '#ai-products', `hero button ${dom.cta}`);
     assert(await overflow(page) <= 1, 'desktop horizontal overflow');
-    assert(await painted(page) > .15, 'portal canvas is blank');
     await shot(page, 'desktop-01-hero');
 
-    const seen = [];
-    for (const [i, p] of [0, .1, .16, .3, .5, .72, .96].entries()) {
-      await page.evaluate(p => window.__juboAiHub.goTo('stage', p), p); await page.waitForTimeout(1500);
-      const st = await hub(page); seen.push(st.stage.beat);
-      const vis = await page.evaluate(() => [...document.querySelectorAll('[data-hub-beat]')].filter(b => +getComputedStyle(b).opacity > .5 && getComputedStyle(b).visibility !== 'hidden').map(b => b.dataset.hubBeat));
-      if (p >= .3) assert(vis.length === 1 && vis[0] === st.stage.beat, `stage ${p}: visible beats ${vis} vs state ${st.stage.beat}`);
-      await shot(page, `desktop-02-stage-${i}`);
-    }
-    assert(seen[0] === 'hero' && BEATS.every(b => seen.includes(b)), `beats reached ${seen}`);
-    const dive = (await hub(page)).stage.dive; assert(dive > .99, `dive should finish, got ${dive}`);
+    // Dive: copy leaves, the panel opens to the full viewport, the page hands over to the data section.
+    await pin(page, '.section_ai-hub-hero', .5);
+    const dive = await page.evaluate(() => { const r = document.querySelector('[data-hub-rings]').getBoundingClientRect(); return { copy: +getComputedStyle(document.querySelector('[data-hub-copy]')).opacity, w: Math.round(r.width), clip: getComputedStyle(document.querySelector('[data-hub-rings]')).clipPath }; });
+    assert(dive.copy < .05, `dive: hero copy should be gone at 50%, opacity ${dive.copy}`);
+    assert(dive.w >= 1440 && /inset\(0px/.test(dive.clip), `dive: panel should be full-bleed at 50%: ${JSON.stringify(dive)}`);
+    await shot(page, 'desktop-02-dive');
 
-    const steps = [];
-    for (const p of [.02, .16, .4, .9]) { await page.evaluate(p => window.__juboAiHub.goTo('demo', p), p); await page.waitForTimeout(1300); steps.push((await hub(page)).demo.step); await shot(page, `desktop-03-demo-${steps.length}`); }
-    assert(steps.join() === '0,1,2,3', `demo steps by scroll ${steps}`);
-    await page.evaluate(() => window.__juboAiHub.goTo('demo', .02)); await page.waitForTimeout(800);
-    await page.click('[data-hub-run]'); await page.waitForTimeout(900);
-    assert((await hub(page)).demo.step === 2, 'click should start thinking');
-    assert(await page.evaluate(() => document.querySelector('[data-hub-status]').textContent) === 'AI 正在思考', 'thinking status text');
-    await page.waitForTimeout(2600);
-    assert((await hub(page)).demo.step === 3, 'click sequence should end on the result');
-    const lines = await page.evaluate(() => [...document.querySelectorAll('.jubo-ai-hub_ai-line')].map(l => +getComputedStyle(l).opacity));
-    assert(lines.length === 3, 'three result lines'); await page.waitForTimeout(900);
+    await pin(page, '#ai-data', 0); const l0 = await ledger(page);
+    await pin(page, '#ai-data', .5); const l1 = await ledger(page); await shot(page, 'desktop-03-data-mid');
+    await pin(page, '#ai-data', .98); const l2 = await ledger(page); await shot(page, 'desktop-04-data-end');
+    assert(l0.count === '00' && l0.on === 0, `ledger start ${JSON.stringify(l0)}`);
+    assert(+l1.count > 0 && +l1.count < 30 && l1.on > 0 && l1.on < 5, `ledger middle ${JSON.stringify(l1)}`);
+    assert(l2.count === '30' && l2.rows === 5 && l2.on === 5, `ledger end ${JSON.stringify(l2)}`);
 
-    await toSel(page, '[data-hub-filter]', 200);
-    const counts = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-hub-filter-key]')].map(c => [c.dataset.hubFilterKey, +c.querySelector('[data-hub-count]').textContent])));
-    assert(JSON.stringify(counts) === JSON.stringify(COUNTS), `filter counts ${JSON.stringify(counts)}`);
+    // Explorer: filters, selection, think sequence.
+    const ex = await box(page, '.jubo-ai-hub_explorer'); await go(page, ex.top - 110, 1600);
     for (const [key, n] of Object.entries(COUNTS).reverse()) {
-      await page.focus(`[data-hub-filter-key="${key}"]`); await page.keyboard.press('Enter'); await page.waitForTimeout(900);
-      const r = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-hub-card]')].filter(c => c.offsetParent).length, pressed: [...document.querySelectorAll('[aria-pressed="true"]')].map(c => c.dataset.hubFilterKey).join(), live: document.querySelector('.jah-sr').textContent }));
-      assert(r.shown === n && r.pressed === key, `filter ${key}: shown ${r.shown}, pressed ${r.pressed}`);
-      if (key !== 'all') assert(r.live === `顯示 ${n} 項功能`, `live region ${r.live}`);
-      if (key === 'residential') await shot(page, 'desktop-05-catalog-filtered');
+      await page.click(`[data-hub-filter="${key}"]`); await page.waitForTimeout(500);
+      const label = await page.evaluate(() => document.querySelector('[data-hub-count-label]').textContent.trim());
+      assert(await shown(page) === n, `filter ${key}: shown ${await shown(page)}, expected ${n}`);
+      assert(label === (key === 'all' ? `共 ${n} 項` : `${n} 項`), `filter ${key}: label ${label}`);
     }
-    for (const [i, sel] of ['.section_ai-hub-why', '.section_ai-hub-catalog', '.section_ai-hub-flagship', '.section_ai-hub-updates', '.section_ai-hub-trust', '.section_ai-hub-close'].entries()) { await toSel(page, sel, 0); await shot(page, `desktop-04-section-${i}`); }
-    const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-hub-root] [data-ix-rise], [data-hub-root] [data-hub-card]')].filter(e => e.offsetParent && +getComputedStyle(e).opacity < .99).length);
-    assert(hidden === 0, `${hidden} elements still hidden after scrolling through`);
+    await page.waitForTimeout(2200);
+    await page.locator('.jubo-ai-hub_product-row', { hasText: '交班紀錄 AI' }).click();
+    await page.waitForTimeout(250);
+    const think1 = await page.evaluate(() => document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe').getAttribute('data-hub-think'));
+    await page.waitForTimeout(900);
+    const think2 = await page.evaluate(() => ({ n: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe').getAttribute('data-hub-think'), label: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe-state').textContent.trim() }));
+    await shot(page, 'desktop-05-thinking');
+    await page.waitForTimeout(1500);
+    const think3 = await page.evaluate(() => ({ n: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe').getAttribute('data-hub-think'), label: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe-state').textContent.trim(), title: document.querySelector('[data-hub-panel] h3').textContent.trim() }));
+    assert(think1 === '1' && think2.n === '2' && think2.label === 'AI 正在思考', `think sequence ${think1} → ${JSON.stringify(think2)}`);
+    assert(think3.n === '3' && think3.label === 'Jubo AI' && think3.title === '交班紀錄 AI', `think result ${JSON.stringify(think3)}`);
+    await shot(page, 'desktop-06-product');
+
+    // Ability chip → the product in the explorer.
+    const ab = await box(page, '#ai-abilities'); await go(page, ab.top + 200);
+    await page.locator('.jubo-ai-hub_chip.is-link', { hasText: '家訪紀錄 AI' }).first().click(); await page.waitForTimeout(3200);
+    const chip = await page.evaluate(() => ({ title: document.querySelector('[data-hub-panel] h3').textContent.trim(), top: Math.round(document.querySelector('.jubo-ai-hub_explorer').getBoundingClientRect().top) }));
+    assert(chip.title === '家訪紀錄 AI' && chip.top > -40 && chip.top < 400, `ability chip ${JSON.stringify(chip)}`);
+
+    // Kept original sections still work (Webflow tabs and the N-Copilot accordion come from the published page).
+    for (const [i, sel] of ['#ai-suite', '#ai-copilot', '#ai-why', '#ai-updates', '.section_cta'].entries()) { const b = await box(page, sel); await go(page, b.top - 40); await shot(page, `desktop-07-section-${i}`); }
+    const kept = await page.evaluate(() => ({ suite: document.querySelectorAll('#ai-suite .w-tab-link, #ai-suite [data-w-tab]').length, copilot: document.querySelectorAll('#ai-copilot .solutions-basic-model_list > *').length, why: document.querySelectorAll('#ai-why .jubo-ai_item, #ai-why [class*="card"]').length }));
+    assert(kept.suite > 0 && kept.copilot > 0 && kept.why > 0, `kept sections ${JSON.stringify(kept)}`);
+
+    // Chapter rail.
+    await page.locator('.jubo-ai-hub_rail-item', { hasText: '資料' }).first().click(); await page.waitForTimeout(2500);
+    const rail = await page.evaluate(() => Math.round(document.querySelector('#ai-data').getBoundingClientRect().top));
+    assert(Math.abs(rail) < 8, `rail should scroll to the data section, off by ${rail}`);
     assert(errors.length === 0, 'desktop console errors: ' + errors.join(' | '));
-    report.push('desktop 1440×900: pin, WebGL, 5 beats, demo by scroll and click, filters, no errors');
+    report.push(`desktop 1440×900: pin, section order, original content, dive, counter 00→30, ${COUNTS.all} products and filters, think sequence, chip, rail, no errors`);
     await context.close();
   }
 
-  // 2. Small laptop: still pinned, hero clears the navbar and fits the first screen.
-  if (STEPS.includes('2')) {
-    const { page, context, errors } = await open(browser, 1366, 657);
-    assert((await hub(page)).mode === 'pin', 'laptop should pin');
-    const fit = await page.evaluate(() => { const nav = document.querySelector('.section_nav, nav').getBoundingClientRect(); const a = document.querySelector('[data-ix-intro="lockup"]').getBoundingClientRect(); const b = document.querySelector('[data-ix-intro="actions"]').getBoundingClientRect(); return { nav: nav.bottom, top: a.top, bottom: b.bottom, vh: innerHeight }; });
-    assert(fit.top >= fit.nav - 1 && fit.bottom <= fit.vh, `laptop hero does not fit: ${JSON.stringify(fit)}`);
-    await shot(page, 'laptop-01-hero');
-    await page.evaluate(() => window.__juboAiHub.goTo('stage', .72)); await page.waitForTimeout(1500); await shot(page, 'laptop-02-data');
-    await page.evaluate(() => window.__juboAiHub.goTo('demo', .9)); await page.waitForTimeout(1500);
-    const d = await page.evaluate(() => { const s = document.querySelector('.jubo-ai-hub_demo').getBoundingClientRect(); return { top: s.top, bottom: s.bottom, vh: innerHeight }; });
-    assert(d.top >= 0 && d.bottom <= d.vh, `laptop demo does not fit the pin: ${JSON.stringify(d)}`);
-    await shot(page, 'laptop-03-demo');
-    assert(errors.length === 0, 'laptop console errors: ' + errors.join(' | '));
-    report.push('laptop 1366×657: pin, hero and demo fit'); await context.close();
+  // 2. Other desktop sizes: still pinned, the hero fits the first screen and clears the navbar.
+  if (STEPS.includes('2')) for (const [w, h] of [[1920, 1080], [1366, 657], [1024, 768]]) {
+    const { page, context, errors } = await open(browser, w, h);
+    assert((await html(page)).mode === 'pin', `${w}×${h} should pin`);
+    const fit = await page.evaluate(() => { const nav = document.querySelector('.section_nav').getBoundingClientRect(); const c = document.querySelector('[data-hub-copy]').getBoundingClientRect(); const p = document.querySelector('[data-hub-slot]').getBoundingClientRect(); const b = document.querySelector('.section_ai-hub-hero .cta-button').getBoundingClientRect(); return { nav: Math.round(nav.bottom), top: Math.round(Math.min(c.top, p.top)), bottom: Math.round(Math.max(c.bottom, p.bottom)), vh: innerHeight, button: Math.round(b.width) }; });
+    assert(fit.top >= fit.nav - 1 && fit.bottom <= fit.vh, `${w}×${h} hero does not fit: ${JSON.stringify(fit)}`);
+    assert(fit.button < 320, `${w}×${h} hero button stretched to ${fit.button}px`);
+    assert(await overflow(page) <= 1, `${w}×${h} horizontal overflow`);
+    await shot(page, `desktop-${w}-hero`);
+    await pin(page, '#ai-data', .98);
+    const d = await page.evaluate(() => { const s = document.querySelector('.jubo-ai-hub_pin').getBoundingClientRect(); const k = document.querySelector('[data-hub="ledger"] .jubo-ai-hub_ledger, .jubo-ai-hub_ledger').getBoundingClientRect(); return { top: Math.round(k.top), bottom: Math.round(k.bottom), vh: innerHeight, pinTop: Math.round(s.top) }; });
+    assert(d.pinTop === 0 && d.top >= 0 && d.bottom <= d.vh, `${w}×${h} data pin does not fit: ${JSON.stringify(d)}`);
+    await shot(page, `desktop-${w}-data`);
+    assert(errors.length === 0, `${w}×${h} console errors: ` + errors.join(' | '));
+    report.push(`desktop ${w}×${h}: pin, hero and data pin fit`); await context.close();
   }
 
-  // 3. Tablet and phone: normal scrolling, no pin, no horizontal overflow, demo plays once in view.
+  // 3. Tablet and phone: normal scrolling, no pin, no horizontal overflow, counter plays once, accordion explorer.
   if (STEPS.includes('3')) for (const [name, w, h] of [['tablet', 820, 1180], ['phone', 390, 844], ['small-phone', 360, 640]]) {
     const { page, context, errors } = await open(browser, w, h);
-    const s = await hub(page);
-    assert(s.mode === 'flow', `${name} mode ${s.mode}`);
-    assert(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length) === 0, `${name} must not pin`);
+    assert((await html(page)).mode === 'flow', `${name} should not pin`);
+    const heroH = (await box(page, '.section_ai-hub-hero')).height, dataH = (await box(page, '#ai-data')).height;
+    assert(heroH < h * 1.8 && dataH < h * 2.2, `${name}: sections must not keep pin heights (hero ${heroH}, data ${dataH})`);
     assert(await overflow(page) <= 1, `${name} horizontal overflow`);
-    const hero = await page.evaluate(() => { const a = document.querySelector('[data-ix-intro="actions"]').getBoundingClientRect(); const c = window.__juboAiHub.portal(); const top = document.querySelector('[data-hub-portal]').getBoundingClientRect().top; return { textBottom: Math.round(a.bottom), fillTop: Math.round(top + c.last.cy - c.last.R * .533 * c.last.env) }; });
-    assert(hero.fillTop >= hero.textBottom - 4, `${name}: portal overlaps the hero text ${JSON.stringify(hero)}`);
     await shot(page, `${name}-01-hero`);
-    await toSel(page, '.jubo-ai-hub_screen', 120); await page.waitForTimeout(4200);
-    assert((await hub(page)).demo.step === 3, `${name}: demo should autoplay to the result`);
-    await shot(page, `${name}-02-demo`);
-    await toSel(page, '[data-hub-filter]', 80); await page.click('[data-hub-filter-key="homecare"]'); await page.waitForTimeout(900);
-    assert(await page.evaluate(() => [...document.querySelectorAll('[data-hub-card]')].filter(c => c.offsetParent).length) === COUNTS.homecare, `${name} filter`);
-    await shot(page, `${name}-03-catalog`);
-    await toSel(page, '.section_ai-hub-close', 40); await shot(page, `${name}-04-close`);
+    const d = await box(page, '#ai-data'); await go(page, d.top - 40, 3400);
+    const l = await ledger(page);
+    assert(l.count === '30' && l.on === 5, `${name}: counter should play to the end, got ${JSON.stringify(l)}`);
+    await shot(page, `${name}-02-data`);
+    const ex = await box(page, '.jubo-ai-hub_explorer'); await go(page, ex.top - 20);
+    await page.click('[data-hub-filter="homecare"]'); await page.waitForTimeout(600);
+    assert(await shown(page) === COUNTS.homecare, `${name} filter`);
+    await page.locator('.jubo-ai-hub_product-row:visible').first().click(); await page.waitForTimeout(700);
+    const open1 = await page.evaluate(() => { const c = document.querySelector('.jubo-ai-hub_product[data-current] [data-hub-product-detail]'); return c ? Math.round(c.getBoundingClientRect().height) : 0; });
+    assert(open1 > 80, `${name}: tapping a product should open its detail in place (height ${open1})`);
+    await shot(page, `${name}-03-products`);
+    const u = await box(page, '#ai-updates'); await go(page, u.top - 20); await shot(page, `${name}-04-updates`);
     assert(await overflow(page) <= 1, `${name} horizontal overflow after scroll`);
     assert(errors.length === 0, `${name} console errors: ` + errors.join(' | '));
-    report.push(`${name} ${w}×${h}: flow, no overflow, demo autoplay, filter`); await context.close();
+    report.push(`${name} ${w}×${h}: flow, no overflow, counter plays once, filter and accordion`); await context.close();
   }
 
-  // 4. Reduced motion: no pin, finished demo, one still frame, everything readable.
+  // 4. Reduced motion: no pin, finished counter, all text visible.
   if (STEPS.includes('4')) {
     const { page, context, errors } = await open(browser, 1440, 900, { reduced: true });
-    const s = await hub(page);
-    assert(s.mode === 'flow' && s.reduced, `reduced mode ${s.mode}`);
-    assert(!s.demo.live && s.demo.step === 3, 'reduced: demo should show the finished state');
-    assert(await page.evaluate(() => document.querySelectorAll('.pin-spacer').length) === 0, 'reduced must not pin');
-    const drift = s.portal.last.zoom; await page.waitForTimeout(1200);
-    assert((await hub(page)).portal.last.zoom === drift, 'reduced: portal must be still');
-    assert(await painted(page) > .1, 'reduced: portal should still be drawn once');
-    const invisible = await page.evaluate(() => [...document.querySelectorAll('[data-hub-root] h1,[data-hub-root] h2,[data-hub-root] h3,[data-hub-root] p,[data-hub-root] [data-hub-card]')].filter(e => e.offsetParent && (+getComputedStyle(e).opacity < .99)).length);
-    assert(invisible === 0, `reduced: ${invisible} text elements hidden`);
-    await shot(page, 'reduced-01-hero'); await toSel(page, '.jubo-ai-hub_screen', 160); await shot(page, 'reduced-02-demo');
+    assert((await html(page)).mode === 'flow', 'reduced motion should not pin');
+    const l = await ledger(page);
+    assert(l.count === '30' && l.on === 5, `reduced: counter should be final, got ${JSON.stringify(l)}`);
+    const d = await box(page, '#ai-data'); await go(page, d.top - 40);
+    const dim = await page.evaluate(() => [...document.querySelectorAll('.all-sections-wrapper [data-hub-row], .section_ai-hub-abilities .jubo-ai-hub_ability, .section_ai-hub-hero h1, .section_ai-hub-hero p')].filter(e => e.offsetParent && +getComputedStyle(e).opacity < .99).length);
+    assert(dim === 0, `reduced: ${dim} elements dimmed or hidden`);
+    await shot(page, 'reduced-01-data');
     assert(errors.length === 0, 'reduced console errors: ' + errors.join(' | '));
-    report.push('reduced motion: flow, still portal, finished demo, all text visible'); await context.close();
+    report.push('reduced motion: flow, counter final, nothing dimmed'); await context.close();
   }
-  await browser.close();
 
-  // 5. No WebGL: the static star-flare artwork stands in, the page still pins and works.
+  // 5. No JavaScript: one full-page capture; markup already holds the final state (30, five rows, every product detail).
   if (STEPS.includes('5')) {
-    const b = await launch(['--disable-gpu', '--disable-3d-apis']);
-    const { page, context, errors } = await open(b, 1440, 900);
-    const s = await hub(page);
-    assert(s.gl === null && s.portal === null, `no-WebGL: gl ${s.gl}`);
-    assert(s.mode === 'pin', 'no-WebGL should still pin');
-    assert(await page.evaluate(() => { const a = document.querySelector('.jubo-ai-hub_portal-art'); return a && getComputedStyle(a.parentElement).visibility === 'visible' && a.getBoundingClientRect().width > 400; }), 'no-WebGL: static artwork missing');
-    await shot(page, 'nowebgl-01-hero');
-    await page.evaluate(() => window.__juboAiHub.goTo('stage', .5)); await page.waitForTimeout(1500); await shot(page, 'nowebgl-02-beat');
-    assert(errors.length === 0, 'no-WebGL console errors: ' + errors.join(' | '));
-    report.push('no WebGL: static artwork, pin works'); await context.close(); await b.close();
+    const { page, context } = await open(browser, 1440, 900, { js: false });
+    await page.screenshot({ path: path.join(OUT, 'nojs-full.png'), fullPage: true });
+    const src = fs.readFileSync(PREVIEW, 'utf8');
+    assert(/data-hub-count="30"[^>]*>30</.test(src), 'no-JS: counter markup should read 30');
+    assert((src.match(/data-hub-product-detail/g) || []).length === COUNTS.all, 'no-JS: every product needs its detail in the markup');
+    report.push('no JavaScript: full page captured, final state is in the markup'); await context.close();
   }
 
-  // 6. No JavaScript: every section is readable as a normal page.
-  if (STEPS.includes('6')) {
-    const b = await launch([]);
-    const { page, context } = await open(b, 1440, 900, { js: false });
-    const r = await page.evaluate(() => { const root = document.querySelector('[data-hub-root]'); const vis = e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .99;
-      return { beats: [...root.querySelectorAll('[data-hub-beat]')].filter(vis).length, cards: [...root.querySelectorAll('[data-hub-card]')].filter(vis).length, lines: [...root.querySelectorAll('.jubo-ai-hub_ai-line')].filter(vis).length, art: !!root.querySelector('.jubo-ai-hub_portal-art'),
-        updates: [...root.querySelectorAll('.jubo-ai-hub_updates-list > .w-dyn-item')].filter(x => x.offsetParent).length,
-        cardLinks: [...root.querySelectorAll('.jubo-ai-hub_card-link')].filter(x => getComputedStyle(x).display !== 'none').length }; });
-    assert(r.beats === 5 && r.cards === COUNTS.all && r.lines === 3 && r.art, `no-JS: ${JSON.stringify(r)}`);
-    assert(r.updates === UPDATES.length && r.cardLinks === LINKED, `no-JS lists (CSS only): ${JSON.stringify(r)}`);
-    await shot(page, 'nojs-01-hero');
-    report.push('no JavaScript: 5 beats, 11 cards and the demo result are readable'); await context.close(); await b.close();
-  }
-
+  await browser.close();
   fs.writeFileSync(path.join(OUT, 'report.txt'), report.join('\n') + '\n');
   console.log(report.map(r => 'PASS  ' + r).join('\n'));
 })().catch(e => { console.error('FAIL  ' + e.message); process.exit(1); });

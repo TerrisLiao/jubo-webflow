@@ -4,9 +4,13 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
-| P0 | **Jubo AI Hub：覆蓋 Draft `/ai/jubo-ai-v2`（滿版敘事、星芒品牌動態、CMS 功能目錄）** | Claude | 原生元素與 class 讀回一致；head／footer／IX3／Collection List 讀回；CDN 內容與 SRI 一致；八種情境驗收；未 Publish | 完成 2026-12-14；[`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)、`tools/verify-jubo-ai-hub.js`。**待 Terris 在 Designer 預覽目視** |
+| P0 | **重做 Jubo AI 頁：官網元件＋contentarchitecture.dev 的走讀敘事，原頁內容全部保留（本機預覽）** | Claude | class 與原頁文字檢查通過；桌機釘選、平板手機一般捲動、減少動態、無 JavaScript 驗收；不動 Webflow | 本機預覽完成 2026-12-15；[`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)、`tools/verify-jubo-ai-hub.js`。驗收結果見 deployment |
+| P0 | 確認新版的 Section Flow、元件對照表與預覽 | Terris | 回覆可以進 Designer，或指出要改的地方；回答深色段落是否要例外 | 待辦；確認前 Draft 仍是被退回的 Hub |
+| P0 | 確認後把新版寫進 Draft `/ai/jubo-ai-v2` | Claude（Terris 確認後） | 依資料夾 README「確認後進 Webflow 的順序」；逐項讀回；未 Publish | 待 Terris 確認 |
+| P1 | 正式 `/ai/jubo-ai` 手機版 Jubo AI Suite 分頁內容沒有顯示 | 未認領 | 390 寬時 `section_tab` 只有約 96px 高；查明是樣式還是 Slater | 待辦；2026-12-15 量測發現，既有問題，未動共用 class |
+| P0 | **Jubo AI Hub：覆蓋 Draft `/ai/jubo-ai-v2`（滿版敘事、星芒品牌動態、CMS 功能目錄）** | Claude | 原生元素與 class 讀回一致；head／footer／IX3／Collection List 讀回；CDN 內容與 SRI 一致；八種情境驗收；未 Publish | 完成 2026-12-14；**2026-12-15 由 Terris 退回**（風格、顏色、元件不符官網規範，原頁內容未保留）。Draft 上仍是這一版，待新版確認後取代 |
 | P0 | **建立 CMS Collection「AI 功能」與 11 筆 Draft 項目** | Claude | 欄位、項目讀回；不發布 | 完成 2026-12-14；`6b1fa17798f199ab3627c5b7`；種子資料 `custom-code/jubo-ai-hub/features.json` |
-| P0 | 在 Designer 預覽目視 Hub 並測真機 | Terris | 首屏星芒、釘選敘事、示意操作、兩個 Collection List、IX3 進場；真機 FPS 與捲動 | 待辦 |
+| P0 | 在 Designer 預覽目視 Hub 並測真機 | Terris | 首屏星芒、釘選敘事、示意操作、兩個 Collection List、IX3 進場；真機 FPS 與捲動 | 取消：Hub 已退回（2026-12-15） |
 | P0 | 各產品線確認 AI 功能清單（對外名稱、上線狀態、月份、可否公開） | Terris／各線 PM | CMS 11 筆逐筆確認；三個上線月份（Amy 2026-08、iBee 2026-07、品監 AI 潤飾 2026-07）；「語音輸入」狀態 | 待辦；資料取自 2026-10-14 研究彙整與 2026-12 會議，未經產品線確認 |
 | P0 | 確認「自家訓練」可對外說到哪 | 研發／資安窗口 | 回答提案 §5 四個問題 | 待辦；確認前頁面不寫訓練 |
 | P0 | 發布前處理 Collection 範本頁 | 未認領 | 設計 `/ai-features/<slug>` 介紹頁，或關閉 Sitemap indexing 並加 noindex | 待辦；範本頁空白且不能設成 Draft，項目發布後會是公開空白頁 |

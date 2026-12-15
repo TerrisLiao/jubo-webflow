@@ -1,144 +1,163 @@
 #!/usr/bin/env python3
-"""Build the Jubo AI Hub page payloads from this folder.
+"""Build the Jubo AI page (walk-through version) from this folder.
+
+The page keeps every section of the published /ai/jubo-ai page and adds the new ones in sections.html.
+Page order is FLOW below: 'new:<name>' comes from sections.html, 'keep:<n>' is the n-th section of the published page.
 
 Outputs (default dist/ under this folder, not committed):
-  whtml.json    root + one fragment per section for data_whtml_builder (each class's CSS is sent once)
+  preview.html  local preview: the published page shell with the new flow; the two Collection Lists are rendered from features.json
   head.html     page custom code, Inside <head>
-  footer.html   page custom code, Before </body>: inline motion.js, or with --cdn the jsDelivr loader pinned to a commit (what Webflow uses)
-  ix3.json      IX3 interaction payloads for data_interactions_tool
+  footer.html   page custom code, Before </body>: inline motion.js, or with --cdn the jsDelivr loader pinned to a commit
+  ix3.json      IX3 interaction payloads (the three page-scoped interactions already on the Draft use the same hooks)
   cms.json      Collection「AI 功能」field values per item, from features.json
-  preview.html  local preview: published page shell + this page + IX3 emulator; the two Collection Lists are rendered from features.json (needs --shell)
 
-Also keeps the star-flare profiles inside motion.js in sync with custom-code/brand/jubo-ai/star-flare.json.
+Checks it runs: page.css only uses selectors and breakpoints Webflow styles can hold; every class in sections.html is either
+defined in page.css or present in the site stylesheet; no element stacks more than 4 classes; and every sentence of the
+published page is still on the new page (nothing of the original content is lost).
 
-Usage: python3 build.py [--shell published-page.html] [--cta glass-button.html] [--site-css site.css] [--cdn <pushed commit>] [--out dir]
+Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--cdn <pushed commit>] [--out dir]
 """
-import argparse, json, math, re
+import argparse, html as htmllib, json, math, re
+from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 PAGE_ID = '6a8e58aec01bc6cda7004324'  # /ai/jubo-ai-v2 Draft
 P = 'jubo-ai-hub_'
-UTILITIES = {'padding-global', 'padding-section-large', 'container-large', 'section_tag', 'text-size-tiny', 'button'}  # existing site classes this page reuses
+# Published /ai/jubo-ai sections, in their order there: 0 hero, 1 N-Copilot, 2 「同樣是 AI」, 3 30 億筆資料, 4 Jubo AI Suite, 5 CTA.
+# 0 and 3 are rebuilt as new:hero and new:data + new:abilities with the same copy; the rest move as they are.
+FLOW = ['new:hero', 'new:data', 'new:abilities', 'new:products', 'keep:4', 'keep:1', 'keep:2', 'new:updates', 'keep:5']
+KEPT = {4: ('ai-suite', 'Suite'), 1: ('ai-copilot', 'N-Copilot'), 2: ('ai-why', '特色')}  # id and chapter label added to kept sections
+TEMPLATES = ['product', 'update', 'rail']
+
 ap = argparse.ArgumentParser()
-ap.add_argument('--shell'); ap.add_argument('--cta'); ap.add_argument('--site-css', help='published site stylesheet; checks that the reused utility classes exist')
-ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads motion.js from jsDelivr at that commit with SRI'); ap.add_argument('--out', default=str(HERE / 'dist'))
+ap.add_argument('--shell', required=True, help='HTML of the published /ai/jubo-ai page')
+ap.add_argument('--site-css', help='published site stylesheet; checks that reused site classes exist')
+ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads motion.js from jsDelivr at that commit with SRI')
+ap.add_argument('--out', default=str(HERE / 'dist'))
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
-
-geo = json.loads((REPO / 'custom-code/brand/jubo-ai/star-flare.json').read_text())
 feat = json.loads((HERE / 'features.json').read_text())
+shell = Path(args.shell).read_text()
 
-# ---- brand vectors ----
-def brand(name, cls, fill=None):
-    svg = (REPO / f'custom-code/brand/n-copilot/{name}.svg').read_text()
-    svg = re.sub(r'\s*xmlns="[^"]*"', '', svg).replace(' role="img"', f' class="{cls}" aria-hidden="true" focusable="false"')
-    if fill: svg = re.sub(r'fill="#[0-9A-Fa-f]{6}"', f'fill="{fill}"', svg)
-    return re.sub(r'>\s+<', '><', svg.strip())
+# ---- published page: split the sections wrapper into its direct children ----
+VOID = {'img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'col', 'embed', 'track'}
+def children(doc, start):
+    """Spans (a, b) of the element children of the tag that opens at `start`, plus the index of its closing tag."""
+    tag = re.compile(r'<!--.*?-->|<(script|style)\b.*?</\1>|<(/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>', re.S)
+    depth, out, child = 0, [], None
+    for m in tag.finditer(doc, start):
+        if m.group(3) is None: continue
+        name, closing, selfclosed = m.group(3).lower(), bool(m.group(2)), m.group(4).rstrip().endswith('/')
+        if closing:
+            depth -= 1
+            if depth == 1 and child is not None: out.append((child, m.end())); child = None
+            if depth == 0: return out, m.start()
+        else:
+            if depth == 1 and child is None:
+                child = m.start()
+                if name in VOID or selfclosed: out.append((child, m.end())); child = None
+            if name not in VOID and not selfclosed: depth += 1
+    raise ValueError('unbalanced markup')
+wrap_at = shell.index('<div class="all-sections-wrapper">')
+spans, wrap_end = children(shell, wrap_at)
+old = [shell[a:b] for a, b in spans]
+assert len(old) == 7 and 'section_jubo-ai_cards' in old[3] and 'section_tab' in old[4] and 'section_cta' in old[5] and 'section_footer' in old[6], 'the published page changed; review FLOW'
+FOOTER = old[6]  # the Footer component sits inside the sections wrapper on this site; it stays last
 
-def smooth(a, b, x):
-    t = min(1, max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
-def ramp(s):  # same colour ramp as the shader in motion.js
-    stops = [(.2, .5, (.737, .980, .984)), (.5, .9, (.533, .965, .973)), (.9, 1.4, (.227, .937, .953)), (1.4, 2., (.125, .929, .945)), (2., 4.6, (0., .698, .753))]
-    c = (.875, .992, .992)
-    for a, b, col in stops:
-        t = smooth(a, b, s); c = tuple(c[i] + (col[i] - c[i]) * t for i in range(3))
-    return '#' + ''.join(f'{round(v * 255):02x}' for v in c)
-def portal_svg():
-    """Static star-flare depth composition: the no-WebGL / no-JS fallback of the canvas in motion.js (same ratio 1.32, same ramp)."""
-    out = []
-    for k in range(3, -5, -1):
-        s = 1.32 ** k; a = 1 - smooth(.86, 2.4, s)
-        out.append(f'<path d="{geo["frame"]["path"]}" transform="scale({s:.4f})" fill="{ramp(s)}"' + (f' fill-opacity="{a:.2f}"' if a < .995 else '') + '></path>')
-    out.append(f'<path d="{geo["star"]["path"]}" transform="scale(0.11)" fill="#ffffff"></path>')
-    return (f'<div class="{P}portal-origin"><svg class="{P}portal-art" viewBox="-2.4 -1.5 4.8 3" aria-hidden="true" focusable="false">' + ''.join(out) + '</svg></div>')
-def star_svg(cls):
-    """Star flare dynamic form: the white negative space of the mark, 0.2rem per mark unit at the desktop size in page.css."""
-    cx, cy = geo['flare']['centre']
-    return f'<svg class="{cls}" viewBox="{cx - 450:.2f} {cy - 180:.2f} 900 360" aria-hidden="true" focusable="false"><path fill="#ffffff" d="{geo["flare"]["path"]}"></path></svg>'
+# ---- vectors ----
+def spark():
+    """Star-flare mark from the N.Copilot brand files, coloured by the element that holds it (currentColor)."""
+    svg = (REPO / 'custom-code/brand/n-copilot/n-copilot-mark.svg').read_text()
+    svg = re.sub(r'\s*xmlns="[^"]*"', '', svg).replace(' role="img"', f' class="{P}spark" aria-hidden="true" focusable="false"')
+    return re.sub(r'>\s+<', '><', re.sub(r'fill="#[0-9A-Fa-f]{6}"', 'fill="currentColor"', svg).strip())
+# Data rings: the vocabulary of the published page, from the abilities (inside) to the raw records (outside).
+# r and size are px on desktop, where the centre disc is 16rem wide; tone 1 is the accent colour; alpha is the resting opacity. motion.js reads these attributes.
+RINGS = [
+    (172, 13, 1, .70, 'JUBO AI · 彙整 · 分析 · 提醒 · 追蹤 · '),
+    (222, 16, 0, .46, '快速查詢 · 自動摘要 · 異常提醒 · 內容生成 · 管理洞察 · '),
+    (286, 20, 0, .30, '照護紀錄 · 生命徵象 · 交班紀錄 · 家訪紀錄 · 家屬訊息 · '),
+    (368, 26, 1, .32, '護理評估 · 照護計畫 · 日常服務紀錄 · '),
+    (474, 34, 0, .16, '血壓 · 脈搏 · 體溫 · 血糖 · 體重 · '),
+    (610, 44, 0, .12, '交班內容 · 異常狀況 · 待追蹤事項 · '),
+    (786, 57, 1, .16, '個案近況 · 過去紀錄 · 追蹤重點 · '),
+    (1010, 73, 0, .08, '活動回報 · 健康更新 · 日常溝通 · '),
+]
+def em(text):
+    return sum(1.12 if ord(c) > 0x2E7F else (.42 if c in ' ·' else .78) for c in text)
+def rings_svg():
+    defs, texts = [], []
+    for i, (r, size, tone, alpha, phrase) in enumerate(RINGS):
+        n = max(1, round(2 * math.pi * r / (em(phrase) * size)))
+        defs.append(f'<path id="jah-ring-{i}" d="M0,-{r}a{r},{r} 0 1,1 -0.01,0z"></path>')
+        texts.append(f'<text data-ring="" data-r="{r}" data-size="{size}" data-tone="{tone}" data-alpha="{alpha}" font-size="{size}" fill-opacity="{alpha}">'
+                     f'<textPath href="#jah-ring-{i}" textLength="{2 * math.pi * r * .995:.0f}" lengthAdjust="spacing">{phrase * n}</textPath></text>')
+    return (f'<svg class="{P}rings-art" viewBox="-1200 -1200 2400 2400" aria-hidden="true" focusable="false"><defs>' + ''.join(defs) + '</defs>' + ''.join(texts) + '</svg>')
+icons = re.findall(r'<div class="icon-embed-large w-embed">.*?</svg></div>', old[3], re.S)
+assert len(icons) == 10, len(icons)
 
-# ---- sections ----
+# ---- new sections ----
 src = (HERE / 'sections.html').read_text()
-src = src[src.index('<!-- section:stage -->'):]  # skip the explanatory header comment
-src = re.sub(r'\{\{MARK:([a-z0-9_-]+)(?::([a-zA-Z#0-9]+))?\}\}', lambda m: brand('n-copilot-mark', m.group(1), m.group(2)), src)
-src = re.sub(r'\{\{WORDMARK:([a-z0-9_-]+)\}\}', lambda m: brand('n-copilot-wordmark', m.group(1)), src)
-src = re.sub(r'\{\{STAR:([a-z0-9_-]+)\}\}', lambda m: star_svg(m.group(1)), src)
-src = src.replace('{{PORTAL}}', portal_svg())
+src = src[src.index('<!-- section:hero -->'):]
+src = src.replace('{{SPARK}}', spark()).replace('{{RINGS}}', rings_svg())
+src = re.sub(r'\{\{ICON:(\d)\}\}', lambda m: icons[int(m.group(1))], src)
 sections = re.findall(r'<!-- section:([a-z]+) -->\s*(.*?)\s*<!-- /section -->', src, re.S)
 sections = {n: re.sub(r'>\s+<', '><', re.sub(r'\n\s*', '\n', h)).replace('\n', '') for n, h in sections}
-ROOT = f'<div class="{P}component" data-hub-root="" lang="zh-Hant-TW"></div>'
-# In Webflow the lists are native Collection Lists; these placeholders only create the styles the list wrappers use and are removed afterwards.
-LIST_STUB = {'catalog': f'<div class="{P}catalog-list"><div class="{P}catalog-item"></div></div>', 'updates': f'<div class="{P}updates-list"></div>'}
-PAGE_ORDER = ['stage', 'demo', 'why', 'catalog', 'flagship', 'updates', 'trust', 'close']
-TEMPLATES = ['card', 'update']
-assert set(sections) == set(PAGE_ORDER + TEMPLATES), set(sections)
+assert set(sections) == {f[4:] for f in FLOW if f.startswith('new:')} | set(TEMPLATES), set(sections)
 
-# ---- CSS: split rules per base class ----
-css = re.sub(r'/\*.*?\*/', '', (HERE / 'page.css').read_text(), flags=re.S)
-rules = []  # (media or '', selector, body)
+# ---- CSS rules Webflow styles can hold ----
+css_src = (HERE / 'page.css').read_text()
+css = re.sub(r'/\*.*?\*/', '', css_src, flags=re.S)
+SEL = re.compile(r'\.((?:jubo-ai-hub_|section_ai-hub-)[a-z0-9-]+)(\.is-[a-z0-9-]+)?(:hover)?')
+defined, combos = set(), set()
 for m in re.finditer(r'@media([^{]+)\{((?:[^{}]*\{[^}]*\})*)\s*\}|([^{}@]+)\{([^}]*)\}', css):
     if m.group(1):
         assert re.fullmatch(r'\s*screen and \(max-width:(991|767|479)px\)\s*', m.group(1)), f'non-Webflow breakpoint: {m.group(1)}'
-        for r in re.finditer(r'([^{}]+)\{([^}]*)\}', m.group(2)): rules.append(('@media' + m.group(1).rstrip(), r.group(1).strip(), r.group(2).strip()))
-    else: rules.append(('', m.group(3).strip(), m.group(4).strip()))
-SEL = re.compile(r'\.((?:jubo-ai-hub_|section_ai-hub-)[a-z0-9-]+)(\.is-[a-z0-9-]+)?(:hover)?')
-for _, sel, _ in rules: assert SEL.fullmatch(sel), f'non-Webflow selector: {sel}'
-base_of = lambda sel: SEL.fullmatch(sel).group(1)
-defined = {base_of(s) for _, s, _ in rules}
-combos = {(base_of(s), SEL.fullmatch(s).group(2)[1:]) for _, s, _ in rules if SEL.fullmatch(s).group(2)}
-def css_for(classes):
-    out, media = [], {}
-    for mq, sel, body in rules:
-        if base_of(sel) not in classes: continue
-        if mq: media.setdefault(mq, []).append(f'{sel}{{{body}}}')
-        else: out.append(f'{sel}{{{body}}}')
-    return '\n'.join(out + [f'{mq}{{{"".join(v)}}}' for mq, v in media.items()])
+        sels = [r.group(1).strip() for r in re.finditer(r'([^{}]+)\{([^}]*)\}', m.group(2))]
+    else: sels = [m.group(3).strip()]
+    for s in sels:
+        f = SEL.fullmatch(s); assert f, f'selector Webflow styles cannot hold: {s}'
+        defined.add(f.group(1))
+        if f.group(2): combos.add((f.group(1), f.group(2)[1:]))
 site_css = Path(args.site_css).read_text() if args.site_css else None
-seen, frags, used_all = set(), [], set()
-for name in ['root'] + PAGE_ORDER + TEMPLATES:
-    html = ROOT if name == 'root' else re.sub(r'\{\{LIST:([a-z]+)\}\}', lambda m: LIST_STUB[m.group(1)], sections[name])
-    used = set()
-    for attr in re.findall(r'class="([^"]+)"', html):
+JS_CLASSES = {P + 'chip', P + 'rail-item', P + 'rail-label', P + 'rail-dot', P + 'products', P + 'product', P + 'updates-list'}  # set by motion.js or on the Collection List
+used_all, site_used = set(JS_CLASSES), set()
+for name, h in sections.items():
+    for attr in re.findall(r'class="([^"]+)"', h):
         cl = attr.split(); assert len(cl) <= 4, f'{name}: more than 4 classes: {attr}'
-        if len(cl) > 1:
-            assert cl == ['padding-global', 'padding-section-large'] or (len(cl) == 2 and (cl[0], cl[1]) in combos), f'{name}: unexpected class stack: {attr}'
-        used |= {c for c in cl if not c.startswith('is-')}
-    own = {c for c in used if c.startswith(P) or c.startswith('section_ai-hub-')}
-    assert not own - defined, f'{name}: no CSS for {own - defined}'
-    assert used - own <= UTILITIES, f'{name}: unknown site class {used - own - UTILITIES}'
-    if site_css:
-        for c in used - own: assert re.search(r'\.' + re.escape(c) + r'[{,.:\s]', site_css), f'{name}: {c} is not in the site stylesheet'
-    used_all |= own; new = own - seen; seen |= own
-    frags.append({'name': name, 'html': html, 'css': css_for(new)})
-assert defined == used_all, f'CSS without markup: {defined - used_all}'
-(OUT / 'whtml.json').write_text(json.dumps(frags, ensure_ascii=False, indent=1))
+        for c in cl:
+            if c.startswith('is-') or c.startswith('w-'): continue
+            if c.startswith(P) or c.startswith('section_ai-hub-'):
+                assert c in defined, f'{name}: no CSS for {c}'; used_all.add(c)
+            else: site_used.add(c)
+        own = [c for c in cl if c.startswith(P)]
+        for c in cl:
+            if c.startswith('is-') and own: assert (own[0], c) in combos, f'{name}: combo {own[0]}.{c} has no CSS'
+assert defined == used_all, f'CSS without markup: {sorted(defined - used_all)}'
+if site_css:
+    for c in sorted(site_used): assert re.search(r'\.' + re.escape(c) + r'[{,.:\s]', site_css), f'{c} is not in the site stylesheet'
 
-# ---- CMS seed: field values per item (slugs of fields are resolved against the live collection when writing) ----
+# ---- CMS seed ----
 cms = [{'slug': it['slug'], 'name': it['name'], '一句話': it['summary'], '能力類型': it['type'], '狀態': it['status'], '上線日期': it['date'] or None,
         '讀取的資料': it['reads'], '人員確認': it['check'], '旗艦': it['flagship'], '外部連結': it['link'] or None, '排序': it['order'],
         **{l['field']: l['key'] in it['lines'] for l in feat['lines']}} for it in feat['items']]
 (OUT / 'cms.json').write_text(json.dumps(cms, ensure_ascii=False, indent=1))
 
-# ---- head / footer; keep the shader profiles in motion.js in sync with the brand geometry ----
+# ---- head / footer ----
 head = (HERE / 'head.html').read_text()
-mpath = HERE / 'motion.js'; motion = mpath.read_text()
-prof = "var RHO = { frame: '%s', star: '%s' };" % (geo['frame']['rho16'], geo['star']['rho16'])
-synced = re.sub(r'(/\* profiles:start[^\n]*\*/\n\s*).*?(\n\s*/\* profiles:end \*/)', lambda m: m.group(1) + prof + m.group(2), motion, flags=re.S)
-assert prof in synced, 'profiles markers not found in motion.js'
-if synced != motion: mpath.write_text(synced); motion = synced; print('motion.js: star-flare profiles synced')
+motion = (HERE / 'motion.js').read_text()
 footer = f'<script>\n{motion}</script>'
 if args.cdn:
     import base64, hashlib, subprocess
     sha = subprocess.run(['git', 'rev-parse', args.cdn], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
     blob = subprocess.run(['git', 'show', f'{sha}:custom-code/jubo-ai-hub/motion.js'], cwd=REPO, capture_output=True, check=True).stdout
     sri = 'sha384-' + base64.b64encode(hashlib.sha384(blob).digest()).decode()
-    footer = ('<!-- Jubo AI Hub 動態。來源：repo custom-code/jubo-ai-hub/motion.js，固定在 commit ' + sha[:7]
-              + '；修改時先改 repo，再更新此處 commit 與 integrity。使用站上已載入的 GSAP 3.15＋ScrollTrigger。 -->\n'
+    footer = ('<!-- Jubo AI 頁動態。來源：repo custom-code/jubo-ai-hub/motion.js，固定在 commit ' + sha[:7] + '；修改時先改 repo，再更新此處 commit 與 integrity。 -->\n'
               + f'<script src="https://cdn.jsdelivr.net/gh/TerrisLiao/jubo-webflow@{sha}/custom-code/jubo-ai-hub/motion.js" integrity="{sri}" crossorigin="anonymous"></script>\n')
 (OUT / 'head.html').write_text(head); (OUT / 'footer.html').write_text(footer)
 
-# ---- IX3 interactions (Designer-visible): intro on load, headline lines and soft rises on scroll ----
+# ---- IX3 interactions: intro on load, headline lines and soft rises on scroll (same hooks as the ones on the Draft) ----
 A = lambda sel: {'extensionKey': 'wf:attribute', 'value': sel}
 SELF = [{'extensionKey': 'wf:trigger-only', 'value': ''}]
 def act(i, name, targets, timing, props, **extra):
@@ -154,7 +173,7 @@ ix3 = [
    act('lockup', 'Lockup rise', [A('[data-ix-intro="lockup"]')], {'duration': 0.9, 'ease': 8, 'position': 0.1}, {'opacity': ['0%', '100%'], 'y': [16, 0]}),
    act('title', 'Headline lines', [A('[data-ix-intro="title"]')], {'duration': 1.25, 'ease': 11, 'position': 0.25, 'stagger': {'each': 0.12}}, {'yPercent': [110, 0]}, splitText=LINES),
    act('lead', 'Lead rise', [A('[data-ix-intro="lead"]')], {'duration': 1, 'ease': 8, 'position': 0.7}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
-   act('actions', 'Actions rise', [A('[data-ix-intro="actions"]')], {'duration': 1, 'ease': 8, 'position': 0.9}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
+   act('actions', 'Actions rise', [A('[data-ix-intro="actions"]')], {'duration': 1, 'ease': 8, 'position': 0.9, 'stagger': {'each': 0.12}}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
    act('hint', 'Scroll hint', [A('[data-ix-intro="hint"]')], {'duration': 0.8, 'ease': 5, 'position': 1.7}, {'opacity': ['0%', '100%']}),
   ]}], 'conditionalPlayback': RM},
  {'name': 'Jubo AI Hub · 標題逐行', 'scope': SCOPE, 'triggers': [on_scroll('[data-ix-split]', 'top 85%')],
@@ -164,37 +183,66 @@ ix3 = [
 ]
 (OUT / 'ix3.json').write_text(json.dumps(ix3, ensure_ascii=False, indent=1))
 
-# ---- local preview ----
+# ---- Collection Lists, rendered the way Webflow does ----
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 def wf_date(iso):
-    """A bound date prints as text in Webflow's own format; motion.js turns it into 2026.08."""
     y, m, d = (int(x) for x in iso[:10].split('-'))
     return f'{MONTHS[m - 1]} {d}, {y}'
 def fill(tpl, it):
-    """Emulate what Webflow renders for one Collection List item: bound text, the class it adds to empty fields,
-    href="#" for an empty link field, and w-condition-invisible for a product-line tag whose Switch is off."""
+    """One Collection List item as Webflow renders it: bound text, w-dyn-bind-empty on empty fields, href="#" for an
+    empty link field, and w-condition-invisible on a product-line tag whose Switch is off."""
     vals = {'type': it['type'], 'status': it['status'], 'name': it['name'], 'summary': it['summary'], 'reads': it['reads'], 'check': it['check'],
             'date': wf_date(it['date']) if it['date'] else ''}
     def bind(m):
         tag, key = m.group(1), m.group(2)
         if key not in vals: return m.group(0)
-        if not vals[key]: tag = re.sub(r'class="([^"]+)"', r'class="\1 w-dyn-bind-empty"', tag, count=1)
-        return tag + vals[key]
+        if not vals[key]:
+            tag = re.sub(r'class="([^"]+)"', r'class="\1 w-dyn-bind-empty"', tag, count=1) if 'class="' in tag else tag[:-1] + ' class="w-dyn-bind-empty">'
+        return tag + htmllib.escape(vals[key])
     h = re.sub(r'(<[^>]*data-hub-bind="([a-z]+)"[^>]*>)[^<]*', bind, tpl)
     h = re.sub(r'<a href="#"([^>]*data-hub-bind="link")', lambda m: f'<a href="{it["link"] or "#"}"' + m.group(1), h)
-    shown = set(it['lines']) | {'link'}
+    shown = set(it['lines'])
     return re.sub(r'class="([^"]+)"([^>]*data-hub-show="([a-z]+)")', lambda m: m.group(0) if m.group(3) in shown else f'class="{m.group(1)} w-condition-invisible"{m.group(2)}', h)
 def dyn(list_cls, item_cls, tpl, items):
-    rows = ''.join(f'<div role="listitem" class="{item_cls} w-dyn-item">{fill(tpl, it)}</div>'.replace('class=" w-dyn-item"', 'class="w-dyn-item"') for it in items)
+    rows = ''.join(f'<div role="listitem" class="{(item_cls + " w-dyn-item").strip()}">{fill(tpl, it)}</div>' for it in items)
     return f'<div class="w-dyn-list"><div role="list" class="{list_cls} w-dyn-items">{rows}</div></div>'
 by_order = sorted(feat['items'], key=lambda i: i['order'])
-# The updates list is only sorted by date in Webflow (the tool cannot set its filter), so every item is in the markup.
-# Undated items go first here, the worst case, to prove that head.html alone decides which rows show.
+# The updates list is only sorted by date in Webflow (its filter cannot be set by the tool), so every item is in the markup.
+# Undated items go first here, the worst case, to prove head.html alone decides which rows show.
 by_date = [i for i in feat['items'] if not i['date']] + sorted([i for i in feat['items'] if i['date']], key=lambda i: (i['date'], -i['order']), reverse=True)
-LISTS = {'catalog': dyn(P + 'catalog-list', P + 'catalog-item', sections['card'], by_order), 'updates': dyn(P + 'updates-list', '', sections['update'], by_date)}
+LISTS = {'products': dyn(P + 'products', P + 'product', sections['product'], by_order), 'updates': dyn(P + 'updates-list', '', sections['update'], by_date)}
+
+# ---- the new page ----
+def kept(n):
+    h = old[n]
+    if n in KEPT:
+        i, label = KEPT[n]; first = h[:h.index('>')]
+        assert ' id="' not in first, f'kept section {n} already has an id'
+        h = first + f' id="{i}" data-hub-chapter="{label}"' + h[len(first):]
+    return h
+body = ''.join(kept(int(f[5:])) if f.startswith('keep:') else re.sub(r'\{\{LIST:([a-z]+)\}\}', lambda m: LISTS[m.group(1)], sections[f[4:]]) for f in FLOW)
+
+# ---- nothing of the published copy may be lost ----
+class Text(HTMLParser):
+    def __init__(s): super().__init__(convert_charrefs=True); s.skip = 0; s.out = []
+    def handle_starttag(s, t, a):
+        if t in ('script', 'style', 'svg'): s.skip += 1
+    def handle_endtag(s, t):
+        if t in ('script', 'style', 'svg') and s.skip: s.skip -= 1
+    def handle_data(s, d):
+        if not s.skip and d.strip(): s.out.append(d)
+def texts(h): p = Text(); p.feed(h); return p.out
+squash = lambda s: re.sub(r'[\s‍​]+', '', s)
+new_text = squash(''.join(texts(body)))
+lost = []
+for node in texts(''.join(old[:6])):
+    for clause in re.split(r'[。，；：？！/]', node):
+        c = squash(clause)
+        if len(c) >= 2 and c not in new_text: lost.append(clause.strip())
+assert not lost, f'published copy missing from the new page: {lost}'
 
 EMU = r'''<script>/* Preview only: plays the IX3 payloads with GSAP the way the Webflow runtime does. */
-document.addEventListener('DOMContentLoaded',()=>{const P=__IX3__;const E=['none','power1.in','power1.out','power1.inOut','power2.in','power2.out','power2.inOut','power3.in','power3.out','power3.inOut','power4.in','power4.out','power4.inOut','back.in','back.out','back.inOut','bounce.in','bounce.out','bounce.inOut','circ.in','circ.out','circ.inOut','elastic.in','elastic.out','elastic.inOut','expo.in','expo.out','expo.inOut','sine.in','sine.out','sine.inOut'];
+document.addEventListener('DOMContentLoaded',()=>{if(!window.gsap||!window.ScrollTrigger||!window.SplitText)return;const P=__IX3__;const E=['none','power1.in','power1.out','power1.inOut','power2.in','power2.out','power2.inOut','power3.in','power3.out','power3.inOut','power4.in','power4.out','power4.inOut','back.in','back.out','back.inOut','bounce.in','bounce.out','bounce.inOut','circ.in','circ.out','circ.inOut','elastic.in','elastic.out','elastic.inOut','expo.in','expo.out','expo.inOut','sine.in','sine.out','sine.inOut'];
 const g=gsap;g.registerPlugin(ScrollTrigger,SplitText);const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sel=t=>t.extensionKey==='wf:attribute'?(t.value[0]==='['?t.value:'['+t.value+']'):'.'+t.value;
 const val=(k,x)=>k==='opacity'&&typeof x==='string'?parseFloat(x)/100:x;
@@ -206,19 +254,9 @@ window.__ix3=[];for(const it of P){const skip=red&&(it.conditionalPlayback||[]).
  if(tr.extensionKey==='wf:load'){const tl=build(it);window.__ix3.push(tl);skip?tl.progress(1):tl.play();}
  else document.querySelectorAll(sel(tr.target)).forEach(el=>{const tl=build(it,el);window.__ix3.push(tl);if(skip)return tl.progress(1);const c=tr.config.scrollTriggerConfig;ScrollTrigger.create({trigger:el,start:c.start,end:c.end,once:true,onEnter:()=>tl.play()});});}}});
 </script>'''
-if args.shell:
-    shell = Path(args.shell).read_text()
-    a = shell.index('</nav>') + len('</nav>'); b = shell.index('<div class="all-sections-wrapper">')
-    shell = shell[:a] + shell[b:]
-    s0 = shell.index('<div class="all-sections-wrapper">'); f0 = shell.index('<footer')
-    body = ROOT[:-len('</div>')] + ''.join(re.sub(r'\{\{LIST:([a-z]+)\}\}', lambda m: LISTS[m.group(1)], sections[n]) for n in PAGE_ORDER) + '</div>'
-    if args.cta:
-        hook = 'data-hub-close-actions="" data-ix-rise="">'; assert hook in body
-        body = body.replace(hook, hook + Path(args.cta).read_text())
-    shell = shell[:s0] + body + shell[f0:]  # the hub root sits directly in main-wrapper, as on the Draft page
-    shell = shell.replace('</head>', f'<style>{(HERE / "page.css").read_text()}</style>{head}</head>', 1)
-    tail = ('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>' + footer
-            + EMU.replace('__IX3__', json.dumps(ix3, ensure_ascii=False)))
-    i = shell.rindex('</body>'); shell = shell[:i] + tail + shell[i:]
-    (OUT / 'preview.html').write_text(shell)
-print(json.dumps({'fragments': [(f['name'], len(f['html']), len(f['css'])) for f in frags], 'head': len(head), 'footer': len(footer), 'ix3': len(json.dumps(ix3)), 'cms': len(cms)}, ensure_ascii=False))
+page = shell[:wrap_at] + '<div class="all-sections-wrapper">' + body + FOOTER + '</div>' + sections['rail'] + shell[wrap_end + len('</div>'):]
+page = page.replace('</head>', f'<style>{css_src}</style>{head}</head>', 1)
+tail = ('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>' + footer + EMU.replace('__IX3__', json.dumps(ix3, ensure_ascii=False)))
+i = page.rindex('</body>'); page = page[:i] + tail + page[i:]
+(OUT / 'preview.html').write_text(page)
+print(json.dumps({'flow': FLOW, 'new': {n: len(h) for n, h in sections.items()}, 'site_classes': sorted(site_used), 'own_classes': len(defined), 'head': len(head), 'footer': len(footer), 'cms': len(cms)}, ensure_ascii=False))
