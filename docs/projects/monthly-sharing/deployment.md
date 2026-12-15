@@ -434,3 +434,12 @@
 - staging：只發 Webflow 子網域（customDomains 空），輪詢到 `sansan-pin_spacer` 出現後截圖讀回。
 - production：2026-12-10 08:25:06 GMT 隨客戶見面會整站發布（使用者確認）。讀回：正式站 `/resources/jubo-33-live-stream` 與 staging 文字 0 差異，共用 CSS `d320410db` 含 `sansan-pin_spacer` 等本輪規則；未另外截圖。見 [customer-meetup 部署](../customer-meetup/deployment.md)。
 - 回退：刪 spacer 元素與樣式；移除上述斷點屬性（speakers_list small 回 `repeat(2, minmax(0,1fr))`、sp_card tiny 回 column、about_grid medium 回 `1fr`）。
+
+## 2026-12-15 第二十七輪：EP23 簡報上傳、直播前開放
+
+- 使用者提供 EP23〈長照機構之安寧療護〉講師簡報 PPTX（56 頁、8.9MB），要求直播當天（12/16）開放下載。內容檢查：衛福部／健保署／WHO 等公開資料、劇照標註出處、示意照片；無病歷、身分證、聯絡方式等個資。
+- 轉檔：LibreOffice 24.2 匯出 PDF。原檔字型（Microsoft JhengHei UI、標楷體、新細明體）雲端無授權字型，以 Noto Sans CJK TC／AR PL UKai／AR PL UMing 替代，外觀與原檔略有差異。母片內文設有字元間距 `spc`，LibreOffice 匯出時每行行尾 1–2 字被裁掉，轉檔副本移除 `spc` 後正常（原 PPTX 未改）。逐頁縮圖檢查 56 頁無裁字。
+- 講師原稿本身保留範本字樣：第 2 頁「副標題」、多頁頁尾「範例頁尾文字」，未擅改，已告知使用者。
+- Webflow asset `6b210c329b0ba9b97ff1daa8`（顯示名稱「三三分享會簡報_EP23_長照機構之安寧療護.pdf」），CDN `…/6b210c329b0ba9b97ff1daa8_jubo-33-ep23-slides.pdf` HTTP 200、application/pdf、2,869,185 bytes，MD5 `7cd72267a4da849827370571f51f8795` 與本機一致。
+- CMS EP23（`6af2c86454a66655c555262b`）：簡報下載連結＝上述 CDN、開放簡報＝開、下載入口＝自動，讀回一致（staged，lastUpdated 2026-12-15T09:45:48Z）。發布後 `/monthly-sharing/ep23` 問卷頁即可開啟（noindex）；專區最新消息卡與釘選條的「下載簡報」依自動模式在 2026-12-16 台北 12:00 出現。
+- 未發布。
