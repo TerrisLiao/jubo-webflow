@@ -1,8 +1,9 @@
 # 現況
 
 - 文件更新日期：2026-12-15
-- 採用版本：v8.9（v8.8 加上必填 Email、拿掉直接聯絡區塊、Google Ads 名單追蹤、上線用的頁面名稱／slug／meta），已套用到 v6 建立的同一個 Draft 頁，2026-12-15 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`，拿掉所在縣市與套用紀錄在 `e78eb20`，v8.9 在其後的 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- 採用版本：v8.9（v8.8 加上必填 Email、拿掉直接聯絡區塊、Google Ads 名單追蹤、上線用的頁面名稱／slug／meta），已套用到 v6 建立的同一個 Draft 頁，2026-12-15 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`，拿掉所在縣市與套用紀錄在 `e78eb20`，v8.9 在 `f553dad`、`e967f6e`，v8.10 在其後的 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
 - staging 是 v8.9（2026-12-15 08:52:32 UTC，Terris 授權：「go staging and give me links」；同輪先在 08:48:59、08:49:56 UTC 各發布一次，修分享圖格式與追蹤碼）。網址 `https://jubo-health.webflow.io/ltc-system`。前一次是 v8.8（2026-12-15 02:20:09 UTC，Terris 授權：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」，「放不到」視為「放到」的筆誤；同輪先在 02:18:11 UTC 發布一次，補上欄位標籤的 `for` 後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。前一次 staging 是 v8.7（2026-12-14 09:14:37 UTC，「okay go staging」）。
+- v8.10（2026-12-15）：05 卓越教育平台的 logo 佔位換成正式 logo（卓越教育中心官網的 logo，去背上傳成 asset），只改 Designer，沒有發布；staging 仍是 v8.9。見下方「v8.10：教育平台 logo」。
 - v8.9（2026-12-15）：電子郵件改必填；拿掉「想直接聊聊？」（電話與 /contact 連結），名單都走表單；footer 加 UTM 隱藏欄位與 `generate_lead` 事件；頁面名稱、slug `ltc-system`、SEO 與 OG 更新；舊頁的三個 IX3 刪除。見下方「v8.9：上線準備」。
 - v8.8（2026-12-15）：重做 06 預約表單，欄位依官網表單補齊並分兩組（Terris 說「03 可以先不用製作」，第三組不做；「不需要填縣市」，所在縣市拿掉），放上資安頁的 7 個認證標章，手機版重排。見下方「v8.8：預約表單」。
 
@@ -10,11 +11,22 @@
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.9） | `6b1a402d93e96b9d3e8d9012` | 「長照管理系統｜Google Ads 落地頁」／`ltc-system`；SEO title「長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技」（v8.8 以前是「Google Ad 廣告 Landing Page」／`weconnectcare`） | draft:true；Designer 與 staging 都是 v8.9（staging 網址 `/ltc-system`）；production 未發布 |
+| 現行頁（v8.9） | `6b1a402d93e96b9d3e8d9012` | 「長照管理系統｜Google Ads 落地頁」／`ltc-system`；SEO title「長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技」（v8.8 以前是「Google Ad 廣告 Landing Page」／`weconnectcare`） | draft:true；Designer 是 v8.10（v8.9 加教育平台 logo），staging 是 v8.9（網址 `/ltc-system`）；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
 - 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。2026-12-14 嘗試刪除被工作環境的權限檢查擋下；2026-12-15 Terris 說「舊的可以刪除」後已刪除，三個都回 deleted:true。
+
+## v8.10：教育平台 logo（2026-12-15，已套用，未發布）
+
+Terris 2026-12-15：「你好像還沒找到卓越平台的logo」。
+
+- 來源：官網 `/resources/education` 的「前往卓越教育中心」連到 `https://www.potec.tw`。該站 header 是 `/imgs/logo.jpg`（500×499，藍色漸層圓形加白色「p」）加文字「卓越教育中心」。沒有 SVG、透明 PNG 或 touch icon（都是 404），favicon 只有 16px。
+- 網路：沙箱原本擋 `www.potec.tw`，本輪在 personal 環境 `jubo_webflow` 的允許清單加上這個 host（經 Terris 環境核准畫面）。
+- 處理：把圓形外的白底去掉、圓形內保留，縮成 192×192 透明 PNG（顯示 48px，2 倍以上解析度），上傳為 asset `6b21029fa2a4688de9ae60ea`（`potec-education-center-mark.png`），CDN 讀回 200、MD5 一致。原圖與處理檔留在 scratchpad，不進 repo。
+- Designer：`ltc6-service_edu-logo`（`04592967-bb9a-5325-d963-9c62399d83dd`）拿掉佔位子元素與 `role`／`aria-label`，放入 Image（`69722a34-9d3a-7b48-e085-eb37aff31028`，綁 asset、alt 設為裝飾）與文字「卓越教育中心」（`2f19e064-7e4f-a880-43e3-16251548950a`）。字樣照對方官網 header 寫法，圖示設為裝飾，讀屏只念一次名稱。
+- class：新建 `ltc6-service_edu-logo-mark`（3rem 見方、不縮）、`ltc6-service_edu-logo-name`（1.125rem、500、顏色用 Variable 黑）；`ltc6-service_edu-logo` 加 column-gap .75rem。`ltc6-service_edu-logo-ph` 確認本頁沒有元素使用後刪除（v8.3 只為本頁建立，head／footer、Slater、IX3 都沒有引用）。
+- 驗證：MCP 讀回元素樹、asset 綁定、alt、樣式一致；本機預覽 1440 與 iPhone 13 截圖，圖載入 192px、顯示 48px、無橫向溢出。Designer 快照失敗，四個斷點沒有在 Designer 目視；未發布，staging 沒有看過。
 
 ## v8.9：上線準備（2026-12-15，已套用並上 staging）
 
@@ -238,7 +250,7 @@ Terris 看 v8.2 後附 6 張截圖回饋：「你的eybrow要用同樣官網規�
   - 第一版放了 4 張，第二張也用 `content-item-1`，會停在和第一張相同的位置、把老拾光那張整張蓋住（Playwright 量到兩張的位置相同）。官網疊卡就是 3 個 combo，所以改回 3 張：刪除秉心督導那則（`a35e51bf-…6de6`，資料轉換的內容在 04「資料搬好再上線」已經講過），精英那張改成 `content-item-2`。
   - 沒有頭像：這幾則沒有官方照片。秉心督導、淨覺、興穀與秉心試用那幾則不放。
 - 照片：03 換成新辦公室照（藍色主牆上有 Jubo 標誌與 Connect Care 字樣，asset `6a42225819368178f7ee4d13`），替代文字改寫。「真人專屬顧問」服務卡換成 /internship 輪播圖裡戴耳機麥克風的顧問（asset `6a41d65aaec03e8e4d9ec33b`，Terris 指定），替代文字「戴著耳機麥克風的智齡顧問在電腦前回覆機構問題」。這張的檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成，見「待確認的內容」。
-- 卓越教育平台 logo：加上 logo 位置 `ltc6-service_edu-logo`（`04592967-bb9a-5325-d963-9c62399d83dd`），目前是佔位（`ltc6-service_edu-logo-ph`）。正式 logo 不在素材庫、repo、Notion，教育平台網站被沙箱網路擋下，待提供檔案。
+- 卓越教育平台 logo：加上 logo 位置 `ltc6-service_edu-logo`（`04592967-bb9a-5325-d963-9c62399d83dd`），目前是佔位（`ltc6-service_edu-logo-ph`）。正式 logo 不在素材庫、repo、Notion，教育平台網站被沙箱網路擋下，待提供檔案。（v8.10 已換成正式 logo，佔位 class 已刪除，見「v8.10：教育平台 logo」。）
 - 新建 class：`ltc6-book_tag`、`ltc6-about_numbers`、`ltc6-service_edu-numbers`、`ltc6-service_edu-logo`、`ltc6-service_edu-logo-ph`、`ltc6_ring-svg`、`ltc6_ring-ticks`、`ltc6_ring-track`、`ltc6_ring-bar`、`ltc6_ring-head`、`ltc6_ring-cap`。更新 `ltc6_ring`（徑向底色、陰影）、`ltc6_ring-core`、`ltc6_ring-num`、`ltc6_ring-unit`、`ltc6-product_proof`（含 `-head`、`-title`、`-text`）、`ltc6-about_grid`、`ltc6-about_photo`、`ltc6-about_side`、`ltc6-about_text`，顏色用 Variables。官網 class（`section-header_wrapper`、`_3col-grid`、`stats_grid`、testimonial 系列）只套用，沒有改 CSS，也沒有建立重複的 class。
 - 刪除不再使用的 34 個 class（32 個 base、2 個 combo）：`ltc6_head`、`ltc6_head-main`、`ltc6_index`、`ltc6_index-no`、`ltc6_index-line`、`ltc6_h2`、`ltc6_lead`、`ltc6-product_stat`（含 `is-first`）、`-num`、`-unit`、`-label`、`-src`、`ltc6-about_stats`、`ltc6-about_stat`（含 `is-right`）、`ltc6-about_num`、`ltc6-about_num-unit`、`ltc6-about_label`、`ltc6-service_edu-stats`、`-stat`、`-num`、`-unit`、`-label`、`ltc6-voice`、`ltc6-voice_marquee`、`_row`、`_card`、`_text`、`_org`、`_who`、`_head`、`_title`、`_sub`。刪除前查過：現行頁沒有元素使用（舊頁已刪除），repo 只有本機的 v8.2 選項預覽引用，Slater 與 IX3 沒有引用。另外刪除 WHTML 自動產生的 `ltc6_ring-bar.inline-circle-0`、`ltc6_ring-head.inline-g-0`（插入第一個環時 SVG 帶了 style 屬性，已改用 class）。
 - 頁面自訂碼：
@@ -280,7 +292,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 | 02 機構類型 | `7bc21c71-e9b2-f7ec-19b0-70e9f3d43527` | `data-ltc-tabs`；分頁按鈕改成簡單的淺色樣式。常用模組在手機隱藏 |
 | 03 認識智齡 | `77f5da4a-9cdc-ec24-a181-20a53fc1dc8d` | 改成淺色區，`is-dark` combo 已拿掉，強調字用 `gradient-headline`。照片換成 /company 辦公室照「正式成立」（`0addc754-…c6c6`）。v8.3：照片換成新辦公室照；數字改用官網 Stats 元件（`ltc6-about_numbers`），區塊標題改官網 section header |
 | 04 顧問團隊 | `144cec2f-59cb-6c8a-5f84-af1c2f5c0e98` | 顧問照換成 /internship 真實照片 IMG_5168（`b231b3b6-…e30d`，object-position 78% 50%）。張麗君名片與三則引言卡移除。三階段標為「01　導入前／02　導入時／03　上線後」。新增「機構夥伴怎麼說」見證跑馬燈（`3f64b95e-…e5bd`，7 則）。v8.3：跑馬燈刪除，04 之後新增官網 testimonial cards 區塊（`a00012f4-…eef4a`，3 則） |
-| 05 服務 | `bce32c28-1d4e-2ef1-16b0-86632099a7a0` | 6 張 bento 卡：上半照片、下半文字，白卡加站內 gradient 色塊。手機改成左右滑動。v8.3：真人專屬顧問改用戴耳機麥克風的顧問照；教育平台加 logo 位置（佔位），數字改用官網 Stats 元件（`stats_grid`） |
+| 05 服務 | `bce32c28-1d4e-2ef1-16b0-86632099a7a0` | 6 張 bento 卡：上半照片、下半文字，白卡加站內 gradient 色塊。手機改成左右滑動。v8.3：真人專屬顧問改用戴耳機麥克風的顧問照；教育平台加 logo 位置（佔位），數字改用官網 Stats 元件（`stats_grid`）。v8.10：logo 換成卓越教育中心正式 logo |
 | 06 預約 | `dc3a4be8-a477-ab7a-2919-9f5b4f1ad502` | DOM id `book-demo`、`data-ltc-hide-sticky` |
 | 頁尾 | `f8a4d84a-b559-3849-f223-6966674ab09e` | `footer` tag；唯一的深色區 |
 | 手機 sticky | `b55fc13a-e0e7-9da1-b9d7-0614497f5579` | 只留一顆浮動 CTA Button（外層 `ltc6_btn-wrap is-sticky`），說明文字已移除 |
@@ -454,7 +466,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 見證（v8.3 起 3 則）只放機構與職稱，不放姓名與頭像；出處見 v8 預覽的審稿附註。要放頭像需要機構提供照片與同意。
 - v8.3「真人專屬顧問」照片：Terris 指定 /internship 戴耳機麥克風的顧問照，但素材檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成（v7 時 Terris 說過 /contact 的 AI 顧問圖「是假的」）。需要確認這張是真人照片，或接受用在廣告頁。
 - v8.7 手機首屏卡片牆用的是官網既有的系統畫面與 UI Card（見 v8.5–v8.7 異動），裡面有示意的住民與數值；ProductPage-UI-01 是家屬 LINE 畫面。投放前需要確認這些畫面可以用在廣告頁，或換成較新的截圖。（v8.4 用的 2022-03-25 Hi 居服 APP 畫面已經拿掉。）
-- v8.3 卓越教育平台 logo：目前是佔位，需要正式 logo 檔（SVG 或透明 PNG），或允許沙箱連到教育平台網站下載。
+- v8.10 卓越教育平台 logo：用卓越教育中心官網（www.potec.tw）header 的 logo 去背，字樣照對方官網寫「卓越教育中心」（v8.3 佔位寫「卓越教育平台」）。需要確認名稱用哪一個，以及對方有沒有更高解析度的 SVG／透明 PNG；原圖只有 500px JPG，目前顯示 48px 足夠。
 - v8.3 數字：03「110+ 團隊成員」「33 萬+ 專業使用者」、05「4.6 萬堂完課證明」與正式站一致（2026-12 讀取），數字會隨時間更新。
 - v8.5 IoT 卡的 8 張合作廠商 logo（Humetrics 維思感創、歐格電子 AHOKU、益達生醫、慶生健康、大昌電子、真茂科技、滙嘉健康、睿德 iRedHealthTech）與「40+ 家」：logo 取自官網 IoT 合作夥伴頁，投放前需要確認廠商同意在廣告頁露出 logo，以及家數寫法。（v8.1 的 16 項設備清單已經拿掉。）
 - v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。

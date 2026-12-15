@@ -120,3 +120,10 @@
 - 2026-12-15：v8.9 發布到 staging（Terris 授權：「go staging and give me links」），僅 webflow.io，網址 `https://jubo-health.webflow.io/ltc-system`。
   - 同輪三次發布：分享圖用 asset ID 時輸出 `.avif`，改用 png 網址；發布後下拉的 name 是 `field`，追蹤碼改用 data-name 找「機構規模」。每次都在 curl 讀到新內容後恢復 Draft；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。
   - 驗證：curl 讀回 meta、canonical、Email 必填、直接聯絡區塊已移除、footer 一致；Playwright 四種寬度測 utm 欄位、必填檢查、`demo_form_start`／`generate_lead`（home_care、100_199，只送一次、無個資）、utm 沿用、分頁帶入、無溢出。沒有送出測試資料，GTM 沒有測。
+- 2026-12-15：v8.10 教育平台 logo（Terris：「你好像還沒找到卓越平台的logo」）。已套用到 Draft 頁，沒有發布；staging 仍是 v8.9，production 沒有動。
+  - 來源：官網 /resources/education 連到卓越教育中心 `https://www.potec.tw`；沙箱原本擋這個網站，本輪在 personal 環境 `jubo_webflow` 的允許清單加上 `www.potec.tw`。該站 header logo 是 `/imgs/logo.jpg`（500×499，沒有 SVG 或透明 PNG）。
+  - 處理：圓形外白底去掉，縮成 192×192 透明 PNG，上傳為 asset `6b21029fa2a4688de9ae60ea`，CDN 讀回 MD5 一致。原圖不進 repo。
+  - Designer：佔位換成 Image（綁 asset、alt 裝飾）與文字「卓越教育中心」；新建 `ltc6-service_edu-logo-mark`、`ltc6-service_edu-logo-name`，`ltc6-service_edu-logo` 加 column-gap；刪除沒有元素使用的 `ltc6-service_edu-logo-ph`。
+  - 預覽：同步換成正式 logo，審稿附註寫明來源。
+  - 驗證：MCP 讀回元素、asset、alt、樣式；本機預覽 1440 與 iPhone 13 截圖，無橫向溢出。Designer 快照失敗，四個斷點沒有在 Designer 目視。
+  - Git：預覽與文件在本次 commit，無 PR。

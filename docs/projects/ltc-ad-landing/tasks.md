@@ -23,7 +23,8 @@
 | — | v8.4 手機版首屏：滿版、有自己的設計與風格，和桌機區隔 | 先做本機預覽並截圖給 Terris，再套用到 Draft；不發布 | 已完成（2026-12-14）：依 Terris 補充的「參考 app 設計」「像 Linktree 那麼乾淨、有一些 UI、SaaS 風格」定案，預覽與 Draft 都已更新，見 current-state 的 v8.4 異動 |
 | P0 | Terris 審 v8.3：官網 section header 與 Section Tag、官網 Stats 數字卡、官網 testimonial 疊卡（3 則）、SVG 市佔環、新辦公室照、戴耳機麥克風的顧問照、教育平台 logo 位置 | 回覆核可或修改意見 | 待審；Designer 已套用（2026-12-14），已隨 v8.4 上 staging；預覽截圖已交付 |
 | — | 發布 v8.3 到 staging | Terris 明確授權 | 不需要單獨發布：已隨 v8.4 上 staging（2026-12-14） |
-| P0 | 提供卓越教育平台正式 logo（SVG 或透明 PNG），或允許沙箱連到教育平台網站 | logo 換掉佔位，Webflow 讀回 | 待提供；素材庫、repo、Notion 都沒有，網站被沙箱網路擋下 |
+| — | 提供卓越教育平台正式 logo（SVG 或透明 PNG），或允許沙箱連到教育平台網站 | logo 換掉佔位，Webflow 讀回 | 已完成（2026-12-15，v8.10）：環境允許 `www.potec.tw` 後取得官網 logo，去背上傳為 asset `6b21029fa2a4688de9ae60ea`，Draft 頁已套用並讀回；未發布 |
+| P0 | Terris 審 v8.10 教育平台 logo（卓越教育中心圖示加字樣） | 回覆核可或修改意見；要上 staging 需另外授權 | 待審；本機預覽截圖已交付 |
 | P0 | 確認「真人專屬顧問」卡的顧問照（/internship 輪播圖，asset `6a41d65aaec03e8e4d9ec33b`）是真人照片 | 負責人確認可用在廣告頁，或換成真人照片 | 待確認；Terris 指定這張，但檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成 |
 | — | Terris 從 Jubo AI 卡四個設計選項（A 置中直式、B 橫式、C 光暈、D 左對齊）挑一個 | Terris 選定後套用到 Webflow Draft 頁，MCP 讀回一致 | 已處理（2026-12-14，v8.5）：依「logo可以大一點 文字小一點」放大標誌、縮小字標並加方格動畫，已套用並上 staging；四個選項頁保留作參考 |
 | — | Terris 審 v8.2：首屏機構小卡改回官網機構圖示並加上「住宿型／日照型／居服型」、主卡三個游標來回點擊的循環、Jubo AI 標誌（N.Copilot 幾何圖形在「Jubo AI」字樣上方）與標題 | 回覆核可或修改意見 | 已回饋（2026-12-14）：Terris 要求 eyebrow、數字、客戶見證改用官網設計，換辦公室與顧問照片，市佔環更精細，教育平台加 logo，做 v8.3。小卡、游標、Jubo AI 標誌沒有另外提出修改 |

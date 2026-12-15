@@ -1,10 +1,10 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v8.9（上線準備）已套用到 Webflow Draft 頁並發布到 staging，待 Terris 確認；production 未發布**。v8.9：電子郵件必填、拿掉電話與 /contact 連結（名單都走表單）、Google Ads 名單追蹤（utm 隱藏欄位、`generate_lead`）、頁面名稱與 slug `ltc-system`、SEO／OG，並刪除舊頁的三個 IX3。v8.8 重做 06 預約表單（欄位分兩組、選項膠囊、7 個資安與隱私認證標章、手機單欄）。v8.7 的手機首屏是文案在上、真實系統畫面卡片牆在下；v8.5 改了 Jubo AI 卡、IoT 卡（併入設備清單）、通知小卡動畫、官網切換鈕與手機排版。staging（僅 webflow.io）是 v8.9（2026-12-15 08:52:32 UTC），production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 2026-12-15 已刪除。
+狀態：**v8.10（教育平台正式 logo）已套用到 Webflow Draft 頁，未發布；staging 仍是 v8.9，待 Terris 確認；production 未發布**。v8.10：05 卓越教育平台的佔位換成卓越教育中心官網的正式 logo（去背 PNG）加「卓越教育中心」字樣。v8.9：電子郵件必填、拿掉電話與 /contact 連結（名單都走表單）、Google Ads 名單追蹤（utm 隱藏欄位、`generate_lead`）、頁面名稱與 slug `ltc-system`、SEO／OG，並刪除舊頁的三個 IX3。v8.8 重做 06 預約表單（欄位分兩組、選項膠囊、7 個資安與隱私認證標章、手機單欄）。v8.7 的手機首屏是文案在上、真實系統畫面卡片牆在下；v8.5 改了 Jubo AI 卡、IoT 卡（併入設備清單）、通知小卡動畫、官網切換鈕與手機排版。staging（僅 webflow.io）是 v8.9（2026-12-15 08:52:32 UTC），production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 2026-12-15 已刪除。
 
 - Webflow 頁面（v8.9）：「長照管理系統｜Google Ads 落地頁」，slug `ltc-system`（2026-12-15 前是 `weconnectcare`），Page ID `6b1a402d93e96b9d3e8d9012`，Draft。staging（v8.9，2026-12-15 08:52:32 UTC）：`https://jubo-health.webflow.io/ltc-system`。正式網址會是 `https://www.jubo-health.com/ltc-system`（未發布）。
 - 舊頁（v4）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，Page ID `6b175d6e6a9881cbf650f486`。2026-12-14 已不在頁面列表（list_pages 共 69 頁，沒有這頁）。
-- v8.9 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 到 v8.9 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 在 `5144e4b`，v8.6 在 `1d80b27`（被取代），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`、`e78eb20`，v8.9 在其後的 commit）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
+- v8.9 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 到 v8.9 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 在 `5144e4b`，v8.6 在 `1d80b27`（被取代），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`、`e78eb20`，v8.9 在 `f553dad`、`e967f6e`，v8.10 在其後的 commit）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
 - Jubo AI 卡設計選項（2026-12-14，參考用；v8.5 依 Terris 回饋放大標誌、縮小字標）：[preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)。
 - 舊預覽：[v7](preview/v7-preview.html)（v7.1）、[v6](preview/v6-preview.html)、[v5](preview/v5-preview.html)（未建置）、[v4](preview/mobile-preview.html)（舊 Draft 頁的依據）。
 - 數字出處：[reference/v5-數據來源.md](reference/v5-數據來源.md)；v6 之後新增的出處列在 v8 預覽的「審稿附註」與[現況](current-state.md)。
@@ -72,7 +72,7 @@ Section Flow 由 Terris 在 2026-12-10 直接指定，並要求直接建置。�
 | 03 | 認識智齡「從台大研究室出發／走進全台長照現場」：起源、新辦公室照片、數字（v8.3：官網 Stats 數字卡 2,800+／110+／33 萬+）、國際夥伴、四項強項、創辦人引言 | 團隊是誰、強項是什麼 | Customer.io、Mistral 的 about 加數字 | 淺色區；照片綁 asset；數字用官網 Stats 元件與 `_3col-grid`；強項四格（手機左右滑） |
 | 04 | 顧問團隊「導入那天開始／顧問一路陪著你」：顧問照片、導入三階段 | 導入後有沒有人幫忙 | Intercom、Cake 的支援區 | 官網 section header；三階段卡 |
 | 見證 | 「機構夥伴怎麼說」（v8.3 新增，取代 04 的跑馬燈）：3 則機構見證 | 別人用得怎樣 | 官網 testimonial cards | 官網 `section_testimonial_cards` 疊卡，`content-item-1／-2／-3`；左欄桌機黏住（頁面 head code） |
-| 05 | 服務「不只一套系統／還有一整套服務」：六項服務、卓越教育平台（v8.3：logo 位置、官網 Stats 數字卡） | 除了系統還有什麼 | 資安頁 Bento 卡 | 六張上圖下文 bento 卡（手機左右滑）加教育平台卡；數字用官網 Stats 元件與 `stats_grid` |
+| 05 | 服務「不只一套系統／還有一整套服務」：六項服務、卓越教育平台（v8.3：logo 位置、官網 Stats 數字卡；v8.10：正式 logo） | 除了系統還有什麼 | 資安頁 Bento 卡 | 六張上圖下文 bento 卡（手機左右滑）加教育平台卡；數字用官網 Stats 元件與 `stats_grid` |
 | 06 | 預約「預約一場展示／看看能省下多少時間」：三步驟、表單、ISO 認證 | 下一步怎麼做 | Contractbook、Customer.io 的 demo 表單 | 沿用 v4 原有 Form（表單名稱不變），新增機構類型下拉 |
 | — | 精簡頁尾、手機 sticky | — | — | 頁尾放 logo 與隱私權政策；sticky 只有一顆浮動按鈕，在首屏、表單可見時隱藏（頁面 footer script） |
 

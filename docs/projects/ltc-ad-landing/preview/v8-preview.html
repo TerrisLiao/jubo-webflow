@@ -43,8 +43,9 @@
 .ltc6_ring-cap{color:var(--primary--tag-text);font-size:.6875rem;line-height:1.2;letter-spacing:.08em}
 .ltc6-about_numbers{position:relative;z-index:1;margin-top:3rem}
 .ltc6-service_edu-numbers{position:relative;z-index:1;margin-top:1.25rem}
-.ltc6-service_edu-logo{display:flex;align-items:center;height:3rem}
-.ltc6-service_edu-logo-ph{display:flex;align-items:center;height:100%;padding-left:1rem;padding-right:1rem;border:1px dashed rgba(21,23,23,.25);border-radius:.75rem;color:var(--primary--tag-text);font-size:.8125rem}
+.ltc6-service_edu-logo{display:flex;align-items:center;column-gap:.75rem;height:3rem}
+.ltc6-service_edu-logo-mark{width:3rem;height:3rem;flex-shrink:0}
+.ltc6-service_edu-logo-name{color:var(--neutral--black);font-size:1.125rem;line-height:1.3;font-weight:500;letter-spacing:.02em}
 .ltc6-book_tag{display:flex}
 .section_ltc6-hero{position:relative;z-index:0;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;color:var(--neutral--black)}
 .ltc6-hero_wash{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;background-image:linear-gradient(180deg,rgba(248,248,248,0) 78%,#f8f8f8 100%),linear-gradient(125deg,#bff3f7 0%,#d7ecff 40%,#e6e0ff 72%,#f3edff 100%)}
@@ -962,7 +963,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
     <div class="ltc6-service_edu" data-reveal>
       <div class="ltc6-service_edu-photo"><img class="ltc6-service_edu-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4341957865a7f0ca027d52_Header%20%E9%81%A9%E5%90%88%E6%88%91%E7%9A%84%E6%96%B9%E6%A1%88%E5%9C%96%E7%89%87.webp" alt="照護人員拿著資料夾走在機構走廊" loading="lazy"></div>
       <div class="ltc6-service_edu-body">
-        <div class="ltc6-service_edu-logo" role="img" aria-label="卓越教育平台"><div class="ltc6-service_edu-logo-ph">卓越教育平台 logo（待提供）</div></div>
+        <div class="ltc6-service_edu-logo"><img class="ltc6-service_edu-logo-mark" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b21029fa2a4688de9ae60ea_potec-education-center-mark.png" alt="" width="48" height="48" loading="lazy"><div class="ltc6-service_edu-logo-name">卓越教育中心</div></div>
         <h3 class="ltc6-service_edu-title">同仁的換照積分<br>也一起照顧到</h3>
         <p class="ltc6-service_edu-text">提供長照與醫事人員繼續教育課程，協助完成換照積分、評鑑必修與機構培訓，也有外籍照服員可用的外語課程。</p>
       </div>
@@ -1065,7 +1066,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
     <tr><td>機構夥伴怎麼說（3 則）</td><td>04 之後</td><td>v5 見證：新北金山老拾光日照中心護理師、臺北精英國際長照中心主任；秉心居家業務負責人（客戶故事：居服系統安心轉換 2025-02）</td><td>已公開；v8.3 改用官網 testimonial cards（疊卡，固定 3 張），只放機構與職稱，沒有頭像（這幾則沒有官方照片）；秉心督導、淨覺、興穀、秉心試用那幾則不放</td></tr>
     <tr><td>服務卡照片</td><td>05</td><td>Resource-UI-02、戴耳機麥克風的顧問（/internship 輪播圖，asset 6a41d65aaec03e8e4d9ec33b，Terris 指定；檔名是「ChatGPT Image…」，可能是 AI 生成）、智慧推車、三三分享會 EP23 封面、客戶見面會現場、System-UI-01</td><td class="is-warn">EP23 封面印有日期，正式上線前換成不帶日期的三三分享會主視覺</td></tr>
     <tr><td>照片用途</td><td>03、04、05</td><td>客戶見面會照片只留在「實體客戶見面會」卡；03 改用 /company 辦公室照（正式成立），教育平台改用照護人員照；v8.3 起 03 改用新辦公室照，「真人專屬顧問」卡改用 /internship 戴耳機麥克風的顧問照</td><td>v7.1、v8.3 更正</td></tr>
-    <tr><td>教育平台 70+／100+／4.6 萬</td><td>05</td><td>/resources/education</td><td>數字會隨時間更新；v8.3 拿掉 6.3 千，改用官網 Stats 元件；卓越教育平台 logo 是佔位，待取得正式檔</td></tr>
+    <tr><td>教育平台 70+／100+／4.6 萬</td><td>05</td><td>/resources/education</td><td>數字會隨時間更新；v8.3 拿掉 6.3 千，改用官網 Stats 元件；v8.10 logo 改用卓越教育中心官網（www.potec.tw）header 的 /imgs/logo.jpg，去背成透明 PNG 上傳為 asset，旁邊文字與官網一致寫「卓越教育中心」</td></tr>
     <tr><td>手機首屏產品畫面</td><td>首屏（手機）</td><td>正式站產品頁既有素材：Hi 居服 APP「今天班表」（ProductPage-UI-hiapp，asset 6a3cdfb1e0fdd27ee9a6a37d）、家屬 LINE 血壓趨勢卡（ProductPage-UI-familyline-residential，asset 6af52b0a82e1b1efb1d5c0e2），用 CSS 從原圖裁出手機與小卡</td><td>v8.4 新增；畫面日期是 2022-03-25，若要換成新畫面需要新的直式截圖</td></tr>
     <tr><td>系統畫面 System-UI-02、Jubo AI 標誌</td><td>01</td><td>系統畫面是正式站首頁既有素材；Jubo AI 標誌是 N.Copilot 品牌檔的幾何圖形（n-copilot-mark，Terris 指定），下方「Jubo AI」字樣用正式站 Jubo 字標向量加上漸層「AI」</td><td>已公開（字樣組法待確認）</td></tr>
     <tr><td>預約表單欄位（v8.8）</td><td>06</td><td>2026-12-15 讀取：/contact 合作表單（姓氏、名字、公司名稱、職稱、電子郵件、電話、合作內容）、/contact 住宿・日照依區域分給 5 位客戶經理、居服導向 Microsoft Forms、Jubo Japan 表單、三三分享會表單（「得知管道：…」勾選欄位命名）</td><td class="is-warn">新增床數／人數、職稱、電子郵件、方便來電時段；所在縣市與「想先了解什麼」一組 Terris 2026-12-15 說不需要；v8.9 電子郵件改必填（Terris：「email 一定要有」）；欄位多寡請業務確認</td></tr>
