@@ -8,6 +8,7 @@ Outputs (default dist/ under this folder, not committed):
   preview.html  local preview: the published page shell with the new flow; the two Collection Lists are rendered from features.json
   media/        with --media: the orb frame sequence and stills (output of frames.py), copied next to the preview
   head.html     page custom code, Inside <head>
+  webflow.json  the new sections, the list item templates and the style rules, as they go into the Designer
   footer.html   page custom code, Before </body>: inline motion.js, or with --cdn the jsDelivr loader pinned to a commit
   ix3.json      IX3 interaction payloads (the three page-scoped interactions already on the Draft use the same hooks)
   cms.json      Collection「AI 功能」field values per item, from features.json
@@ -16,7 +17,7 @@ Checks it runs: page.css only uses selectors and breakpoints Webflow styles can 
 defined in page.css or present in the site stylesheet; no element stacks more than 4 classes; and every sentence of the
 published page is still on the new page (nothing of the original content is lost).
 
-Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--media <frames.py output>] [--media-url <base url>] [--cdn <pushed commit>] [--out dir]
+Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--media <frames.py output>] [--media-url <base url>] [--manifest <webflow assets json>] [--cdn <pushed commit>] [--out dir]
 """
 import argparse, html as htmllib, json, re, shutil
 from html.parser import HTMLParser
@@ -38,6 +39,7 @@ ap.add_argument('--site-css', help='published site stylesheet; checks that reuse
 ap.add_argument('--media', help='output folder of frames.py (frames/, orb-*.webp, frames.json); copied to <out>/media')
 ap.add_argument('--media-url', default='media/', help='base URL of the orb media in the markup (default: media/, next to the preview)')
 ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads motion.js from jsDelivr at that commit with SRI')
+ap.add_argument('--manifest', help='JSON written after the media went to Webflow Assets: {base, name, ids[], stills{file: url}}. The markup then uses the hosted stills and footer.html sets window.JUBO_AI_ORB so motion.js finds each frame')
 ap.add_argument('--out', default=str(HERE / 'dist'))
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
@@ -70,11 +72,6 @@ assert len(old) == 7 and 'section_jubo-ai_cards' in old[3] and 'section_tab' in 
 FOOTER = old[6]  # the Footer component sits inside the sections wrapper on this site; it stays last
 
 # ---- vectors ----
-def spark():
-    """Star-flare mark from the N.Copilot brand files, coloured by the element that holds it (currentColor)."""
-    svg = (REPO / 'custom-code/brand/n-copilot/n-copilot-mark.svg').read_text()
-    svg = re.sub(r'\s*xmlns="[^"]*"', '', svg).replace(' role="img"', f' class="{P}spark" aria-hidden="true" focusable="false"')
-    return re.sub(r'>\s+<', '><', re.sub(r'fill="#[0-9A-Fa-f]{6}"', 'fill="currentColor"', svg).strip())
 icons = re.findall(r'<div class="icon-embed-large w-embed">.*?</svg></div>', old[3], re.S)
 assert len(icons) == 10, len(icons)
 
@@ -82,7 +79,17 @@ assert len(icons) == 10, len(icons)
 src = (HERE / 'sections.html').read_text()
 src = src[src.index('<!-- section:film -->'):]
 media = json.loads((Path(args.media) / 'frames.json').read_text()) if args.media else {'count': 0}
-src = src.replace('{{SPARK}}', spark()).replace('{{MEDIA}}', args.media_url).replace('{{FRAMES}}', str(media['count']))
+man = json.loads(Path(args.manifest).read_text()) if args.manifest else None
+if man:
+    # Webflow gives every asset its own id, so the frames cannot share one base URL: the page carries the id list instead.
+    assert man['base'].startswith('https://') and re.fullmatch(r'[\w-]+', man['name']) and all(re.fullmatch(r'[0-9a-f]{24}', i) for i in man['ids']), 'manifest: unexpected base, name or id'
+    media = {'count': len(man['ids'])}
+    for name, url in man['stills'].items():
+        assert '{{MEDIA}}' + name in src, f'manifest still {name} is not used in the markup'
+        src = src.replace('{{MEDIA}}' + name, url)
+    src = src.replace('{{MEDIA}}frames/', '')
+    assert '{{MEDIA}}' not in src, 'a still in the markup has no hosted URL in the manifest'
+src = src.replace('{{MEDIA}}', args.media_url).replace('{{FRAMES}}', str(media['count']))
 src = re.sub(r'\{\{ICON:(\d)\}\}', lambda m: icons[int(m.group(1))], src)
 sections = re.findall(r'<!-- section:([a-z]+) -->\s*(.*?)\s*<!-- /section -->', src, re.S)
 sections = {n: re.sub(r'>\s+<', '><', re.sub(r'\n\s*', '\n', h)).replace('\n', '') for n, h in sections}
@@ -137,7 +144,11 @@ if args.cdn:
     sri = 'sha384-' + base64.b64encode(hashlib.sha384(blob).digest()).decode()
     footer = ('<!-- Jubo AI 頁動態。來源：repo custom-code/jubo-ai-hub/motion.js，固定在 commit ' + sha[:7] + '；修改時先改 repo，再更新此處 commit 與 integrity。 -->\n'
               + f'<script src="https://cdn.jsdelivr.net/gh/TerrisLiao/jubo-webflow@{sha}/custom-code/jubo-ai-hub/motion.js" integrity="{sri}" crossorigin="anonymous"></script>\n')
+if man:
+    footer = '<!-- Jubo AI 球體影格：Webflow Assets 的檔案 id，依影格順序。換配色或重算影格後由 build.py --manifest 重新產生。 -->\n<script>window.JUBO_AI_ORB=' + json.dumps({'base': man['base'], 'name': man['name'], 'ids': ','.join(man['ids'])}, separators=(',', ':')) + ';</script>\n' + footer
 (OUT / 'head.html').write_text(head); (OUT / 'footer.html').write_text(footer)
+# What goes into the Designer by hand or through the Webflow tools: the new sections (Collection Lists still as {{LIST:…}}), the two list item templates, and the rules for Webflow styles.
+(OUT / 'webflow.json').write_text(json.dumps({'sections': sections, 'css': css.strip()}, ensure_ascii=False, indent=1))
 
 # ---- IX3 interactions: intro on load, headline lines and soft rises on scroll (same hooks as the ones on the Draft) ----
 A = lambda sel: {'extensionKey': 'wf:attribute', 'value': sel}
@@ -152,7 +163,7 @@ LINES = {'type': 'lines', 'mask': 'lines'}
 ix3 = [
  {'name': 'Jubo AI Hub · 首屏進場', 'scope': SCOPE, 'triggers': [{'extensionKey': 'wf:load', 'config': {'control': 'play'}}],
   'timelines': [{'actions': [
-   act('lockup', 'Lockup rise', [A('[data-ix-intro="lockup"]')], {'duration': 0.9, 'ease': 8, 'position': 0.1}, {'opacity': ['0%', '100%'], 'y': [16, 0]}),
+   act('tag', 'Tag rise', [A('[data-ix-intro="tag"]')], {'duration': 0.9, 'ease': 8, 'position': 0.1}, {'opacity': ['0%', '100%'], 'y': [16, 0]}),
    act('title', 'Headline lines', [A('[data-ix-intro="title"]')], {'duration': 1.25, 'ease': 11, 'position': 0.25, 'stagger': {'each': 0.12}}, {'yPercent': [110, 0]}, splitText=LINES),
    act('lead', 'Lead rise', [A('[data-ix-intro="lead"]')], {'duration': 1, 'ease': 8, 'position': 0.7}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
    act('actions', 'Actions rise', [A('[data-ix-intro="actions"]')], {'duration': 1, 'ease': 8, 'position': 0.9, 'stagger': {'each': 0.12}}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),

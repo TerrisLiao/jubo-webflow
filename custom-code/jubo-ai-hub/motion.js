@@ -63,13 +63,19 @@
   /* ------------------------------------------------------------------ *
    * 影格：依需要排隊載入，畫的時候取最近一張已載入的
    * ------------------------------------------------------------------ */
-  var BASE = film.getAttribute('data-hub-frames') || '', COUNT = parseInt(film.getAttribute('data-hub-frame-count'), 10) || 0;
+  // 影格的位置：預設是 data-hub-frames 資料夾下的 0000.webp、0001.webp…。放在 Webflow Assets 時每張的網址都不同，
+  // 由頁尾程式碼先給 window.JUBO_AI_ORB = { base, name, ids }，ids 依影格順序排列（網址是 base + id + '_' + name + 0000.webp）。
+  var MAN = window.JUBO_AI_ORB || null;
+  if (MAN && typeof MAN.ids === 'string') MAN.ids = MAN.ids.split(',');
+  if (MAN && !(MAN.ids && MAN.ids.length)) MAN = null;
+  var BASE = film.getAttribute('data-hub-frames') || '', COUNT = MAN ? MAN.ids.length : parseInt(film.getAttribute('data-hub-frame-count'), 10) || 0;
+  function frameUrl(i) { var n = ('000' + i).slice(-4) + '.webp'; return MAN ? MAN.base + MAN.ids[i] + '_' + MAN.name + n : BASE + n; }
   var frames = new Array(COUNT), ok = new Uint8Array(COUNT), asked = new Uint8Array(COUNT), queue = [], inflight = 0, dirty = false;
   function load(i) {
     var im = new Image(); inflight++;
     im.onload = function () { frames[i] = im; ok[i] = 1; state.loaded++; inflight--; dirty = true; pump(); kick(); };
     im.onerror = function () { inflight--; pump(); };
-    im.src = BASE + ('000' + i).slice(-4) + '.webp';
+    im.src = frameUrl(i);
   }
   function pump() { while (inflight < 6 && queue.length) load(queue.shift()); }
   function want(a, b, stride) { for (var i = a; i <= b && i < COUNT; i += stride || 1) if (!asked[i]) { asked[i] = 1; queue.push(i); } pump(); }

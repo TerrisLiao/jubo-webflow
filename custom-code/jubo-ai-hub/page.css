@@ -12,11 +12,11 @@
 .jubo-ai-hub_sky{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-color:var(--neutral--white);overflow:clip;pointer-events:none;}
 .jubo-ai-hub_sky-floor{position:absolute;right:0;bottom:0;left:0;height:20%;background-color:var(--neutral--white);}
 .jubo-ai-hub_sky.is-fade{bottom:auto;height:64rem;}
-.jubo-ai-hub_sky-wash{position:absolute;top:0;right:0;bottom:0;left:0;background-color:var(--gradient--purple);background-image:linear-gradient(var(--gradient--blue),var(--gradient--blue));opacity:.17;}
+.jubo-ai-hub_sky-wash{position:absolute;top:0;right:0;bottom:0;left:0;background-color:var(--primary--accent);background-image:linear-gradient(var(--gradient--blue),var(--gradient--blue));opacity:.18;}
 .jubo-ai-hub_sky-blob{position:absolute;border-radius:50%;}
 .jubo-ai-hub_sky-blob.is-a{top:-22rem;left:15%;width:70%;height:52rem;background-image:radial-gradient(closest-side,var(--neutral--white),rgba(255,255,255,0));}
-.jubo-ai-hub_sky-blob.is-b{bottom:-20rem;left:-16rem;width:56rem;height:56rem;background-image:radial-gradient(closest-side,var(--gradient--purple),transparent);opacity:.26;}
-.jubo-ai-hub_sky-blob.is-c{top:4rem;right:-20rem;width:58rem;height:58rem;background-image:radial-gradient(closest-side,var(--gradient--blue),transparent);opacity:.2;}
+.jubo-ai-hub_sky-blob.is-b{bottom:-20rem;left:-16rem;width:56rem;height:56rem;background-image:radial-gradient(closest-side,var(--gradient--blue),transparent);opacity:.24;}
+.jubo-ai-hub_sky-blob.is-c{top:4rem;right:-20rem;width:58rem;height:58rem;background-image:radial-gradient(closest-side,var(--gradient--light-teal),transparent);opacity:.4;}
 .jubo-ai-hub_sky-blob.is-d{top:24%;left:18%;width:64%;height:44rem;background-image:radial-gradient(closest-side,var(--gradient--light-teal),transparent);opacity:0;}
 .jubo-ai-hub_orb{position:absolute;top:0;left:0;z-index:1;display:none;pointer-events:none;}
 
@@ -28,9 +28,6 @@
 .jubo-ai-hub_actions{display:flex;justify-content:center;align-items:center;}
 .jubo-ai-hub_hint{display:none;align-items:center;grid-column-gap:.75rem;color:var(--neutral--black-60);}
 .jubo-ai-hub_hint-line{width:2.5rem;height:1px;background-color:var(--primary--accent);}
-.jubo-ai-hub_lockup{display:flex;align-items:center;grid-column-gap:.5rem;}
-.jubo-ai-hub_lockup-mark{display:flex;width:1.5rem;color:var(--primary--accent);}
-.jubo-ai-hub_spark{display:block;width:100%;height:auto;}
 .jubo-ai-hub_slot{position:relative;flex:none;width:20rem;height:20rem;}
 .jubo-ai-hub_slot.is-large{width:26rem;height:26rem;}
 .jubo-ai-hub_slot.is-small{display:none;}

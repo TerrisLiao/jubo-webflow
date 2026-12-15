@@ -7,7 +7,7 @@
 
   class 規則：先用官網既有 class（section_tag、gradient-headline、cta-button、category-tag、text-size-*、padding-*、container-*、section-header_wrapper…），
   官網沒有的才用 jubo-ai-hub_ 開頭的新 class（樣式在 page.css）。
-  {{…}} 由 build.py 代入：{{SPARK}} 星芒標誌、{{ICON:n}} 原頁圖示、{{MEDIA}} 影格與靜態圖的位置、{{FRAMES}} 影格數、{{LIST:…}} Collection List。
+  {{…}} 由 build.py 代入：{{ICON:n}} 原頁圖示、{{MEDIA}} 影格與靜態圖的位置、{{FRAMES}} 影格數、{{LIST:…}} Collection List。
   data-hub-*：motion.js 的掛鉤。data-ix-*：IX3 互動掛鉤。data-hub-bind／data-hub-show：在 Webflow 綁定 CMS 欄位／條件顯示。
 -->
 
@@ -26,12 +26,7 @@
 
     <div class="jubo-ai-hub_scene" data-hub-scene="hero">
       <div class="jubo-ai-hub_scene-head">
-        <div class="section_tag" data-ix-intro="lockup">
-          <div class="jubo-ai-hub_lockup">
-            <div class="jubo-ai-hub_lockup-mark">{{SPARK}}</div>
-            <div class="text-size-tiny">Jubo AI</div>
-          </div>
-        </div>
+        <div class="section_tag" data-ix-intro="tag"><div class="text-size-tiny">Jubo AI</div></div>
         <h1 class="jubo-ai-hub_title" data-ix-intro="title">讓 AI 真正理解<span class="gradient-headline">照護工作</span></h1>
         <div class="jubo-ai-hub_actions" data-ix-intro="actions">
           <a href="#ai-products" class="cta-button w-inline-block" data-button-animate=""><div class="cta-button_bg"></div><span class="btn-animate-chars__text" data-button-animate-chars="">看看有哪些產品</span></a>
