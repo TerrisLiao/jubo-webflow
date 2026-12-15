@@ -1,19 +1,80 @@
 # 現況
 
 - 文件更新日期：2026-12-15
-- 採用版本：v8.8（v8.7 加上重做的 06 預約表單），已套用到 v6 建立的同一個 Draft 頁，2026-12-15 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`，拿掉所在縣市與套用紀錄在其後的 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- 採用版本：v8.9（v8.8 加上必填 Email、拿掉直接聯絡區塊、Google Ads 名單追蹤、上線用的頁面名稱／slug／meta），已套用到 v6 建立的同一個 Draft 頁，還沒發布。staging 仍是 v8.8。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`，拿掉所在縣市與套用紀錄在 `e78eb20`，v8.9 在其後的 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
 - staging 是 v8.8（2026-12-15 02:20:09 UTC，Terris 授權：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」，「放不到」視為「放到」的筆誤；同輪先在 02:18:11 UTC 發布一次，補上欄位標籤的 `for` 後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。前一次 staging 是 v8.7（2026-12-14 09:14:37 UTC，「okay go staging」）。
+- v8.9（2026-12-15）：電子郵件改必填；拿掉「想直接聊聊？」（電話與 /contact 連結），名單都走表單；footer 加 UTM 隱藏欄位與 `generate_lead` 事件；頁面名稱、slug `ltc-system`、SEO 與 OG 更新；舊頁的三個 IX3 刪除。見下方「v8.9：上線準備」。
 - v8.8（2026-12-15）：重做 06 預約表單，欄位依官網表單補齊並分兩組（Terris 說「03 可以先不用製作」，第三組不做；「不需要填縣市」，所在縣市拿掉），放上資安頁的 7 個認證標章，手機版重排。見下方「v8.8：預約表單」。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.8） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.8；production 未發布 |
+| 現行頁（v8.9） | `6b1a402d93e96b9d3e8d9012` | 「長照管理系統｜Google Ads 落地頁」／`ltc-system`；SEO title「長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技」（v8.8 以前是「Google Ad 廣告 Landing Page」／`weconnectcare`） | draft:true；Designer 是 v8.9；staging 是 v8.8（網址仍是 `/weconnectcare`）；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
-- 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。這次嘗試刪除，被工作環境的權限檢查擋下，沒有刪；待 Terris 同意後刪除，或在 Designer 的 Interactions 面板手動刪除。
+- 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。2026-12-14 嘗試刪除被工作環境的權限檢查擋下；2026-12-15 Terris 說「舊的可以刪除」後已刪除，三個都回 deleted:true。
+
+## v8.9：上線準備（2026-12-15，已套用到 Draft，未發布）
+
+Terris 2026-12-15：「email一定要有，然後都請他蠻填單 我想要刻意追蹤這個google ad 成效 舊的可以刪除 然後幫我更新這個頁面的slug meta 等等資訊 還有名稱可以準備上線了」。「都請他蠻填單」解讀為「都請他們填單」：所有名單都走表單，才能追到 Google Ads 成效。「準備上線」不是發布授權；staging 與 production 都要另外明確授權。
+
+### 表單
+
+- 電子郵件改必填：input 設定 required；標籤的「選填」改成必填星號（同一個 span 改 class `ltc6-book_req`，文字 `*`）。
+- 拿掉右欄「想直接聊聊？」（代表號 (02) 5568-6435 與 `/contact`「各區客戶經理 →」），訪客只能透過表單留資料。
+- 這個區塊的 7 個 class（`ltc6-book_direct`、`-text`、`-title`、`-sub`、`-links`、`-tel`、`-link`）一併刪除：都是 v8.8 只為本頁建立；head／footer 程式碼沒有引用；刪元素後查過沒有其他元素使用；Slater 與 IX3 沒有引用。
+- 必填：機構類型、機構名稱、聯絡人、聯絡電話、電子郵件、個資同意。選填：床數／人數、職稱、方便聯絡時段。
+- 頁面上仍會離開本頁的連結：IoT 卡「查看 IoT 設備列表」（`/resources/iot-partners`，同分頁）、同意文字的隱私權政策（新分頁）、頁尾隱私權政策。
+
+### Google Ads 追蹤（只在本頁 footer）
+
+- 表單加 5 個隱藏欄位：utm_source、utm_medium、utm_campaign、utm_term、utm_content（name 與 data-name 相同）。值先讀網址；網址沒有就讀同一分頁 sessionStorage `ltc_utm` 存的值；都沒有就空白；每個值最多 120 字。Webflow 表單紀錄與通知信會多這 5 欄，看得到名單從哪個廣告活動來。
+- dataLayer 事件：
+
+| 事件 | 時機 | 參數 |
+|---|---|---|
+| `demo_form_start` | 第一次在表單輸入 | `form_type: demo_request`、`form_id: ltc_demo_form`、`page_type: landing_page` |
+| `generate_lead` | Webflow 顯示成功訊息（`.w-form-done`，用 MutationObserver 偵測，一次載入只送一次） | 同上，加 `solution_interest`（residential_care／day_care／home_care／other／not_specified）、`org_size`（under_50／50_99／100_199／200_plus／multi_site／not_specified） |
+
+- 依全站 analytics 規則只送代碼，不送姓名、電話、Email、機構名稱或自由文字。沒有收 gclid（Google Ads 自動標記仍會在網址帶 gclid，GA4 與 Google Ads 標記自己會讀）。
+- 全站 head 的 analytics 介面只追蹤合作表單（`partner_inquiry_submit`），本頁表單原本送出成功不會推任何事件。本頁程式直接 `dataLayer.push`，沒有改全站 head。全站的 `pageType()` 會把新 slug 歸成 `other`，所以事件自己帶 `page_type: landing_page`。
+- 還要在 GTM（`GTM-WMQG6WS`）設定才會計到轉換（GTM 不在本 repo，要由管理 GTM 的人做）：
+  - 觸發條件：自訂事件 `generate_lead`。
+  - 代碼：GA4 事件 `generate_lead`（可帶 solution_interest、org_size 資料層變數），在 GA4 標成關鍵事件後匯入 Google Ads；或直接建 Google Ads 轉換追蹤代碼（轉換 ID 與標籤由 Google Ads 提供）。
+  - 全站是 Consent Mode v2、預設拒絕（Finsweet 選擇加入）。訪客沒有同意時，轉換只能由 Google 模型推估。
+  - Google Ads 帳戶或活動層級的「最終到達網址尾碼」設定 UTM，例如 `utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_term={keyword}&utm_content={creative}`，隱藏欄位才有值。
+- 本機預覽測試（Playwright，外部網路全擋）：網址帶 `utm_source=google&utm_medium=cpc&utm_campaign=ltc_brand`，5 個隱藏欄位值正確，sessionStorage 存入；不帶參數重開會沿用。電子郵件 required，空白時 invalid。填完、送出前只有 `demo_form_start`；模擬 Webflow 顯示 `.w-form-done` 後推一次 `generate_lead`（day_care、100_199），再切一次不重送；dataLayer 裡沒有測試用的姓名、電話、Email、機構名稱。1440、820、iPhone 13、SE 沒有橫向溢出。
+- 還沒在 staging 驗證；Webflow 實際送出與 GTM 沒有測（沙箱擋 GTM 與 Turnstile）。
+
+### 頁面設定
+
+| 項目 | 原本 | 現在 |
+|---|---|---|
+| Webflow 頁面名稱 | Google Ad 廣告 Landing Page | 長照管理系統｜Google Ads 落地頁 |
+| slug | `weconnectcare` | `ltc-system` |
+| SEO title | 草稿，請勿發布｜智齡科技 長照管理系統展示 | 長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技 |
+| meta description | 智齡科技 Jubo 長照管理系統：住宿、日照、居服三套系統，整合 AI 與 IoT，從紀錄、交班、核銷到評鑑一次串起。預約系統展示。 | Jubo 長照管理系統整合住宿、日照、居服三種機構，AI 交班與 IoT 量測自動上傳，從紀錄、交班、核銷到評鑑一次串起。留下資料，顧問依機構類型安排系統展示。 |
+| OG title | 空 | Jubo 長照管理系統｜預約住宿、日照、居服系統展示 |
+| OG description | 空 | 整合住宿、日照、居服的長照管理系統：AI 交班、IoT 量測自動上傳，紀錄到評鑑一次串起。留下資料，顧問依機構類型安排展示。 |
+| OG image | 空 | 全站預設分享圖 asset `6a82c57be33c51d36b51d332`（其他頁也用這張） |
+
+- SEO title 依站上「X｜Y｜Jubo 智齡科技」格式。
+- slug 避開 demo、app、login、smc：全站 `pageType()` 會把路徑含這些字的頁歸成 `login_demo`，連到 `/demo`、`/login` 的連結還會被算成 `login_click`。`ltc-system` 沒有和現有頁面重複。canonical 依 slug 自動產生（`https://www.jubo-health.com/ltc-system`）。
+- 頁面仍是 draft:true。staging 目前還是 v8.8、網址 `/weconnectcare`；下次 staging 發布後換成 `/ltc-system`，舊網址失效（production 從未發布，沒有外部連結要轉址）。
+- 表單名稱維持「通用落地頁｜預約系統展示」。
+
+### IX3
+
+- 舊頁專用的三個 IX3 已刪除（`i-c0aa029d` LTC Ad · Hero 進場、`i-c30771ab` LTC Ad · 柔和浮現、`i-f20c49ed` LTC Ad · Flow 流動背景，三個都回 deleted:true）。
+- 另有 11 個「Community Hero · …」IX3 的範圍也列了本頁；目標是社群頁元素，本頁沒有對應元素。它們是社群頁在用的，沒有動。
+
+### Webflow 讀回
+
+- 電子郵件 input `isRequired: true`；標籤星號 class `ltc6-book_req`、文字 `*`；頁面上找不到「5568」與「各區客戶經理」；7 個 `ltc6-book_direct*` class 查不到。
+- footer 寫入後讀回與原文一致（5,774 字元）；head 沒有改（仍是 v8.8，16,702 字元）。
+- 頁面設定讀回如上表，draft:true，`publishedPath` 是 `/ltc-system`。
 
 ## v8.8：預約表單（2026-12-15，已套用並上 staging）
 
@@ -39,7 +100,7 @@ Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不�
 | 02 聯絡方式 | 聯絡人 | 文字 | 是 | 原有欄位 |
 | | 職稱 | 文字 | 否 | 合作表單、三三分享會表單都有 |
 | | 聯絡電話 | tel | 是 | 原有欄位；顧問先打電話 |
-| | 電子郵件 | email | 否 | 合作表單有；廣告頁先不設必填 |
+| | 電子郵件 | email | 否（v8.9 改必填） | 合作表單有；v8.8 先不設必填，v8.9 依 Terris「email 一定要有」改必填 |
 | | 方便聯絡時段 | 3 個選項膠囊：平日上午、平日下午、都可以 | 否 | 顧問回電用 |
 | — | 個資同意 | 勾選 | 是 | 原有欄位；文字加上 `/privacy` 連結（新分頁） |
 
@@ -262,6 +323,7 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
 
 ## Staging（2026-12-10、12-11、12-14、12-15）
 
+- v8.9（2026-12-15）：還沒發布 staging，Terris 這輪沒有授權發布。staging 仍是 v8.8，網址 `/weconnectcare`；v8.9 改了 slug，下次發布後網址是 `https://jubo-health.webflow.io/ltc-system`。
 - v8.8 staging（2026-12-15，Terris 授權：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」）：程序同 v8.7。第一次發布 02:18:11 UTC（02:18:19 恢復 Draft），讀回發現 5 個文字欄位 label 輸出 `for=""`，補上 for 屬性後同輪重發 02:20:09 UTC（curl 讀到後 02:20:20 恢復 Draft）。兩次發布後兩個正式網域的 lastPublished 都仍是 2026-12-10 09:38:59 UTC。讀回細節見「v8.8：預約表單」的 staging 驗證。
 - 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 六次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1；2026-12-14 07:34 UTC 是 v8.4，09:14 UTC 是 v8.7（v8 以後只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
 - v8.7 staging（2026-12-14，Terris 授權：「okay go staging」）：
@@ -391,5 +453,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - v8.5 IoT 卡的 8 張合作廠商 logo（Humetrics 維思感創、歐格電子 AHOKU、益達生醫、慶生健康、大昌電子、真茂科技、滙嘉健康、睿德 iRedHealthTech）與「40+ 家」：logo 取自官網 IoT 合作夥伴頁，投放前需要確認廠商同意在廣告頁露出 logo，以及家數寫法。（v8.1 的 16 項設備清單已經拿掉。）
 - v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。
 - v8 01 的示意內容：Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）、v8.5 App 與安心寶的通知小卡文字都是示意，不是真實畫面。投放前需要確認可以這樣呈現。（v8 的 IoT 量測面板 v8.5 已經拿掉。）
-- 舊頁的三個 IX3（`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed`）仍在，刪除被工作環境的權限檢查擋下，待 Terris 同意或在 Designer 手動刪除。
-- v8.8 表單欄位與必填（見「v8.8：預約表單」）：Email 選填、床數／人數選項、方便來電時段，需要業務確認；提交資料多了職稱、機構規模、電子郵件、方便聯絡時段，通知信與後續處理名單也要業務確認；也要確認廣告頁放代表號 (02) 5568-6435 與 `/contact` 客戶經理連結（訪客可能離開本頁）。
+- 表單欄位與必填（見「v8.8：預約表單」「v8.9：上線準備」）：床數／人數選項、方便來電時段需要業務確認；提交資料多了職稱、機構規模、電子郵件、方便聯絡時段與 5 個 utm 欄位，通知信與後續處理名單也要業務確認。v8.9 電子郵件已改必填、代表號與 /contact 連結已拿掉。
+- 「都請他蠻填單」解讀成「都請他們填單」（名單都走表單）。若原意是每個欄位都必填，職稱、床數／人數、方便聯絡時段也要改必填。
+- Google Ads 轉換：GTM 要建 `generate_lead` 自訂事件觸發條件與 GA4／Google Ads 轉換代碼；Google Ads 要設最終到達網址尾碼帶 UTM。是否收 gclid（離線轉換匯入用）要先決定 Cookie 同意的處理。
+- 上線前：staging 與 production 都要另外明確授權；production 發布會把全站其他尚未發布的變更一起上線。

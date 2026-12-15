@@ -282,14 +282,6 @@
 .ltc6-book_list{display:flex;flex-direction:column;grid-row-gap:.75rem;margin:0;padding:0;list-style:none}
 .ltc6-book_item{display:flex;align-items:flex-start;grid-column-gap:.75rem;color:var(--neutral--black-60);font-size:.9375rem;line-height:1.6}
 .ltc6-book_item-icon{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.375rem;height:1.375rem;margin-top:.125rem;border-radius:50%;background-color:rgba(0,178,192,.12);color:var(--primary--ocean);font-size:.75rem;line-height:1;font-weight:500}
-.ltc6-book_direct{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1rem;grid-row-gap:.75rem;margin-top:.25rem;padding-top:1.125rem;border-top:1px solid var(--neutral--line)}
-.ltc6-book_direct-text{display:flex;flex-direction:column;grid-row-gap:.125rem}
-.ltc6-book_direct-title{color:var(--neutral--black);font-size:.9375rem;line-height:1.4;font-weight:500}
-.ltc6-book_direct-sub{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5}
-.ltc6-book_direct-links{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem}
-.ltc6-book_direct-tel{padding:.5rem .875rem;border:1px solid rgba(21,23,23,.12);border-radius:80rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.875rem;line-height:1;font-weight:500;text-decoration:none;white-space:nowrap}
-.ltc6-book_direct-link{padding:.5rem .25rem;color:var(--primary--ocean);font-size:.875rem;line-height:1;font-weight:500;text-decoration:none;white-space:nowrap}
-.ltc6-book_direct-link:hover{text-decoration:underline}
 @media screen and (max-width:991px){
 .ltc6-product_proof{margin-top:4rem}
 .ltc6-hero_stage{flex-direction:column;justify-content:center;padding:2.5rem 2rem 4rem}
@@ -432,7 +424,6 @@
 .ltc6-book_aside{display:flex;flex-direction:column;grid-row-gap:.875rem}
 .ltc6-book_photo{aspect-ratio:16/9;min-height:0;border-radius:1.25rem}
 .ltc6-book_info{padding:1.25rem 1.125rem;border-radius:1.25rem}
-.ltc6-book_direct-links{flex-grow:1;justify-content:space-between}
 }
 @media screen and (max-width:479px){
 .ltc6-hero_h1{font-size:3rem}
@@ -1018,7 +1009,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
             <div class="ltc6-book_field"><label for="contact-name" class="ltc6-book_label">聯絡人<span class="ltc6-book_req">*</span></label><input id="contact-name" name="聯絡人" class="ltc6-book_input w-input" maxlength="256" placeholder="你的稱呼" autocomplete="name" required></div>
             <div class="ltc6-book_field"><label for="contact-title" class="ltc6-book_label">職稱<span class="ltc6-book_opt">選填</span></label><input id="contact-title" name="職稱" class="ltc6-book_input w-input" maxlength="256" placeholder="例：主任" autocomplete="organization-title"></div>
             <div class="ltc6-book_field is-tiny-full"><label for="contact-phone" class="ltc6-book_label">聯絡電話<span class="ltc6-book_req">*</span></label><input id="contact-phone" name="聯絡電話" class="ltc6-book_input w-input" type="tel" maxlength="256" placeholder="手機或市話" autocomplete="tel" required></div>
-            <div class="ltc6-book_field is-tiny-full"><label for="contact-email" class="ltc6-book_label">電子郵件<span class="ltc6-book_opt">選填</span></label><input id="contact-email" name="電子郵件" class="ltc6-book_input w-input" type="email" maxlength="256" placeholder="name@example.com" autocomplete="email"></div>
+            <div class="ltc6-book_field is-tiny-full"><label for="contact-email" class="ltc6-book_label">電子郵件<span class="ltc6-book_req">*</span></label><input id="contact-email" name="電子郵件" class="ltc6-book_input w-input" type="email" maxlength="256" placeholder="name@example.com" autocomplete="email" required></div>
             <div class="ltc6-book_field is-full" role="radiogroup" aria-labelledby="contact-time-label"><div id="contact-time-label" class="ltc6-book_label">方便來電的時段<span class="ltc6-book_opt">選填</span></div>
               <div class="ltc6-book_chips is-time">
                 <label class="ltc6-book_chip is-plain w-radio"><input type="radio" name="方便聯絡時段" id="contact-time-1" value="平日上午" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="contact-time-1">平日上午</span></label>
@@ -1043,10 +1034,6 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
             <li class="ltc6-book_item"><div class="ltc6-book_item-icon">✓</div><div>AI 交班、IoT 量測與家屬 LINE 怎麼串在一起</div></li>
             <li class="ltc6-book_item"><div class="ltc6-book_item-icon">✓</div><div>導入流程、教育訓練與專屬顧問怎麼安排</div></li>
           </ul>
-          <div class="ltc6-book_direct">
-            <div class="ltc6-book_direct-text"><div class="ltc6-book_direct-title">想直接聊聊？</div><div class="ltc6-book_direct-sub">可以來電，或找你所在區域的客戶經理</div></div>
-            <div class="ltc6-book_direct-links"><a href="tel:+886255686435" class="ltc6-book_direct-tel">(02) 5568-6435</a><a href="/contact" class="ltc6-book_direct-link">各區客戶經理 →</a></div>
-          </div>
         </div>
       </div>
     </div>
@@ -1081,10 +1068,11 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
     <tr><td>教育平台 70+／100+／4.6 萬</td><td>05</td><td>/resources/education</td><td>數字會隨時間更新；v8.3 拿掉 6.3 千，改用官網 Stats 元件；卓越教育平台 logo 是佔位，待取得正式檔</td></tr>
     <tr><td>手機首屏產品畫面</td><td>首屏（手機）</td><td>正式站產品頁既有素材：Hi 居服 APP「今天班表」（ProductPage-UI-hiapp，asset 6a3cdfb1e0fdd27ee9a6a37d）、家屬 LINE 血壓趨勢卡（ProductPage-UI-familyline-residential，asset 6af52b0a82e1b1efb1d5c0e2），用 CSS 從原圖裁出手機與小卡</td><td>v8.4 新增；畫面日期是 2022-03-25，若要換成新畫面需要新的直式截圖</td></tr>
     <tr><td>系統畫面 System-UI-02、Jubo AI 標誌</td><td>01</td><td>系統畫面是正式站首頁既有素材；Jubo AI 標誌是 N.Copilot 品牌檔的幾何圖形（n-copilot-mark，Terris 指定），下方「Jubo AI」字樣用正式站 Jubo 字標向量加上漸層「AI」</td><td>已公開（字樣組法待確認）</td></tr>
-    <tr><td>預約表單欄位（v8.8）</td><td>06</td><td>2026-12-15 讀取：/contact 合作表單（姓氏、名字、公司名稱、職稱、電子郵件、電話、合作內容）、/contact 住宿・日照依區域分給 5 位客戶經理、居服導向 Microsoft Forms、Jubo Japan 表單、三三分享會表單（「得知管道：…」勾選欄位命名）</td><td class="is-warn">新增床數／人數、職稱、電子郵件、方便來電時段；所在縣市與「想先了解什麼」一組 Terris 2026-12-15 說不需要；欄位多寡請業務確認</td></tr>
-    <tr><td>代表號 (02) 5568-6435、各區客戶經理連結</td><td>06</td><td>/contact 台北研發總部電話與客戶經理區塊</td><td class="is-warn">請確認廣告頁要不要放電話與 /contact 連結（會讓訪客離開本頁）</td></tr>
+    <tr><td>預約表單欄位（v8.8）</td><td>06</td><td>2026-12-15 讀取：/contact 合作表單（姓氏、名字、公司名稱、職稱、電子郵件、電話、合作內容）、/contact 住宿・日照依區域分給 5 位客戶經理、居服導向 Microsoft Forms、Jubo Japan 表單、三三分享會表單（「得知管道：…」勾選欄位命名）</td><td class="is-warn">新增床數／人數、職稱、電子郵件、方便來電時段；所在縣市與「想先了解什麼」一組 Terris 2026-12-15 說不需要；v8.9 電子郵件改必填（Terris：「email 一定要有」）；欄位多寡請業務確認</td></tr>
+    <tr><td>代表號 (02) 5568-6435、各區客戶經理連結</td><td>06</td><td>/contact 台北研發總部電話與客戶經理區塊</td><td>v8.9 拿掉：Terris 2026-12-15「都請他們填單，我想要刻意追蹤這個 Google Ad 成效」</td></tr>
     <tr><td>資安與隱私認證標章（7 個）</td><td>06</td><td>/security 的認證區：ISO 27001、27701、29191、13485、HIPAA、PDPA、PIPEDA（站上既有素材，同一份檔案）；Bluetooth 不是資安認證，沒有放</td><td>Terris 2026-12-15：「各項資安認證都可以放上去」</td></tr>
     <tr><td>隱私權政策連結</td><td>06</td><td>/privacy（正式站頁尾）</td><td>同意文字加上連結，新分頁開啟</td></tr>
+    <tr><td>Google Ads 名單追蹤（v8.9）</td><td>06</td><td>Footer 程式碼：表單帶 utm_* 隱藏欄位；dataLayer 推 demo_form_start 與 generate_lead（只送代碼）</td><td class="is-warn">要在 GTM 建 Custom Event 觸發條件與 GA4／Google Ads 轉換代碼；Google Ads 要設最終到達網址尾碼帶 UTM</td></tr>
   </table>
 </aside>
 
@@ -1094,7 +1082,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
 
 <script>
 /* C. Webflow 頁面自訂程式碼（Footer）原文 */
-/* 智齡 v8.8 通用落地頁：進場、市佔環、機構類型分頁、表單帶入、手機 sticky（數字卡由官網 Stats 元件與 Flowbase countup 處理） */
+/* 智齡 v8.9 通用落地頁：進場、市佔環、機構類型分頁、表單帶入、Google Ads 名單追蹤、手機 sticky（數字卡由官網 Stats 元件與 Flowbase countup 處理） */
 (function(){
 var d=document,W=window;
 var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1137,6 +1125,34 @@ qa('[data-ltc-tabs]').forEach(function(root){
 
 /* 分頁裡的預約按鈕：自動勾選表單的機構類型（v8.8 改成選項膠囊） */
 qa('[data-ltc-org]').forEach(function(w){w.addEventListener('click',function(){var v=w.getAttribute('data-ltc-org');qa('#ltc-demo-form input[name="機構類型"]').forEach(function(r){if(r.value===v)r.checked=true})})});
+
+/* Google Ads 名單追蹤（v8.9）
+   1. 表單帶 utm_source／utm_medium／utm_campaign／utm_term／utm_content 隱藏欄位：先讀網址，沒有就讀同一分頁先前存的值，業務在 Webflow 表單紀錄就看得到來源
+   2. 第一次輸入推 demo_form_start；Webflow 顯示成功訊息（.w-form-done）時推 generate_lead，GTM 用 Custom Event 觸發 GA4 與 Google Ads 轉換
+   依全站規則只送代碼：不送姓名、電話、Email、機構名稱或任何自由文字；不收 gclid（要收先確認 Cookie 同意的處理） */
+var form=d.getElementById('ltc-demo-form');
+if(form){
+  var UK=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'],utm={},saved={},qs=new URLSearchParams(location.search);
+  try{saved=JSON.parse(sessionStorage.getItem('ltc_utm')||'{}')||{}}catch(e){}
+  var fresh=UK.some(function(k){return qs.get(k)});
+  UK.forEach(function(k){var v=fresh?qs.get(k):saved[k];if(v)utm[k]=String(v).slice(0,120)});
+  if(fresh){try{sessionStorage.setItem('ltc_utm',JSON.stringify(utm))}catch(e){}}
+  UK.forEach(function(k){var h=d.createElement('input');h.type='hidden';h.name=k;h.setAttribute('data-name',k);h.value=utm[k]||'';form.appendChild(h)});
+  var ORG={'住宿型機構':'residential_care','日間照顧中心':'day_care','居家服務單位':'home_care','其他':'other'};
+  var SIZE={'49 以下':'under_50','50–99':'50_99','100–199':'100_199','200 以上':'200_plus','多據點／集團':'multi_site'};
+  var push=function(o){W.dataLayer=W.dataLayer||[];o.form_type='demo_request';o.form_id='ltc_demo_form';o.page_type='landing_page';W.dataLayer.push(o)};
+  var lead={};
+  form.addEventListener('input',function(){push({event:'demo_form_start'})},{once:true,passive:true});
+  form.addEventListener('submit',function(){
+    var t=form.querySelector('input[name="機構類型"]:checked'),z=form.querySelector('select[name="機構規模"]');
+    lead={solution_interest:ORG[t&&t.value]||'not_specified',org_size:SIZE[z&&z.value]||'not_specified'};
+  },true);
+  var wrap=form.closest('.w-form'),done=wrap&&wrap.querySelector('.w-form-done'),sent=false;
+  if(done){new MutationObserver(function(){
+    if(sent||getComputedStyle(done).display==='none')return;
+    sent=true;push({event:'generate_lead',solution_interest:lead.solution_interest||'not_specified',org_size:lead.org_size||'not_specified'});
+  }).observe(done,{attributes:true,attributeFilter:['style','class']})}
+}
 
 /* 手機 sticky：首屏與表單可見、輸入聚焦或 Cookie 橫幅顯示時隱藏 */
 var sticky=d.querySelector('[data-ltc-sticky]'),vis={},focus=false;

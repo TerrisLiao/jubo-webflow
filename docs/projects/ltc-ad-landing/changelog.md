@@ -110,3 +110,10 @@
   - staging：02:18:11 UTC 發布後讀回，5 個文字欄位 label 的 for 是空的；用自訂屬性補上後同輪重發（02:20:09 UTC）。兩次都在 curl 讀到新內容後恢復 Draft；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。
   - 驗證：curl 讀回欄位、選項、placeholder、label、連結、role、標章與 head／footer；Playwright 1440、820、iPhone 13、SE 無溢出，選項膠囊、標籤聚焦、必填檢查、分頁帶入正常。沒有送出測試資料。
   - Git：預覽與文件在本次 commit，無 PR。
+- 2026-12-15：v8.9 上線準備，「email一定要有，然後都請他蠻填單 我想要刻意追蹤這個google ad 成效 舊的可以刪除 然後幫我更新這個頁面的slug meta 等等資訊 還有名稱可以準備上線了」。已套用到 Draft 頁，沒有發布。
+  - 表單：電子郵件改必填（標籤改星號）；拿掉「想直接聊聊？」（代表號與 /contact 客戶經理連結），名單都走表單；7 個 `ltc6-book_direct*` class 刪除。
+  - 追蹤：footer 加 utm_* 5 個隱藏欄位、`demo_form_start` 與 `generate_lead` dataLayer 事件（只送代碼）。GTM 觸發條件與轉換代碼、Google Ads 最終到達網址尾碼待設定。
+  - 頁面設定：名稱「長照管理系統｜Google Ads 落地頁」、slug `ltc-system`（避開 demo／app／login／smc）、SEO title／description、OG title／description／image（全站預設分享圖）。
+  - IX3：刪除舊頁的三個 IX3；本頁也在範圍內的 11 個 Community Hero IX3 不動。
+  - 驗證：MCP 讀回 Designer、footer 與頁面設定；本機預覽 Playwright 測 utm 帶入與沿用、Email 必填、事件只送一次且不含個資、四種寬度無溢出。staging 未發布，GTM 與實際送出沒有測。
+  - Git：預覽與文件在本次 commit，無 PR。

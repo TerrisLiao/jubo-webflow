@@ -86,4 +86,9 @@
 | 2026-12-15 | v8.8：手機表單不再疊在照片上；介紹與步驟 → 表單 → 照片與說明 → 標章，成對欄位兩欄，≤479 只有聯絡人／職稱維持兩欄 | 採用 | v8.7 手機照片被卡片蓋住、欄位全寬顯得空；表單要緊接在錨點下方 | 手機隱藏照片 |
 | 2026-12-15 | v8.8：認證標章放 `/security` 認證區的 7 個（ISO 27001、27701、29191、13485、HIPAA、PDPA、PIPEDA），放在表單卡底部 | 採用 | Terris：「各項資安認證都可以放上去」；放在送出鈕附近，桌機左右欄高度也接近 | 只放 3 個 ISO；加上 Bluetooth（藍牙連線認證，不是資安） |
 | 2026-12-15 | 表單 label 的 `for` 用自訂屬性補上 | 採用 | WHTML 建的 FormBlockLabel 發布後輸出 `for=""`，元素設定沒有 for；自訂屬性重發後只輸出一個正確的 for | 把 input 包進 label；不處理 |
+| 2026-12-15 | v8.9：電子郵件改必填 | 採用 | Terris：「email一定要有」 | v8.8 電子郵件選填 |
+| 2026-12-15 | v8.9：拿掉「想直接聊聊？」（代表號與 /contact 客戶經理連結），名單都走表單；其專用 7 個 class 刪除 | 採用 | Terris：「都請他蠻填單 我想要刻意追蹤這個google ad 成效」，解讀為「都請他們填單」 | 表單旁放電話與 /contact 連結 |
+| 2026-12-15 | v8.9：Google Ads 名單追蹤放在本頁 footer：utm_* 隱藏欄位、`demo_form_start`、`generate_lead`（只送代碼，不收 gclid） | 採用（GTM 設定待做） | 全站 analytics 只追蹤合作表單，本頁送出原本沒有事件；不改全站 head；依全站規則不送個資與自由文字 | 改全站 analytics 的 allowedEvents；不追蹤 |
+| 2026-12-15 | v8.9：slug `ltc-system`；頁面名稱「長照管理系統｜Google Ads 落地頁」；SEO／OG 依站上格式，OG 圖用全站預設分享圖 | 採用 | Terris：「幫我更新這個頁面的slug meta 等等資訊 還有名稱」；slug 不能含 demo／app／login／smc（全站 pageType 會歸成 login_demo） | `weconnectcare`、草稿用 SEO title |
+| 2026-12-15 | v8.9：刪除舊頁的三個 IX3；同樣把本頁列入範圍的 11 個 Community Hero IX3 不動 | 採用 | Terris：「舊的可以刪除」；Community Hero 是社群頁在用的 | 保留 |
 | 2026-12-15 | 同意勾選框的 Webflow 自動標籤設成隱藏 | 採用 | 刪不掉（remove_element 回 internal error）；隱藏後不輸出 | 讓它顯示「個資同意」 |

@@ -2,8 +2,13 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
+| P0 | 發布 v8.9 到 staging 給 Terris 檢查（網址會變成 `/ltc-system`） | Terris 明確授權 | 待授權；v8.9 已套用到 Draft 頁（2026-12-15），本機預覽測過，staging 仍是 v8.8 |
+| P0 | 上線（production）：發布 www.jubo-health.com 與 jubo-health.com | Terris 明確授權；待確認清單處理完或接受 | 待授權；「可以準備上線了」不是發布授權。production 發布會帶上全站其他未發布的變更 |
+| P0 | GTM（`GTM-WMQG6WS`）設定 Google Ads 轉換：自訂事件 `generate_lead` 觸發條件、GA4 事件或 Google Ads 轉換代碼 | GTM 預覽模式送出一次測試表單看到代碼觸發；Google Ads 轉換動作狀態正常 | 待 Terris 或 GTM 負責人；頁面端 dataLayer 已就緒（v8.9 footer） |
+| P0 | Google Ads 設定最終到達網址尾碼帶 UTM（例 `utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_term={keyword}&utm_content={creative}`），最終網址用 `https://www.jubo-health.com/ltc-system` | 點廣告進站後表單的 utm 隱藏欄位有值 | 待 Terris |
+| — | v8.9：電子郵件必填、拿掉「想直接聊聊？」、footer 名單追蹤、頁面名稱／slug／SEO／OG、刪除舊頁三個 IX3 | Terris 指示 | 已完成（2026-12-15）：「email一定要有，然後都請他蠻填單 我想要刻意追蹤這個google ad 成效 舊的可以刪除 然後幫我更新這個頁面的slug meta 等等資訊 還有名稱可以準備上線了」。Designer 與頁面設定 MCP 讀回一致；本機預覽 Playwright 通過；未發布 |
 | P0 | Terris 在 staging 審 v8.8 預約表單：欄位分兩組（機構資訊、聯絡方式）、選項膠囊、7 個資安與隱私認證標章、桌機兩欄、手機單欄重排 | 回覆核可或修改意見 | 待審；2026-12-15 依回饋拿掉第三組「想先了解什麼」、放上資安頁的認證標章、拿掉所在縣市；Designer 已套用，staging 已發布（02:20:09 UTC），連結與截圖已交付 |
-| P0 | 業務確認表單欄位：Email 選填、床數／人數選項、方便來電時段，提交資料多出的欄位與通知信；以及頁面放代表號與 /contact 連結 | 業務回覆 | 待確認；欄位來源見 current-state「v8.8：預約表單」 |
+| P0 | 業務確認表單欄位：床數／人數選項、方便來電時段，提交資料多出的欄位（含 5 個 utm 欄位）與通知信；確認「都請他們填單」是否也要職稱、床數、時段必填 | 業務回覆 | 待確認；v8.9 電子郵件已改必填、代表號與 /contact 連結已拿掉；欄位來源見 current-state「v8.8：預約表單」「v8.9：上線準備」 |
 | — | v8.8 套用到 Draft 頁並發布 staging：選項膠囊（Radio）、7 個認證標章、placeholder、覆寫舊樣式值、head／footer | Terris 授權 | 已完成（2026-12-15）：Terris 授權「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」。僅 webflow.io，頁面已恢復 Draft；第一次發布（02:18:11 UTC）後發現 5 個文字欄位 label 的 for 是空的，補上後同輪重發（02:20:09 UTC），curl 與 Playwright 讀回通過 |
 | P0 | Terris 審 v8.7（含 v8.5）：手機首屏文案在上、真實系統畫面卡片牆在下與三個數字；Jubo AI 方格動畫；IoT 卡（logo 方格、40+ 家、查看 IoT 設備列表按鈕）；App／安心寶通知小卡；機構類型官網切換鈕；手機數字卡與 02～04 間距 | 回覆核可或修改意見 | 待審；Designer 已套用、staging 已發布（2026-12-14 09:14:37 UTC）；staging 手機截圖已交付。2026-12-15 Terris 回饋表單內容不夠、手機表單不好看 → v8.8 預覽 |
 | — | 發布 v8.7 到 staging | Terris 明確授權 | 已完成（2026-12-14）：Terris 授權「okay go staging」。僅 webflow.io，頁面已恢復 Draft；第一次發布（09:10:04）後發現 IoT 按鈕空格不見，改成不換行空格後同輪重發（09:14:37），Playwright 讀回通過 |
@@ -39,7 +44,7 @@
 | — | 手機首屏的 App 畫面換成較新的直式截圖（目前是 Hi 居服 APP 2022-03-25 的畫面） | 新截圖上傳素材庫並換掉裁切來源 | 不需要：v8.7 拿掉 v8.4 的手機畫面，改成卡片牆（見上方 P0） |
 | P1 | 每月線上講座卡換成不帶日期的三三分享會主視覺 | 卡片圖片不含特定日期 | 待素材；目前用 EP23 封面（asset `6b0e60cc6d6938be626a9b09`） |
 | P0 | 手動刪除舊頁「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」（`weconnectcare-v4-old`，Page ID `6b175d6e…`） | 頁面列表中已不存在；新頁不受影響 | 已完成（2026-12-14 確認）：list_pages 共 69 頁，沒有這頁；get_page_metadata 回 404；現行頁正常 |
-| P0 | 舊頁刪除後，檢查並刪除舊頁專用的三個 IX3：`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed` | Interactions 列表中已不存在 | 待 Terris 同意：2026-12-14 讀回三個都還在，範圍含現行頁，但現行頁沒有符合目標的元素；這次刪除被工作環境的權限檢查擋下，沒有刪。也可以在 Designer 的 Interactions 面板手動刪除 |
+| — | 舊頁刪除後，檢查並刪除舊頁專用的三個 IX3：`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed` | Interactions 列表中已不存在 | 已完成（2026-12-15）：Terris「舊的可以刪除」，三個都回 deleted:true。2026-12-14 曾被工作環境的權限檢查擋下 |
 | P0 | 在 Designer 確認機構類型下拉的 5 個選項 | 選項為請選擇機構類型／住宿型機構／日間照顧中心／居家服務單位／其他；分頁 CTA 帶入正常 | 待 Designer；API 讀不到 option |
 | P0 | 統一機構數 2,800+ 或 2,700 | 行銷／產品負責人確認，全站一致 | 待確認；v6 用 2,800+；見 reference/v5-數據來源.md |
 | P0 | 取得「交班 +50%」「改善報告 −90%」的依據或改寫 | PM 提供量測方式，或改為不含數字的說法 | 待確認；頁上已註明「實際成效依機構流程與使用方式而異」 |
