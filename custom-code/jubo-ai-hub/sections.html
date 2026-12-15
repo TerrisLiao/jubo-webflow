@@ -1,18 +1,26 @@
 <!--
-  Jubo AI 頁（影片敘事版）新增的區段。原 /ai/jubo-ai 的 N-Copilot、Jubo AI Suite、「同樣是 AI」、CTA 四段沿用官網原區段，不在這份檔案裡。
-  頁面順序見 build.py 的 FLOW。文案出處：現行 /ai/jubo-ai（逐字沿用），產品資料來自 CMS「AI 功能」。
+  Jubo AI 頁（沉浸式影片敘事版）新增的區段。原 /ai/jubo-ai 的 Jubo AI Suite、N-Copilot、CTA 三段沿用官網原區段，不在這份檔案裡。
+  頁面順序見 build.py 的 FLOW。產品目錄（section:products）與最近更新（section:updates）目前不放上頁面（Terris 2026-12-15：等 CMS 內容補齊再開），
+  原始碼留在這份檔案與 Webflow 的隱藏封存區。
 
-  section:film 是一段「影片」：桌機時整段釘在畫面上（一個舞台、五個場景），泡泡球是預先算好的影格序列，跟著捲動從待機 → 讀取 → 思考 → 產出；
-  手機、平板、減少動態或沒有 JS 時，五個場景就是由上到下的一般版面，每個場景放一張靜態的球。
+  section:film 是一段「影片」：桌機時整段釘在畫面上（一個舞台、六個場景），捲到哪個場景就切到那一幕；
+  每一幕的動態都照時間播放、不跟著捲動（Terris 2026-12-15：逐格跟捲動不自然）：泡泡球播放該狀態的循環影格，文字像對話式 AI 一樣逐字出現。
+  手機、平板、減少動態或沒有 JS 時，六個場景就是由上到下的一般版面，每個場景放一張靜態的球、所有文字直接顯示。
 
-  class 規則：先用官網既有 class（section_tag、gradient-headline、cta-button、category-tag、text-size-*、padding-*、container-*、section-header_wrapper…），
+  文案是原頁內容的摘要（Terris 2026-12-15：字太多，要精簡），不再逐字沿用。
+  首屏：只有 Jubo AI 標誌、標題與球；沒有 eyebrow、按鈕、往下捲提示，導覽列一開始收起（head.html）。
+
+  class 規則：先用官網既有 class（section_tag、gradient-headline、category-tag、text-size-*、padding-*、container-*、section-header_wrapper…），
   官網沒有的才用 jubo-ai-hub_ 開頭的新 class（樣式在 page.css）。
-  {{…}} 由 build.py 代入：{{ICON:n}} 原頁圖示、{{MEDIA}} 影格與靜態圖的位置、{{FRAMES}} 影格數、{{LIST:…}} Collection List。
+  {{…}} 由 build.py 代入：{{ICON:n}} 原頁圖示、{{MEDIA}} 球的影格與靜態圖的位置、{{CLIPS}} 每段循環的影格數、{{MARK}} 星芒標誌、{{LIST:…}} Collection List。
   data-hub-*：motion.js 的掛鉤。data-ix-*：IX3 互動掛鉤。data-hub-bind／data-hub-show：在 Webflow 綁定 CMS 欄位／條件顯示。
+    data-hub-slot="狀態"  這一幕的球播放哪一段循環（idle／read／think／answer）
+    data-hub-type         進場時逐字打出的文字（思考模式）；打到某一步的名稱時，那一步的卡片與步驟列跟著亮起
+    data-hub-step／data-hub-tab  一步一張卡／步驟列的一格；data-hub-row 比較表的一列；data-hub-pop 進場後一顆一顆跳出的標籤
 -->
 
 <!-- section:film -->
-<section class="section_ai-hub-film" data-hub="film" data-hub-frames="{{MEDIA}}frames/" data-hub-frame-count="{{FRAMES}}">
+<section class="section_ai-hub-film" data-hub="film" data-hub-frames="{{MEDIA}}" data-hub-clips="{{CLIPS}}">
   <div class="jubo-ai-hub_stage" data-hub-stage="">
     <div class="jubo-ai-hub_sky" aria-hidden="true">
       <div class="jubo-ai-hub_sky-wash"></div>
@@ -26,24 +34,55 @@
 
     <div class="jubo-ai-hub_scene" data-hub-scene="hero">
       <div class="jubo-ai-hub_scene-head">
-        <div class="section_tag" data-ix-intro="tag"><div class="text-size-tiny">Jubo AI</div></div>
+        <div class="jubo-ai-hub_logo" data-ix-intro="logo"><img class="jubo-ai-hub_logo-mark" src="{{MARK}}" alt="" width="248" height="120" loading="eager"><div class="jubo-ai-hub_logo-word">Jubo AI</div></div>
         <h1 class="jubo-ai-hub_title" data-ix-intro="title">讓 AI 真正理解<span class="gradient-headline">照護工作</span></h1>
-        <div class="jubo-ai-hub_actions" data-ix-intro="actions">
-          <a href="#ai-products" class="cta-button w-inline-block" data-button-animate=""><div class="cta-button_bg"></div><span class="btn-animate-chars__text" data-button-animate-chars="">看看有哪些產品</span></a>
-        </div>
       </div>
-      <div class="jubo-ai-hub_slot is-large" data-hub-slot="" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-idle.webp" alt="" width="720" height="720" loading="eager"></div>
-      <div class="jubo-ai-hub_hint"><div class="jubo-ai-hub_hint-line"></div><div class="text-size-small">往下捲，看資料怎麼變成產品</div></div>
+      <div class="jubo-ai-hub_slot is-large" data-hub-slot="idle" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-idle.webp" alt="" width="720" height="720" loading="eager"></div>
     </div>
 
     <div class="jubo-ai-hub_scene" data-hub-scene="statement">
-      <div class="jubo-ai-hub_slot is-small" data-hub-slot="" aria-hidden="true"></div>
-      <p class="jubo-ai-hub_statement" data-hub-words="">Jubo AI 建立在長照與醫護場域的實務資料、產品經驗與照護流程之上，將每天累積的照護紀錄、生命徵象、交班內容與家屬訊息，轉化為查詢、摘要、提醒、生成與洞察，協助照護團隊更快掌握重點，減少重複作業。</p>
-      <div class="jubo-ai-hub_chips">
+      <div class="jubo-ai-hub_slot is-small" data-hub-slot="idle" aria-hidden="true"></div>
+      <p class="jubo-ai-hub_statement" data-hub-words="">Jubo AI 為簡單而生<br>少一點文書，多一點照護。</p>
+      <div class="jubo-ai-hub_chips" data-hub-pop="">
         <div class="jubo-ai-hub_chip">彙整</div>
         <div class="jubo-ai-hub_chip">分析</div>
         <div class="jubo-ai-hub_chip">提醒</div>
         <div class="jubo-ai-hub_chip">追蹤</div>
+      </div>
+    </div>
+
+    <div class="jubo-ai-hub_scene" id="ai-why" data-hub-scene="compare">
+      <div class="jubo-ai-hub_scene-head">
+        <h2 class="jubo-ai-hub_scene-title">同樣是 AI<br><span class="gradient-headline">Jubo 特別在哪？</span></h2>
+      </div>
+      <div class="jubo-ai-hub_scene-mid">
+        <div class="jubo-ai-hub_side is-left">
+          <div class="jubo-ai-hub_versus">
+            <div class="jubo-ai-hub_versus-title">通用型 AI</div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row="">日常問答與文字整理</div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row="">背景要使用者自己提供</div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row="">資料來源與正確性較難控管</div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row="">偏向單次問答</div>
+          </div>
+        </div>
+        <div class="jubo-ai-hub_center">
+          <div class="jubo-ai-hub_slot" data-hub-slot="idle" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-idle.webp" alt="" width="720" height="720" loading="lazy"></div>
+        </div>
+        <div class="jubo-ai-hub_side">
+          <div class="jubo-ai-hub_versus is-jubo">
+            <div class="jubo-ai-hub_versus-title is-jubo">Jubo AI</div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">專為長照與護理情境設計</div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">串接機構資料與日常工作流程</div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">依系統資料生成，可檢核、可追溯</div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">嵌入產品與流程，成為工作輔助</div>
+          </div>
+        </div>
+      </div>
+      <div class="jubo-ai-hub_chips" data-hub-pop="">
+        <div class="jubo-ai-hub_chip">減少幻覺設計</div>
+        <div class="jubo-ai-hub_chip">個資合規</div>
+        <div class="jubo-ai-hub_chip">系統資料整合</div>
+        <div class="jubo-ai-hub_chip">專業人員主導</div>
       </div>
     </div>
 
@@ -58,12 +97,14 @@
             <div class="jubo-ai-hub_counter-num" data-hub-count="30">30</div>
             <div class="jubo-ai-hub_counter-unit">億+</div>
           </div>
-          <div class="jubo-ai-hub_counter-label">筆照護資料，來自每天累積的照護現場紀錄</div>
-          <p class="jubo-ai-hub_side-text">每一筆照護紀錄、生命徵象、交班內容與家屬訊息，都是照護現場真實工作留下的脈絡。</p>
+          <div class="jubo-ai-hub_counter-label">筆照護資料，來自每天的照護現場</div>
+          <div class="jubo-ai-hub_trace" data-hub-trace="">
+            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div>讀取資料</div></div>
+            <p class="jubo-ai-hub_trace-text" data-hub-type="">照護紀錄、生命徵象、交班紀錄、家訪紀錄、家屬訊息，都是現場留下的真實脈絡。</p>
+          </div>
         </div>
         <div class="jubo-ai-hub_center">
-          <div class="jubo-ai-hub_slot" data-hub-slot="" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-read.webp" alt="" width="720" height="720" loading="lazy"></div>
-          <div class="jubo-ai-hub_pill"><div class="jubo-ai-hub_pill-dot"></div><div data-hub-pill="讀取資料">讀取資料</div></div>
+          <div class="jubo-ai-hub_slot" data-hub-slot="read" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-read.webp" alt="" width="720" height="720" loading="lazy"></div>
         </div>
         <div class="jubo-ai-hub_side">
           <div class="jubo-ai-hub_cards">
@@ -103,11 +144,13 @@
           </div>
         </div>
         <div class="jubo-ai-hub_center">
-          <div class="jubo-ai-hub_slot" data-hub-slot="" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-think.webp" alt="" width="720" height="720" loading="lazy"></div>
-          <div class="jubo-ai-hub_pill"><div class="jubo-ai-hub_pill-dot"></div><div data-hub-pill="AI 正在思考">AI 正在思考</div></div>
+          <div class="jubo-ai-hub_slot" data-hub-slot="think" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-think.webp" alt="" width="720" height="720" loading="lazy"></div>
         </div>
         <div class="jubo-ai-hub_side">
-          <p class="jubo-ai-hub_side-lead">Jubo AI 將這些資料轉化為可查詢、可摘要、可提醒、可生成、可洞察的智慧能力。</p>
+          <div class="jubo-ai-hub_trace" data-hub-trace="">
+            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div>AI 正在思考</div></div>
+            <p class="jubo-ai-hub_trace-text" data-hub-type="">把每天的紀錄，變成快速查詢、自動摘要、異常提醒、內容生成與管理洞察。</p>
+          </div>
         </div>
       </div>
       <div class="jubo-ai-hub_foot" aria-hidden="true">
@@ -123,16 +166,25 @@
     </div>
 
     <div class="jubo-ai-hub_scene" data-hub-scene="answer">
-      <div class="jubo-ai-hub_center">
-        <div class="jubo-ai-hub_slot" data-hub-slot="" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-answer.webp" alt="" width="720" height="720" loading="lazy"></div>
-        <div class="jubo-ai-hub_pill"><div class="jubo-ai-hub_pill-dot"></div><div data-hub-pill="產出，交給人員確認">產出，交給人員確認</div></div>
+      <div class="jubo-ai-hub_scene-head">
+        <h2 class="jubo-ai-hub_scene-title">AI 協助整理與生成<br><span class="gradient-headline">最終判斷回到照護專業</span></h2>
       </div>
-      <p class="jubo-ai-hub_statement">每一項都說得出讀了哪些資料、產出什麼、由誰確認。</p>
-      <div class="jubo-ai-hub_foot is-open" aria-hidden="true">
-        <div class="jubo-ai-hub_tabs">
-          <div class="jubo-ai-hub_tab" data-hub-tab="">讀取的資料</div>
-          <div class="jubo-ai-hub_tab" data-hub-tab="">產出</div>
-          <div class="jubo-ai-hub_tab" data-hub-tab="">人員確認</div>
+      <div class="jubo-ai-hub_scene-mid">
+        <div class="jubo-ai-hub_side is-left">
+          <div class="jubo-ai-hub_trace" data-hub-trace="">
+            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div>產出，交給人員確認</div></div>
+            <p class="jubo-ai-hub_trace-text" data-hub-type="">每一項都說得出：讀取的資料、產出、人員確認。</p>
+          </div>
+        </div>
+        <div class="jubo-ai-hub_center">
+          <div class="jubo-ai-hub_slot" data-hub-slot="answer" aria-hidden="true"><img class="jubo-ai-hub_still" src="{{MEDIA}}orb-answer.webp" alt="" width="720" height="720" loading="lazy"></div>
+        </div>
+        <div class="jubo-ai-hub_side">
+          <div class="jubo-ai-hub_tabs is-stack" aria-hidden="true">
+            <div class="jubo-ai-hub_tab is-step" data-hub-tab="">讀取的資料</div>
+            <div class="jubo-ai-hub_tab is-step" data-hub-tab="">產出</div>
+            <div class="jubo-ai-hub_tab is-step" data-hub-tab="">人員確認</div>
+          </div>
         </div>
       </div>
     </div>

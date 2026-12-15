@@ -4,18 +4,21 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
-| P0 | 選定球與動畫的配色 | Terris | 六組擇一（A Jubo 青／B 官網青藍紫／C 青＋粉／D 珍珠白／E 晨光／F 淡紫），或指出要調的地方 | 待 Terris 決定；比較圖 2026-12-15 已交付；Draft 目前是 A。各組設定見資料夾 README「配色」 |
-| P0 | 配色定案後重算並換上正式影格 | Claude（Terris 選定後） | 用 Blender 以定案配色重算（約 1 小時）或沿用後製版；上傳影格、更新 `webflow-assets.json`、樣式與頁面程式碼；讀回 | 待配色定案。目前的影格是後製換色，不是重算 |
-| P0 | 在 Designer 預覽目視影片敘事版並測真機 | Terris | 釘住的五個場景、球的影格、玻璃卡、兩個 Collection List、IX3 進場；真機與 Safari 的流暢度 | 待辦；Claude 無法看 Designer 畫布，只做了讀回與本機預覽驗收 |
-| P1 | 決定 Webflow Assets 要不要建資料夾收納球的影格 | Terris | 建立資料夾並移入 234 個檔案，或維持在根目錄 | 待決定；資料夾建立後不能用 API 刪除，所以沒有先建 |
-| P1 | 清掉前一版 Hub 留下、已沒有元素使用的 `jubo-ai-hub_*` 樣式（約 130 個） | 未認領 | Style Manager 清除未使用樣式；先確認不影響其他頁 | 待辦；2026-12-15 只刪了與新版同名的 15 個 |
+| P0 | **沉浸式循環版：依 Terris 2026-12-15 的回饋改 Draft `/ai/jubo-ai-v2`** | Claude | 球改為四段循環、首屏只留標誌與標題並隱藏導覽列、一句話＋四個標籤、比較幕、思考模式打字、產品清單與最新進展隱藏；逐項讀回；未 Publish | 進行中 2026-12-15：Draft 的結構、樣式與 IX3 已改並讀回；影格還在算與上傳，頁面程式碼尚未更換。見 [現況](current-state.md) 與 [決策](decisions.md)；未發布 |
+| P0 | 確認這一版裡 Claude 自己做的判斷 | Terris | 各幕的小標要不要也拿掉；原頁的 Jubo AI Suite 與 N-Copilot 兩段要不要留；開場白「Jubo AI 為簡單而生／少一點文書，多一點照護。」與四個標籤、比較幕的用字 | 待 Terris 回覆 |
+| P1 | 產品清單與最新進展內容齊了之後重新開啟 | Terris／未認領 | 在 Designer 把兩段的顯示打開；CMS 11 筆經產品線確認；把三張思考過程小圖換成新的 `jubo-ai-orb-loop-*-s` | 待辦；兩段目前設為隱藏，元素、Collection List 與綁定都留著 |
+| P0 | 選定球與動畫的配色 | Terris | 六組擇一（A Jubo 青／B 官網青藍紫／C 青＋粉／D 珍珠白／E 晨光／F 淡紫），或指出要調的地方 | 完成 2026-12-15：**A Jubo 青**（Terris：「The current color in the draft is perfect」） |
+| P0 | 配色定案後重算並換上正式影格 | Claude | 上傳影格、更新 `webflow-assets.json`、樣式與頁面程式碼；讀回 | 完成 2026-12-15：球改成四段循環時整批重算並換上（見下一列）。顏色仍是原始算圖經 `grade.py teal` 後製換色，不是在 Blender 裡直接用青色材質算 |
+| P0 | 在 Designer 預覽目視沉浸式循環版並測真機 | Terris | 進頁時導覽列隱藏、首屏標誌與標題、六幕的切換與球的循環是否順、思考模式的打字、IX3 進場；真機與 Safari 的流暢度 | 待辦；Claude 無法看 Designer 畫布，只做了讀回與本機預覽驗收 |
+| P1 | 決定 Webflow Assets 要不要建資料夾收納球的影格，以及要不要刪掉前一版的檔案 | Terris | 建立資料夾並移入，或維持在根目錄；前一版留下、面板上仍叫 `jubo-ai-orb-teal-*` 的 190 個檔可刪 | 待決定；資料夾建立後不能用 API 刪除，所以沒有先建。**刪檔時看面板顯示的名稱，不要看網址**：網址含 `jubo-ai-orb-teal-0172`–`0215` 的 44 個檔是現在的光芒段（面板名稱 `jubo-ai-orb-loop-burst-*`），見資料夾 README |
+| P1 | 清掉前幾版留下、已沒有元素使用的 `jubo-ai-hub_*` 樣式（約 140 個） | 未認領 | Style Manager 清除未使用樣式；先確認不影響其他頁 | 待辦；含這一版拿掉的 `_actions`、`_hint`、`_pill`、`_side-text` 等 |
 | P0 | **依新參考研究製作工具並重做 Jubo AI 動畫（玻璃泡泡思考球＋標誌收尾段）** | Claude | 與參考並排對照；四個狀態；最後一格為未變形的正式標誌 | 完成第一版 2026-12-15：Blender 影片（`custom-code/brand/jubo-ai/blender/`）與即時 WebGL 版（`custom-code/jubo-ai-hub/orb.js`）；待 Terris 看過回饋 |
 | P0 | 決定思考球在頁面上的用法 | Terris | 三選一或混用：Blender 影片迴圈、捲動逐格播放、即時 WebGL 版 | 完成 2026-12-15：Terris 看過「捲動逐格播放」的預覽後同意，已照這個做法寫入 Draft |
 | P0 | 決定影格序列放哪裡（227 張 WebP，約 1.7 MB） | Claude | Webflow Assets，或同意放進 repo 由 jsDelivr 提供 | 完成 2026-12-15：放 Webflow Assets（不把素材放進 repo），由 `webflow-assets.json` 的清單載入；234 個檔案 MD5 比對相同 |
 | P1 | 實測 Rive 命令列工具（RML → `.riv`） | Claude（Terris 核准主機後） | 能在雲端環境編出 `.riv` 並算出截圖；做一版標誌的狀態機 | 待辦；需先開放 `releases.rive.app` |
 | P0 | **新版 Jubo AI 頁：Quiet 質感＋玻璃與漸層＋雕琢的思考球＋影片式敘事（本機預覽）** | Claude | 原頁內容與邏輯保留；思考球有待機、讀取、思考、回答四個狀態；桌機釘選、手機順向、減少動態、無 JavaScript 皆可讀；驗收腳本通過 | 本機預覽完成 2026-12-15（影片敘事版）；[`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)；驗收結果見 current-state。**待 Terris 看預覽與示範影片後回饋** |
 | P0 | **拆解 Jubo AI 標誌並製作標誌動畫** | Claude | 零件帶 `data-part`；進場、待機、思考、回答四個狀態；結束畫面為正式標誌；逐格檢查 | 完成 2026-12-15（本機）；`custom-code/brand/jubo-ai/logo-motion.*`；字標暫用 N.Copilot。**Terris 表示不喜歡這個平面版，方向改為 Blender 版** |
-| P0 | 提供 Jubo AI 字標的 `.ai`（已轉外框） | Terris | 收到後換進 `build_logo_motion.py` 重跑 | 待 Terris 提供 |
+| P0 | 提供 Jubo AI 字標的 `.ai`（已轉外框） | Terris | 收到後換掉首屏暫代的 Poppins 文字字標（一張圖即可），並換進 `build_logo_motion.py` 重跑 | 待 Terris 提供；首屏現在是正式星芒＋暫代文字 |
 | P1 | 修正 `custom-code/brand/n-copilot/n-copilot-horizontal.svg`（少了下翼、i 的點是純黑） | 未認領 | 以 `N-Copilot_Logo_final_op.ai` 重新轉出並與原稿比對 | 待 Terris 決定；2026-12-15 發現，既有問題 |
 | P0 | **重做 Jubo AI 頁：官網元件＋contentarchitecture.dev 的走讀敘事，原頁內容全部保留（本機預覽）** | Claude | class 與原頁文字檢查通過；桌機釘選、平板手機一般捲動、減少動態、無 JavaScript 驗收；不動 Webflow | 完成 2026-12-15，同日由影片敘事版取代（Terris 要求換方向）；走讀版原始碼在 commit `7a961a9` |
 | P0 | 確認影片敘事版的方向、Section Flow 與預覽 | Terris | 回覆可以進 Designer，或指出要改的地方（整體淡紫的色調、置中排版、球的用法） | 完成 2026-12-15：同意方向；要求標誌不當 eyebrow、球與動畫改 Jubo 的顏色並給選項、先做到 Webflow |

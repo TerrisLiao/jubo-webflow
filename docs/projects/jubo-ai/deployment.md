@@ -2,6 +2,8 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
+| Webflow Designer（沉浸式循環版，Draft `/ai/jubo-ai-v2`） | **進行中，未 Publish。** 新影片段 `4defb0be-…0741`（六幕）已寫入；前一版影片段 `a5835005-…ad5e` 移除；產品段 `c2cfd64a-…e034` 與最新進展 `723f0bd8-…d2e` 設為隱藏；原比較段 `4a3df20f-…23c5` 移進 legacy archive，錨點改 `ai-why-legacy`；15 個新樣式、`.jubo-ai-hub_statement` 更新；IX3 `i-aaaf8f07` 更新。**head／footer 程式碼尚未更換（仍是 `motion.js@947a260` 的捲動逐格版）** | 2026-12-15 | 影片段 197 個元素讀回與原始碼一致；樣式與 IX3 讀回。畫布未目視 |
+| Webflow Assets（沉浸式循環版） | **進行中。** 已上傳 `jubo-ai-mark.svg`、`jubo-ai-orb-loop-idle-0000…0095.webp`、`jubo-ai-orb-loop-idle.webp`；光芒段 44 格因內容相同回到既有的 `jubo-ai-orb-teal-0172…0215`（面板顯示名稱被改為 `jubo-ai-orb-loop-burst-0000…0043`）。其餘三段循環尚未上傳。沒有建資料夾、沒有刪除或壓縮任何 Asset | 2026-12-15 | 142 個檔從 CDN 抓回，MD5 與本機相同 |
 | Git（影片敘事版：文字 eyebrow、Jubo 青、Webflow Assets 清單） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR。`motion.js` 固定於 `947a260`（`947a260b5822fcc530f1518a54657dc4db5fa272`）；之後的提交只改 `build.py`、README 與文件 | 2026-12-15 | jsDelivr 上 `947a260` 的 `motion.js` 與 repo 逐位元組相同；SRI `sha384-i5M5QliR4DDen+/cVzBcgTykWzHz9ZW9K94hCPfsd7btV4UZGytTVFErpFlvNkN2` |
 | 本機瀏覽器（同上，影格來自 Webflow CDN） | `tools/verify-jubo-ai-hub.js` 十項全過（1440×900、1920×1080、1366×680、1024×768、1280×720 釘選；820×1180、390×844、360×640 一般捲動；減少動態；無 JavaScript） | 2026-12-15 | 建置參數 `--manifest webflow-assets.json --cdn 947a260`。第一次執行有一項因第三方腳本的 console 錯誤（本機檔案來源的 CORS）失敗，重跑兩次全過。IX3 與 Collection List 仍是預覽內的模擬 |
 | Webflow Assets | 上傳 234 個檔案到根目錄：`jubo-ai-orb-teal-0000…0226.webp`（影格）與 `jubo-ai-orb-teal-orb-{idle,read,think,answer,read-s,think-s,answer-s}.webp`（靜態圖）。沒有建資料夾、沒有刪除或壓縮任何既有 Asset | 2026-12-15 | 234 個檔案從 `cdn.prod.website-files.com` 抓回，MD5 全部與本機相同；id 與網址記在 `custom-code/jubo-ai-hub/webflow-assets.json` |

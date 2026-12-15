@@ -1,9 +1,10 @@
-/*! Jubo AI 頁（影片敘事版）動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
- * 泡泡球是預先算好的影格序列（Blender，見 custom-code/brand/jubo-ai/blender/），畫在 2D canvas 上：
- *   桌機（data-hub-mode="pin"）：整段釘住，捲動進度決定場景、球的位置與影格（待機 → 讀取 → 思考 → 產出）。
- *   其餘（"flow"）：一般捲動的版面，每個場景的球在看得到時各自播放自己那一段；減少動態時只有靜態圖。
- * 不載入任何函式庫、不碰 Lenis 與 Slater：捲動進度直接由區段位置算出，只在看得到時才跑 requestAnimationFrame。
- * 沒有 JS 或影格載入失敗時，頁面是完整的靜態版面（每個場景一張靜態的球、全部清單與產品說明）。
+/*! Jubo AI 頁（沉浸式影片敘事版）動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
+ * 泡泡球是預先算好的循環影格（Blender，見 custom-code/brand/jubo-ai/blender/）：四個狀態各一段 4 秒的無縫循環，四段同相位，
+ * 另有一段只播一次的「迸發」。畫在 2D canvas 上，一律照時間播放，不跟著捲動走：
+ *   桌機（data-hub-mode="pin"）：整段釘住，捲動只決定「現在是哪一幕」。換幕時球滑到新位置、溶接到那一幕的循環，文字照時間出場。
+ *   其餘（"flow"）：一般捲動的版面，每個場景的球在看得到時播放自己的循環，文字在捲到時出場一次；減少動態時只有靜態圖、文字直接顯示。
+ * 不載入任何函式庫、不碰 Lenis 與 Slater：只讀區段位置決定哪一幕，只在看得到時才跑 requestAnimationFrame。
+ * 沒有 JS 或影格載入失敗時，頁面是完整的靜態版面（每個場景一張靜態的球、全部文字）。
  * 狀態集中在下方的 state；DOM 只透過 data-hub-* 屬性、少數 CSS 變數與 inline transform 反映狀態。 */
 (function () {
   'use strict';
@@ -18,11 +19,11 @@
   function $(s, el) { return (el || doc).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function smooth(t, a, b) { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
   function onChange(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
   function flag(el, name, on) { if (on) el.setAttribute(name, ''); else el.removeAttribute(name); }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function setVar(el, name, v) { if (el['_' + name] !== v) { el['_' + name] = v; if (v === null) el.style.removeProperty(name); else el.style.setProperty(name, v); } }
   function press(el, fn) {
     el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', fn);
@@ -32,67 +33,264 @@
   var state = {
     mode: 'flow',                 // 'pin'（桌機釘住）或 'flow'（一般捲動）
     reduced: mqReduced.matches,
-    p: 0,                         // 影片段的捲動進度 0–1
-    scene: 'hero',                // 目前的場景
-    frame: -1,                    // 畫面上的影格
-    loaded: 0,                    // 已載入的影格數
+    idx: -1,                      // 釘住時目前是第幾幕
+    scene: '',                    // 目前的場景名稱
+    orb: '',                      // 釘住的球正在播放（或正要溶接過去）的狀態
+    nav: html.getAttribute('data-hub-nav') === 'hide' ? 'hide' : 'show',
+    ready: {},                    // 已載入完成的循環
+    drawn: 0,                     // 已畫出的畫面數（驗收用）
     filter: 'all',
     current: null                 // 目前選取的產品項目
   };
 
   /* ------------------------------------------------------------------ *
-   * 影片的時間表。進度 p 是整段釘住區的 0–1。
-   *   TL    每個場景出現的區間
-   *   KEYS  進度 → 影格（影片：0–36 待機，37–97 讀取，100–167 思考，169–200 迸發，200–226 收成品牌星芒）
-   *   SEG   一般捲動時，每個場景各自播放的影格區間
+   * 循環影格：每段全部載入後才播放；播放時只把接下來幾格解碼成 ImageBitmap，畫過的就釋放
    * ------------------------------------------------------------------ */
-  var TL = { hero: [0, 0.085], statement: [0.115, 0.255], data: [0.285, 0.525], think: [0.555, 0.785], answer: [0.815, 1.01] };
-  var KEYS = [[0, 0], [0.255, 36], [0.30, 60], [0.50, 94], [0.57, 122], [0.77, 164], [0.815, 172], [0.86, 190], [0.91, 212], [1, 224]];
-  var SEG = { hero: [0, 36], data: [62, 94], think: [122, 164], answer: [172, 224] };
+  var FPS = 24;            // 影格的算圖幀率；畫面更新率更高時，相鄰兩格依時間混合，動起來不會一格一格跳
+  var AHEAD = 6;           // 預先解碼的格數
+  var CROP = 0.94;         // 靜態圖與小畫布取影格中央的正方形，邊長佔影格高度的比例
   var BUBBLE = { cy: 0.5056, r: 0.296 };   // 球心與半徑，佔影格高度的比例（算圖量出來的）
-  var CROP = 0.94;                         // 靜態圖與小畫布取影格中央的正方形，邊長佔影格高度的比例
-
-  var stage = $('[data-hub-stage]', film), host = $('[data-hub-orb]', film), nav = $('.section_nav');
-  var scenes = $$('[data-hub-scene]', film).map(function (el) {
-    var name = el.getAttribute('data-hub-scene'), t = TL[name] || [0, 0];
-    return { el: el, name: name, a: t[0], b: t[1], on: false, step: -2, o: null,
-      slot: $('[data-hub-slot]', el), steps: $$('[data-hub-step]', el), tabs: $$('[data-hub-tab]', el),
-      fill: $('[data-hub-fill]', el), pill: $('[data-hub-pill]', el), words: $('[data-hub-words]', el), count: $('[data-hub-count]', el), chars: 0 };
+  // 影格的位置：預設是 data-hub-frames 資料夾下的 <段名>/0000.webp…。放在 Webflow Assets 時每張的網址都不同，
+  // 由頁尾程式碼先給 window.JUBO_AI_ORB = { base, name, clips: { 段名: 'id,id,…' } }（網址是 base + id + '_' + name + 段名 + '-0000.webp'）。
+  // Webflow 以檔案內容去重：內容跟舊檔相同的影格會沿用舊檔的檔名，這種段落另外在 files: { 段名: [檔名前綴, 起始編號] } 註明。
+  var MAN = window.JUBO_AI_ORB && window.JUBO_AI_ORB.clips ? window.JUBO_AI_ORB : null;
+  var BASE = film.getAttribute('data-hub-frames') || '';
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var clips = {};
+  (film.getAttribute('data-hub-clips') || '').split(',').forEach(function (part) {
+    var m = /^\s*([a-z]+):(\d+)\s*$/.exec(part); if (!m) return;
+    var ids = MAN && MAN.clips[m[1]] ? String(MAN.clips[m[1]]).split(',') : null;
+    if (MAN && !ids) return;
+    var f = MAN && MAN.files && MAN.files[m[1]];
+    clips[m[1]] = { name: m[1], n: ids ? ids.length : +m[2], ids: ids, file: f ? f[0] : MAN ? MAN.name + m[1] + '-' : '', off: f ? +f[1] || 0 : 0, loop: m[1] !== 'burst', img: [], ok: 0, asked: false, ready: false, bmp: {}, wait: {}, used: 0 };
   });
+  var HAS = !!clips.idle && !saveData;
+  function frameUrl(c, i) { var n = ('000' + (i + c.off)).slice(-4) + '.webp'; return c.ids ? MAN.base + c.ids[i] + '_' + c.file + n : BASE + c.name + '/' + n; }
+  var queue = [], inflight = 0;
+  function loadFrame(c, i) {
+    var im = new Image(); inflight++; im.decoding = 'async';
+    im.onload = function () { c.img[i] = im; inflight--; if (++c.ok === c.n) { c.ready = true; state.ready[c.name] = true; kick(); } pump(); };
+    im.onerror = function () { inflight--; pump(); };
+    im.src = frameUrl(c, i);
+  }
+  function pump() { while (inflight < 8 && queue.length) { var q = queue.shift(); loadFrame(q[0], q[1]); } }
+  function want(name, first) {
+    var c = clips[name]; if (!c || !HAS) return;
+    if (!c.asked) { c.asked = true; for (var i = 0; i < c.n; i++) queue.push([c, i]); }
+    if (first) { var mine = [], rest = []; queue.forEach(function (q) { (q[0] === c ? mine : rest).push(q); }); queue = mine.concat(rest); }   // 眼前這一幕要用的先載
+    pump();
+  }
+  var canBitmap = typeof createImageBitmap === 'function', tickId = 0;
+  function decode(c, i) {
+    c.wait[i] = 1;
+    createImageBitmap(c.img[i]).then(function (b) { delete c.wait[i]; c.bmp[i] = b; }, function () { delete c.wait[i]; c.bmp[i] = c.img[i]; });
+  }
+  function ensure(c, k) {                        // 接下來幾格先解碼；視窗外的釋放
+    var i, j, d;
+    for (j = 0; j <= AHEAD; j++) {
+      i = c.loop ? (k + j) % c.n : Math.min(k + j, c.n - 1);
+      if (c.bmp[i] || c.wait[i] || !c.img[i]) continue;
+      if (canBitmap) decode(c, i); else c.bmp[i] = c.img[i];
+    }
+    for (var key in c.bmp) {
+      i = +key; d = c.loop ? (i - k + c.n) % c.n : i - k;
+      if (c.loop ? (d > AHEAD + 1 && d < c.n - 1) : (d < -1 || d > AHEAD + 1)) release(c, i);
+    }
+  }
+  function release(c, i) { var b = c.bmp[i]; if (b && b.close) b.close(); delete c.bmp[i]; }
+  function sweep() { for (var n in clips) { var c = clips[n]; if (c.used < tickId - 90) for (var key in c.bmp) release(c, +key); } }
 
   /* ------------------------------------------------------------------ *
-   * 影格：依需要排隊載入，畫的時候取最近一張已載入的
+   * 畫面：一張 canvas 播放某個狀態的循環，換狀態時溶接。釘住的大球與一般捲動時每個場景的小球都是同一套
+   *   a 是底層、b 是正在溶入的那一層；循環的格數由全域時間決定，所以所有循環、所有畫面永遠同相位
    * ------------------------------------------------------------------ */
-  // 影格的位置：預設是 data-hub-frames 資料夾下的 0000.webp、0001.webp…。放在 Webflow Assets 時每張的網址都不同，
-  // 由頁尾程式碼先給 window.JUBO_AI_ORB = { base, name, ids }，ids 依影格順序排列（網址是 base + id + '_' + name + 0000.webp）。
-  var MAN = window.JUBO_AI_ORB || null;
-  if (MAN && typeof MAN.ids === 'string') MAN.ids = MAN.ids.split(',');
-  if (MAN && !(MAN.ids && MAN.ids.length)) MAN = null;
-  var BASE = film.getAttribute('data-hub-frames') || '', COUNT = MAN ? MAN.ids.length : parseInt(film.getAttribute('data-hub-frame-count'), 10) || 0;
-  function frameUrl(i) { var n = ('000' + i).slice(-4) + '.webp'; return MAN ? MAN.base + MAN.ids[i] + '_' + MAN.name + n : BASE + n; }
-  var frames = new Array(COUNT), ok = new Uint8Array(COUNT), asked = new Uint8Array(COUNT), queue = [], inflight = 0, dirty = false;
-  function load(i) {
-    var im = new Image(); inflight++;
-    im.onload = function () { frames[i] = im; ok[i] = 1; state.loaded++; inflight--; dirty = true; pump(); kick(); };
-    im.onerror = function () { inflight--; pump(); };
-    im.src = frameUrl(i);
+  function Screen(canvas, crop) { this.c = canvas; this.x = canvas.getContext('2d'); this.crop = crop; this.a = null; this.b = null; this.t0 = 0; this.dur = 0; this.snap = null; this.target = ''; this.going = ''; this.burst = false; this.chain = false; this.warm = 0; }
+  function blit(scr, im, alpha) {
+    var x = scr.x, W = scr.c.width, H = scr.c.height;
+    x.globalAlpha = alpha;
+    if (scr.crop) { var side = im.height * CROP; x.drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, W, H); }
+    else x.drawImage(im, 0, 0, W, H);
   }
-  function pump() { while (inflight < 6 && queue.length) load(queue.shift()); }
-  function want(a, b, stride) { for (var i = a; i <= b && i < COUNT; i += stride || 1) if (!asked[i]) { asked[i] = 1; queue.push(i); } pump(); }
-  function nearest(i) {
-    if (ok[i]) return i;
-    for (var d = 1; d < COUNT; d++) { if (i - d >= 0 && ok[i - d]) return i - d; if (i + d < COUNT && ok[i + d]) return i + d; }
-    return -1;
+  function paint(scr, s, w, now) {
+    if (s.frozen) { scr.x.globalAlpha = w; scr.x.drawImage(scr.snap, 0, 0); return; }
+    var c = s.clip, f = c.loop ? (now / 1000 * FPS) % c.n : Math.min(Math.max(0, now - s.t0) / 1000 * FPS, c.n - 1);
+    var k = Math.floor(f), fr = f - k, k1 = c.loop ? (k + 1) % c.n : Math.min(k + 1, c.n - 1);
+    c.used = tickId; ensure(c, k);
+    var A = c.bmp[k] || c.img[k], B = c.bmp[k1] || c.img[k1];
+    if (!A) return;
+    // 兩格依時間混合，再以 w 疊在底層上：先畫 A（a1），再畫 B（a2），合起來正好是 w·((1−fr)·A + fr·B)
+    var a2 = B && k1 !== k ? w * fr : 0, a1 = a2 < 1 ? w * (a2 ? 1 - fr : 1) / (1 - a2) : 0;
+    blit(scr, A, a1); if (a2 > 0.004) blit(scr, B, a2);
   }
-  function wantAll() { want(0, 36, 2); want(37, COUNT - 1, 6); want(0, COUNT - 1, 3); want(0, COUNT - 1, 1); }
+  function freeze(scr) {                         // 溶接到一半又換目標：把畫面上的樣子凍結下來當起點，不會跳一下
+    if (!scr.snap) { scr.snap = doc.createElement('canvas'); scr.snap.width = scr.c.width; scr.snap.height = scr.c.height; }
+    scr.snap.getContext('2d').drawImage(scr.c, 0, 0);
+    scr.a = { frozen: true }; scr.b = null;
+  }
+  function warm(c, now) {                        // 換過去之前先把眼前兩格解碼好，第一格就不必在畫的當下同步解碼（那會卡一下）
+    if (!canBitmap) return true;
+    var k = c.loop ? Math.floor(now / 1000 * FPS) % c.n : 0, k1 = c.loop ? (k + 1) % c.n : Math.min(1, c.n - 1);
+    c.used = tickId; ensure(c, k);
+    return !!c.bmp[k] && !!c.bmp[k1];
+  }
+  function show(scr, name, now, dur) {
+    var c = clips[name]; if (!c || !c.ready) return false;
+    if (!warm(c, now)) { if (!scr.warm) scr.warm = now; if (now - scr.warm < 250) return false; }   // 最多等四分之一秒
+    scr.warm = 0;
+    if (!scr.a) { scr.a = { clip: c, t0: now }; return true; }
+    if (scr.b) freeze(scr);
+    scr.b = { clip: c, t0: now }; scr.t0 = now; scr.dur = dur;
+    return true;
+  }
+  function tickScreen(scr, now) {
+    var t = scr.target;
+    if (t && scr.going !== t) {
+      if (t === 'answer' && scr.burst && scr.a && clips.burst && clips.burst.ready && clips.answer && clips.answer.ready) { if (show(scr, 'burst', now, 300)) { scr.going = t; scr.chain = true; } }
+      else if (show(scr, t, now, 700)) { scr.going = t; scr.chain = false; }
+      else want(t, true);
+    }
+    if (!scr.a) return false;
+    if (scr.chain) {                             // 迸發播完前一點開始溶進品牌星芒的循環
+      var top = scr.b || scr.a;
+      warm(clips.answer, now);                   // 迸發還在播的時候，接在後面的循環先解碼好
+      if (top.clip === clips.burst && !(scr.b && scr.a.clip === clips.burst) && (now - top.t0) / 1000 * FPS >= clips.burst.n - 1 - 0.45 * FPS) {
+        if (scr.b) freeze(scr);
+        scr.b = { clip: clips.answer, t0: now }; scr.t0 = now; scr.dur = 450; scr.chain = false;
+      }
+    }
+    paint(scr, scr.a, 1, now);
+    if (scr.b) { var w = smooth((now - scr.t0) / scr.dur); paint(scr, scr.b, w, now); if (w >= 1) { scr.a = scr.b; scr.b = null; } }
+    scr.x.globalAlpha = 1;
+    return true;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 場景與每一幕的時間表（單位：秒，從進到那一幕算起）
+   * ------------------------------------------------------------------ */
+  var stage = $('[data-hub-stage]', film), host = $('[data-hub-orb]', film), nav = $('.section_nav');
+  var scenes = $$('[data-hub-scene]', film).map(function (el, i) {
+    var slot = $('[data-hub-slot]', el);
+    return { el: el, name: el.getAttribute('data-hub-scene'), i: i, on: false, t0: 0, playing: false, seen: false, step: -2, base: null, o: null,
+      slot: slot, orb: (slot && slot.getAttribute('data-hub-slot')) || 'idle',
+      steps: $$('[data-hub-step]', el), tabs: $$('[data-hub-tab]', el), fill: $('[data-hub-fill]', el),
+      words: $('[data-hub-words]', el), count: $('[data-hub-count]', el), type: $('[data-hub-type]', el), trace: $('[data-hub-trace]', el),
+      rows: $$('[data-hub-row]', el), pops: $$('[data-hub-pop]', el), chars: 0, spans: [], sched: [], keyAt: [], typeAt: 0.6, typeEnd: 0, popAt: 0.4, end: 1 };
+  });
+  function spanify(el) {                         // 每個字（英數字以一個詞為單位）包成 span，--i 是第幾個；換行（br）留著
+    var frag = doc.createDocumentFragment(), tokens = [], spans = [], text = '';
+    Array.prototype.forEach.call(el.childNodes, function (node) {
+      if (node.nodeType !== 3) { frag.appendChild(node.cloneNode(true)); text += node.textContent; return; }
+      var part = node.nodeValue.replace(/\s+/g, ' ');
+      (part.match(/[A-Za-z0-9]+ ?|[\s\S]/g) || []).forEach(function (tk) {
+        var s = doc.createElement('span'); s.textContent = tk; s.style.setProperty('--i', tokens.length); frag.appendChild(s); tokens.push(tk); spans.push(s);
+      });
+      text += part;
+    });
+    el.textContent = ''; el.appendChild(frag);
+    return { text: text, tokens: tokens, spans: spans };
+  }
+  scenes.forEach(function (sc) {
+    if (sc.words) sc.chars = spanify(sc.words).tokens.length;
+    if (sc.type) {
+      // 打字的節奏：中文一個字約 50 毫秒、英數一個詞 70 毫秒，逗號頓號停一下、句號破折號停久一點；用固定的亂數讓每次都一樣
+      var sp = spanify(sc.type), t = 0, seed = 7, offs = [], pos = 0;
+      sc.spans = sp.spans;
+      sp.tokens.forEach(function (tk) {
+        seed = (seed * 9301 + 49297) % 233280;
+        t += /[A-Za-z0-9]/.test(tk) ? 0.07 : 0.034 + 0.03 * seed / 233280;
+        sc.sched.push(t); pos += tk.length; offs.push(pos);
+        if (/[，、]/.test(tk)) t += 0.16; else if (/[。：；—？！]/.test(tk)) t += 0.26;
+      });
+      sc.typeEnd = t;
+      // 打到某一步的名稱時，那一步跟著亮起
+      var keys = sc.steps.length ? sc.steps.map(function (el) { return el.getAttribute('data-hub-step'); }) : sc.tabs.map(function (el) { return el.textContent.trim(); });
+      sc.keyAt = keys.map(function (key) {
+        var at = key ? sp.text.indexOf(key) : -1; if (at < 0) return -1;
+        for (var j = 0; j < offs.length; j++) if (offs[j] >= at + key.length) return sc.sched[j];
+        return -1;
+      });
+    }
+    var half = sc.rows.length / 2;
+    sc.rows = sc.rows.map(function (el, j) { return { el: el, at: 0.45 + (j % half) * 0.34 + (j >= half ? 0.17 : 0) }; });   // 左右一對一對出現
+    sc.popAt = sc.words ? 1.25 : sc.rows.length ? 0.45 + half * 0.34 + 0.3 : 0.4;
+    sc.pops = sc.pops.map(function (el) { $$('.jubo-ai-hub_chip', el).forEach(function (c, j) { c.style.setProperty('--i', j); }); return { el: el, done: false }; });
+    sc.end = Math.max(1.4, sc.popAt + 1.2, sc.type ? 2 + sc.typeEnd + 0.6 : 0);
+    sc.tabs.forEach(function (el, i) {
+      if (!sc.steps.length) return;
+      el.addEventListener('click', function () { if (state.mode === 'pin' && sc.on) sc.base = { k: i, e: (performance.now() - sc.t0) / 1000 + 4, every: 2.8 }; });
+    });
+  });
+
+  function setSteps(sc, k) {
+    if (k === sc.step) return;
+    sc.step = k;
+    var n = sc.steps.length || sc.tabs.length, fillAll = !sc.steps.length;      // 沒有卡片的場景（產出）：走過的步驟都留著亮
+    sc.steps.forEach(function (el, i) { flag(el, 'data-current', i === k); flag(el, 'data-past', k >= 0 && i < k); });
+    sc.tabs.forEach(function (el, i) { el.classList.toggle('is-current', fillAll ? i <= k : i === k); });
+    if (sc.fill) sc.fill.style.setProperty('--f', (n ? clamp((k + 1) / n, 0, 1) : 0).toFixed(3));
+  }
+  // 進場前的樣子：文字還沒出現、標籤還沒跳出來、數字從 00 開始
+  function arm(sc) {
+    sc.base = null; sc.playing = false;
+    if (sc.words) setVar(sc.words, '--lit', 0);
+    if (sc.type) { setVar(sc.type, '--typed', 0); caret(sc, -1); }
+    if (sc.trace) sc.trace.removeAttribute('data-hub-thinking');
+    sc.pops.forEach(function (p) { p.done = false; p.el.removeAttribute('data-hub-popped'); p.el.setAttribute('data-hub-wait', ''); });
+    sc.rows.forEach(function (r) { r.el.setAttribute('data-hub-wait', ''); });
+    if (sc.count) sc.count.textContent = '00';
+    setSteps(sc, -1);
+  }
+  // 靜態版面：全部直接顯示
+  function rest(sc) {
+    sc.base = null; sc.playing = false; sc.on = false; sc.el.removeAttribute('data-on');
+    if (sc.words) setVar(sc.words, '--lit', null);
+    if (sc.type) { setVar(sc.type, '--typed', null); caret(sc, -1); }
+    if (sc.trace) sc.trace.removeAttribute('data-hub-thinking');
+    sc.pops.forEach(function (p) { p.done = true; p.el.removeAttribute('data-hub-popped'); p.el.removeAttribute('data-hub-wait'); });
+    sc.rows.forEach(function (r) { r.el.removeAttribute('data-hub-wait'); });
+    if (sc.count) sc.count.textContent = sc.count.getAttribute('data-hub-count');
+    sc.step = -2; sc.steps.forEach(function (el) { el.removeAttribute('data-current'); el.removeAttribute('data-past'); });
+    sc.tabs.forEach(function (el) { el.classList.remove('is-current'); });
+  }
+  function caret(sc, i) {
+    if (sc.caret === i) return;
+    if (sc.caret >= 0 && sc.spans[sc.caret]) sc.spans[sc.caret].removeAttribute('data-caret');
+    sc.caret = i;
+    if (i >= 0 && sc.spans[i]) sc.spans[i].setAttribute('data-caret', '');
+  }
+  function play(sc, now) {
+    var e = (now - sc.t0) / 1000, n = sc.steps.length || sc.tabs.length, i;
+    if (sc.words) setVar(sc.words, '--lit', Math.round((sc.chars + 5) * clamp((e - 0.25) / 1.0, 0, 1)));
+    for (i = 0; i < sc.rows.length; i++) if (e >= sc.rows[i].at && sc.rows[i].el.hasAttribute('data-hub-wait')) sc.rows[i].el.removeAttribute('data-hub-wait');
+    for (i = 0; i < sc.pops.length; i++) if (e >= sc.popAt && !sc.pops[i].done) { sc.pops[i].done = true; sc.pops[i].el.removeAttribute('data-hub-wait'); sc.pops[i].el.setAttribute('data-hub-popped', ''); }
+    if (sc.count) { var v = pad(Math.round((parseInt(sc.count.getAttribute('data-hub-count'), 10) || 0) * smooth((e - 0.2) / 1.3))); if (sc.count.textContent !== v) sc.count.textContent = v; }
+    var te = e - sc.typeAt, typed = 0;
+    if (sc.type) {
+      while (typed < sc.sched.length && sc.sched[typed] <= te) typed++;
+      setVar(sc.type, '--typed', typed);
+      var typing = te >= -0.3 && typed < sc.sched.length;
+      caret(sc, typing && typed > 0 ? typed - 1 : -1);
+      if (sc.trace) flag(sc.trace, 'data-hub-thinking', sc.steps.length ? e >= 0 : typing);   // 讀取、思考：整幕都在進行；產出：打完就結束
+    }
+    if (n) {
+      var k = sc.steps.length ? 0 : -1;
+      if (sc.base) k = (sc.base.k + Math.floor(Math.max(0, e - sc.base.e) / sc.base.every)) % n;
+      else {
+        for (i = 0; i < n; i++) if (sc.keyAt[i] >= 0 && te >= sc.keyAt[i]) k = i;
+        if (sc.steps.length && state.mode === 'pin' && te >= sc.typeEnd + 1.8) sc.base = { k: (k + 1) % n, e: e, every: 2.8 };   // 打完之後每 2.8 秒換下一張，一直循環
+      }
+      setSteps(sc, e < 0 ? (sc.steps.length ? 0 : -1) : k);
+    }
+    if (state.mode !== 'pin' && e > sc.end) sc.playing = false;
+  }
 
   /* ------------------------------------------------------------------ *
    * 版面模式、導覽列高度、每個場景裡球的位置
    * ------------------------------------------------------------------ */
-  var canvas = null, ctx = null, vw = 0, vh = 0;
+  var pin = null, vw = 0, vh = 0;
   function measure() {
     html.style.setProperty('--jah-nav', (nav ? nav.offsetHeight : 0) + 'px');
-    state.mode = mqPin.matches && COUNT > 0 ? 'pin' : 'flow';
+    state.mode = mqPin.matches ? 'pin' : 'flow';
     state.reduced = mqReduced.matches;
     html.setAttribute('data-hub-mode', state.mode);
     vw = window.innerWidth; vh = window.innerHeight;
@@ -106,116 +304,74 @@
     });
     html.removeAttribute('data-hub-measure');
   }
-  function setupCanvas() {
-    if (canvas || !host) return;
-    canvas = doc.createElement('canvas'); canvas.width = 960; canvas.height = 720;
-    ctx = canvas.getContext('2d');
-    if (!ctx) { canvas = null; return; }
-    host.appendChild(canvas);
+  function setupPin() {
+    if (pin || !host || !HAS) return;
+    var c = doc.createElement('canvas'); c.width = 960; c.height = 720;
+    if (!c.getContext('2d')) return;
+    host.appendChild(c); pin = new Screen(c, false);
   }
-
-  /* ------------------------------------------------------------------ *
-   * 釘住的舞台：場景、步驟、球的位置與影格都由進度算出
-   * ------------------------------------------------------------------ */
-  function setSteps(sc, k) {
-    if (k === sc.step) return;
-    sc.step = k;
-    sc.steps.forEach(function (el, i) { flag(el, 'data-current', i === k); flag(el, 'data-past', k >= 0 && i < k); });
-    sc.tabs.forEach(function (el, i) { el.classList.toggle('is-current', i === k); });
-    if (sc.pill && sc.steps.length) { var base = sc.pill.getAttribute('data-hub-pill'); sc.pill.textContent = k >= 0 ? base + ' · ' + sc.steps[k].getAttribute('data-hub-step') : base; }
-  }
-  function setScenes(p) {
-    var at = state.scene;
-    scenes.forEach(function (sc) {
-      var on = p >= sc.a && p < sc.b;
-      if (on !== sc.on) { sc.on = on; flag(sc.el, 'data-on', on); }
-      if (!on) return;
-      at = sc.name;
-      var q = (p - sc.a) / (sc.b - sc.a), n = sc.steps.length || sc.tabs.length;
-      if (sc.steps.length) setSteps(sc, clamp(Math.floor((q - 0.06) / 0.88 * n), 0, n - 1));
-      else if (n) setSteps(sc, clamp(Math.floor((q - 0.3) / 0.5 * n), -1, n - 1));   // 產出場景：迸發之後才依序亮起三步
-      if (sc.fill) sc.fill.style.setProperty('--f', clamp((q - 0.06) / 0.88, 0, 1).toFixed(3));
-      if (sc.words) sc.words.style.setProperty('--lit', Math.round((sc.chars + 5) * clamp((q - 0.04) / 0.72, 0, 1)));
-      if (sc.count) { var v = pad(Math.round((parseInt(sc.count.getAttribute('data-hub-count'), 10) || 0) * smooth(q, 0.02, 0.55))); if (sc.count.textContent !== v) sc.count.textContent = v; }
-    });
-    if (at !== state.scene || !stage.hasAttribute('data-hub-at')) { state.scene = at; stage.setAttribute('data-hub-at', at); }
-  }
-  function orbAt(p) {
-    var list = scenes.filter(function (sc) { return sc.o; });
-    for (var i = 0; i < list.length; i++) {
-      var sc = list[i], next = list[i + 1];
-      if (!next || p < next.a + 0.02) {
-        var push = 1 + 0.05 * clamp((p - sc.a) / (sc.b - sc.a), 0, 1);               // 場景內緩慢推近
-        if (!next || p <= sc.b - 0.012) return { x: sc.o.x, y: sc.o.y, d: sc.o.d * push };
-        var t = smooth(p, sc.b - 0.012, next.a + 0.02);
-        return { x: lerp(sc.o.x, next.o.x, t), y: lerp(sc.o.y, next.o.y, t), d: lerp(sc.o.d * push, next.o.d, t) };
-      }
-    }
-    return null;
-  }
-  var lastTransform = '';
-  function place(p) {
-    var o = orbAt(p); if (!o || !host) return;
-    var hostW = vh * 4 / 3, scale = o.d / (2 * BUBBLE.r * vh);
-    var tr = 'translate3d(' + (o.x - scale * hostW / 2).toFixed(1) + 'px,' + (o.y - scale * vh * BUBBLE.cy).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
-    if (tr !== lastTransform) { host.style.transform = tr; lastTransform = tr; }
-  }
-  function scrub(p) {
-    for (var i = 1; i < KEYS.length; i++) if (p <= KEYS[i][0]) return lerp(KEYS[i - 1][1], KEYS[i][1], (p - KEYS[i - 1][0]) / (KEYS[i][0] - KEYS[i - 1][0]));
-    return KEYS[KEYS.length - 1][1];
-  }
-  function hold(p, a, b) { return smooth(p, a - 0.03, a) * (1 - smooth(p, b, b + 0.03)); }
-  function frameAt(p, t) {
-    var idle = 18 - 18 * Math.cos(t * 2 * Math.PI / 5.2);                             // 待機：0–36 來回呼吸
-    var f = lerp(idle, scrub(p), smooth(p, 0.215, 0.255));
-    f += 4 * Math.sin(t * 1.3) * hold(p, 0.33, 0.48) + 7 * Math.sin(t * 0.9) * hold(p, 0.60, 0.74) + 3 * Math.sin(t * 1.6) * smooth(p, 0.93, 0.98);   // 停在場景裡時仍微微流動
-    return clamp(f, 0, COUNT - 1);
-  }
-  var cur = 0;
-  function draw(i) {
-    var k = nearest(clamp(Math.round(i), 0, COUNT - 1));
-    if (k < 0 || !ctx || (k === state.frame && !dirty)) return;
-    ctx.drawImage(frames[k], 0, 0, canvas.width, canvas.height);
-    state.frame = k; dirty = false;
-    if (!html.hasAttribute('data-hub-film')) html.setAttribute('data-hub-film', 'on');
+  function place(sc, glide) {                    // 球移到這一幕的位置；換幕時用 CSS transition 滑過去
+    if (!host || !sc || !sc.o) return;
+    var hostW = vh * 4 / 3, scale = sc.o.d / (2 * BUBBLE.r * vh);
+    flag(host, 'data-hub-glide', !!glide);
+    host.style.transform = 'translate3d(' + (sc.o.x - scale * hostW / 2).toFixed(1) + 'px,' + (sc.o.y - scale * vh * BUBBLE.cy).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
   }
   function progress() {
     var r = film.getBoundingClientRect(), span = r.height - vh;
     return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
   }
-  function seek(sc, q) {                                                               // 捲到某個場景的某個位置（q：場景內 0–1）
-    var r = film.getBoundingClientRect(), span = r.height - vh, top = window.pageYOffset + r.top + span * (sc.a + (Math.min(sc.b, 1) - sc.a) * q);
+  function sceneAt(p) {                          // 往回捲時多留一點餘裕，停在交界處不會來回跳
+    var n = scenes.length, cur = state.idx, i = clamp(Math.floor(p * n), 0, n - 1);
+    if (cur >= 0 && i < cur && p > cur / n - 0.012) i = cur;
+    return i;
+  }
+  function enter(i, now, instant) {
+    var prev = scenes[state.idx], sc = scenes[i];
+    if (prev && prev !== sc) { prev.on = false; prev.el.removeAttribute('data-on'); arm(prev); }
+    state.idx = i; state.scene = sc.name;
+    sc.on = true; sc.el.setAttribute('data-on', ''); stage.setAttribute('data-hub-at', sc.name);
+    var burst = sc.orb === 'answer' && !!prev && prev.orb === 'think' && i > prev.i && !instant;   // 從「思考」往下進到「產出」：先迸發一次
+    sc.typeAt = burst ? 1.9 : 0.6;
+    sc.t0 = now + (instant ? 0 : 350); sc.base = null;
+    place(sc, !instant);
+    state.orb = sc.orb; want(sc.orb, true);
+    if (pin) { pin.burst = burst; pin.target = sc.orb; if (burst) pin.going = ''; }
+    if (scenes[i + 1]) want(scenes[i + 1].orb);
+  }
+  function seek(sc) {                            // 捲到某一幕
+    var r = film.getBoundingClientRect(), span = r.height - vh, top = window.pageYOffset + r.top + span * (sc.i + 0.4) / scenes.length;
     if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(top); else window.scrollTo({ top: top, behavior: 'smooth' });
   }
+  // 鍵盤走到不在畫面上的場景時，把那一幕捲出來
+  scenes.forEach(function (sc) { sc.el.addEventListener('focusin', function () { if (state.mode === 'pin' && !sc.on) seek(sc); }); });
 
   /* ------------------------------------------------------------------ *
-   * 一般捲動：每個場景的球各自播放自己那一段
+   * 一般捲動：每個場景的球各自播放，文字捲到時出場一次
    * ------------------------------------------------------------------ */
-  var players = [];
-  function setupPlayers() {
-    if (players.length || !('IntersectionObserver' in window)) return;
+  var players = [], watching = false;
+  function setupFlow() {
+    if (watching || !('IntersectionObserver' in window)) return;
+    watching = true;
     scenes.forEach(function (sc) {
-      var seg = SEG[sc.name]; if (!seg || !sc.slot) return;
+      new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting || state.mode !== 'flow' || state.reduced || sc.seen) return;
+        sc.seen = true; sc.t0 = performance.now() + 150; sc.typeAt = 0.6; sc.playing = true; kick();
+      }, { threshold: 0.3 }).observe(sc.el);
+      if (!HAS || !sc.slot || !$('.jubo-ai-hub_still', sc.slot)) return;
       var c = doc.createElement('canvas'); c.className = 'jah-canvas'; c.width = c.height = 540;
-      var x = c.getContext('2d'); if (!x) return;
+      if (!c.getContext('2d')) return;
       sc.slot.appendChild(c);
-      var pl = { sc: sc, seg: seg, ctx: x, vis: false, t0: 0, last: -1 };
+      var pl = { sc: sc, scr: new Screen(c, true), vis: false };
       players.push(pl);
       new IntersectionObserver(function (es) {
         pl.vis = es[0].isIntersecting;
-        if (pl.vis && state.mode === 'flow' && !state.reduced) { want(seg[0], seg[1], 2); want(seg[0], seg[1], 1); if (!pl.t0) pl.t0 = performance.now(); kick(); }
+        if (!pl.vis || state.mode !== 'flow' || state.reduced) return;
+        want(sc.orb, true);
+        if (sc.orb === 'answer') { want('burst'); if (!pl.scr.a) { want('think'); pl.scr.target = 'think'; pl.first = true; } }
+        else pl.scr.target = sc.orb;
+        kick();
       }, { rootMargin: '25% 0px' }).observe(sc.slot);
     });
-  }
-  function playFrame(pl, now) {
-    var a = pl.seg[0], b = pl.seg[1], t = (now - pl.t0) / 1000, f;
-    if (pl.sc.name === 'answer') f = t < 2.6 ? lerp(a, b - 8, smooth(t, 0, 2.6)) : b - 8 + 4 * Math.sin((t - 2.6) * 1.5);   // 迸發一次，停在星芒
-    else f = (a + b) / 2 - (b - a) / 2 * Math.cos(t * 2 * Math.PI / (pl.sc.name === 'think' ? 6.5 : 5.2));
-    var k = nearest(clamp(Math.round(f), a, b));
-    if (k < a || k > b || k === pl.last) return;
-    var im = frames[k], side = im.naturalHeight * CROP;
-    pl.ctx.drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, 540, 540);
-    pl.last = k; flag(pl.sc.slot, 'data-hub-live', true);
   }
 
   /* ------------------------------------------------------------------ *
@@ -225,63 +381,59 @@
   function tick(now) {
     raf = 0;
     if (doc.hidden) return;
+    tickId++;
+    if (tickId % 120 === 0) sweep();
     if (state.mode === 'pin') {
       if (!filmVisible) return;
-      var p = state.p = progress();
-      setScenes(p); place(p);
-      cur += (frameAt(p, now / 1000) - cur) * 0.22;
-      draw(cur);
+      var i = sceneAt(progress());
+      if (i !== state.idx) enter(i, now, false);
+      var sc = scenes[state.idx];
+      if (sc) play(sc, now);
+      if (pin && tickScreen(pin, now)) { state.drawn++; if (!html.hasAttribute('data-hub-film')) html.setAttribute('data-hub-film', 'on'); }
       raf = requestAnimationFrame(tick);
     } else if (!state.reduced) {
       var any = false;
-      players.forEach(function (pl) { if (pl.vis) { any = true; playFrame(pl, now); } });
+      scenes.forEach(function (s) { if (s.playing) { any = true; play(s, now); } });
+      players.forEach(function (pl) {
+        if (!pl.vis) return;
+        any = true;
+        if (pl.first && pl.scr.a && clips.burst && clips.burst.ready && clips.answer && clips.answer.ready) { pl.first = false; pl.scr.burst = true; pl.scr.target = 'answer'; }   // 產出：第一次看到時迸發一次，之後停在星芒
+        if (tickScreen(pl.scr, now)) { state.drawn++; flag(pl.sc.slot, 'data-hub-live', true); }
+      });
       if (any) raf = requestAnimationFrame(tick);
     }
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 
-  function resetFlow() {                                                               // 離開釘住模式：所有場景、卡片、文字回到靜態版面
-    scenes.forEach(function (sc) {
-      sc.on = false; sc.step = -2; sc.el.removeAttribute('data-on');
-      sc.steps.forEach(function (el) { el.removeAttribute('data-current'); el.removeAttribute('data-past'); });
-      sc.tabs.forEach(function (el) { el.classList.remove('is-current'); });
-      if (sc.pill) sc.pill.textContent = sc.pill.getAttribute('data-hub-pill');
-      if (sc.words) sc.words.style.removeProperty('--lit');
-      if (sc.count) sc.count.textContent = sc.count.getAttribute('data-hub-count');
-      if (sc.slot && state.reduced) sc.slot.removeAttribute('data-hub-live');
-    });
-    stage.removeAttribute('data-hub-at'); if (host) host.style.transform = ''; lastTransform = '';
-  }
   function layout() {
+    var was = state.mode;
     measure();
     if (state.mode === 'pin') {
-      setupCanvas(); wantAll(); dirty = true;
-      scenes.forEach(function (sc) { if (sc.slot) sc.slot.removeAttribute('data-hub-live'); });
-      state.p = progress(); setScenes(state.p); place(state.p);
+      setupPin(); want('idle', true);
+      if (was !== 'pin' || state.idx < 0) {
+        scenes.forEach(function (sc) { sc.on = false; sc.el.removeAttribute('data-on'); arm(sc); if (sc.slot) sc.slot.removeAttribute('data-hub-live'); });
+        state.idx = -1; enter(sceneAt(progress()), performance.now(), true);
+        ['read', 'think', 'burst', 'answer'].forEach(function (n) { want(n); });
+      } else place(scenes[state.idx], false);
     } else {
-      resetFlow();
-      if (!state.reduced && COUNT > 0) { setupPlayers(); players.forEach(function (pl) { pl.last = -1; }); }
+      state.idx = -1; stage.removeAttribute('data-hub-at'); html.removeAttribute('data-hub-film');
+      if (host) { host.style.transform = ''; host.removeAttribute('data-hub-glide'); }
+      if (state.reduced || !('IntersectionObserver' in window)) scenes.forEach(function (sc) { rest(sc); if (sc.slot) sc.slot.removeAttribute('data-hub-live'); });
+      else { scenes.forEach(function (sc) { sc.on = false; sc.el.removeAttribute('data-on'); if (sc.seen) rest(sc); else arm(sc); sc.step = -2; setSteps(sc, -1); }); setupFlow(); }
     }
     kick();
   }
 
-  // 開場白：把每個字包成 span，釘住時逐字亮起
-  scenes.forEach(function (sc) {
-    if (!sc.words) return;
-    var text = sc.words.textContent, frag = doc.createDocumentFragment(), n = 0;
-    sc.words.setAttribute('aria-label', text);
-    Array.prototype.forEach.call(text, function (ch) {
-      var s = doc.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', n++); frag.appendChild(s);
-    });
-    sc.chars = n; sc.words.textContent = ''; sc.words.appendChild(frag);
-  });
-  // 底部的步驟列：點一下捲到那一步
-  scenes.forEach(function (sc) {
-    var n = sc.tabs.length;
-    sc.tabs.forEach(function (el, i) { el.addEventListener('click', function () { if (state.mode === 'pin') seek(sc, sc.steps.length ? 0.06 + 0.88 * (i + 0.5) / n : 0.3 + 0.5 * (i + 0.5) / n); }); });
-    // 鍵盤走到不在畫面上的場景時，把那個場景捲出來
-    sc.el.addEventListener('focusin', function () { if (state.mode === 'pin' && !sc.on) seek(sc, 0.3); });
-  });
+  /* ------------------------------------------------------------------ *
+   * 導覽列：進場時收起，需要時出現，出現後不再收起
+   * ------------------------------------------------------------------ */
+  var deepest = 0;
+  function showNav() { if (state.nav === 'show') return; state.nav = 'show'; html.setAttribute('data-hub-nav', 'show'); }
+  if (state.nav === 'hide') {
+    window.addEventListener('scroll', function () { var y = window.pageYOffset; if (y > deepest) deepest = y; if (y < 8 && deepest > window.innerHeight * 0.5) showNav(); }, { passive: true });
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && e.clientY < 64 && window.pageYOffset < (nav ? nav.offsetHeight : 0)) showNav(); }, { passive: true });
+    if (nav) nav.addEventListener('focusin', showNav);
+  }
 
   /* ------------------------------------------------------------------ *
    * 產品目錄：篩選、選取、「讀資料 → 思考 → 產出」
@@ -386,8 +538,10 @@
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(layout, 150); });
   onChange(mqReduced, layout); onChange(mqPin, layout);
   doc.addEventListener('visibilitychange', function () { if (!doc.hidden) kick(); });
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { if (state.mode === 'pin') { measure(); place(state.p); } });
-  window.addEventListener('load', function () { if (state.mode === 'pin') { measure(); place(state.p); } });
+  function settle() { if (state.mode === 'pin') { measure(); place(scenes[state.idx], false); } }
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(settle);
+  window.addEventListener('load', settle);
 
   window.__jahState = state;       // 驗收腳本讀取用
+  window.__jahClips = clips;
 })();

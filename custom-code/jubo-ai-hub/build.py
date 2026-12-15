@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Jubo AI page (film version) from this folder.
+"""Build the Jubo AI page (immersive film version) from this folder.
 
-The page keeps every section of the published /ai/jubo-ai page and adds the new ones in sections.html.
-Page order is FLOW below: 'new:<name>' comes from sections.html, 'keep:<n>' is the n-th section of the published page.
+Page order is FLOW below: 'new:<name>' comes from sections.html, 'keep:<n>' is the n-th section of the published /ai/jubo-ai page.
+PARKED sections stay in sections.html and in webflow.json but are not on the page for now.
 
 Outputs (default dist/ under this folder, not committed):
   preview.html  local preview: the published page shell with the new flow; the two Collection Lists are rendered from features.json
-  media/        with --media: the orb frame sequence and stills (output of frames.py), copied next to the preview
+  media/        with --media: the orb loops and stills (output of frames.py) and the star-flare mark, copied next to the preview
   head.html     page custom code, Inside <head>
   webflow.json  the new sections, the list item templates and the style rules, as they go into the Designer
   footer.html   page custom code, Before </body>: inline motion.js, or with --cdn the jsDelivr loader pinned to a commit
@@ -14,8 +14,9 @@ Outputs (default dist/ under this folder, not committed):
   cms.json      Collection「AI 功能」field values per item, from features.json
 
 Checks it runs: page.css only uses selectors and breakpoints Webflow styles can hold; every class in sections.html is either
-defined in page.css or present in the site stylesheet; no element stacks more than 4 classes; and every sentence of the
-published page is still on the new page (nothing of the original content is lost).
+defined in page.css or present in the site stylesheet; no element stacks more than 4 classes.
+The copy is a summary of the published page (Terris 2026-12-15), so published sentences that are no longer on the page are
+only listed in the output (`dropped_copy`), not treated as an error.
 
 Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--media <frames.py output>] [--media-url <base url>] [--manifest <webflow assets json>] [--cdn <pushed commit>] [--out dir]
 """
@@ -28,9 +29,10 @@ REPO = HERE.parent.parent
 PAGE_ID = '6a8e58aec01bc6cda7004324'  # /ai/jubo-ai-v2 Draft
 P = 'jubo-ai-hub_'
 # Published /ai/jubo-ai sections, in their order there: 0 hero, 1 N-Copilot, 2 「同樣是 AI」, 3 30 億筆資料, 4 Jubo AI Suite, 5 CTA.
-# 0 and 3 are rebuilt as the scenes of new:film with the same copy; the rest move as they are.
-FLOW = ['new:film', 'new:products', 'keep:4', 'keep:1', 'keep:2', 'new:updates', 'keep:5']
-KEPT = {4: 'ai-suite', 1: 'ai-copilot', 2: 'ai-why'}  # id added to kept sections
+# 0, 2 and 3 are rebuilt as scenes of new:film (summarised); 4, 1 and 5 move as they are.
+FLOW = ['new:film', 'keep:4', 'keep:1', 'keep:5']
+KEPT = {4: 'ai-suite', 1: 'ai-copilot'}  # id added to kept sections
+PARKED = ['products', 'updates']  # Terris 2026-12-15: off the page until the CMS has enough content; the source stays here
 TEMPLATES = ['product', 'update']
 
 ap = argparse.ArgumentParser()
@@ -39,7 +41,7 @@ ap.add_argument('--site-css', help='published site stylesheet; checks that reuse
 ap.add_argument('--media', help='output folder of frames.py (frames/, orb-*.webp, frames.json); copied to <out>/media')
 ap.add_argument('--media-url', default='media/', help='base URL of the orb media in the markup (default: media/, next to the preview)')
 ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads motion.js from jsDelivr at that commit with SRI')
-ap.add_argument('--manifest', help='JSON written after the media went to Webflow Assets: {base, name, ids[], stills{file: url}}. The markup then uses the hosted stills and footer.html sets window.JUBO_AI_ORB so motion.js finds each frame')
+ap.add_argument('--manifest', help='JSON written after the media went to Webflow Assets: {base, name, clips{clip: ids[]}, files{clip: [prefix, first]} (optional), stills{file: url}, mark}. The markup then uses the hosted stills and mark, and footer.html sets window.JUBO_AI_ORB so motion.js finds each frame')
 ap.add_argument('--out', default=str(HERE / 'dist'))
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
@@ -78,22 +80,29 @@ assert len(icons) == 10, len(icons)
 # ---- new sections ----
 src = (HERE / 'sections.html').read_text()
 src = src[src.index('<!-- section:film -->'):]
-media = json.loads((Path(args.media) / 'frames.json').read_text()) if args.media else {'count': 0}
+media = json.loads((Path(args.media) / 'frames.json').read_text()) if args.media else {'clips': {}}
 man = json.loads(Path(args.manifest).read_text()) if args.manifest else None
+MARK = REPO / 'custom-code/brand/n-copilot/n-copilot-mark.svg'   # the star-flare mark, as supplied: not redrawn, not recoloured
+mark_url = args.media_url + 'jubo-ai-mark.svg'
 if man:
-    # Webflow gives every asset its own id, so the frames cannot share one base URL: the page carries the id list instead.
-    assert man['base'].startswith('https://') and re.fullmatch(r'[\w-]+', man['name']) and all(re.fullmatch(r'[0-9a-f]{24}', i) for i in man['ids']), 'manifest: unexpected base, name or id'
-    media = {'count': len(man['ids'])}
+    # Webflow gives every asset its own id, so the frames cannot share one base URL: the page carries the id lists instead.
+    assert man['base'].startswith('https://') and re.fullmatch(r'[\w-]+', man['name']) and all(re.fullmatch(r'[0-9a-f]{24}', i) for ids in man['clips'].values() for i in ids), 'manifest: unexpected base, name or id'
+    media = {'clips': {k: len(v) for k, v in man['clips'].items()}}
+    # Webflow de-duplicates uploads by content: a clip whose frames already existed keeps the earlier file names, noted as files{clip: [prefix, first number]}.
+    man_files = man.get('files', {})
+    assert all(k in man['clips'] and re.fullmatch(r'[\w-]+', p) and isinstance(o, int) and o >= 0 for k, (p, o) in man_files.items()), 'manifest: unexpected files entry'
+    mark_url = man['mark']
     for name, url in man['stills'].items():
         assert '{{MEDIA}}' + name in src, f'manifest still {name} is not used in the markup'
         src = src.replace('{{MEDIA}}' + name, url)
-    src = src.replace('{{MEDIA}}frames/', '')
+    src = src.replace('data-hub-frames="{{MEDIA}}"', 'data-hub-frames=""')
     assert '{{MEDIA}}' not in src, 'a still in the markup has no hosted URL in the manifest'
-src = src.replace('{{MEDIA}}', args.media_url).replace('{{FRAMES}}', str(media['count']))
+CLIPS = ','.join(f'{k}:{v}' for k, v in media['clips'].items())
+src = src.replace('{{MARK}}', mark_url).replace('{{MEDIA}}', args.media_url).replace('{{CLIPS}}', CLIPS)
 src = re.sub(r'\{\{ICON:(\d)\}\}', lambda m: icons[int(m.group(1))], src)
 sections = re.findall(r'<!-- section:([a-z]+) -->\s*(.*?)\s*<!-- /section -->', src, re.S)
 sections = {n: re.sub(r'>\s+<', '><', re.sub(r'\n\s*', '\n', h)).replace('\n', '') for n, h in sections}
-assert set(sections) == {f[4:] for f in FLOW if f.startswith('new:')} | set(TEMPLATES), set(sections)
+assert set(sections) == {f[4:] for f in FLOW if f.startswith('new:')} | set(PARKED) | set(TEMPLATES), set(sections)
 
 # ---- CSS rules Webflow styles can hold ----
 css_src = (HERE / 'page.css').read_text()
@@ -154,7 +163,7 @@ if args.cdn:
     footer = ('<!-- Jubo AI 頁動態。來源：repo custom-code/jubo-ai-hub/motion.js，固定在 commit ' + sha[:7] + '；修改時先改 repo，再更新此處 commit 與 integrity。 -->\n'
               + f'<script src="https://cdn.jsdelivr.net/gh/TerrisLiao/jubo-webflow@{sha}/custom-code/jubo-ai-hub/motion.js" integrity="{sri}" crossorigin="anonymous"></script>\n')
 if man:
-    footer = '<!-- Jubo AI 球體影格：Webflow Assets 的檔案 id，依影格順序。換配色或重算影格後由 build.py --manifest 重新產生。 -->\n<script>window.JUBO_AI_ORB=' + json.dumps({'base': man['base'], 'name': man['name'], 'ids': ','.join(man['ids'])}, separators=(',', ':')) + ';</script>\n' + footer
+    footer = '<!-- Jubo AI 球體的循環影格：Webflow Assets 的檔案 id，每段依影格順序。重算影格後由 build.py --manifest 重新產生。 -->\n<script>window.JUBO_AI_ORB=' + json.dumps({'base': man['base'], 'name': man['name'], 'clips': {k: ','.join(v) for k, v in man['clips'].items()}, **({'files': man_files} if man_files else {})}, separators=(',', ':')) + ';</script>\n' + footer
 (OUT / 'head.html').write_text(head); (OUT / 'footer.html').write_text(footer)
 # What goes into the Designer by hand or through the Webflow tools: the new sections (Collection Lists still as {{LIST:…}}), the two list item templates, and the rules for Webflow styles.
 (OUT / 'webflow.json').write_text(json.dumps({'sections': sections, 'css': css.strip()}, ensure_ascii=False, indent=1))
@@ -172,11 +181,8 @@ LINES = {'type': 'lines', 'mask': 'lines'}
 ix3 = [
  {'name': 'Jubo AI Hub · 首屏進場', 'scope': SCOPE, 'triggers': [{'extensionKey': 'wf:load', 'config': {'control': 'play'}}],
   'timelines': [{'actions': [
-   act('tag', 'Tag rise', [A('[data-ix-intro="tag"]')], {'duration': 0.9, 'ease': 8, 'position': 0.1}, {'opacity': ['0%', '100%'], 'y': [16, 0]}),
-   act('title', 'Headline lines', [A('[data-ix-intro="title"]')], {'duration': 1.25, 'ease': 11, 'position': 0.25, 'stagger': {'each': 0.12}}, {'yPercent': [110, 0]}, splitText=LINES),
-   act('lead', 'Lead rise', [A('[data-ix-intro="lead"]')], {'duration': 1, 'ease': 8, 'position': 0.7}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
-   act('actions', 'Actions rise', [A('[data-ix-intro="actions"]')], {'duration': 1, 'ease': 8, 'position': 0.9, 'stagger': {'each': 0.12}}, {'opacity': ['0%', '100%'], 'y': [18, 0]}),
-   act('hint', 'Scroll hint', [A('[data-ix-intro="hint"]')], {'duration': 0.8, 'ease': 5, 'position': 1.7}, {'opacity': ['0%', '100%']}),
+   act('logo', 'Logo rise', [A('[data-ix-intro="logo"]')], {'duration': 1.1, 'ease': 8, 'position': 0.15}, {'opacity': ['0%', '100%'], 'y': [16, 0]}),
+   act('title', 'Headline lines', [A('[data-ix-intro="title"]')], {'duration': 1.25, 'ease': 11, 'position': 0.45, 'stagger': {'each': 0.12}}, {'yPercent': [110, 0]}, splitText=LINES),
   ]}], 'conditionalPlayback': RM},
  {'name': 'Jubo AI Hub · 標題逐行', 'scope': SCOPE, 'triggers': [on_scroll('[data-ix-split]', 'top 85%')],
   'timelines': [{'actions': [act('split', 'Lines through masks', SELF, {'duration': 1.1, 'ease': 11, 'stagger': {'each': 0.1}}, {'yPercent': [110, 0]}, splitText=LINES)]}], 'conditionalPlayback': RM},
@@ -224,7 +230,7 @@ def kept(n):
     return h
 body = ''.join(kept(int(f[5:])) if f.startswith('keep:') else re.sub(r'\{\{LIST:([a-z]+)\}\}', lambda m: LISTS[m.group(1)], sections[f[4:]]) for f in FLOW)
 
-# ---- nothing of the published copy may be lost ----
+# ---- published copy that is no longer on the page (the page is a summary now; listed, not an error) ----
 class Text(HTMLParser):
     def __init__(s): super().__init__(convert_charrefs=True); s.skip = 0; s.out = []
     def handle_starttag(s, t, a):
@@ -241,7 +247,6 @@ for node in texts(''.join(old[:6])):
     for clause in re.split(r'[。，；：？！/]', node):
         c = squash(clause)
         if len(c) >= 2 and c not in new_text: lost.append(clause.strip())
-assert not lost, f'published copy missing from the new page: {lost}'
 
 EMU = r'''<script>/* Preview only: plays the IX3 payloads with GSAP the way the Webflow runtime does. */
 document.addEventListener('DOMContentLoaded',()=>{if(!window.gsap||!window.ScrollTrigger||!window.SplitText)return;const P=__IX3__;const E=['none','power1.in','power1.out','power1.inOut','power2.in','power2.out','power2.inOut','power3.in','power3.out','power3.inOut','power4.in','power4.out','power4.inOut','back.in','back.out','back.inOut','bounce.in','bounce.out','bounce.inOut','circ.in','circ.out','circ.inOut','elastic.in','elastic.out','elastic.inOut','expo.in','expo.out','expo.inOut','sine.in','sine.out','sine.inOut'];
@@ -263,4 +268,6 @@ i = page.rindex('</body>'); page = page[:i] + tail + page[i:]
 (OUT / 'preview.html').write_text(page)
 if args.media:
     shutil.copytree(args.media, OUT / 'media', dirs_exist_ok=True)
-print(json.dumps({'flow': FLOW, 'new': {n: len(h) for n, h in sections.items()}, 'site_classes': sorted(site_used), 'own_classes': len(defined), 'head': len(head), 'footer': len(footer), 'cms': len(cms), 'frames': media['count']}, ensure_ascii=False))
+    shutil.copy(MARK, OUT / 'media' / 'jubo-ai-mark.svg')
+print(json.dumps({'flow': FLOW, 'parked': PARKED, 'new': {n: len(h) for n, h in sections.items()}, 'site_classes': sorted(site_used), 'own_classes': len(defined), 'head': len(head), 'footer': len(footer),
+                  'cms': len(cms), 'clips': media['clips'], 'dropped_copy': len(lost)}, ensure_ascii=False))

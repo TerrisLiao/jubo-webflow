@@ -1,13 +1,17 @@
-# Jubo AI 頁（影片敘事版，已寫入 Draft `/ai/jubo-ai-v2`，未發布）
+# Jubo AI 頁（沉浸式影片敘事版，已寫入 Draft `/ai/jubo-ai-v2`，未發布）
 
-Jubo AI 的總覽頁，2026-12-15 第三次重做（影片敘事版）：回到早期「Quiet」草稿的安靜排版（置中、一屏一個訊息），
-加上淡彩漸層、毛玻璃卡，以及一顆用 Blender 預先算好的玻璃泡泡思考球；桌機時整段像影片一樣釘在畫面上，跟著捲動播放。
-球與天空目前是「Jubo 青」配色（見下方「配色」）。
-原頁 `/ai/jubo-ai` 的內容全部保留，順序仍是「收集哪些資料 → 資料變成什麼 → 實際有哪些產品」。
+Jubo AI 的總覽頁。2026-12-15 依 Terris 看過 Draft 後的回饋再改一版：
+
+- 配色維持「Jubo 青」（Terris：目前的顏色很好）。
+- **球不再跟著捲動逐格播放**（Terris：會卡、幀率低、逐捲動播放很怪）。改成四段各 4 秒、頭尾相接的循環，進到哪一幕就播哪一段，照時間播放。
+- 進頁面時先把導覽列藏起來，首屏只有 **Jubo AI 標誌、標題與球**；沒有 eyebrow、沒有按鈕、沒有「往下捲」提示。
+- 文字精簡成摘要：第二幕只留一句話與四個逐一彈出的標籤；球旁邊的說明改成「思考模式」，像對話式 AI 一樣一段一段打出來。
+- 「同樣是 AI，Jubo 特別在哪？」從頁面下方搬進影片段，成為第三幕。
+- 產品目錄與最新進展先不顯示（等 CMS 內容補齊再開）。
 
 > **2026-12-15 已寫入 Webflow Designer 的 Draft `/ai/jubo-ai-v2`，沒有 Publish（staging、production 都沒有）。**
-> 前一版 Hub 的元素已從 Draft 移除。Designer 畫布與 Webflow 的 IX3 執行環境還沒有人看過；驗收是在本機預覽上做的。
-> 前一版（走讀版，官網元件＋資料環）在 commit `7a961a9` 之前的歷史裡。
+> Designer 畫布與 Webflow 的 IX3 執行環境還沒有人看過；驗收是在本機預覽上做的。
+> 前一版（跟著捲動播放的影片敘事版）在 commit `3876628`。
 
 狀態、待辦與部署紀錄以 [`docs/projects/jubo-ai/`](../../docs/projects/jubo-ai/README.md) 為準，這裡只說明這個資料夾怎麼用。
 
@@ -15,13 +19,13 @@ Jubo AI 的總覽頁，2026-12-15 第三次重做（影片敘事版）：回到�
 
 | 檔案 | 用途 |
 |---|---|
-| `sections.html` | 新增段落的原生元素來源，依 `<!-- section:name -->` 切成片段。`product`、`update` 是 Collection List 單一項目的版型。 |
+| `sections.html` | 新增段落的原生元素來源，依 `<!-- section:name -->` 切成片段。`products`、`product`、`updates`、`update` 是目前不顯示的產品目錄與最新進展。 |
 | `page.css` | Webflow class 樣式的來源，也就是一般捲動（手機、平板、減少動態、沒有 JS）的版面。只允許 `.class`、`.class:hover`、`.class.is-combo` 與 991／767／479 三個斷點。 |
-| `head.html` | 頁面自訂程式碼（Inside `<head>`）：遮罩、狀態屬性、桌機釘住的舞台、keyframes、減少動態。 |
-| `motion.js` | 頁面自訂程式碼（Before `</body>`）：影格載入與繪製、場景與步驟、球的位置、產品總覽。不載入任何函式庫。 |
-| `frames.py` | 把 Blender 算好的影片 PNG 轉成頁面要載入的影格序列（WebP）與靜態圖。產物不進 repo。 |
-| `grade.py` | 配色：把算好的影片 PNG 的色相重新對應（OKLab），不必重算 3D。`python3 grade.py <配色> <png 資料夾> <輸出資料夾>`，再交給 `frames.py`。 |
-| `webflow-assets.json` | 影格與靜態圖傳到 Webflow Assets 之後的清單：每個影格的檔案 id（依順序）、七張靜態圖的網址與 asset id。`build.py --manifest` 讀它。 |
+| `head.html` | 頁面自訂程式碼（Inside `<head>`）：進頁面先藏導覽列、遮罩、狀態屬性、桌機釘住的舞台、打字與彈出的樣式、keyframes、減少動態。 |
+| `motion.js` | 頁面自訂程式碼（Before `</body>`）：循環影格的載入與播放、場景切換、球的位置、每一幕的時間軸、導覽列何時回來。不載入任何函式庫。 |
+| `frames.py` | 把 Blender 算好、`grade.py` 調過色的 PNG 轉成頁面要載入的影格（WebP）與靜態圖。產物不進 repo。 |
+| `grade.py` | 配色：把算好的 PNG 的色相重新對應（OKLab），不必重算 3D。`python3 grade.py <配色> <png 資料夾> <輸出資料夾> [第一格 最後一格]`。 |
+| `webflow-assets.json` | 影格與靜態圖傳到 Webflow Assets 之後的清單：每一段每一格的檔案 id、靜態圖與標誌的網址。`build.py --manifest` 讀它。 |
 | `features.json` | CMS「AI 功能」的種子資料，也是本機預覽模擬 Collection List 的來源。Webflow 上以 CMS 為準。 |
 | `build.py` | 把新段落和已發布原頁的段落組成本機預覽，並做 class 與內容檢查；另產出 head、footer、IX3、CMS 欄位值，以及寫進 Designer 用的段落與樣式（`webflow.json`）。 |
 | `orb.js`、`orb-demo.html` | 同一顆球的即時 WebGL 版（Three.js shader）。**這一版頁面沒有用它**，保留作為需要即時互動時的替代方案。 |
@@ -30,117 +34,138 @@ Jubo AI 的總覽頁，2026-12-15 第三次重做（影片敘事版）：回到�
 
 ```
 all-sections-wrapper
-├ section_ai-hub-film        新｜影片段：一個舞台、五個場景（桌機釘住，約 8 個螢幕高）
-│  ├ hero        讓 AI 真正理解照護工作＋按鈕；球待機
-│  ├ statement   原頁首屏的說明段落，逐字亮起；彙整／分析／提醒／追蹤四個標籤；球縮小上移
-│  ├ data        #ai-data       我們收集哪些資料：30 億筆計數＋五類資料的玻璃卡逐張出現；球「讀取」（線條波紋）
-│  ├ think       #ai-abilities  資料變成什麼：五種能力的玻璃卡逐張出現，各自標出對應的產品；球「思考」（扭轉的環）
-│  └ answer      產出：球迸發、收成品牌四芒星；一句話＋「讀取的資料 → 產出 → 人員確認」三個步驟
-├ section_ai-hub-products    新｜#ai-products   實際有哪些產品：官網的段落標題（做進產品裡的 Jubo AI）＋玻璃面板裡的 CMS 產品目錄，依產品線篩選；選一項看「讀取的資料 → 球 → 產出／人員確認」
+├ section_ai-hub-film        新｜影片段：一個舞台、六幕（桌機釘住，約 6 個螢幕高）
+│  ├ hero        Jubo AI 標誌＋「讓 AI 真正理解照護工作」＋球（待機）
+│  ├ statement   一句話：「Jubo AI 為簡單而生／少一點文書，多一點照護。」＋彙整／分析／提醒／追蹤四個標籤逐一彈出
+│  ├ compare     #ai-why        同樣是 AI，Jubo 特別在哪？左：通用型 AI 四項｜球｜右：Jubo AI 四項（玻璃卡），成對出現；下方四個標籤
+│  ├ data        #ai-data       我們收集哪些資料：30 億筆計數、「讀取資料」逐段打字、五類資料的玻璃卡跟著打到的詞換張；球「讀取」
+│  ├ think       #ai-abilities  資料變成什麼：五種能力的玻璃卡、「AI 正在思考」逐段打字；球「思考」
+│  └ answer      產出：球迸發後收成品牌四芒星；「產出，交給人員確認」打字，「讀取的資料 → 產出 → 人員確認」三步依序亮起
+├ section_ai-hub-products    停用｜產品目錄（CMS）。Webflow 上設為不顯示，元素還在
 ├ section_tab                原｜#ai-suite      Jubo AI Suite
 ├ section_product-features   原｜#ai-copilot    N-Copilot
-├ section_product-features   原｜#ai-why        同樣是 AI，Jubo 特別在哪？
-├ section_ai-hub-updates     新｜#ai-updates    Jubo AI 的最新進展（CMS，依上線日期）
+├ section_ai-hub-updates     停用｜最新進展（CMS）。Webflow 上設為不顯示，元素還在
 ├ section_cta                原｜結尾 CTA
 └ section_footer             原｜Footer
 ```
 
-- 「原」的四段是已發布原頁的元素，一字不改；`build.py` 會檢查原頁每一段文字都還在。
-- 影片段的文字取自原頁的首屏段落與「30 億筆」段落，只是拆開重排成五個場景。
-- 每個場景的版面都是「上：標籤＋標題｜中：左欄・球・右欄｜下：步驟列」，置中、留白多，一屏只講一件事。
+- 頁面順序寫在 `build.py` 的 `FLOW`；停用的段落列在 `PARKED`，要恢復時把它加回 `FLOW`，並在 Webflow 把該段落的顯示打開。
+- 「原」的三段是已發布原頁的元素，一字不改。原頁的「同樣是 AI」段落在 Draft 上移到隱藏的 legacy archive（DOM id 改成 `ai-why-legacy`），內容改寫進第三幕。
+- 這一版的文字是摘要，不再逐字保留原頁全部段落（Terris：字太多）。`build.py` 會回報有幾段原頁文字沒有出現在新頁（`dropped_copy`），只供對照，不擋建置。
+- 兩個小標籤「我們收集哪些資料」「資料變成什麼」還在（它們是幕的標題的一部分）；被拿掉的 eyebrow 只有首屏那一個。
 
-## 泡泡球：預先算好的影格序列
+## 首屏與導覽列
 
-球不是即時 3D，而是 Blender（Cycles）算好的 12 秒影片，取前 227 格，轉成 960×720 的 WebP（合計約 1.7 MB，單張最大約 10 KB），
-畫在一個 2D canvas 上。做法參考 seasats.com 的捲動影片：捲動進度對應影格編號。
+- 進頁面時 `<head>` 的一行程式先在 `<html>` 設 `data-hub-nav="hide"`，導覽列（共用 Component，**沒有改它**）以 opacity／transform 隱藏。
+- 導覽列回來的時機：捲下去之後回到頁面最上面、滑鼠移到畫面最上緣、或鍵盤 focus 進到導覽列。回來之後這次瀏覽就一直顯示。
+  捲過影片段之後導覽列本來就已經離開畫面（它不是固定在畫面上的）。
+- 沒有 JavaScript 時不會設那個屬性，導覽列照常顯示。
+- 標誌：星芒圖形用 Terris 提供的 N.Copilot 原稿（`custom-code/brand/n-copilot/n-copilot-mark.svg`，不變形、不改色），旁邊的「Jubo AI」是 Poppins 文字。
+  **「Jubo AI」字標的原稿還沒有拿到，這是暫代**；拿到原稿後換成一張圖即可。它是首屏的品牌標誌，不是 eyebrow 標籤。
 
-| 影格 | 狀態 | 用在 |
-|---|---|---|
-| 0–36 | 待機：內部光暈與細線緩慢流動 | hero、statement（不捲動時也會自己來回播放） |
-| 37–97 | 讀取：細線展開成波紋 | data |
-| 100–167 | 思考：扭轉的環旋轉 | think |
-| 169–226 | 產出：迸發後收成品牌四芒星 | answer |
+## 泡泡球：四段循環＋一段迸發
 
-- 桌機：一個 canvas 疊在舞台上，`motion.js` 依捲動進度決定影格，並把球移到目前場景的「球位」（`[data-hub-slot]`）。停在某個場景時影格仍會小幅來回，球不會靜止。
-- 手機、平板：每個場景的球位各有一個小 canvas，看得到時播放自己那一段（讀取、思考來回播放，產出播一次後停在星芒）；看到哪一段才載入哪一段的影格。
-- 減少動態、沒有 JS、影格載入失敗：每個場景顯示一張靜態圖（`orb-*.webp`）。
-- 影格帶著底色（算圖時是淡紫，配色後跟著變），用圓形遮罩讓邊緣融進頁面的漸層；天空的顏色（`jubo-ai-hub_sky`）是照影格底色調出來的，所以換配色時球和天空要一起換。
-- 影格解析度是 960×720，在 2 倍螢幕上放大顯示時略軟（球本來就帶景深與光暈）；定案後可以用同一支腳本以更高解析度重算。
+球不是即時 3D，而是 Blender（Cycles）預先算好的影格，轉成 960×720 的 WebP，畫在 2D canvas 上，**照時間播放**。
 
-重新產生影格：
+| 段 | 格數 | 內容 | 用在 |
+|---|---|---|---|
+| `idle` | 96（4 秒循環） | 待機：內部光暈與細線緩慢流動 | hero、statement、compare |
+| `read` | 96（4 秒循環） | 讀取：線條波紋在球裡流過 | data |
+| `think` | 96（4 秒循環） | 思考：扭轉的環旋轉 | think |
+| `answer` | 96（4 秒循環） | 產出：品牌四芒星與光芒輕輕脈動 | answer |
+| `burst` | 44（播一次） | 思考的環收攏、光芒迸出、收成四芒星 | 從 think 進到 answer 時先播這段，再接 `answer` |
+
+- 四段循環的每一個運動都剛好在 4 秒內走完整數圈（`orb_scene.py --loop`），所以頭尾相接；四段共用同一個相位，隨時可以互相疊化。
+- 影格是 24 fps；螢幕更新率更高時，`motion.js` 把相鄰兩格依時間混合，換幕時兩段疊化，不會一格一格跳。
+- 桌機：一個 canvas 疊在舞台上；捲動只決定「現在是第幾幕」，球滑到那一幕的球位（`[data-hub-slot]`），幕裡的動態全部照時間走。在同一幕裡繼續捲，畫面不會變。
+- 手機、平板：每一幕的球位各有一個小 canvas，看得到時播放自己那一段；看到哪一幕才載入哪一段。
+- 減少動態、沒有 JS、影格還沒載完或載入失敗：每一幕顯示一張靜態圖（`orb-*.webp`，取自各段的第 0 格）。
+- 影格帶著底色，用圓形遮罩讓邊緣融進頁面的漸層；天空的顏色（`jubo-ai-hub_sky`）是照影格底色調的，換配色時球和天空要一起換。
+
+重新產生影格（每段約 25–30 分鐘，CPU 算圖）：
 
 ```bash
-python3 custom-code/brand/jubo-ai/blender/orb_scene.py <png 資料夾> --film-range 0,226
+python3 custom-code/brand/jubo-ai/blender/orb_scene.py <png>/idle --loop idle --size 960x720 --samples 40
 ```
 
 ```bash
-python3 custom-code/jubo-ai-hub/frames.py <png 資料夾> <media 資料夾>
+python3 custom-code/brand/jubo-ai/blender/orb_scene.py <png>/burst --film-range 172,216 --size 960x720 --samples 40
 ```
+
+```bash
+python3 custom-code/jubo-ai-hub/grade.py teal <png>/idle <graded>/idle 0 95
+```
+
+```bash
+python3 custom-code/jubo-ai-hub/frames.py <graded> <media>
+```
+
+`read`、`think`、`answer` 同 `idle`；`burst` 調色時範圍是 `172 215`。
 
 ### 影格放在 Webflow Assets
 
-227 張影格加 7 張靜態圖（Jubo 青配色）放在 Webflow Assets 的根目錄，檔名 `jubo-ai-orb-teal-0000.webp`…`0226.webp` 與 `jubo-ai-orb-teal-orb-*.webp`。
+影格、靜態圖與標誌放在 Webflow Assets 的根目錄，檔名 `jubo-ai-orb-loop-<段>-0000.webp`…、`jubo-ai-orb-loop-<狀態>.webp`、`jubo-ai-mark.svg`。
 Webflow 會在每個檔名前加上各自的 id，網址無法用編號推出來，所以：
 
-- `webflow-assets.json` 記下每一格的 id；`build.py --manifest webflow-assets.json` 會把靜態圖換成 Webflow 的網址，
-  並在頁尾程式碼最前面放一行 `window.JUBO_AI_ORB={base,name,ids}`。
-- `motion.js` 有這份清單時用 `base + id + '_' + name + 編號.webp` 組出網址；沒有時用 `data-hub-frames`（本機預覽的 `media/frames/`）。
-- 234 個檔案都從 CDN 抓回來比對過，MD5 與本機檔案相同（2026-12-15）。
+- `webflow-assets.json` 記下每一段每一格的 id；`build.py --manifest webflow-assets.json` 會把靜態圖與標誌換成 Webflow 的網址，
+  並在頁尾程式碼最前面放一行 `window.JUBO_AI_ORB={base,name,clips,files}`。
+- `motion.js` 有這份清單時用 `base + id + '_' + name + 段 + '-' + 編號.webp` 組出網址；沒有時用 `data-hub-frames`（本機預覽的 `media/<段>/`）。
+- **Webflow 會用檔案內容去重**：上傳一個內容跟既有檔案完全相同的檔，不會多一個檔，而是回傳既有的那一個
+  （id 與網址上的檔名不變，只有 Assets 面板顯示的名稱改成新的）。`burst` 的 44 格跟前一版影片的第 172–215 格逐位元組相同，
+  所以它們的網址仍是 `…_jubo-ai-orb-teal-0172.webp`…`0215.webp`，面板上則顯示為 `jubo-ai-orb-loop-burst-0000.webp`…`0043.webp`。
+  這種段落在清單的 `files` 註明 `{段: [檔名前綴, 起始編號]}`，`motion.js` 照它組網址。
 - Assets 資料夾一旦建立就不能用 API 刪除，所以沒有建資料夾；要不要整理進資料夾由 Terris 決定。
-- 換配色或重算影格：重新上傳 234 個檔案、重寫 `webflow-assets.json`、重建並重貼頁尾程式碼。舊的那批要另外確認後才刪。
+- 前一版留下、頁面已不使用的檔案：面板上仍叫 `jubo-ai-orb-teal-*` 的 190 個檔（183 格影格＋7 張靜態圖）。刪除要 Terris 確認。
+  **不要用網址上的檔名判斷**：網址含 `jubo-ai-orb-teal-0172`–`0215` 的 44 個檔正是現在的 `burst`，刪了回答場景的光芒就會消失。
 
 ### 配色
 
-2026-12-15 Terris 要球和動畫的顏色改成 Jubo 的顏色，並要幾個選項。六組都是同一支影片經 `grade.py` 重新對應色相（淡紫是原始算圖）；
-定案後可以用 Blender 以該配色的材質直接重算（約 1 小時），顏色會比後製更乾淨。目前 repo 與 Draft 是 **A Jubo 青**。
+目前是 **A Jubo 青**（Terris 2026-12-15 確認）。影格是原始算圖（淡紫）經 `grade.py teal` 重新對應色相。其他五組的天空設定留作紀錄：
 
-| 配色 | `grade.py` 名稱 | 天空底（底色／疊色／不透明度） | 光暈 b（色／不透明度） | 光暈 c（色／不透明度） | 場景狀態 statement.c／data.d／data.b／think.b／think.c／answer.d／answer.c |
-|---|---|---|---|---|---|
-| A Jubo 青（目前） | `teal` | `--primary--accent`／`--gradient--blue`／.18 | `--gradient--blue`／.24 | `--gradient--light-teal`／.4 | .45／.3／.16／.38／.5／.2／.4 |
-| B 官網青藍紫 | `azure` | `--gradient--blue`／`--gradient--teal`／.28 | `--gradient--purple`／.2 | `--gradient--light-teal`／.34 | .45／.3／.14／.34／.5／.2／.42 |
-| C 青＋粉 | `prism` | `--primary--accent`／`--gradient--blue`／.17 | `--gradient--purple`／.14 | `--gradient--light-teal`／.4 | .5／.3／.1／.26／.55／.2／.46 |
-| D 珍珠白 | `pearl` | `--primary--accent`／`--gradient--blue`／.11 | `--gradient--blue`／.1 | `--gradient--light-teal`／.22 | .3／.2／.08／.18／.34／.14／.28 |
-| E 晨光 | `dawn` | `--primary--accent`／`--gradient--blue`／.08 | `--gradient--yellow`／1 | `--gradient--light-teal`／.4 | .5／.26／.8／1／.55／.18／.46 |
-| F 淡紫（原始算圖） | 不經 `grade.py` | `--gradient--purple`／`--gradient--blue`／.17 | `--gradient--purple`／.26 | `--gradient--blue`／.2 | .28／.38／.16／.44／.32／.22／.26 |
+| 配色 | `grade.py` 名稱 | 天空底（底色／疊色／不透明度） | 光暈 b（色／不透明度） | 光暈 c（色／不透明度） |
+|---|---|---|---|---|
+| A Jubo 青（定案） | `teal` | `--primary--accent`／`--gradient--blue`／.18 | `--gradient--blue`／.24 | `--gradient--light-teal`／.4 |
+| B 官網青藍紫 | `azure` | `--gradient--blue`／`--gradient--teal`／.28 | `--gradient--purple`／.2 | `--gradient--light-teal`／.34 |
+| C 青＋粉 | `prism` | `--primary--accent`／`--gradient--blue`／.17 | `--gradient--purple`／.14 | `--gradient--light-teal`／.4 |
+| D 珍珠白 | `pearl` | `--primary--accent`／`--gradient--blue`／.11 | `--gradient--blue`／.1 | `--gradient--light-teal`／.22 |
+| E 晨光 | `dawn` | `--primary--accent`／`--gradient--blue`／.08 | `--gradient--yellow`／1 | `--gradient--light-teal`／.4 |
+| F 淡紫（原始算圖） | 不經 `grade.py` | `--gradient--purple`／`--gradient--blue`／.17 | `--gradient--purple`／.26 | `--gradient--blue`／.2 |
 
-- 「天空底」是 `jubo-ai-hub_sky-wash` 的 `background-color`、疊在上面的 `linear-gradient` 與 `opacity`；「光暈 b／c」是 `jubo-ai-hub_sky-blob.is-b`／`.is-c`（在 `page.css`）；
-  「場景狀態」是 `head.html` 裡 `[data-hub-at="…"]` 那七條的 `opacity`。全部只用站上變數。
-- E 晨光的暖色在站上沒有完全對應的變數，天空暫用 `--gradient--yellow`；選這組的話建議先新增一個暖色變數。
-- 換配色的步驟：`grade.py <名稱>` → `frames.py` → 改 `page.css` 與 `head.html` 的天空（照上表）→ 上傳影格並更新 `webflow-assets.json` → 重建 → 更新 Webflow 樣式與頁面程式碼。
+每一幕的光暈強弱在 `head.html` 的 `[data-hub-at="…"]`。
 
 ## 用到的官網 class 與元件
 
-站上既有的：`padding-global`、`padding-section-large`、`container-large`、`section_tag`、`gradient-headline`、`category-tag`、
-`cta-button`（含 `cta-button_bg`、`btn-animate-chars__text` 與 `data-button-animate` 屬性）、`text-size-*`、`icon-embed-large`（原頁的十個圖示）。
-沒有任何深色滿版區塊。
+站上既有的：`padding-global`、`padding-section-large`、`container-large`、`section_tag`、`gradient-headline`、`category-tag`、`text-size-*`、
+`icon-embed-large`（原頁的十個圖示）。沒有任何深色滿版區塊。首屏已沒有按鈕，所以這一版影片段沒有用到 `cta-button`。
 
-自訂 class 一律 `jubo-ai-hub_*`（82 個，含三個 `section_ai-hub-*`），變體用 `is-` combo。顏色與間距綁站上變數：天空的淡青是
-`--primary--accent`、`--gradient--blue`、`--gradient--light-teal` 疊在白底上調低不透明度；玻璃是 `--neutral--white-50`／`--neutral--white-30`
-加白色細邊與 `backdrop-filter`。例外是陰影的透明色（`rgba(8,72,78,.08)`、`rgba(31,36,44,.06)`），站上沒有對應的透明度變數。
+自訂 class 一律 `jubo-ai-hub_*`（85 個，含三個 `section_ai-hub-*`），變體用 `is-` combo。顏色與間距綁站上變數；玻璃是
+`--neutral--white-50` 加白色細邊與 `backdrop-filter`。例外是陰影的透明色（`rgba(8,72,78,.08)`、`rgba(31,36,44,.06)`），站上沒有對應的透明度變數。
 
-和官網其他頁不同的地方（刻意的，Terris 要求這一頁「跟以往不一樣」）：置中的一屏一訊息排版、淡青的漸層天空、毛玻璃卡、泡泡球。
-字體、按鈕、標籤、漸層標題仍是官網的。
-
-首屏最上面的標籤是文字的 `section_tag`（「Jubo AI」）。**Jubo AI 標誌不能當 eyebrow 用**（Terris，2026-12-15）。
+和官網其他頁不同的地方（刻意的，Terris 要求這一頁「跟以往不一樣」、要沉浸）：進頁面先藏導覽列、置中的一屏一訊息排版、淡青的漸層天空、毛玻璃卡、泡泡球。
+字體、標籤、漸層標題仍是官網的。
 
 ## 動態分工
 
 | 做什麼 | 用什麼 | 原因 |
 |---|---|---|
-| 首屏進場、標題逐行、區塊浮現（產品、最新進展） | **IX3**（`data-ix-intro`、`data-ix-split`、`data-ix-rise`） | 一般進場動畫，照站上慣例 |
-| 影片段：場景切換、球的影格與位置、逐字亮起、計數、玻璃卡換張、步驟列 | `motion.js`＋CSS sticky，狀態寫成屬性與 CSS 變數，轉場在 `head.html` | 跟著捲動進度即時決定，IX3 做不到 |
-| 產品總覽的篩選、選取、「讀取資料 → AI 正在思考 → Jubo AI」 | `motion.js` 設狀態屬性，樣式在 `head.html` | 狀態機 |
+| 首屏進場（標誌浮現、標題逐行） | **IX3**（`data-ix-intro="logo"`、`"title"`） | 一般進場動畫，照站上慣例 |
+| 影片段：場景切換、球的影格與位置、打字、標籤彈出、比較逐列出現、計數、玻璃卡換張 | `motion.js`＋CSS sticky，狀態寫成屬性與 CSS 變數，轉場在 `head.html` | 即時狀態機與 canvas 播放，IX3 做不到 |
+| 導覽列隱藏與回來 | `head.html` 的一行程式與樣式、`motion.js` | 只在這一頁，而且不能改共用的 Navbar Component |
 
-- 桌機（≥992 寬、≥660 高、未開啟減少動態）才釘住；其餘是一般捲動，產品總覽變成手風琴。
-- 不用 GSAP pin：影片段本身很高（820vh），舞台用 `position: sticky`。不另外載入 GSAP、ScrollTrigger、Lenis，也不碰站上既有的那一份。
+- 桌機（≥992 寬、≥660 高、未開啟減少動態）才釘住；其餘是一般捲動，每一幕進到畫面時把自己的文字動態播一次。
+- 釘住時影片段高 610vh，舞台 `position: sticky`；每一幕佔 85vh 的捲動，換幕有一點遲滯，不會在邊界來回跳。不另外載入 GSAP、ScrollTrigger、Lenis，也不碰站上既有的那一份。
+- 每一幕的時間軸（進到那一幕才開始）：一句話逐字亮起 → 標籤逐一彈出；比較逐列成對出現 → 標籤；計數從 0 數到 30；
+  「思考模式」約每 50 毫秒打一段字、標點稍停，打到某一類資料或能力的名字時玻璃卡換成那一張，打完之後每 2.8 秒自動換下一張。
 - 動畫只動 transform 與 opacity；canvas 只在看得到、分頁在前景時才畫。
-- 沒有 JavaScript 時整頁仍可閱讀：五個場景由上到下排開，每個場景一張靜態的球，十張玻璃卡全部顯示，計數直接是 30，每項產品的說明直接展開。
+- 沒有 JavaScript 時整頁仍可閱讀：六幕由上到下排開，每一幕一張靜態的球，文字與十張玻璃卡全部顯示，計數直接是 30，導覽列照常顯示。
 - 開啟減少動態：不釘住、不載入影格、沒有任何動畫，其餘同上。
-- 狀態寫在 `<html>`：`data-hub-mode`（`pin`／`flow`）、`data-hub-film`（canvas 已開始畫）、`data-hub-ready`；舞台上的 `data-hub-at` 是目前的場景。`window.__jahState` 供驗收讀取。
+- 狀態寫在 `<html>`：`data-hub-mode`（`pin`／`flow`）、`data-hub-film`（canvas 已開始畫）、`data-hub-nav`（`hide`／`show`）；舞台上的 `data-hub-at` 是目前的幕。
+  `window.__jahState`、`window.__jahClips` 供驗收讀取。
 
-## CMS：「AI 功能」
+## CMS：「AI 功能」（目前頁面不顯示）
 
-Collection ID `6b1fa17798f199ab3627c5b7`，slug `ai-features`，11 筆，全部 Draft。
+Collection ID `6b1fa17798f199ab3627c5b7`，slug `ai-features`，11 筆，全部 Draft。產品目錄與最新進展兩段在 Webflow 上設為不顯示，
+等內容補齊後再打開；欄位與用途不變：
 
 | 欄位 | slug | 類型 | 頁面用途 |
 |---|---|---|---|
@@ -155,10 +180,7 @@ Collection ID `6b1fa17798f199ab3627c5b7`，slug `ai-features`，11 筆，全部 
 | 外部連結 | `link` | 連結 | 有填才顯示「了解這項產品」 |
 | 排序 | `order` | 數字 | 清單順序，小的在前 |
 
-新增一項 AI 功能：在 CMS 新增項目、填上表欄位、開啟適用的產品線。產品總覽、篩選數字、能力底下的產品標籤與「最新進展」都會自己更新。
-
-已知限制：Collection List 的篩選無法用 MCP 設定，所以「最新進展」由 `head.html` 的 CSS 隱藏沒填日期的項目並只留前 5 筆；
-Webflow 預設日期格式由 `motion.js` 改成 `2026.08`。
+恢復產品目錄時：五種能力的玻璃卡底下會自動列出對應的產品（`motion.js` 的產品總覽那一半沒有刪，只是頁面上沒有那一段時不執行）。
 
 ## 建置與預覽
 
@@ -170,39 +192,39 @@ python3 custom-code/jubo-ai-hub/build.py --out <輸出資料夾> --shell <已發
 node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾>
 ```
 
-- `--shell` 必須是已發布的 `/ai/jubo-ai` 原始碼：導覽列、頁尾、站上 CSS／Lenis／Slater 和四段原有內容都從這裡來。原頁結構改變時 `build.py` 會停下來。
-- `--media` 會把影格與靜態圖複製到預覽檔旁邊的 `media/`；`--media-url` 可以改成正式的素材網址。不給 `--media` 時頁面只有靜態版面。
-- `build.py` 的檢查：自訂 class 都有樣式、重用的站上 class 確實存在於站上樣式表、每個元素最多 4 個 class、combo 都有定義、原頁文字沒有遺漏。
-- 預覽裡兩個 Collection List 由 `features.json` 產生，並模擬 Webflow 的輸出；IX3 由預覽內的模擬器用站上的 GSAP 播放，不是 Webflow 的執行環境。
+- `--shell` 必須是已發布的 `/ai/jubo-ai` 原始碼：導覽列、頁尾、站上 CSS／Lenis／Slater 和沿用的原有段落都從這裡來。原頁結構改變時 `build.py` 會停下來。
+- `--media` 會把影格、靜態圖與標誌複製到預覽檔旁邊的 `media/`。不給 `--media` 時頁面只有靜態版面。
+- `build.py` 的檢查：自訂 class 都有樣式、重用的站上 class 確實存在於站上樣式表、每個元素最多 4 個 class、combo 都有定義。
+- IX3 由預覽內的模擬器用站上的 GSAP 播放，不是 Webflow 的執行環境。
 - `--cdn <已推送的 commit>` 產出 Webflow 頁尾用的載入碼：jsDelivr 固定在該 commit，並附 SRI。
-- `--manifest webflow-assets.json` 產出「影格在 Webflow Assets」的版本：靜態圖用 Webflow 的網址，頁尾多一行影格清單。Draft 上貼的就是
-  `--manifest webflow-assets.json --cdn <commit>` 的 `head.html` 與 `footer.html`。
+- `--manifest webflow-assets.json` 產出「影格在 Webflow Assets」的版本。Draft 上貼的就是 `--manifest webflow-assets.json --cdn <commit>` 的 `head.html` 與 `footer.html`。
 - `head.html` 的最後一段「帶變數的漸層」是 `build.py` 從 `page.css` 產生的（原因見下一節），不要手改；要改就改 `page.css`。
+- 驗收腳本自己開一個本機 HTTP 伺服器來開預覽（要讀回 canvas 的像素），分六項：桌機六幕與球位、照時間播放（循環 4 秒後回到同一張圖、畫面更新間隔、
+  在同一幕裡捲動不改變畫面）、每一幕的時間軸、內容與導覽列與其他桌機尺寸、平板與手機、減少動態與沒有 JS。`STEPS=3,4` 可以只跑其中幾項。
+  畫面更新間隔是在這台機器的 headless Chromium 量的，不代表訪客的裝置。
 
 ## Webflow 上的實作（2026-12-15 寫入 Draft，未發布）
 
 做了什麼、讀回的結果與元素 id 記在 [`docs/projects/jubo-ai/deployment.md`](../../docs/projects/jubo-ai/deployment.md)。這裡只留下次要重做時用得到的事：
 
-- **段落與樣式**：`build.py` 產出的 `webflow.json`（段落的 HTML 與樣式規則）分成 11 段用 Webflow 的 HTML 匯入寫進頁面；class 由匯入時一併建立。
-- **Webflow 會改寫的樣式**（讀回 95 個選擇器、730 條宣告比對過）：
-  - 漸層裡的 `var()` 會被換成當下的色碼（7 處：天空底、四個光暈、計量條、狀態點）。所以 `build.py` 把這些漸層再寫一份到 `head.html` 的最後，
+- **段落與樣式**：影片段分成七段（外殼＋六幕）用 Webflow 的 HTML 匯入寫進頁面；已存在的 class 直接沿用（匯入不會改它），所以匯入時只附**新增** class 的樣式，
+  改過的既有 class 要另外用樣式工具更新。
+- **Webflow 會改寫的樣式**：
+  - 漸層裡的 `var()` 會被換成當下的色碼（天空底、光暈、計量條、狀態點）。所以 `build.py` 把這些漸層再寫一份到 `head.html` 的最後，
     發布後以 head 為準、跟著變數走；Designer 畫布上看到的是 Webflow 存的色碼版本。
-  - `-webkit-backdrop-filter` 不會存，但 Webflow 發布時會自己補（站上既有樣式都是成對輸出）。
-  - `overflow:clip`、`flex:none` 會被拆成等義的長寫法。`clamp()`、`min()`、`backdrop-filter` 都照存。
-- **匯入後要手動補的**：`<img>` 要另外指定 Asset（匯入時只是外部網址）；連結的 `href` 會變成自訂屬性，要移除後改用連結設定；
-  元素的 `id` 不能用屬性設，要用「DOM id」設定；Collection List 的來源、排序、筆數與每個欄位的綁定都要另外設。
-- **原頁的十個圖示**：從隱藏的 legacy archive 裡的原卡片段落搬到新的玻璃卡上（同一批 HtmlEmbed）。archive 裡那一段因此沒有圖示了；已發布的 `/ai/jubo-ai` 不受影響。
-- **Collection List 的篩選無法用 MCP 設定**，兩個清單都只排序，顯示哪幾筆由 `head.html` 的 CSS 決定。
+  - `-webkit-backdrop-filter` 不會存，但 Webflow 發布時會自己補。`overflow:clip`、`flex:none` 會被拆成等義的長寫法。`clamp()`、`min()`、`backdrop-filter` 都照存。
+- **匯入後要手動補的**：`<img>` 要另外指定 Asset（匯入時只是外部網址）；元素的 `id` 不能用屬性設，要用「DOM id」設定。
+- **原頁的十個圖示**：同一批 HtmlEmbed，從前一版的玻璃卡搬到這一版的玻璃卡上。
+- **停用的段落**：產品目錄、最新進展用元素的「顯示」設定關掉（發布時不會輸出），位置不動；Terris 要開時在 Designer 把顯示打開，並把 `build.py` 的 `FLOW` 加回去重建程式碼。
 - **頁面程式碼**：head 貼 `head.html`、footer 貼 `footer.html`（都來自 `--manifest … --cdn <commit>` 的輸出）。改 `motion.js` 之後要 commit、push，重建並更新頁尾的 commit 與 integrity。
-- **IX3**：三個頁面互動（首屏進場、標題逐行、柔和浮現）照 `ix3.json`；首屏進場的第一步對準 `[data-ix-intro="tag"]`。
+- **IX3**：首屏進場（`i-aaaf8f07`）兩步：標誌（`[data-ix-intro="logo"]`）、標題逐行（`[data-ix-intro="title"]`）。另外兩個頁面互動（標題逐行、柔和浮現）只有停用的段落在用。
 
 ## 發布前要一起處理的事
 
-- CMS 的 11 筆都是 Draft，要和頁面一起發布，否則兩個清單是空的。
-- Collection 範本頁是空白的，而且不能設成 Draft；項目一發布，`/ai-features/<slug>` 就是公開的空白頁。要先設計範本頁，或關閉 Sitemap indexing 並加 noindex。
-- 「自家訓練」在研發與資安確認前不寫上頁面。
-- 「管理洞察」目前沒有對應的產品；自動化、評估、輸入三種能力類型只出現在產品總覽，不在五種能力裡。
-- 前一版留下、已沒有元素使用的 `jubo-ai-film_*` 與舊 `jubo-ai-hub_*` class（約 130 個）要在 Style Manager 清掉。
 - Designer 畫布與 Webflow 的 IX3 還沒有人實際看過；Publish 到 staging 前先在 Designer 預覽走一遍。
-- 影格在真實網路上的載入時間還沒量過（驗收時是本機頁面向 Webflow CDN 抓影格，沒有模擬慢速網路）；上線前要在 staging 用一般網路與手機實測。
-- 定案的配色若不是 Jubo 青，要重新上傳一批影格；舊的 234 個檔案確認後再刪。
+- 影格在真實網路上的載入時間還沒量過；四段循環共約 430 個小檔案，上線前要在 staging 用一般網路與手機實測，並看 Safari 的流暢度。
+- 「Jubo AI」字標是暫代的文字，要換成原稿。
+- 「自家訓練」在研發與資安確認前不寫上頁面。
+- 要恢復產品目錄與最新進展時：CMS 的 11 筆都是 Draft，要和頁面一起發布；Collection 範本頁是空白的，項目一發布 `/ai-features/<slug>` 就是公開的空白頁，要先設計範本頁或加 noindex。
+- 前幾版留下、已沒有元素使用的 class（約 140 個 `jubo-ai-film_*` 與舊 `jubo-ai-hub_*`，含這一版拿掉的 `_actions`、`_hint`、`_pill`、`_side-text` 等）要在 Style Manager 清掉。
+- Assets 裡前一版留下、面板上仍叫 `jubo-ai-orb-teal-*` 的 190 個檔，確認後再刪（見上方「影格放在 Webflow Assets」的注意事項）。

@@ -190,3 +190,27 @@ Terris 看過走讀版的截圖後（對話 2026-12-15）：「這種影片敘�
 | 原頁的十個圖示直接從 legacy archive 搬到新的玻璃卡 | 實作決定（Claude） | 同一批 HtmlEmbed，不重畫、不複製 SVG；已發布的原頁不受影響。archive 裡的原卡片段因此沒有圖示 | 重新建立圖示 |
 | 前一版 Hub 的元素從 Draft 移除；同名的 15 個舊樣式刪掉重建，其餘約 130 個未使用的舊樣式先留著 | 實作決定（Claude） | Hub 已被退回；同名樣式不刪會沿用舊的屬性。其餘樣式的清理留給人確認 | — |
 | 只存在於 Draft 的 trust 段不放進新版，留在 legacy archive | 實作決定（Claude） | 新版的段落順序以已發布原頁的內容為準 | — |
+
+## 2026-12-15 — 沉浸式循環版：Jubo 青定案、球改為進場後循環、首屏只留標誌與標題
+
+Terris 在 Designer 看過 Draft 後的回饋（語音輸入的英文，原文摘錄於「依據」）。
+
+| 決定 | 狀態 | 依據 | 取代的做法 |
+|---|---|---|---|
+| **配色定案：A「Jubo 青」** | 採用（Terris） | 「The current color in the draft is perfect」 | 六組待選 |
+| **球不再跟著捲動逐格播放**；進到某一幕就照時間自然循環 | 採用（Terris） | 「the animation is bad because it's glitch and the FPS is very low」「maybe it's not per scrolls… when you enter through a certain section, the animation will loop, so it will be very natural. Nowadays per scroll is very strange」 | 同日稍早「球用捲動逐格播放」的決定 |
+| 首屏拿掉 eyebrow、兩個按鈕與「向下捲動」提示，只留 **Jubo AI 標誌、標題與球** | 採用（Terris） | 「remove the eyebrow in the headlines」「remove the buttons in the hero sections」「you don't have to use the word called scroll down」「I haven't seen any Jubo AI's logos」 | 文字 eyebrow＋兩個按鈕＋捲動提示 |
+| **進頁時先隱藏導覽列**，做成沉浸式開場 | 採用（Terris） | 「when you enter this page, you should hide your header first. So it's a very immersive experience」 | 導覽列一直顯示 |
+| 開場白縮成一句（「Jubo AI 為簡單而生／少一點文書，多一點照護。」），下面四個標籤（彙整、分析、提醒、追蹤）依序跳出 | 採用（Terris），用字待確認 | 「the second part of the section is too many words. You can just simply one sentence like Jubo AI is built for simplicity… you have 4 different tags, and tags will pop up」 | 逐字亮起的長段開場白 |
+| 球下方的小標籤改成球旁邊的「思考模式」：文字像 ChatGPT 那樣一個字一個字打出來 | 採用（Terris） | 「you don't have to be like tag… create a thinking mode… the word is typing, so it's one word and another, not just float out」 | 球下方浮出的膠囊標籤 |
+| 「實際有哪些產品」清單與「最新進展」先不顯示，等內容齊了再開 | 採用（Terris） | 「you can delete the actual products list now or hide it, and we will manage it until it's full of contents」「remove the latest updates」 | 兩段都顯示 |
+| 「同樣是 AI，Jubo 特別在哪？」的比較移進上方的影片段，成為其中一幕 | 採用（Terris） | 「remove the… comparison between the general AI to Jubo AI. I think you should add this comparison in the animations at the top」 | 頁面下方獨立的比較段 |
+| 文案改成摘要式、更精準 | 採用（Terris） | 「be more precise and more like summaries」 | 2026-12-15 稍早「原頁文字全部保留」的做法（該項不再適用於影片段） |
+| 導覽列只用這一頁的程式碼隱藏，不改 Navbar Component | 實作決定（Claude） | Navbar 是全站共用的 Component。捲回頁面頂端、滑鼠移到畫面上緣、或用鍵盤 focus 到導覽列時會出現；沒有 JavaScript 時照常顯示 | 修改 Component |
+| 產品清單與最新進展用 Webflow 的「隱藏」設定，元素、Collection List 與 CMS 綁定都留著 | 實作決定（Claude） | 之後只要把兩段改回顯示即可；Terris 說的是「delete or hide」 | 刪除兩段 |
+| 原本的比較段移到隱藏的 legacy archive（錨點改為 `ai-why-legacy`），沒有刪 | 實作決定（Claude） | 那一段是已發布原頁的內容，不是這次做的；`#ai-why` 改由影片段的比較幕使用 | 刪除原段 |
+| 「Jubo AI」字標暫用 Poppins 文字，配正式的星芒標誌 | 實作決定（Claude），**暫代** | 橫式字標的原稿還沒拿到；星芒照原稿，不變形、不改色 | — |
+| 只拿掉首屏的 eyebrow；各幕的小標（「我們收集哪些資料」「資料變成什麼」等）留著 | 實作決定（Claude），待 Terris 確認 | 回饋裡說的是「the eyebrow in the headlines」「First…the Jubo AI logos and the headlines」，指首屏 | — |
+| 原頁的 Jubo AI Suite 與 N-Copilot 兩段留在影片段之後 | 實作決定（Claude），待 Terris 確認 | 回饋只點名產品清單、最新進展與比較段 | — |
+| 四段循環共用同一個相位、每段 4 秒 96 格；換幕時交叉淡化 | 實作決定（Claude） | 任何時候切換，泡泡都在同一個位置與大小，不會跳 | 一條 12 秒的連續影片 |
+| 回答幕開頭的光芒（`burst`）沿用前一版影片的第 172–215 格 | 實作決定（Claude） | 這 44 格已經是 Jubo 青，內容沒變。Webflow 以內容去重，上傳時直接回到原有的 44 個檔（網址檔名不變、面板顯示名稱變了） | 重算一段 |

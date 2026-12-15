@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Browser acceptance for the Jubo AI page preview (custom-code/jubo-ai-hub), film version:
-// a pinned stage whose pre-rendered orb is scrubbed by scroll, plus the product explorer and the kept original sections.
+// Browser acceptance for the Jubo AI page preview (custom-code/jubo-ai-hub), immersive film version:
+// a pinned stage of six scenes; scroll only picks the scene, everything inside a scene runs on time
+// (the orb plays a seamless loop of pre-rendered frames, text types out, tags pop, cards cycle).
 // Usage: node tools/verify-jubo-ai-hub.js <preview.html> [output-directory]
-// Build the preview first: python3 custom-code/jubo-ai-hub/frames.py <film pngs> <media dir>, then
+// Build the preview first: python3 custom-code/jubo-ai-hub/frames.py <graded loops> <media dir>, then
 //   python3 custom-code/jubo-ai-hub/build.py --shell <published /ai/jubo-ai html> --site-css <site css> --media <media dir> --out <dir>
 // (the shell is a saved copy of the published page, so navbar, footer, site CSS, the kept original sections, Lenis and Slater are real).
-// Limits: IX3 runs through the preview's emulator, not the Webflow runtime; the two Collection Lists are rendered from
-// features.json, not from the CMS; frames load from disk, so this says nothing about loading time on a real network.
+// The preview is served from a local HTTP server so the script can read the orb canvas back.
+// Limits: IX3 runs through the preview's emulator, not the Webflow runtime; frames load from disk, so this says nothing about
+// loading time on a real network; frame pacing is measured in headless Chromium on this machine, not on a visitor's device.
 const { chromium } = require('playwright');
 const fs = require('fs');
+const http = require('http');
 const path = require('path');
 
 const PREVIEW = process.argv[2] && path.resolve(process.argv[2]);
@@ -16,265 +19,309 @@ const OUT = path.resolve(process.argv[3] || '/tmp/jubo-ai-hub');
 if (!PREVIEW || !fs.existsSync(PREVIEW)) { console.error('Usage: node tools/verify-jubo-ai-hub.js <preview.html> [out]'); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
 
-const FEATURES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'custom-code', 'jubo-ai-hub', 'features.json'), 'utf8')).items;
-const COUNTS = { all: FEATURES.length };
-for (const key of ['residential', 'daycare', 'homecare', 'project']) COUNTS[key] = FEATURES.filter(f => f.lines.includes(key)).length;
-const DATED = Math.min(5, FEATURES.filter(f => f.date).length);
-// Section order inside .all-sections-wrapper: the film (data → what it becomes → products), the explorer, then the original sections, verbatim.
-const ORDER = ['section_ai-hub-film', 'ai-products', 'ai-suite', 'ai-copilot', 'ai-why', 'ai-updates', 'section_cta', 'section_footer'];
-const SCENES = ['hero', 'statement', 'data', 'think', 'answer'];
-// Where each scene sits on the film's 0–1 progress (same numbers as TL in motion.js) and the frames its orb should show.
-const TL = { hero: [0, 0.085], statement: [0.115, 0.255], data: [0.285, 0.525], think: [0.555, 0.785], answer: [0.815, 1] };
-const FRAMES = { hero: [0, 36], statement: [0, 40], data: [52, 100], think: [112, 172], answer: [185, 226] };
+// Scenes in order, the loop each one's orb plays, and the sections that follow the film.
+const SCENES = [['hero', 'idle'], ['statement', 'idle'], ['compare', 'idle'], ['data', 'read'], ['think', 'think'], ['answer', 'answer']];
+const ORDER = ['section_ai-hub-film', 'ai-suite', 'ai-copilot', 'section_cta', 'section_footer'];
 const BUBBLE = { cy: 0.5056, r: 0.296 };
-// Copy that must survive from the published /ai/jubo-ai page.
-const ORIGINAL = ['30 億', '照護紀錄', '生命徵象', '交班紀錄', '家訪紀錄', '家屬訊息', '快速查詢', '自動摘要', '異常提醒', '內容生成', '管理洞察',
-  'Jubo AI Suite', '專為照護工作打造的 AI 智慧助理', '同樣是', '減少幻覺設計', '個資合規', '系統資料整合', '專業人員主導', '想了解更多 Jubo AI'];
+const FPS = 24;
+// Copy that must be on the page, and copy that must be gone (Terris 2026-12-15).
+const MUST = ['Jubo AI', '讓 AI 真正理解', '為簡單而生', '少一點文書，多一點照護', '同樣是 AI', '通用型 AI', '減少幻覺設計', '個資合規', '系統資料整合', '專業人員主導',
+  '30 億', '照護紀錄', '生命徵象', '交班紀錄', '家訪紀錄', '家屬訊息', '快速查詢', '自動摘要', '異常提醒', '內容生成', '管理洞察',
+  '讀取資料', 'AI 正在思考', '產出，交給人員確認', '最終判斷回到照護專業', 'Jubo AI Suite', '專為照護工作打造的 AI 智慧助理', '想了解更多 Jubo AI'];
+const GONE = ['往下捲', '看看有哪些產品', '做進產品裡的', '最近更新', '最新進展'];
 const BANNED = ['自家訓練', '不用於訓練', '多因子', 'AES', '去識別化'];   // claims not yet confirmed by R&D / security
 const report = [];
-const STEPS = (process.env.STEPS || '1,2,3,4,5').split(',');   // STEPS=3,4 runs only those parts
+const STEPS = (process.env.STEPS || '1,2,3,4,5,6').split(',');   // STEPS=3,4 runs only those parts
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+
+let BASE = '';
+function serve() {
+  const root = path.dirname(PREVIEW);
+  const server = http.createServer((req, res) => {
+    const file = path.join(root, decodeURIComponent(req.url.split('?')[0]));
+    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=600' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => { BASE = `http://127.0.0.1:${server.address().port}/${path.basename(PREVIEW)}`; resolve(server); }));
+}
 
 async function open(browser, width, height, options = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: options.reduced ? 'reduce' : 'no-preference', javaScriptEnabled: options.js !== false, hasTouch: width < 992, isMobile: width < 768 });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_/.test(m.text())) errors.push(m.text()); });
-  await page.goto('file://' + PREVIEW, { waitUntil: 'load', timeout: 90000 }).catch(() => {});
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_|has been blocked by CORS|Access-Control-Allow-Origin/.test(m.text())) errors.push(m.text()); });
+  await page.goto(BASE, { waitUntil: 'load', timeout: 90000 }).catch(() => {});
   if (options.js !== false) await page.addStyleTag({ content: '[fs-cc="banner"],[fs-cc]{display:none!important}' }).catch(() => {});
   await page.waitForTimeout(options.js === false ? 800 : 2600);
   return { page, context, errors };
 }
-const html = page => page.evaluate(() => ({ mode: document.documentElement.dataset.hubMode, film: document.documentElement.dataset.hubFilm || null, loaded: window.__jahState.loaded, count: +document.querySelector('[data-hub="film"]').dataset.hubFrameCount }));
+const st = page => page.evaluate(() => ({ mode: document.documentElement.dataset.hubMode, film: document.documentElement.dataset.hubFilm || null, nav: document.documentElement.dataset.hubNav || null,
+  idx: window.__jahState.idx, scene: window.__jahState.scene, orb: window.__jahState.orb, ready: Object.keys(window.__jahState.ready), drawn: window.__jahState.drawn }));
 const go = async (page, y, wait = 900) => { await page.evaluate(y => { if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }, y); await page.waitForTimeout(wait); };
 const box = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), height: Math.round(r.height) }; }, sel);
-// Progress 0–1 through the pinned film (its height minus one viewport).
-const film = async (page, p, wait = 1500) => { const b = await box(page, '[data-hub="film"]'); const vh = page.viewportSize().height; await go(page, b.top + (b.height - vh) * p, wait); };
-const within = (name, q) => TL[name][0] + (TL[name][1] - TL[name][0]) * q;
+// Scroll to scene i of the pinned film, q (0–1) of the way through that scene's stretch of scroll.
+const toScene = async (page, i, q = 0.5, wait = 1700) => { const b = await box(page, '[data-hub="film"]'); const vh = page.viewportSize().height; await go(page, b.top + (b.height - vh) * (i + q) / SCENES.length, wait); };
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name + '.png') });
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-const shown = page => page.evaluate(() => [...document.querySelectorAll('.jubo-ai-hub_product')].filter(e => !e.hidden).length);
-// What the stage shows right now: active scenes, the frame drawn, and how far the orb's bubble is from the active scene's slot.
-const stage = (page, bubble) => page.evaluate(B => {
-  const on = [...document.querySelectorAll('[data-hub-scene][data-on]')], sc = on[0], host = document.querySelector('[data-hub-orb]').getBoundingClientRect();
-  const out = { on: on.map(e => e.dataset.hubScene), frame: window.__jahState.frame, at: document.querySelector('[data-hub-stage]').dataset.hubAt };
-  if (sc) {
-    const slot = sc.querySelector('[data-hub-slot]').getBoundingClientRect();
-    out.off = Math.round(Math.hypot(host.left + host.width / 2 - (slot.left + slot.width / 2), host.top + host.height * B.cy - (slot.top + slot.height / 2)));
-    out.size = +(2 * B.r * host.height / slot.width).toFixed(3);
-    out.step = [...sc.querySelectorAll('[data-hub-step]')].findIndex(e => e.hasAttribute('data-current'));
-    out.tab = [...sc.querySelectorAll('[data-hub-tab]')].findIndex(e => e.classList.contains('is-current'));
-    const pill = sc.querySelector('[data-hub-pill]'); out.pill = pill ? pill.textContent.trim() : '';
-    const count = sc.querySelector('[data-hub-count]'); out.count = count ? count.textContent.trim() : '';
-    const words = sc.querySelector('[data-hub-words]'); if (words) { const s = [...words.querySelectorAll('span')]; out.lit = s.filter(e => +getComputedStyle(e).opacity > .9).length; out.chars = s.length; }
-    // every block of the scene inside the screen, none on top of the next
-    const kids = [...sc.children].filter(e => getComputedStyle(e).display !== 'none').map(e => e.getBoundingClientRect());
-    out.fit = kids.every((k, i) => k.bottom <= innerHeight + 1 && k.left >= -1 && k.right <= innerWidth + 1 && (!i || k.top >= kids[i - 1].bottom - 1));
-    const nav = document.querySelector('.section_nav'); out.clear = !nav || scrollY > 10 || kids[0].top >= nav.getBoundingClientRect().bottom - 1;
+const navOpacity = page => page.evaluate(() => +getComputedStyle(document.querySelector('.section_nav')).opacity);
+const loaded = page => page.waitForFunction(n => Object.keys(window.__jahState.ready).length >= n, 5, { timeout: 60000 });
+// The pinned stage right now: active scenes, where the orb's bubble is against the active scene's slot, and whether the bubble covers any text.
+const stage = page => page.evaluate(B => {
+  const on = [...document.querySelectorAll('[data-hub-scene][data-on]')];
+  const host = document.querySelector('[data-hub-orb]').getBoundingClientRect();
+  const c = { x: host.left + host.width / 2, y: host.top + host.height * B.cy, r: host.height * B.r };
+  const slot = on[0] && on[0].querySelector('[data-hub-slot]').getBoundingClientRect();
+  const hits = [], out = [];
+  if (on[0]) for (const el of on[0].querySelectorAll('.jubo-ai-hub_scene-head, .jubo-ai-hub_logo, .jubo-ai-hub_statement, .jubo-ai-hub_chips, .jubo-ai-hub_side > *, .jubo-ai-hub_foot')) {
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const dx = Math.max(r.left - c.x, 0, c.x - r.right), dy = Math.max(r.top - c.y, 0, c.y - r.bottom);
+    if (Math.hypot(dx, dy) < c.r - 2) hits.push(el.className.split(' ')[0]);
+    if (r.top < -1 || r.bottom > innerHeight + 1 || r.left < -1 || r.right > innerWidth + 1) out.push(el.className.split(' ')[0]);
   }
+  return { on: on.map(e => e.dataset.hubScene), at: document.querySelector('[data-hub-stage]').dataset.hubAt, hits, out,
+    off: slot ? Math.round(Math.hypot(c.x - (slot.left + slot.width / 2), c.y - (slot.top + slot.height / 2))) : -1, d: slot ? Math.round(slot.width) : 0, bubble: Math.round(c.r * 2) };
+}, BUBBLE);
+// Reads the orb canvas back at a given frame of the 4 s loop (waits for that phase), as a small greyscale thumbnail.
+const grab = (page, frame) => page.evaluate(async ([frame, FPS]) => {
+  const cv = document.querySelector('[data-hub-orb] canvas'), t = document.createElement('canvas'); t.width = 96; t.height = 72;
+  const x = t.getContext('2d', { willReadFrequently: true });
+  const n = window.__jahClips.idle.n;
+  await new Promise(done => { const wait = () => { const f = performance.now() / 1000 * FPS % n; if (Math.floor(f) === frame && f - frame < 0.45) done(); else requestAnimationFrame(wait); }; requestAnimationFrame(wait); });
+  await new Promise(r => requestAnimationFrame(r));
+  x.drawImage(cv, 0, 0, 96, 72);
+  const d = x.getImageData(0, 0, 96, 72).data, out = [];
+  for (let i = 0; i < d.length; i += 4) out.push((d[i] + d[i + 1] + d[i + 2]) / 3);
   return out;
-}, bubble);
+}, [frame, FPS]);
+const diff = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length;
+// rAF pacing over `ms`: what a visitor sees as smoothness. Also how many orb frames were drawn meanwhile.
+const pacing = (page, ms) => page.evaluate(ms => new Promise(done => {
+  const gaps = []; let last = 0; const d0 = window.__jahState.drawn, t0 = performance.now();
+  const step = now => { if (last) gaps.push(now - last); last = now; if (now - t0 < ms) requestAnimationFrame(step); else { gaps.sort((a, b) => a - b); done({ frames: gaps.length, median: +gaps[gaps.length >> 1].toFixed(1), p95: +gaps[Math.floor(gaps.length * 0.95)].toFixed(1), long: gaps.filter(g => g > 50).length, drawn: window.__jahState.drawn - d0 }); } };
+  requestAnimationFrame(step);
+}), ms);
+const typed = (page, name) => page.evaluate(name => {
+  const el = document.querySelector(`[data-hub-scene="${name}"] [data-hub-type]`), spans = [...el.querySelectorAll('span')];
+  return { typed: +el.style.getPropertyValue('--typed') || 0, total: spans.length, shown: spans.filter(s => +getComputedStyle(s).opacity > 0.5).length, caret: !!el.querySelector('[data-caret]'),
+    thinking: el.closest('[data-hub-trace]').hasAttribute('data-hub-thinking') };
+}, name);
+const current = (page, name) => page.evaluate(name => {
+  const sc = document.querySelector(`[data-hub-scene="${name}"]`);
+  return { card: [...sc.querySelectorAll('[data-hub-step]')].findIndex(e => e.hasAttribute('data-current')), tabs: [...sc.querySelectorAll('[data-hub-tab]')].map(e => +e.classList.contains('is-current')).join('') };
+}, name);
+
+async function step(name, fn) {
+  try { const detail = await fn(); report.push({ name, ok: true, detail }); console.log('PASS', name, detail ? JSON.stringify(detail) : ''); }
+  catch (e) { report.push({ name, ok: false, detail: String(e.message || e) }); console.log('FAIL', name, String(e.message || e)); }
+}
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.POC_CHROMIUM_PATH || undefined, proxy });
+  const server = await serve();
+  const browser = await chromium.launch({ proxy });
 
-  // 1. Desktop: structure, original content, the film scene by scene, explorer, chips, kept sections.
-  if (STEPS.includes('1')) {
+  if (STEPS.includes('1')) await step('1 desktop 1440×900: immersive entry, six scenes, orb glides to each slot and plays that scene\'s loop', async () => {
     const { page, context, errors } = await open(browser, 1440, 900);
-    const s = await html(page);
-    assert(s.mode === 'pin' && s.film === 'on', `desktop mode ${s.mode}, film ${s.film}`);
-    assert(s.count > 200 && s.loaded === s.count, `frames loaded ${s.loaded} of ${s.count}`);
-    const dom = await page.evaluate(() => ({
-      order: [...document.querySelectorAll('.all-sections-wrapper > *')].map(e => e.id || e.className.split(' ')[0]),
-      text: document.querySelector('.all-sections-wrapper').textContent, h1: document.querySelectorAll('h1').length,
-      tags: [...document.querySelectorAll('.section_ai-hub-film [data-hub-scene]:not([data-hub-scene="hero"]) .section_tag, .section_ai-hub-products .section_tag')].map(e => e.textContent.trim()),
-      scenes: [...document.querySelectorAll('[data-hub-scene]')].map(e => e.dataset.hubScene),
-      products: document.querySelectorAll('.jubo-ai-hub_product').length,
-      updates: [...document.querySelectorAll('.section_ai-hub-updates .w-dyn-item')].filter(e => e.offsetParent).length,
-      cta: document.querySelector('.section_ai-hub-film .cta-button').getAttribute('href'),
-    }));
-    assert(dom.order.join() === ORDER.join(), `section order ${dom.order}`);
-    assert(dom.scenes.join() === SCENES.join(), `scenes ${dom.scenes}`);
-    assert(dom.h1 === 1, `h1 count ${dom.h1}`);
-    assert(dom.tags.join() === '我們收集哪些資料,資料變成什麼,實際有哪些產品', `narrative tags ${dom.tags}`);
-    for (const t of ORIGINAL) assert(dom.text.includes(t), `original content missing: ${t}`);
-    for (const w of BANNED) assert(!dom.text.includes(w), `unapproved claim on page: ${w}`);
-    assert(dom.products === COUNTS.all, `products ${dom.products}`);
-    assert(dom.updates === DATED, `updates should list the ${DATED} dated items, got ${dom.updates}`);
-    assert(dom.cta === '#ai-products', `hero button ${dom.cta}`);
-    assert(await overflow(page) <= 1, 'desktop horizontal overflow');
-
-    // The orb is alive before any scrolling: the frame keeps changing in the hero.
-    const f0 = (await stage(page, BUBBLE)).frame; await page.waitForTimeout(700); const f1 = (await stage(page, BUBBLE)).frame;
-    assert(f0 !== f1 && f0 <= 36 && f1 <= 36, `hero orb should breathe through the idle frames, got ${f0} then ${f1}`);
-    await shot(page, 'desktop-01-hero');
-
-    // Scene by scene: exactly one scene shows, the orb sits in that scene's slot and shows that state's frames.
-    for (const [i, name] of SCENES.entries()) {
-      await film(page, within(name, name === 'answer' ? .8 : .55));
-      const st = await stage(page, BUBBLE);
-      assert(st.on.join() === name && st.at === name, `${name}: scenes on ${st.on}, sky ${st.at}`);
-      assert(st.off <= 6 && st.size > .98 && st.size < 1.08, `${name}: orb is ${st.off}px from its slot, size ratio ${st.size}`);
-      assert(st.frame >= FRAMES[name][0] && st.frame <= FRAMES[name][1], `${name}: frame ${st.frame} outside ${FRAMES[name]}`);
-      assert(st.fit, `${name}: blocks overlap or leave the screen`);
-      await shot(page, `desktop-0${i + 1}-${name}`);
+    const s0 = await st(page);
+    assert(s0.mode === 'pin' && s0.film === 'on', `stage not pinned or orb not drawing: ${JSON.stringify(s0)}`);
+    assert(s0.nav === 'hide' && await navOpacity(page) < 0.05, 'navbar is not hidden on entry');
+    const hero = await page.evaluate(() => { const h = document.querySelector('[data-hub-scene="hero"]'); const img = h.querySelector('.jubo-ai-hub_logo-mark');
+      return { logo: h.querySelector('.jubo-ai-hub_logo').textContent.trim(), mark: img.complete && img.naturalWidth > 0, h1: h.querySelector('h1').textContent.trim(), tags: h.querySelectorAll('.section_tag').length, links: h.querySelectorAll('a').length, kids: h.children.length }; });
+    assert(hero.logo === 'Jubo AI' && hero.mark, `hero logo missing: ${JSON.stringify(hero)}`);
+    assert(hero.tags === 0 && hero.links === 0 && hero.kids === 2, `hero must be logo + headline + orb only: ${JSON.stringify(hero)}`);
+    await shot(page, '1-hero');
+    await loaded(page);
+    const seen = [];
+    for (let i = 0; i < SCENES.length; i++) {
+      await toScene(page, i, 0.5, 2300);
+      const s = await st(page), g = await stage(page);
+      assert(s.idx === i && s.scene === SCENES[i][0], `scene ${i}: expected ${SCENES[i][0]}, got ${s.scene}`);
+      assert(g.on.length === 1 && g.on[0] === SCENES[i][0] && g.at === SCENES[i][0], `scene ${i}: active scenes ${g.on}`);
+      assert(s.orb === SCENES[i][1], `scene ${i}: orb should play ${SCENES[i][1]}, plays ${s.orb}`);
+      assert(g.off <= 4, `scene ${i}: orb is ${g.off}px from its slot`);
+      assert(Math.abs(g.bubble - g.d) <= 3, `scene ${i}: bubble ${g.bubble}px vs slot ${g.d}px`);
+      assert(!g.hits.length && !g.out.length, `scene ${i}: orb covers ${g.hits} / outside the stage ${g.out}`);
+      seen.push(`${s.scene}:${s.orb}`);
+      await page.waitForTimeout(1800);
+      await shot(page, `1-scene-${i}-${SCENES[i][0]}`);
     }
-    // Statement lights up character by character.
-    await film(page, within('statement', .08)); const w0 = await stage(page, BUBBLE);
-    await film(page, within('statement', .45)); const w1 = await stage(page, BUBBLE);
-    await film(page, within('statement', .95)); const w2 = await stage(page, BUBBLE);
-    assert(w0.lit < 12 && w1.lit > w0.lit + 15 && w1.lit < w1.chars && w2.lit === w2.chars, `statement lit ${w0.lit} → ${w1.lit} → ${w2.lit} of ${w2.chars}`);
-    // Data: the counter runs 00 → 30 and the five source cards step through, one at a time.
-    await film(page, within('data', .005)); const d0 = await stage(page, BUBBLE);
-    await film(page, within('data', .3)); const d1 = await stage(page, BUBBLE);
-    await film(page, within('data', .97)); const d2 = await stage(page, BUBBLE);
-    assert(d0.count === '00' && d0.step === 0, `data start ${JSON.stringify(d0)}`);
-    assert(+d1.count > 0 && +d1.count < 30 && d1.step >= 1 && d1.step === d1.tab, `data middle ${JSON.stringify(d1)}`);
-    assert(d2.count === '30' && d2.step === 4 && d2.tab === 4 && d2.pill === '讀取資料 · 家屬訊息', `data end ${JSON.stringify(d2)}`);
-    const visibleCards = await page.evaluate(() => [...document.querySelectorAll('[data-hub-scene="data"] [data-hub-step]')].filter(e => +getComputedStyle(e).opacity > .5).length);
-    assert(visibleCards === 1, `data: one card at a time, ${visibleCards} visible`);
-    // A tab scrolls to its step.
-    await page.locator('[data-hub-scene="data"] [data-hub-tab]').nth(1).click(); await page.waitForTimeout(2600);
-    const t1 = await stage(page, BUBBLE);
-    assert(t1.on.join() === 'data' && t1.step === 1, `tab click should bring step 2, got ${JSON.stringify(t1)}`);
-    // Think and answer.
-    await film(page, within('think', .5)); const k = await stage(page, BUBBLE);
-    assert(k.step === 2 && k.pill === 'AI 正在思考 · 異常提醒', `think middle ${JSON.stringify(k)}`);
-    await film(page, within('answer', .1)); const a0 = await stage(page, BUBBLE);
-    await film(page, within('answer', .97)); const a1 = await stage(page, BUBBLE);
-    assert(a0.tab === -1 && a1.tab === 2 && a1.frame >= 205, `answer ${JSON.stringify(a0)} → ${JSON.stringify(a1)}`);
-
-    // Explorer: filters, selection, think sequence.
-    const ex = await box(page, '.jubo-ai-hub_explorer'); await go(page, ex.top - 110, 1600);
-    for (const [key, n] of Object.entries(COUNTS).reverse()) {
-      await page.click(`[data-hub-filter="${key}"]`); await page.waitForTimeout(500);
-      const label = await page.evaluate(() => document.querySelector('[data-hub-count-label]').textContent.trim());
-      assert(await shown(page) === n, `filter ${key}: shown ${await shown(page)}, expected ${n}`);
-      assert(label === (key === 'all' ? `共 ${n} 項` : `${n} 項`), `filter ${key}: label ${label}`);
-    }
-    await page.waitForTimeout(2400);
-    await page.locator('.jubo-ai-hub_product-row', { hasText: '交班紀錄 AI' }).click();
-    await page.waitForTimeout(250);
-    const think1 = await page.evaluate(() => document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe').getAttribute('data-hub-think'));
-    await page.waitForTimeout(1000);
-    const think2 = await page.evaluate(() => ({ n: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe').getAttribute('data-hub-think'), label: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe-state').textContent.trim(), still: [...document.querySelectorAll('[data-hub-panel] [data-hub-still]')].filter(e => +getComputedStyle(e).opacity > .5).map(e => e.dataset.hubStill).join() }));
-    await shot(page, 'desktop-06-thinking');
-    await page.waitForTimeout(1700);
-    const think3 = await page.evaluate(() => ({ n: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe').getAttribute('data-hub-think'), label: document.querySelector('[data-hub-panel] .jubo-ai-hub_pipe-state').textContent.trim(), title: document.querySelector('[data-hub-panel] h3').textContent.trim() }));
-    assert(think1 === '1' && think2.n === '2' && think2.label === 'AI 正在思考' && think2.still === 'think', `think sequence ${think1} → ${JSON.stringify(think2)}`);
-    assert(think3.n === '3' && think3.label === 'Jubo AI' && think3.title === '交班紀錄 AI', `think result ${JSON.stringify(think3)}`);
-    await shot(page, 'desktop-07-product');
-
-    // Ability chip (on the ability card of the think scene) → the product in the explorer.
-    const chipStep = await page.evaluate(() => [...document.querySelectorAll('[data-hub-scene="think"] [data-hub-step]')].findIndex(c => [...c.querySelectorAll('.jubo-ai-hub_chip.is-link')].some(a => a.textContent.trim() === '家訪紀錄 AI')));
-    assert(chipStep >= 0, 'no ability card lists 家訪紀錄 AI');
-    await film(page, within('think', .06 + .88 * (chipStep + .5) / 5));
-    await page.locator('[data-hub-scene="think"] [data-hub-step][data-current] .jubo-ai-hub_chip.is-link', { hasText: '家訪紀錄 AI' }).click(); await page.waitForTimeout(3200);
-    const chip = await page.evaluate(() => ({ title: document.querySelector('[data-hub-panel] h3').textContent.trim(), top: Math.round(document.querySelector('.jubo-ai-hub_explorer').getBoundingClientRect().top) }));
-    assert(chip.title === '家訪紀錄 AI' && chip.top > -40 && chip.top < 400, `ability chip ${JSON.stringify(chip)}`);
-
-    // Kept original sections still work (Webflow tabs and the N-Copilot accordion come from the published page).
-    for (const [i, sel] of ['#ai-suite', '#ai-copilot', '#ai-why', '#ai-updates', '.section_cta'].entries()) { const b = await box(page, sel); await go(page, b.top - 40); await shot(page, `desktop-08-section-${i}`); }
-    const kept = await page.evaluate(() => ({ suite: document.querySelectorAll('#ai-suite .tab-content__item').length, copilot: document.querySelectorAll('#ai-copilot .solutions-basic-model_accordion').length, why: document.querySelectorAll('#ai-why .single-stats_wrapper').length, rows: document.querySelectorAll('#ai-why .why-us_items').length }));
-    assert(kept.suite === 3 && kept.copilot === 5 && kept.why === 4 && kept.rows === 10, `kept sections ${JSON.stringify(kept)}`);
-    assert(errors.length === 0, 'desktop console errors: ' + errors.join(' | '));
-    report.push(`desktop 1440×900: pin, ${s.count} frames, section order, original content, five scenes (one at a time, orb in its slot, right frames), statement lights up, counter 00→30, cards and tabs step, ${COUNTS.all} products and filters, think sequence, chip, kept sections, no errors`);
+    assert(await overflow(page) <= 0, 'horizontal overflow');
+    assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
     await context.close();
-  }
+    return { scenes: seen };
+  });
 
-  // 2. Other desktop sizes: still pinned; every scene fits the screen, the hero clears the navbar, the orb sits in its slot.
-  if (STEPS.includes('2')) for (const [w, h] of [[1920, 1080], [1366, 680], [1024, 768], [1280, 720]]) {
-    const { page, context, errors } = await open(browser, w, h);
-    assert((await html(page)).mode === 'pin', `${w}×${h} should pin`);
-    for (const name of SCENES) {
-      await film(page, within(name, name === 'hero' ? 0 : .5), 1300);
-      const st = await stage(page, BUBBLE);
-      assert(st.on.join() === name, `${w}×${h} ${name}: scenes on ${st.on}`);
-      assert(st.fit && st.clear, `${w}×${h} ${name}: does not fit the screen (fit ${st.fit}, clears navbar ${st.clear})`);
-      assert(st.off <= 6, `${w}×${h} ${name}: orb ${st.off}px from its slot`);
-      if (name === 'hero' || name === 'data') await shot(page, `desktop-${w}-${name}`);
+  if (STEPS.includes('2')) await step('2 motion runs on time, not on scroll: seamless 4 s loop, steady frame pacing, scroll inside a scene changes nothing', async () => {
+    const { page, context } = await open(browser, 1440, 900);
+    await loaded(page);
+    await toScene(page, 4, 0.3, 2600);                       // think: the fastest-moving loop
+    const before = await page.evaluate(() => document.querySelector('[data-hub-orb]').style.transform);
+    const a = await grab(page, 10), half = await grab(page, 58), b = await grab(page, 10);
+    const same = diff(a, b), far = diff(a, half);
+    assert(same < 1.2, `the loop does not come back to the same picture after 4 s (mean difference ${same.toFixed(2)})`);
+    assert(far > same * 4 && far > 1.5, `the orb is not moving: half a loop apart differs by only ${far.toFixed(2)}`);
+    const pace = await pacing(page, 3000);                    // no scrolling during these 3 s
+    assert(pace.drawn >= pace.frames * 0.9, `orb drew ${pace.drawn} times in ${pace.frames} display frames without any scrolling`);
+    assert(pace.median <= 20 && pace.p95 <= 34 && pace.long <= 2, `frame pacing: ${JSON.stringify(pace)}`);
+    await toScene(page, 4, 0.7, 700);                        // scroll within the same scene
+    const s = await st(page), after = await page.evaluate(() => document.querySelector('[data-hub-orb]').style.transform);
+    assert(s.idx === 4 && after === before, 'scrolling inside a scene moved the orb or changed the scene');
+    await context.close();
+    return { loop: +same.toFixed(2), halfLoop: +far.toFixed(2), pace };
+  });
+
+  if (STEPS.includes('3')) await step('3 scene timelines: statement lights up and tags pop one by one, comparison rows, typing thinking mode, cards cycle, burst then star', async () => {
+    const { page, context, errors } = await open(browser, 1440, 900);
+    await loaded(page);
+    // statement: chips wait, then pop with a stagger
+    await toScene(page, 1, 0.5, 250);
+    const chips0 = await page.evaluate(() => [...document.querySelectorAll('[data-hub-scene="statement"] .jubo-ai-hub_chip')].map(c => +getComputedStyle(c).opacity));
+    assert(chips0.every(o => o < 0.05), `statement tags visible before their cue: ${chips0}`);
+    await page.waitForTimeout(3200);
+    const chips = await page.evaluate(() => { const box = document.querySelector('[data-hub-scene="statement"] [data-hub-pop]');
+      return { popped: box.hasAttribute('data-hub-popped'), delays: [...box.children].map(c => parseFloat(getComputedStyle(c).animationDelay)), opacity: [...box.children].map(c => +getComputedStyle(c).opacity),
+        lit: [...document.querySelectorAll('[data-hub-words] span')].every(s => +getComputedStyle(s).opacity > 0.99), text: document.querySelector('[data-hub-words]').textContent }; });
+    assert(chips.popped && chips.delays.length === 4 && chips.delays.every((d, i) => i === 0 || d > chips.delays[i - 1]) && chips.opacity.every(o => o > 0.99), `tags did not pop one by one: ${JSON.stringify(chips)}`);
+    assert(chips.lit && chips.text.length <= 28, `statement not fully lit or too long: ${chips.text}`);
+    // comparison: rows arrive in pairs
+    await toScene(page, 2, 0.5, 1400);
+    const rowsEarly = await page.evaluate(() => [...document.querySelectorAll('[data-hub-row]')].filter(r => !r.hasAttribute('data-hub-wait')).length);
+    await page.waitForTimeout(3000);
+    const rows = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-hub-row]')].filter(r => +getComputedStyle(r).opacity > 0.99).length, chips: [...document.querySelectorAll('[data-hub-scene="compare"] .jubo-ai-hub_chip')].map(c => c.textContent.trim()) }));
+    assert(rowsEarly > 0 && rowsEarly < 8 && rows.shown === 8, `comparison rows: ${rowsEarly} early, ${rows.shown} at the end`);
+    assert(rows.chips.join() === '減少幻覺設計,個資合規,系統資料整合,專業人員主導', `comparison tags: ${rows.chips}`);
+    // data: counter counts up, the trace types out token by token, cards follow the words, then keep cycling
+    await toScene(page, 3, 0.5, 500);
+    const t0 = await typed(page, 'data');
+    await page.waitForTimeout(1300);
+    const t1 = await typed(page, 'data'), c1 = await current(page, 'data');
+    await page.waitForTimeout(900);
+    const t2 = await typed(page, 'data');
+    assert(t0.typed === 0 && t1.typed > 0 && t1.typed < t1.total && t2.typed > t1.typed, `typing is not progressive: ${t0.typed} → ${t1.typed} → ${t2.typed} of ${t1.total}`);
+    assert(t1.caret && t1.thinking && t1.shown <= t1.typed + 1, `typing state: ${JSON.stringify(t1)}`);
+    await page.waitForFunction(() => { const el = document.querySelector('[data-hub-scene="data"] [data-hub-type]'); return +el.style.getPropertyValue('--typed') >= el.querySelectorAll('span').length; }, null, { timeout: 9000 }).catch(() => {});
+    await page.waitForTimeout(800);
+    const t3 = await typed(page, 'data'), c3 = await current(page, 'data'), count = await page.evaluate(() => document.querySelector('[data-hub-count]').textContent);
+    assert(t3.typed === t3.total && t3.shown === t3.total && !t3.caret, `typing did not finish: ${JSON.stringify(t3)}`);
+    assert(count === '30', `counter ended on ${count}`);
+    assert(c3.card === 4 && c3.tabs === '00001', `after the last word the fifth card should be current: ${JSON.stringify(c3)}`);
+    await page.waitForTimeout(3400);
+    const c4 = await current(page, 'data');
+    assert(c4.card !== c3.card, 'cards do not keep cycling on their own');
+    await page.click('[data-hub-scene="data"] [data-hub-tab]:nth-child(3)');
+    await page.waitForTimeout(500);
+    const c5 = await current(page, 'data');
+    assert(c5.card === 2 && c5.tabs === '00100', `tab click: ${JSON.stringify(c5)}`);
+    // think → answer: burst once, then the star loop; the three steps stay lit
+    await toScene(page, 4, 0.5, 2600);
+    await toScene(page, 5, 0.5, 500);
+    const mid = await st(page);
+    await shot(page, '3-answer-burst');
+    await page.waitForTimeout(5200);
+    const a = await typed(page, 'answer'), ca = await current(page, 'answer');
+    assert(mid.orb === 'answer' && a.typed === a.total && !a.thinking && ca.tabs === '111', `answer scene: ${JSON.stringify({ orb: mid.orb, a, ca })}`);
+    await shot(page, '3-answer-star');
+    assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
+    await context.close();
+    return { typing: [t0.typed, t1.typed, t2.typed, t3.typed], firstCard: c1.card, tagDelays: chips.delays };
+  });
+
+  if (STEPS.includes('4')) await step('4 page content: order, copy, navbar comes back, other desktop sizes fit', async () => {
+    const { page, context, errors } = await open(browser, 1440, 900);
+    const info = await page.evaluate(() => ({ order: [...document.querySelector('.all-sections-wrapper').children].map(e => e.id || e.className.split(' ')[0]),
+      h1: document.querySelectorAll('h1').length, ids: ['ai-products', 'ai-updates'].filter(i => document.getElementById(i)), all: document.body.textContent.replace(/\s+/g, ' ') }));
+    assert(info.order.join() === ORDER.join(), `section order: ${info.order}`);
+    const missing = MUST.filter(t => !info.all.includes(t)), still = GONE.filter(t => info.all.includes(t)), banned = BANNED.filter(t => info.all.includes(t));
+    assert(!missing.length, `missing copy: ${missing}`); assert(!still.length, `copy that should be gone: ${still}`); assert(!banned.length, `unconfirmed claims: ${banned}`);
+    assert(info.h1 === 1 && !info.ids.length, `h1 count ${info.h1}, parked sections on the page: ${info.ids}`);
+    // navbar: hidden on entry, back after a look down the page and a return to the top
+    const b = await box(page, '[data-hub="film"]');
+    await go(page, b.top + 900, 700); await go(page, 0, 300);
+    await page.waitForFunction(() => document.documentElement.dataset.hubNav === 'show', null, { timeout: 4000 }).catch(() => {});
+    await page.waitForTimeout(900);
+    assert((await st(page)).nav === 'show' && await navOpacity(page) > 0.95, `navbar did not come back at the top: ${JSON.stringify(await st(page))} opacity ${await navOpacity(page)}`);
+    await go(page, b.top + b.height + 200, 1200);
+    await shot(page, '4-after-film');
+    assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
+    await context.close();
+    // a fresh visit: the pointer at the top edge brings the navbar back
+    const again = await open(browser, 1440, 900);
+    await again.page.mouse.move(700, 300); await again.page.mouse.move(700, 20);
+    await again.page.waitForTimeout(900);
+    assert((await st(again.page)).nav === 'show', 'pointer at the top edge did not bring the navbar back');
+    await again.context.close();
+    const fit = [];
+    for (const [w, h] of [[1920, 1080], [1366, 680], [1280, 720], [1024, 768]]) {
+      const v = await open(browser, w, h);
+      assert((await st(v.page)).mode === 'pin', `${w}×${h} is not pinned`);
+      for (let i = 0; i < SCENES.length; i++) {
+        await toScene(v.page, i, 0.5, 2300);
+        const g = await stage(v.page);
+        assert(g.off <= 4 && !g.hits.length && !g.out.length, `${w}×${h} scene ${SCENES[i][0]}: off ${g.off}px, covers ${g.hits}, outside ${g.out}`);
+        if (i === 0 || i === 2 || i === 3) await shot(v.page, `4-${w}x${h}-${SCENES[i][0]}`);
+      }
+      assert(await overflow(v.page) <= 0, `${w}×${h}: horizontal overflow`);
+      fit.push(`${w}×${h}`);
+      await v.context.close();
     }
-    const button = await page.evaluate(() => Math.round(document.querySelector('.section_ai-hub-film .cta-button').getBoundingClientRect().width));
-    assert(button < 320, `${w}×${h} hero button stretched to ${button}px`);
-    assert(await overflow(page) <= 1, `${w}×${h} horizontal overflow`);
-    assert(errors.length === 0, `${w}×${h} console errors: ` + errors.join(' | '));
-    report.push(`desktop ${w}×${h}: pin, all five scenes fit, orb in its slot`); await context.close();
-  }
+    return { order: info.order, fit };
+  });
 
-  // 3. Tablet and phone: normal scrolling, no pin, no horizontal overflow, each scene's orb plays its own frames, accordion explorer.
-  if (STEPS.includes('3')) for (const [name, w, h] of [['tablet', 820, 1180], ['phone', 390, 844], ['small-phone', 360, 640]]) {
-    const { page, context, errors } = await open(browser, w, h);
-    assert((await html(page)).mode === 'flow', `${name} should not pin`);
-    const st = await page.evaluate(() => ({
-      position: getComputedStyle(document.querySelector('[data-hub-stage]')).position, scenes: [...document.querySelectorAll('[data-hub-scene]')].map(e => Math.round(e.getBoundingClientRect().height)),
-      cards: [...document.querySelectorAll('[data-hub-step]')].filter(e => +getComputedStyle(e).opacity > .99 && e.offsetParent).length,
-      count: document.querySelector('[data-hub-count]').textContent.trim(), live: document.querySelector('[data-hub-scene="hero"] [data-hub-slot]').hasAttribute('data-hub-live'),
-      dim: [...document.querySelectorAll('[data-hub-words] span')].filter(e => +getComputedStyle(e).opacity < .99).length,
-    }));
-    assert(st.position !== 'sticky' && st.scenes.every(v => v > 100), `${name}: stage must flow (${JSON.stringify(st)})`);
-    assert(st.cards === 10 && st.count === '30' && st.dim === 0, `${name}: all ten cards, 30 and the whole statement should show (${JSON.stringify(st)})`);
-    assert(st.live, `${name}: the hero orb should be playing its frames`);
-    assert(await overflow(page) <= 1, `${name} horizontal overflow`);
-    await shot(page, `${name}-01-hero`);
-    const d = await box(page, '#ai-data'); await go(page, d.top - 40, 2200);
-    const live = await page.evaluate(() => document.querySelector('[data-hub-scene="data"] [data-hub-slot]').hasAttribute('data-hub-live'));
-    assert(live, `${name}: the data scene's orb should play when it is on screen`);
-    await shot(page, `${name}-02-data`);
-    const ex = await box(page, '.jubo-ai-hub_explorer'); await go(page, ex.top - 20);
-    await page.click('[data-hub-filter="homecare"]'); await page.waitForTimeout(600);
-    assert(await shown(page) === COUNTS.homecare, `${name} filter`);
-    await page.locator('.jubo-ai-hub_product-row:visible').first().click(); await page.waitForTimeout(700);
-    const open1 = await page.evaluate(() => { const c = document.querySelector('.jubo-ai-hub_product[data-current] [data-hub-product-detail]'); return c ? Math.round(c.getBoundingClientRect().height) : 0; });
-    assert(open1 > 80, `${name}: tapping a product should open its detail in place (height ${open1})`);
-    await shot(page, `${name}-03-products`);
-    const u = await box(page, '#ai-updates'); await go(page, u.top - 20); await shot(page, `${name}-04-updates`);
-    assert(await overflow(page) <= 1, `${name} horizontal overflow after scroll`);
-    assert(errors.length === 0, `${name} console errors: ` + errors.join(' | '));
-    report.push(`${name} ${w}×${h}: flow, no overflow, ten cards and full statement visible, orbs play per scene, filter and accordion`); await context.close();
-  }
+  if (STEPS.includes('5')) await step('5 tablet and phones: normal scroll, each scene plays its own loop and its text once', async () => {
+    const out = [];
+    for (const [w, h] of [[820, 1180], [390, 844], [360, 640]]) {
+      const { page, context, errors } = await open(browser, w, h);
+      const s = await st(page);
+      assert(s.mode === 'flow' && s.nav === 'hide', `${w}×${h}: ${JSON.stringify(s)}`);
+      await page.waitForFunction(() => window.__jahState.ready.idle, null, { timeout: 60000 });
+      const names = await page.evaluate(() => [...document.querySelectorAll('[data-hub-scene]')].map(e => e.dataset.hubScene));
+      for (const name of names) {
+        const b = await box(page, `[data-hub-scene="${name}"]`);
+        await go(page, b.top - 10, name === 'answer' ? 5200 : 3600);
+        if (w === 390 || name === 'hero') await shot(page, `5-${w}-${name}`);
+      }
+      const end = await page.evaluate(() => ({
+        hidden: [...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *')].filter(e => +getComputedStyle(e).opacity < 0.99).length,
+        live: document.querySelectorAll('[data-hub-live]').length, slots: [...document.querySelectorAll('[data-hub-slot]')].filter(e => e.querySelector('img')).length,
+        count: document.querySelector('[data-hub-count]').textContent }));
+      assert(end.hidden === 0, `${w}×${h}: ${end.hidden} pieces of text never appeared`);
+      assert(end.live === end.slots, `${w}×${h}: ${end.live} of ${end.slots} orbs are playing`);
+      assert(end.count === '30', `${w}×${h}: counter ${end.count}`);
+      assert(await overflow(page) <= 0, `${w}×${h}: horizontal overflow`);
+      assert(!errors.length, `${w}×${h} console errors: ${errors.slice(0, 3).join(' | ')}`);
+      out.push(`${w}×${h}: ${end.live} orbs`);
+      await context.close();
+    }
+    return out;
+  });
 
-  // 4. Reduced motion: no pin, no frame playback (stills only), final counter, all text visible.
-  if (STEPS.includes('4')) {
-    const { page, context, errors } = await open(browser, 1440, 900, { reduced: true });
-    const s = await html(page);
-    assert(s.mode === 'flow' && s.loaded === 0, `reduced motion should not pin or load frames (mode ${s.mode}, loaded ${s.loaded})`);
-    // The stills below the fold are lazy: bring each one into view before counting the loaded ones.
-    for (const el of await page.locator('.jubo-ai-hub_still').all()) { await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(250); }
-    await page.waitForFunction(() => [...document.querySelectorAll('.jubo-ai-hub_still')].every(e => e.complete), null, { timeout: 8000 }).catch(() => {});
-    const st = await page.evaluate(() => ({
-      live: document.querySelectorAll('[data-hub-live]').length, count: document.querySelector('[data-hub-count]').textContent.trim(),
-      stills: [...document.querySelectorAll('.jubo-ai-hub_still')].filter(e => e.complete && e.naturalWidth > 0 && getComputedStyle(e).visibility === 'visible').length,
-      dim: [...document.querySelectorAll('.section_ai-hub-film h1, .section_ai-hub-film h2, [data-hub-words] span, [data-hub-step], .jubo-ai-hub_side > *')].filter(e => e.offsetParent && +getComputedStyle(e).opacity < .99).length,
-      moving: document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest('[data-hub]')).length,
-    }));
-    assert(st.live === 0 && st.stills === 4, `reduced: four stills and no playing canvas (${JSON.stringify(st)})`);
-    assert(st.count === '30' && st.dim === 0, `reduced: final counter and nothing dimmed (${JSON.stringify(st)})`);
-    assert(st.moving === 0, `reduced: ${st.moving} animations still running in the page's own sections`);
-    const d = await box(page, '#ai-data'); await go(page, d.top - 40);
-    await shot(page, 'reduced-01-data');
-    assert(errors.length === 0, 'reduced console errors: ' + errors.join(' | '));
-    report.push('reduced motion: flow, stills only, counter final, nothing dimmed, nothing animating'); await context.close();
-  }
+  if (STEPS.includes('6')) await step('6 reduced motion and no JavaScript: a complete static page', async () => {
+    const r = await open(browser, 1440, 900, { reduced: true });
+    const a = await r.page.evaluate(() => ({ mode: document.documentElement.dataset.hubMode, canvases: document.querySelectorAll('[data-hub-live]').length,
+      hidden: [...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *, .jubo-ai-hub_card')].filter(e => +getComputedStyle(e).opacity < 0.99).length,
+      stills: [...document.querySelectorAll('.jubo-ai-hub_still')].filter(i => i.getBoundingClientRect().width > 0 && getComputedStyle(i).visibility !== 'hidden').length, count: document.querySelector('[data-hub-count]').textContent }));
+    assert(a.mode === 'flow' && a.canvases === 0 && a.hidden === 0 && a.stills === 5 && a.count === '30', `reduced motion: ${JSON.stringify(a)}`);
+    await shot(r.page, '6-reduced');
+    assert(!r.errors.length, `reduced motion console errors: ${r.errors.slice(0, 3).join(' | ')}`);
+    await r.context.close();
+    const n = await open(browser, 1440, 900, { js: false });
+    const b = await n.page.evaluate(() => ({ nav: +getComputedStyle(document.querySelector('.section_nav')).opacity, attr: document.documentElement.getAttribute('data-hub-nav'),
+      hidden: [...document.querySelectorAll('.jubo-ai-hub_scene *')].filter(e => e.children.length === 0 && e.textContent.trim() && (+getComputedStyle(e).opacity < 0.99 || getComputedStyle(e).display === 'none')).length,
+      stills: [...document.querySelectorAll('.jubo-ai-hub_still')].filter(i => i.getBoundingClientRect().width > 0).length, text: document.body.textContent.replace(/\s+/g, ' ') }));
+    const missing = MUST.filter(t => !b.text.includes(t));
+    assert(b.nav > 0.95 && b.attr === null, 'without JavaScript the navbar must stay visible');
+    assert(b.hidden === 0 && b.stills === 5 && !missing.length, `no JS: hidden ${b.hidden}, stills ${b.stills}, missing ${missing}`);
+    await shot(n.page, '6-nojs');
+    await n.context.close();
+    return { reduced: a, noJs: { nav: b.nav, stills: b.stills } };
+  });
 
-  // 5. No JavaScript: one full-page capture; markup already holds the final state (30, ten cards, a still per scene, every product detail).
-  if (STEPS.includes('5')) {
-    const { page, context } = await open(browser, 1440, 900, { js: false });
-    await page.screenshot({ path: path.join(OUT, 'nojs-full.png'), fullPage: true });
-    const st = await page.evaluate(() => ({
-      stills: [...document.querySelectorAll('.jubo-ai-hub_still')].filter(e => e.offsetParent && getComputedStyle(e).visibility === 'visible').length,
-      cards: [...document.querySelectorAll('[data-hub-step]')].filter(e => e.offsetParent && +getComputedStyle(e).opacity > .99).length,
-      statement: +getComputedStyle(document.querySelector('[data-hub-words]')).opacity, h1: document.querySelector('h1').getBoundingClientRect().height > 20,
-    }));
-    assert(st.stills === 4 && st.cards === 10 && st.statement === 1 && st.h1, `no-JS: ${JSON.stringify(st)}`);
-    const src = fs.readFileSync(PREVIEW, 'utf8');
-    assert(/data-hub-count="30"[^>]*>30</.test(src), 'no-JS: counter markup should read 30');
-    assert((src.match(/data-hub-product-detail=""/g) || []).length === COUNTS.all, 'no-JS: every product needs its detail in the markup');   // attribute form only; the inline script also names the hook
-    report.push('no JavaScript: full page captured, four stills, ten cards and every product detail are in the markup'); await context.close();
-  }
-
-  await browser.close();
-  fs.writeFileSync(path.join(OUT, 'report.txt'), report.join('\n') + '\n');
-  console.log(report.map(r => 'PASS  ' + r).join('\n'));
-})().catch(e => { console.error('FAIL  ' + e.message); process.exit(1); });
+  await browser.close(); server.close();
+  fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));
+  const failed = report.filter(r => !r.ok).length;
+  console.log(failed ? `${failed} of ${report.length} FAILED` : `${report.length} of ${report.length} PASS`, '→', OUT);
+  process.exit(failed ? 1 : 0);
+})();

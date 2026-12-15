@@ -7,6 +7,7 @@ One script renders any frame from (state weights, time):
   orb_scene.py <out.png> --film-time s                                      a frame of the 12 s master film
   orb_scene.py <dir> --film-range a,b                                       film frames a..b-1 → dir/%04d.png (skips existing)
   orb_scene.py <out.png> --sting-time s  /  <dir> --sting-range a,b         the 4 s logo sting
+  orb_scene.py <dir> --loop idle|read|think|answer [--loop-range a,b]       one state as a seamless 4 s loop (what the page plays)
 
 Common: --samples N --size WxH --threads N --fstop f --nopost
 
@@ -248,7 +249,7 @@ def build_world(p, aspect):
 
     # --- what the camera sees: a light pastel wash with slow soft colour fields, a halo and a contact glow
     wx, wy, _ = g.sep(tc.outputs['Window'])
-    drift = (0.35 * math.cos(p.ph), 0.35 * math.sin(p.ph), 0.25 * math.sin(p.ph + 1.0))
+    drift = tuple(p.drift_k * v for v in (0.35 * math.cos(p.ph), 0.35 * math.sin(p.ph), 0.25 * math.sin(p.ph + 1.0)))
     n1 = g.noise(tc.outputs['Window'], 1.15, 0.0, offset=drift)
     diag = g.math('ADD', g.math('MULTIPLY_ADD', wx, 0.82, g.math('MULTIPLY', wy, 0.16)), g.math('MULTIPLY_ADD', n1, 0.30, -0.14))
     k = p.w.think                               # the think beat warms the left and cools the right, like the reference
@@ -319,7 +320,7 @@ def mat_shell(p):
     geo = g.geo()
     c = g.facing()
     edge = g.math('SUBTRACT', 1.0, c)
-    drift = (0.45 * math.cos(p.ph), 0.45 * math.sin(p.ph), 0.3 * math.sin(2 * p.ph))
+    drift = tuple(p.drift_k * v for v in (0.45 * math.cos(p.ph), 0.45 * math.sin(p.ph), 0.3 * math.sin(2 * p.ph)))
     n1 = g.noise(tc.outputs['Object'], 0.70, 0.8, 0.45, offset=drift)
     q = g.math('ADD', g.math('MULTIPLY_ADD', n1, 2.4, p.film_phase), g.math('MULTIPLY', edge, 0.55))
     col = g.ramp(g.math('FRACT', q), IRID, 'B_SPLINE')
@@ -368,7 +369,7 @@ def mat_glow(p):
     tc = g.node('ShaderNodeTexCoord')
     geo = g.geo()
     c = g.facing()
-    drift = (0.3 * math.cos(p.ph + 0.7), 0.3 * math.sin(p.ph + 0.7), 0.2 * math.cos(2 * p.ph))
+    drift = tuple(p.drift_k * v for v in (0.3 * math.cos(p.ph + 0.7), 0.3 * math.sin(p.ph + 0.7), 0.2 * math.cos(2 * p.ph)))
     n = g.noise(tc.outputs['Object'], 0.85, 0.0, offset=drift)
     px, py, pz = g.sep(geo['Position'])
     f = g.math('ADD', g.math('MULTIPLY_ADD', n, 0.95, 0.02), g.math('ADD', g.math('MULTIPLY', px, 0.13), g.math('MULTIPLY', pz, 0.13)))
@@ -528,15 +529,17 @@ def contour_sheet(r=0.945, nu=200, nv=140):
     return verts, faces, {'uu': uu.ravel(), 'vv': vv.ravel(), 'fade': fade.ravel(), 'fold': fold.ravel()}
 
 
-def wave_ribbon(t=0.0, amp=1.0, nx=280, ny=44):
+def wave_ribbon(t=0.0, amp=1.0, nx=280, ny=44, cyc=None):
     """Reading: a sheet across the equator that twists as it undulates: edge-on at the nodes, underside then top in between.
     The cross-section is slightly bowed so the edge-on stretches still read as a thin bright streak."""
     u = np.linspace(0, 1, nx + 1)[:, None]
     v = np.linspace(0, 1, ny + 1)[None, :]
     x = -0.955 + 1.91 * u
     env = np.sqrt(np.clip(1 - (x / 0.96) ** 2, 0, 1))
-    twist = math.radians(56) * np.sin(2.33 * x - 1.045 - 0.9 * t) + math.radians(10) * np.sin(4.4 * x + 1.4 * t)
-    lift = amp * (0.10 * np.sin(2.5 * x - 1.2 * t + 0.4) + 0.03 * np.sin(5.3 * x + 0.9 * t)) * env
+    # cyc (a phase, 0..2π over one loop) replaces the free-running time: every term then turns a whole number of times per loop
+    a1, a2, a3, a4 = (0.9 * t, 1.4 * t, 1.2 * t, 0.9 * t) if cyc is None else (cyc, 2 * cyc, 2 * cyc, cyc)
+    twist = math.radians(56) * np.sin(2.33 * x - 1.045 - a1) + math.radians(10) * np.sin(4.4 * x + a2)
+    lift = amp * (0.10 * np.sin(2.5 * x - a3 + 0.4) + 0.03 * np.sin(5.3 * x + a4)) * env
     half = 0.42 * (0.08 + 0.92 * env ** 0.85)
     s_ = (v - 0.5) * 2                                # -1..1 across the width
     w = s_ * half
@@ -618,7 +621,7 @@ def ray_burst(n=940, crown=46, seed=7):
     return verts, faces, {'uu': uu, 'kind': kind, 'tip': tip}
 
 
-def sparkles(t, n=80, seed=3):
+def sparkles(t, n=80, seed=3, period=None):
     """Tiny four-point glints scattered through the burst, twinkling."""
     rnd = random.Random(seed)
     verts, faces, tw = [], [], []
@@ -628,6 +631,8 @@ def sparkles(t, n=80, seed=3):
         y = rnd.uniform(-0.5, 0.1)
         s_ = rnd.uniform(0.010, 0.024)
         phase, speed = rnd.uniform(0, 6.28), rnd.uniform(5.0, 9.0)
+        if period:                                    # a loop: each glint twinkles a whole number of times per period
+            speed = max(1, round(speed * period / (2 * math.pi))) * 2 * math.pi / period
         twk = (0.5 + 0.5 * math.sin(phase + speed * t)) ** 2
         c = Vector((rad * math.cos(ang), y, rad * math.sin(ang) - 0.05))
         base = len(verts)
@@ -794,6 +799,7 @@ def base_params(t=0.0):
     p.logo = None
     p.halo_r, p.star_y, p.star_glow = None, -0.30, 1.0
     p.focus, p.fstop = 0.55, 0.15
+    p.drift_k, p.breathe_n, p.wave_cyc, p.spark_period = 1.0, 2, None, None      # loops override these (see loop_params)
     return p
 
 
@@ -883,6 +889,34 @@ def film_params(t):
     p.halo = 0.42 + 0.10 * a * (1 - resolve * 0.5) + 0.04 * k
     p.focus = 0.80 * p.w.idle + 0.25 * p.w.read + 0.50 * p.w.think + 0.30 * p.w.answer
     p.fstop = 0.15 + 0.07 * p.w.idle
+    return p
+
+
+LOOP_T = 4.0
+LOOP_FILM = {'idle': 0.04, 'read': 0.27, 'think': 0.46, 'answer': 0.75}     # where each state's still sat on the shell's colour ramp in the film
+
+
+def loop_params(state, t):
+    """One state held as a seamless LOOP_T loop. Every moving thing runs on the same phase, so all four loops breathe together
+    and the page can cross-dissolve from one to another at any moment."""
+    t = t % LOOP_T
+    cyc = 2 * math.pi * t / LOOP_T
+    p = params_from_weights({s: float(s == state) for s in STATES}, t)
+    p.ph = cyc
+    p.drift_k = 0.4                                   # smaller circles at the film's speed: a 4 s loop instead of a 12 s one
+    p.breathe_n = 1
+    p.film_phase = LOOP_FILM[state] + 0.07 * math.sin(cyc)
+    p.cont_rot = 0.10 * math.sin(cyc)
+    p.wave_cyc = cyc
+    p.wave_amp = 1.0
+    p.loop_spin = cyc                                 # one full turn: the band is back where it started
+    p.loop_tilt = 0.10 * math.sin(cyc)
+    p.spark_period = LOOP_T
+    if state == 'answer':                             # the resolved brand star of the film (t ≈ 9 s), held with a slow pulse
+        p.ray_op, p.ray_len, p.ray_focus = 0.60, 0.90 * (1 + 0.02 * math.sin(cyc + 1.0)), 1.0
+        p.core, p.spark_op = 0.0, 0.40
+        p.star_op, p.star_s = 1.0, 1 + 0.025 * math.sin(2 * cyc)
+        p.glow_s, p.halo = 0.94, 0.47
     return p
 
 
@@ -977,7 +1011,7 @@ def build(p, args):
     sc.collection.objects.link(co)
     sc.camera = co
 
-    breathe = 1 + 0.012 * math.sin(2 * p.ph)
+    breathe = 1 + 0.012 * math.sin(p.breathe_n * p.ph)
     if p.shell_op > 0.002:
         shell = uv_sphere('shell', 1.0, 128, 64, mat_shell(p))
         shell.scale = (breathe * p.shell_s,) * 3
@@ -996,7 +1030,7 @@ def build(p, args):
         ob.rotation_euler.rotate_axis('Y', p.cont_rot)
 
     if p.wave_op > 0.002:
-        ob = add_mesh('wave', *wave_ribbon(p.wave_t, p.wave_amp), mat=mat_wave(p))
+        ob = add_mesh('wave', *wave_ribbon(p.wave_t, p.wave_amp, cyc=p.wave_cyc), mat=mat_wave(p))
         ob.scale = (lerp(0.85, 1.0, p.wave_s), p.wave_s, p.wave_s)
         ob.rotation_euler = Euler((math.radians(-14) + p.wave_roll, 0, math.radians(-5)))
 
@@ -1015,7 +1049,7 @@ def build(p, args):
         core = uv_sphere('core', 0.21, 48, 24, mat_core(p))
         core.scale = (p.core_s,) * 3
     if p.spark_op > 0.002:
-        ob = add_mesh('spark', *sparkles(p.t), smooth_shade=False, mat=mat_spark(p))
+        ob = add_mesh('spark', *sparkles(p.t, period=p.spark_period), smooth_shade=False, mat=mat_spark(p))
         ob.scale = (lerp(0.5, 1.0, clamp(p.ray_len)),) * 3
     if p.star_op > 0.002:
         ob = add_mesh('star', *brand_star(0.50), smooth_shade=False, mat=mat_star(p))
@@ -1099,6 +1133,8 @@ def main():
     ap.add_argument('--film-range', help='a,b[,step] → frames a..b-1 of the film into the directory <out>')
     ap.add_argument('--sting-time', type=float)
     ap.add_argument('--sting-range', help='a,b[,step] → frames a..b-1 of the logo sting into the directory <out>')
+    ap.add_argument('--loop', choices=STATES, help='render this state as a seamless loop into the directory <out>')
+    ap.add_argument('--loop-range', help='a,b[,step] → only these frames of the loop (default: all LOOP_T × FPS)')
     ap.add_argument('--samples', type=int, default=48)
     ap.add_argument('--noise', type=float, default=0.03)
     ap.add_argument('--size', default='960x720')
@@ -1109,6 +1145,20 @@ def main():
     ap.add_argument('--set', action='append', help='override a frame parameter, key=value')
     ap.add_argument('--twists', type=float, default=0.5)
     args = ap.parse_args()
+
+    if args.loop:
+        n = round(LOOP_T * FPS)
+        parts = [int(v) for v in args.loop_range.split(',')] if args.loop_range else [0, n]
+        os.makedirs(args.out, exist_ok=True)
+        for f in range(parts[0], parts[1], parts[2] if len(parts) > 2 else 1):
+            path = os.path.join(args.out, '%04d.png' % f)
+            if os.path.exists(path):
+                continue
+            tmp = os.path.join(args.out, 'tmp-%04d.png' % f)
+            secs = render(loop_params(args.loop, f / FPS), tmp, args, seed=0)      # one seed for the whole loop: the grain stays put instead of boiling
+            os.replace(tmp, path)
+            print(json.dumps({'loop': args.loop, 'frame': f, 'render_s': secs[0], 'post_s': secs[1]}), flush=True)
+        return
 
     if args.film_range or args.sting_range:
         fn = film_params if args.film_range else sting_params

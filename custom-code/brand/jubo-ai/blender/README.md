@@ -3,7 +3,10 @@
 2026-12-15。Terris 提供兩個 Pinterest 參考（玻璃泡泡球的 AI 狀態動畫、IBM Quantum 品牌影片的失焦漸層球體），
 並表示不喜歡前一版的平面向量標誌動畫，要求研究新的製作工具。這個資料夾是用 Blender 做出來的版本。
 
-`orb_scene.py` 一支腳本就能算出任何一格：靜態圖、12 秒主影片、4 秒標誌收尾段。
+`orb_scene.py` 一支腳本就能算出任何一格：靜態圖、四段可無縫循環的狀態動畫、12 秒主影片、4 秒標誌收尾段。
+
+**網頁上播的是四段循環**（2026-12-15 起）。Terris 看過「捲動逐格播放 12 秒主影片」的版本後表示畫面卡頓、
+捲動逐格不自然，要求改成「進到某一段就自然循環」。主影片現在只提供回答場景開頭的「放射光芒收成四角星」那一小段。
 
 ## 畫面內容
 
@@ -35,6 +38,10 @@ python3 -m venv ~/blender-venv
 ```
 
 ```bash
+~/blender-venv/bin/python custom-code/brand/jubo-ai/blender/orb_scene.py out/loops/think --loop think --size 960x720 --samples 40
+```
+
+```bash
 ~/blender-venv/bin/python custom-code/brand/jubo-ai/blender/orb_scene.py out/film --film-range 0,288
 ```
 
@@ -46,18 +53,31 @@ python3 -m venv ~/blender-venv
 ffmpeg -framerate 24 -i out/film/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart orb-film.mp4
 ```
 
-`--film-range` 與 `--sting-range` 會跳過已存在的影格，中斷後可以接著算。其餘參數見腳本開頭。
+`--loop`、`--film-range` 與 `--sting-range` 都會跳過已存在的影格，中斷後可以接著算；`--loop-range a,b` 只算循環裡的一部分，
+可以開第二個行程分攤。其餘參數見腳本開頭。
+
+### 循環是怎麼接起來的
+
+- 四個狀態（`idle`、`read`、`think`、`answer`）各算一段 4 秒、96 格（24 fps）的循環。
+- 所有會動的東西都跑在同一個相位上（一圈 = 4 秒）：泡泡的漂移、呼吸、薄膜虹彩、波浪帶、環帶的轉動、光點的閃爍，
+  每一項在一圈裡都剛好走整數次，所以第 95 格接回第 0 格沒有跳動。
+- 四段共用同一個相位：網頁在場景之間切換時，從同一格位置交叉淡化，泡泡不會突然換位置。
+- 整段循環用同一個雜訊種子，顆粒固定不動，不會像逐格換種子那樣沸騰。
+- 算完之後的調色（`../../jubo-ai-hub/grade.py teal`）、轉檔與上傳步驟，見 `../../jubo-ai-hub/README.md`。
 
 ## 實測數字（4 核心 CPU，無顯示卡）
 
 - 960×720、24 fps：主影片 288 格＋收尾段 96 格（含測試共 388 格），平均每格 14.8 秒，合計約 96 分鐘。
+- 四段循環共 384 格（960×720、40 samples）：單一行程用 3 條執行緒時每格約 16–20 秒；
+  同時再開一個行程分攤，兩邊都會變慢（每格約 25–47 秒），總時間只快一點。
 - 成品：`orb-film.mp4` 約 1.1 MB（12 秒），`logo-sting.mp4` 約 0.3 MB（4 秒）。
 
 ## 目前的狀態與界線
 
-- **影片檔沒有放進 repo**（repo 不放大型素材）；已交給 Terris，需要時用上面的指令重算。
-- 這是預先算好的影片，不能即時互動。網頁上要能即時切換狀態的版本在 `../../jubo-ai-hub/orb.js`（WebGL），
-  兩者外觀刻意對齊，但即時版較平、沒有真正的折射與景深。
-- 還沒有放進任何 Webflow 頁面；怎麼用在頁面上（影片迴圈、捲動逐格播放，或即時版）待 Terris 決定。
+- **影片檔與影格沒有放進 repo**（repo 不放大型素材）；需要時用上面的指令重算。
+- 這是預先算好的影格，不能即時互動。即時版在 `../../jubo-ai-hub/orb.js`（WebGL），外觀刻意對齊，
+  但較平、沒有真正的折射與景深；目前頁面沒有使用即時版。
+- 用在 Webflow Draft `/ai/jubo-ai-v2`：四段循環＋一小段光芒，調成 Jubo 青之後以 WebP 影格放在 Webflow Assets，
+  由 `../../jubo-ai-hub/motion.js` 依時間播放。該頁尚未 Publish。
 - 標誌收尾段的最後一格用的是正式標誌的輪廓與 Teal Air；中間過程有光點與玻璃質感，屬於動態過場。
 - Blender 本身是 GPL 授權；算出來的圖與影片不受 GPL 限制。這支腳本呼叫 Blender 的 Python API，如要對外公開散布腳本，需採用相容 GPL 的授權。
