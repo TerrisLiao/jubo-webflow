@@ -3,7 +3,7 @@
 - 文件更新日期：2026-12-15
 - 採用版本：v8.7（含 v8.5 的改動），已套用到 v6 建立的同一個 Draft 頁，2026-12-14 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`；套用時的小修正在本次 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
 - staging 是 v8.7（2026-12-14 09:14:37 UTC，Terris 授權：「okay go staging」；同輪先在 09:10:04 UTC 發布一次，修正按鈕空格後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。
-- v8.8 預覽（2026-12-15，只在本機預覽，未套用 Webflow、未發布）：重做 06 預約表單，欄位依官網表單補齊並分三組，手機版重排。見下方「v8.8 預覽」。Designer 與 staging 仍是 v8.7。
+- v8.8 預覽（2026-12-15，只在本機預覽，未套用 Webflow、未發布）：重做 06 預約表單，欄位依官網表單補齊並分兩組（Terris 說「03 可以先不用製作」，第三組已拿掉），放上資安頁的 7 個認證標章，手機版重排。見下方「v8.8 預覽」。Designer 與 staging 仍是 v8.7。
 
 ## Webflow 頁面
 
@@ -17,7 +17,7 @@
 
 ## v8.8 預覽：預約表單（2026-12-15，未套用）
 
-Terris 看 v8.7 staging 的表單後回饋：「最後的表單我覺得內容不夠豐富 幫我檢查一下contact 我們都是留什麼資訊 然後再重新調整 同時手機版的頁面這個表格設計不良 不太好看 請你重新過查」。只改本機預覽，Webflow 沒有動。
+Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不用製作」「各項資安認證都可以放上去」）：「最後的表單我覺得內容不夠豐富 幫我檢查一下contact 我們都是留什麼資訊 然後再重新調整 同時手機版的頁面這個表格設計不良 不太好看 請你重新過查」。只改本機預覽，Webflow 沒有動。
 
 ### 官網現在收的資訊（2026-12-15 讀取）
 
@@ -42,23 +42,23 @@ Terris 看 v8.7 staging 的表單後回饋：「最後的表單我覺得內容�
 | | 聯絡電話 | tel | 是 | 原有欄位；顧問先打電話 |
 | | 電子郵件 | email | 否 | 合作表單有；廣告頁先不設必填 |
 | | 方便聯絡時段 | 3 個選項膠囊：平日上午、平日下午、都可以 | 否 | 顧問回電用 |
-| 03 想先了解什麼 | 想了解：照護紀錄／Jubo AI／行動 App／家屬 LINE／IoT 量測／評鑑準備／居服派班／教育課程 | 8 個勾選膠囊 | 否 | 對應頁面 01、02、05 的內容；命名沿用三三分享會的「主題：…」 |
-| | 其他需求 | 多行文字 | 否 | 合作表單的「合作內容」 |
 | — | 個資同意 | 勾選 | 是 | 原有欄位；文字加上 `/privacy` 連結（新分頁） |
 
 ### 版面
 
-- 桌機：左欄是標籤、標題、說明（「告訴我們機構的狀況…」）、三步驟（留下資料／顧問來電／系統展示，數字圓點加連接線）、照片、「展示時會帶你看」三點與「想直接聊聊？」（代表號與各區客戶經理連結）、ISO 標章；右欄是白色表單卡，標題「預約資料」與「* 為必填，約 1 分鐘完成」，三組欄位、同意、送出鈕與「送出後，顧問會先打電話確認你的需求與展示時間。」
-- 平板：單欄，介紹 → 表單 → 照片與說明兩欄並排 → 標章。
-- 手機：單欄，介紹與步驟（步驟放進半透明卡）→ 表單 → 照片 → 說明與聯絡 → 標章。機構類型 2×2，時段 3 格，想了解 2 欄；縣市／床數、聯絡人／職稱兩欄；電話與 Email 在 ≤479 改成單欄。輸入框字級 16px（iOS 不會放大）。v8.7 的照片疊卡片做法拿掉。
-- 選項膠囊選取後變青綠框與淡底，單選有圓點、多選有勾；鍵盤可用方向鍵切換，有焦點框。下拉改自訂箭頭，未選時字色變淡。
+- 「03 想先了解什麼」（8 個「想了解：…」勾選與「其他需求」文字框）曾做在預覽裡，Terris 說先不做，已整組拿掉，相關樣式也刪除。
+- 認證標章：改放 `/security` 認證區的 7 個標章（ISO 27001、27701、29191、13485、HIPAA、PDPA、PIPEDA，都是站上既有素材，與資安頁同一份檔案），標題「國際資安與隱私認證」，說明「資訊安全、個資管理與隱私法規，通過國際驗證與遵循」。資安頁另有 Bluetooth 標章，它是藍牙連線認證，不是資安認證，沒有放。
+- 桌機：左欄是標籤、標題、說明（「告訴我們機構的狀況…」）、三步驟（留下資料／顧問來電／系統展示，數字圓點加連接線）、照片、「展示時會帶你看」三點與「想直接聊聊？」（代表號與各區客戶經理連結）；右欄是白色表單卡，標題「預約資料」與「* 為必填，約 1 分鐘完成」，兩組欄位、同意、送出鈕、「送出後，顧問會先打電話確認你的需求與展示時間。」與認證標章。
+- 平板：單欄，介紹 → 表單（含標章）→ 照片與說明兩欄並排。
+- 手機：單欄，介紹與步驟（步驟放進半透明卡）→ 表單（含標章，iPhone 13 一列放得下 7 個，SE 分兩列）→ 照片 → 說明與聯絡。機構類型 2×2，時段 3 格；縣市／床數、聯絡人／職稱兩欄；電話與 Email 在 ≤479 改成單欄。輸入框字級 16px（iOS 不會放大）。v8.7 的照片疊卡片做法拿掉。
+- 選項膠囊選取後變青綠框與淡底，機構類型有圓點；鍵盤可用方向鍵切換，有焦點框。下拉改自訂箭頭，未選時字色變淡。
 - 成功／失敗訊息加 `role="status"`／`role="alert"`（全站無障礙稽核列的問題，本頁先做）。
 
 ### 程式碼
 
-- class：沿用 `ltc6-book_*` 的 grid、card、h2、steps、step、step-no、form、field、label、input、consent、check、submit、done、fail、trust、badge、photo；新增 intro、lead、step-line、step-title、step-sub、card-head、card-title、card-note、req、opt、group、group-title、group-no、chips（is-type、is-time、is-multi）、chip（is-multi、is-plain）、chip-input、chip-text、end、note、consent-link、badges、trust-text、aside、info、info-title、list、item、item-icon、direct、direct-text、direct-title、direct-sub、direct-links、direct-tel、direct-link；input 加 is-select、is-area，field 加 is-tiny-full。
+- class：沿用 `ltc6-book_*` 的 grid、card、h2、steps、step、step-no、form、field、label、input、consent、check、submit、done、fail、trust、badge、photo；新增 intro、lead、step-line、step-title、step-sub、card-head、card-title、card-note、req、opt、group、group-title、group-no、chips（is-type、is-time）、chip（is-plain）、chip-input、chip-text、end、note、consent-link、badges、trust-title、trust-text、aside、info、info-title、list、item、item-icon、direct、direct-text、direct-title、direct-sub、direct-links、direct-tel、direct-link；input 加 is-select，field 加 is-tiny-full。
 - 正式站 shared CSS 裡仍存著 v8 這些 class 的舊值（例如 card 的 `margin-left:-7rem`、玻璃背景，step 的膠囊底色，手機 field 全寬）。新 CSS 明寫了要蓋掉的屬性（margin、background-image、backdrop-filter、padding、border、grid-column 等）；套用 Webflow 時也要逐一確認舊值被覆寫。
-- head 加約 2.3 KB（選項膠囊選取狀態與記號、下拉箭頭、placeholder 顏色、取消 `.w-checkbox` 的 ::before／::after），版本註解改 v8.8。
+- head 加約 1.9 KB（選項膠囊選取狀態與圓點、下拉箭頭、placeholder 顏色、取消 `.w-checkbox` 的 ::before／::after），版本註解改 v8.8。
 - footer：分頁按鈕帶入改成勾選機構類型的 radio（原本是設定下拉），版本註解改 v8.8。
 
 ### 驗證（本機預覽，Playwright）
@@ -375,4 +375,4 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。
 - v8 01 的示意內容：Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）、v8.5 App 與安心寶的通知小卡文字都是示意，不是真實畫面。投放前需要確認可以這樣呈現。（v8 的 IoT 量測面板 v8.5 已經拿掉。）
 - 舊頁的三個 IX3（`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed`）仍在，刪除被工作環境的權限檢查擋下，待 Terris 同意或在 Designer 手動刪除。
-- v8.8 表單欄位與必填（見「v8.8 預覽」）：所在縣市設必填、Email 選填、多選 8 項，需要業務確認；也要確認廣告頁放代表號 (02) 5568-6435 與 `/contact` 客戶經理連結（訪客可能離開本頁）。
+- v8.8 表單欄位與必填（見「v8.8 預覽」）：所在縣市設必填、Email 選填、床數／人數選項、方便來電時段，需要業務確認；也要確認廣告頁放代表號 (02) 5568-6435 與 `/contact` 客戶經理連結（訪客可能離開本頁）。
