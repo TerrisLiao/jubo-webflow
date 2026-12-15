@@ -2,7 +2,7 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | 發布 v8.9 到 staging 給 Terris 檢查（網址會變成 `/ltc-system`） | Terris 明確授權 | 待授權；v8.9 已套用到 Draft 頁（2026-12-15），本機預覽測過，staging 仍是 v8.8 |
+| P0 | Terris 在 staging 審 v8.9：`https://jubo-health.webflow.io/ltc-system` | 回覆核可或修改意見 | 待審；2026-12-15 08:52:32 UTC 發布（Terris 授權：「go staging and give me links」），同輪修正分享圖格式（avif → png）與追蹤碼下拉選擇器；curl 與 Playwright 讀回通過，頁面已恢復 Draft |
 | P0 | 上線（production）：發布 www.jubo-health.com 與 jubo-health.com | Terris 明確授權；待確認清單處理完或接受 | 待授權；「可以準備上線了」不是發布授權。production 發布會帶上全站其他未發布的變更 |
 | P0 | GTM（`GTM-WMQG6WS`）設定 Google Ads 轉換：自訂事件 `generate_lead` 觸發條件、GA4 事件或 Google Ads 轉換代碼 | GTM 預覽模式送出一次測試表單看到代碼觸發；Google Ads 轉換動作狀態正常 | 待 Terris 或 GTM 負責人；頁面端 dataLayer 已就緒（v8.9 footer） |
 | P0 | Google Ads 設定最終到達網址尾碼帶 UTM（例 `utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_term={keyword}&utm_content={creative}`），最終網址用 `https://www.jubo-health.com/ltc-system` | 點廣告進站後表單的 utm 隱藏欄位有值 | 待 Terris |

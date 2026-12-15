@@ -1144,7 +1144,7 @@ if(form){
   var lead={};
   form.addEventListener('input',function(){push({event:'demo_form_start'})},{once:true,passive:true});
   form.addEventListener('submit',function(){
-    var t=form.querySelector('input[name="機構類型"]:checked'),z=form.querySelector('select[name="機構規模"]');
+    var t=form.querySelector('input[name="機構類型"]:checked'),z=form.querySelector('select[data-name="機構規模"],select[name="機構規模"]');
     lead={solution_interest:ORG[t&&t.value]||'not_specified',org_size:SIZE[z&&z.value]||'not_specified'};
   },true);
   var wrap=form.closest('.w-form'),done=wrap&&wrap.querySelector('.w-form-done'),sent=false;

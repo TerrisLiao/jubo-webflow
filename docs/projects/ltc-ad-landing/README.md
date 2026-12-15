@@ -1,8 +1,8 @@
 # 通用組 Google Ads 落地頁（預約系統展示）
 
-狀態：**v8.9 已套用到 Webflow Draft 頁（上線準備），未發布；staging 仍是 v8.8，待 Terris 授權**。v8.9：電子郵件必填、拿掉電話與 /contact 連結（名單都走表單）、Google Ads 名單追蹤（utm 隱藏欄位、`generate_lead`）、頁面名稱與 slug `ltc-system`、SEO／OG，並刪除舊頁的三個 IX3。v8.8 重做 06 預約表單（欄位分兩組、選項膠囊、7 個資安與隱私認證標章、手機單欄）。v8.7 的手機首屏是文案在上、真實系統畫面卡片牆在下；v8.5 改了 Jubo AI 卡、IoT 卡（併入設備清單）、通知小卡動畫、官網切換鈕與手機排版。staging（僅 webflow.io）是 v8.8（2026-12-15 02:20:09 UTC），production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 2026-12-15 已刪除。
+狀態：**v8.9（上線準備）已套用到 Webflow Draft 頁並發布到 staging，待 Terris 確認；production 未發布**。v8.9：電子郵件必填、拿掉電話與 /contact 連結（名單都走表單）、Google Ads 名單追蹤（utm 隱藏欄位、`generate_lead`）、頁面名稱與 slug `ltc-system`、SEO／OG，並刪除舊頁的三個 IX3。v8.8 重做 06 預約表單（欄位分兩組、選項膠囊、7 個資安與隱私認證標章、手機單欄）。v8.7 的手機首屏是文案在上、真實系統畫面卡片牆在下；v8.5 改了 Jubo AI 卡、IoT 卡（併入設備清單）、通知小卡動畫、官網切換鈕與手機排版。staging（僅 webflow.io）是 v8.9（2026-12-15 08:52:32 UTC），production 未發布，頁面是 Draft。舊的 v4 Draft 頁 2026-12-14 已不在頁面列表，應是 Terris 手動刪除；它的三個 IX3 2026-12-15 已刪除。
 
-- Webflow 頁面（v8.9）：「長照管理系統｜Google Ads 落地頁」，slug `ltc-system`（2026-12-15 前是 `weconnectcare`），Page ID `6b1a402d93e96b9d3e8d9012`，Draft。staging 仍是 v8.8：`https://jubo-health.webflow.io/weconnectcare`；下次發布後是 `https://jubo-health.webflow.io/ltc-system`。正式網址會是 `https://www.jubo-health.com/ltc-system`（未發布）。
+- Webflow 頁面（v8.9）：「長照管理系統｜Google Ads 落地頁」，slug `ltc-system`（2026-12-15 前是 `weconnectcare`），Page ID `6b1a402d93e96b9d3e8d9012`，Draft。staging（v8.9，2026-12-15 08:52:32 UTC）：`https://jubo-health.webflow.io/ltc-system`。正式網址會是 `https://www.jubo-health.com/ltc-system`（未發布）。
 - 舊頁（v4）：「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」，Page ID `6b175d6e6a9881cbf650f486`。2026-12-14 已不在頁面列表（list_pages 共 69 頁，沒有這頁）。
 - v8.9 預覽：[preview/v8-preview.html](preview/v8-preview.html)（v8 到 v8.9 共用同一個檔案，v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 在 `5144e4b`，v8.6 在 `1d80b27`（被取代），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`、`e78eb20`，v8.9 在其後的 commit）。這是 Webflow 頁的依據，套正式站 shared CSS；頁尾有「審稿附註」，不上正式頁。
 - Jubo AI 卡設計選項（2026-12-14，參考用；v8.5 依 Terris 回饋放大標誌、縮小字標）：[preview/v8.2-jubo-ai-options.html](preview/v8.2-jubo-ai-options.html)。

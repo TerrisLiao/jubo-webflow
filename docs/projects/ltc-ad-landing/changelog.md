@@ -117,3 +117,6 @@
   - IX3：刪除舊頁的三個 IX3；本頁也在範圍內的 11 個 Community Hero IX3 不動。
   - 驗證：MCP 讀回 Designer、footer 與頁面設定；本機預覽 Playwright 測 utm 帶入與沿用、Email 必填、事件只送一次且不含個資、四種寬度無溢出。staging 未發布，GTM 與實際送出沒有測。
   - Git：預覽與文件在本次 commit，無 PR。
+- 2026-12-15：v8.9 發布到 staging（Terris 授權：「go staging and give me links」），僅 webflow.io，網址 `https://jubo-health.webflow.io/ltc-system`。
+  - 同輪三次發布：分享圖用 asset ID 時輸出 `.avif`，改用 png 網址；發布後下拉的 name 是 `field`，追蹤碼改用 data-name 找「機構規模」。每次都在 curl 讀到新內容後恢復 Draft；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。
+  - 驗證：curl 讀回 meta、canonical、Email 必填、直接聯絡區塊已移除、footer 一致；Playwright 四種寬度測 utm 欄位、必填檢查、`demo_form_start`／`generate_lead`（home_care、100_199，只送一次、無個資）、utm 沿用、分頁帶入、無溢出。沒有送出測試資料，GTM 沒有測。
