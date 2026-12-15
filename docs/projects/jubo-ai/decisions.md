@@ -267,3 +267,17 @@ Terris 第四輪回饋（附比較幕與產出幕截圖）：「glow 還是有�
 | 閃光的光核用白色、光暈到 36% 才轉成淡青 | 實作決定（Claude） | 第一版閃光整顆淡青，疊在星芒的白色光核上反而變暗、看不出來 | — |
 | 首頁 hero 先在首頁的 Draft 副本上測，不動正式首頁 | 採用（Terris） | 「copy a front page and test it there」；首頁是全站流量最高的頁 | 只有本機模擬 |
 
+## 2026-12-15 — 第五輪：比較幕的光穿過球心；首頁副本上的日出球
+
+Terris 第五輪回饋（附比較幕截圖）：「when the dots connect to the orb, it should go through the center and it glows. And from left to right. It's not from top to right. … it's a little bit too fast. It should be glows and transfer into the next UI card.」首頁：「copy a front page and test it there」。
+
+| 決定 | 狀態 | 依據 | 取代的做法 |
+|---|---|---|---|
+| **比較幕：光從左到右直直穿過球心**。光頭碰到左緣（左緣亮、球脹大）→ 同一道光從左緣穿過球心到右緣（`jah-pass`，用同一張彗星光）→ 經過球心時球心亮起（`jah-core`，白色光核＋淡青光暈）→ 右緣亮起 → 細光送出 → Jubo AI 卡片外框亮起（`jah-card`，光交給卡片） | 採用（Terris） | 「go through the center and it glows … from left to right … transfer into the next UI card」 | 光暈沿上緣繞到右緣再送出 |
+| 比較幕放慢：一輪 3.2 秒（原 2 秒），射進來的光 1.4 秒、送出 1.3 秒；每 7.5 秒一輪（原 6 秒）；第一輪卡片 4.35 秒彈出（原 3.6 秒） | 採用（Terris：a little bit too fast） | 放慢約 1.5 倍，接觸、穿過、送出三段各自看得清楚 | 2 秒一輪、每 6 秒 |
+| 之後每一輪 Jubo AI 卡片的外框亮一下（淡青細框＋外光暈，只動 opacity） | 實作決定（Claude） | 第一輪卡片本身彈出；之後卡片已經在，用外框亮起表示「光交給卡片」 | 第二輪起卡片沒有反應 |
+| **首頁 hero 日出球：只做在首頁的 Draft 副本 `home-orb-hero-draft`**，正式首頁不動；程式放在 `custom-code/home-orb-hero/`，素材全部沿用 Jubo AI 頁已在 Webflow Assets 的檔案 | 採用（Terris） | 「copy a front page and test it there」；首頁是全站流量最高的頁 | 只有本機模擬 |
+| 首頁球不改 Designer 元素：球與光由 `home-orb.js` 放在 `.section_hero` 裡兩層 `aria-hidden` 的裝飾；照片只有在有 JavaScript 時才藏，沒有 JavaScript 或程式載入失敗時照片照常顯示 | 實作決定（Claude） | 不動共用 class 與元件；測試頁也要在最壞情況下完整；裝飾不進無障礙樹 | 在 Designer 新增元素、藏照片 |
+| 首頁卡片的光從卡片中心出發、畫在卡片上面（卡片和球重疊時）；卡片中心也在球裡的那張不送 | 實作決定（Claude） | 桌機上四張卡片都和 600px 的球重疊，從卡片邊緣出發的光沒有空間；「卡片的紀錄化成光流進球」 | 模擬版從卡片邊緣出發、最短 40px |
+| 首頁球的大小：桌機最大 600px（產品畫面區高度 92%、寬度 50% 取小），手機取寬度 62%；日出時放大 1.85 倍，球緣落在按鈕下方約 2.5rem | 實作決定（Claude） | 和第三輪模擬（Terris 看過）相同的構圖，依各尺寸的版面換算 | — |
+

@@ -268,3 +268,11 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 首頁 hero：依 Terris 指示在 Webflow 建立首頁的 Draft 副本 `home-orb-hero-draft`（`6b2178265aaa149127c2ac96`）；球還沒有放上去。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有發布；正式首頁與 `/ai/jubo-ai` 沒有動；第三輪的三張光影與更早的影格沒有刪。
 
+## 2026-12-15 — 第五輪：比較幕穿過球心；首頁副本的日出球
+
+- 比較幕（`head.html`、`motion.js`）：光碰到左緣之後從左到右穿過球心、球心亮起，再從右緣送到 Jubo AI 卡片，卡片外框亮起；不再沿上緣繞。一輪 3.2 秒、每 7.5 秒；第一輪卡片 4.35 秒彈出。`motion.js` 在比較幕的 slot 加 `jah-pass`、`jah-core` 兩個 `aria-hidden` 元素，並在比較幕設 `data-hub-pulse`。
+- `tools/verify-jubo-ai-hub.js`：比較幕等待改為 5.4 秒，並檢查穿過球心的兩個元素與卡片交接。
+- 首頁 hero：新增 `custom-code/home-orb-hero/`（`home-orb.js`、`head.html`、`homepage-head.html`、`build.py`、README）。Webflow Draft 頁 `home-orb-hero-draft` 的 head（首頁原本的 head＋球的樣式）與 footer（jsDelivr `880b154`＋SRI）寫入並逐字讀回一致。
+- 本機模擬首頁（Playwright 載入正式首頁、注入同一份 head 與 footer）：1440×900、1920×1080、1280×720、1024×768、768×1024、390×844 沒有橫向捲動、影格 96 格播放、卡片送光；減少動態是靜態球；沒有 JavaScript 時照片照常顯示。
+- **沒有做的**：沒有 Publish（staging、production 都沒有）；正式首頁、`home-notes-draft`、共用 class 與元件都沒有動；沒有新增或刪除 Assets。
+

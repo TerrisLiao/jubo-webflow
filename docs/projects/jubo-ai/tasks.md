@@ -4,9 +4,12 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | **第五輪：比較幕的光從左到右穿過球心、球心亮起、放慢，再交給 Jubo AI 卡片** | Claude | 不再沿上緣繞；穿過球心時亮起；一輪放慢約 1.5 倍；卡片接到光時外框亮起；Draft 讀回；未 Publish | 完成 2026-12-15：Git `0f43560`；本機驗收 6／6；見 [部署紀錄](deployment.md) |
+| P0 | 在 Designer 預覽目視第五輪比較幕 | Terris | 光碰左緣 → 穿過球心亮起 → 右緣 → 卡片外框亮；速度是否合適 | 待 Terris |
 | P0 | **第四輪：光在球緣接觸、球跟著脹縮、產出改為閃光→蓄力→迸發→送給四個人** | Claude | 光頭不再粗糙；光頭碰到看得到的球緣那一刻球緣亮、球脹大；產出每輪先閃光、再亮起蓄力、再迸發，四道光同時送給四個人；Draft 讀回；未 Publish | 完成 2026-12-15：Git `29c6a3c`（程式）＋文件提交；本機與代管建置驗收 6／6 通過；head、footer 逐字讀回一致；見 [部署紀錄](deployment.md) |
-| P0 | 在 Designer 預覽目視第四輪並測真機 | Terris | 比較幕光頭碰到球緣時球緣亮、球脹縮；產出幕閃光→球緣亮→迸發→四張卡同時收到；Safari 與手機 | 待 Terris |
-| P0 | **首頁 hero 日出版：在首頁副本上測試** | Claude | 只在 Draft 頁 `home-orb-hero-draft`（`6b2178265aaa149127c2ac96`）做：複製首頁 head 程式碼、hero 改成球（頁面自己的 class 或程式碼）、靜態圖當首屏、`load` 後才播影格、減少動態只留靜態圖；不動正式首頁、共用 class 與元件；不 Publish | 進行中：副本頁已建立（Draft）；其餘未做 |
+| P0 | 在 Designer 預覽目視第四輪並測真機 | Terris | 比較幕光頭碰到球緣時球緣亮、球脹縮；產出幕閃光→球緣亮→迸發→四張卡同時收到；Safari 與手機 | 比較幕已由第五輪取代（Terris 看過後提出）；產出幕仍待 Terris 目視 |
+| P0 | **首頁 hero 日出版：在首頁副本上測試** | Claude | 只在 Draft 頁 `home-orb-hero-draft`（`6b2178265aaa149127c2ac96`）做：複製首頁 head 程式碼、hero 改成球（頁面自己的 class 或程式碼）、靜態圖當首屏、`load` 後才播影格、減少動態只留靜態圖；不動正式首頁、共用 class 與元件；不 Publish | 完成 2026-12-15：Git `880b154`；head、footer 寫入並逐字讀回一致；本機模擬六種尺寸、減少動態、無 JavaScript 都檢查過；見 [部署紀錄](deployment.md)、[`custom-code/home-orb-hero/`](../../../custom-code/home-orb-hero/README.md) |
+| P0 | 在 Designer 預覽看首頁副本 `home-orb-hero-draft`，決定正式首頁要不要換 | Terris | 進頁的日出、捲動時球升進四張卡片、卡片送光進球；Safari 與手機；照片要不要移到下面段落 | 待 Terris；正式採用需要另外明確授權才能發布 |
 | P0 | **第三輪：光束精修、標題去逗號、產出幕改標題、首頁 hero 意見** | Claude | 光束與球緣光換成 Blender 光影；可見標題沒有全形逗號；產出幕新標題；首頁提案附模擬；Draft 讀回；未 Publish | 完成 2026-12-15：Git `bee7f6e`（程式）＋後續文件提交；代管建置驗收 6／6 通過；見 [部署紀錄](deployment.md) |
 | P0 | 選定產出幕標題 | Terris | 現行「AI 是你的得力助理／專業判斷交給你」，或備選「AI 是你的得力助理／陪你把工作做好」、「AI 先準備好／由你做決定」，或另給文字 | 待 Terris；原因見 [決策](decisions.md)「第三輪」 |
 | P0 | 決定首頁 hero 要不要改用球（日出版） | Terris | 看過模擬影片與截圖後決定；同意後先在首頁的 Draft 副本做，不動正式首頁、不 Publish；照片移到下面段落的位置也要一起決定 | Terris 2026-12-15：「copy a front page and test it there」→ 先在副本上做（上一列）；正式首頁要不要換，看過副本再決定 |
