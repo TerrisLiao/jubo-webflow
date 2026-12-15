@@ -16,7 +16,9 @@
 .jah-canvas{position:absolute;top:-30%;left:-29.4%;display:block;width:158.8%;height:158.8%;opacity:0;transition:opacity .6s}
 [data-hub-live]>.jah-canvas{opacity:1}
 [data-hub-live]>.jubo-ai-hub_still{visibility:hidden}
-.jubo-ai-hub_sky.is-fade{-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+/* 影片段的天空在最底下收成單一底色，產品區的天空從同一個底色開始、往下淡出，露出站上的背景；兩段之間看不到接縫。 */
+.jubo-ai-hub_sky-floor{-webkit-mask-image:linear-gradient(transparent,#000 88%);mask-image:linear-gradient(transparent,#000 88%)}
+.jubo-ai-hub_sky.is-fade{-webkit-mask-image:linear-gradient(#000 20%,transparent 82%);mask-image:linear-gradient(#000 20%,transparent 82%)}
 .jubo-ai-hub_card-icon .icon-embed-large{width:100%;height:100%}
 .jubo-ai-hub_card-chips:empty{display:none}
 .jubo-ai-hub_statement,.jubo-ai-hub_side-lead{text-wrap:balance}

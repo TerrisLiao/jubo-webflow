@@ -10,7 +10,8 @@
 .section_ai-hub-updates{position:relative;}
 .jubo-ai-hub_stage{position:relative;display:flex;flex-direction:column;overflow:clip;}
 .jubo-ai-hub_sky{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-color:var(--neutral--white);overflow:clip;pointer-events:none;}
-.jubo-ai-hub_sky.is-fade{background-color:transparent;}
+.jubo-ai-hub_sky-floor{position:absolute;right:0;bottom:0;left:0;height:20%;background-color:var(--neutral--white);}
+.jubo-ai-hub_sky.is-fade{bottom:auto;height:64rem;}
 .jubo-ai-hub_sky-wash{position:absolute;top:0;right:0;bottom:0;left:0;background-color:var(--gradient--purple);background-image:linear-gradient(var(--gradient--blue),var(--gradient--blue));opacity:.17;}
 .jubo-ai-hub_sky-blob{position:absolute;border-radius:50%;}
 .jubo-ai-hub_sky-blob.is-a{top:-22rem;left:15%;width:70%;height:52rem;background-image:radial-gradient(closest-side,var(--neutral--white),rgba(255,255,255,0));}
