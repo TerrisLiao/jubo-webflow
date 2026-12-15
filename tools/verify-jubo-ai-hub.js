@@ -197,7 +197,7 @@ const shown = page => page.evaluate(() => [...document.querySelectorAll('.jubo-a
     await page.screenshot({ path: path.join(OUT, 'nojs-full.png'), fullPage: true });
     const src = fs.readFileSync(PREVIEW, 'utf8');
     assert(/data-hub-count="30"[^>]*>30</.test(src), 'no-JS: counter markup should read 30');
-    assert((src.match(/data-hub-product-detail/g) || []).length === COUNTS.all, 'no-JS: every product needs its detail in the markup');
+    assert((src.match(/data-hub-product-detail=""/g) || []).length === COUNTS.all, 'no-JS: every product needs its detail in the markup');   // attribute form only; the inline script also names the hook
     report.push('no JavaScript: full page captured, final state is in the markup'); await context.close();
   }
 
