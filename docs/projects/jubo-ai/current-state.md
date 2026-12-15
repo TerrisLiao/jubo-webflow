@@ -1,7 +1,29 @@
 # 現況
 
-- 文件更新：2026-12-14（Asia/Taipei）。
-- **現行：Jubo AI Hub（2026-12-14）**。Terris 採用 Hub 架構，指定「Jubo AI」橫式標誌，授權新開 CMS 並覆蓋現有 Draft。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- 文件更新：2026-12-15（Asia/Taipei）。
+- **現行：Jubo AI 頁重做（2026-12-15，本機預覽，待 Terris 確認）**。Terris 退回 2026-12-14 的 Hub，要求符合官網規範、保留原頁全部內容，並參考 contentarchitecture.dev 的走讀敘事。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+
+| 層次 | 狀態 |
+|---|---|
+| Git | 分支 `claude/inspiring-cori-j63698`；新版頁面原始碼、驗收腳本與文件已推送；未開 PR |
+| 本機預覽 | 完成；`tools/verify-jubo-ai-hub.js` 通過（見下） |
+| Webflow Designer | **未更新**。Draft `/ai/jubo-ai-v2` 仍是被退回的 Hub，頁尾仍載入 `motion.js@9593db8` |
+| Webflow CMS | 未變更：「AI 功能」11 筆，全部 Draft |
+| staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
+
+- 頁面順序：首屏（左文右圖，右側是同心資料環；桌機往下捲時資料環展開並潛入核心）→ 我們收集哪些資料（30 億筆計數＋五類資料逐列出現，桌機釘選）→ 資料變成什麼（001–005 五種能力，各自標出對應產品）→ 實際有哪些產品（CMS 總覽，依產品線篩選；選一項顯示「讀取的資料 → Jubo AI → 產出／人員確認」）→ 原頁的 Jubo AI Suite、N-Copilot、「同樣是 AI，Jubo 特別在哪？」→ 最新進展（CMS）→ 原頁 CTA → Footer。
+- 視覺：全站的淺色漸層底與既有 class（`section_tag`、`gradient-headline`、`cta-button`、`category-tag`、`section-header_wrapper` 等）；沒有深色滿版區塊。參考站的深色段落改用淺色，是否例外待 Terris 決定。
+- 內容：原頁四段直接沿用已發布的元素；首屏、資料、能力三段的文字取自原頁。`build.py` 檢查原頁文字沒有遺漏。沒有寫「自家訓練」。
+- 驗收（本機預覽，2026-12-15）：`tools/verify-jubo-ai-hub.js` 全部通過——1440×900（段落順序、原頁文字、潛入、計數 00→30、11 項產品與五種篩選、思考三步驟、能力標籤跳轉、章節導覽）、1920×1080／1366×657／1024×768（釘選、首屏與資料段不超出畫面）、820×1180／390×844／360×640（一般捲動、無水平捲動、計數播放一次、手風琴）、減少動態、無 JavaScript。
+- **還沒驗證的**：Webflow 上的任何呈現（還沒寫進 Designer）；Collection List 的實際輸出；IX3 在 Webflow 的播放；`clamp()` 字級能否存進 Webflow 樣式；真機效能（預覽是軟體繪製）。
+- 預覽的限制：導覽列、頁尾、站上 CSS 與原頁四段取自已發布頁面的原始碼；兩個 Collection List 由種子資料模擬；IX3 由預覽內的模擬器播放。
+- 既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬手機上，Jubo AI Suite 段只有約 96px 高、分頁內容沒有顯示；新版沿用同一段，手機上也一樣。未動共用 class，已列入待辦。
+- **Terris 看過截圖後的新方向（2026-12-15）**：這一頁要跟以往的頁面不一樣；回到「Quiet」草稿（原型 v6）的質感，搭配玻璃與漸層；思考球的動畫要更雕琢；敘事參考 seasats.com/#heavyfish 與 varsity.vc 的影片式敘述；先研究它們的程式碼，並在 Mobbin 找更多 motion graphic。另附四張參考圖（磨砂玻璃卡疊在柔焦影像上、柔和光球「Analysing your insights…」、Verba AI 提示卡、三個狀態分頁的動態卡）。**研究進行中，下一版尚未開始製作；上面這一版的內容順序會沿用，視覺與動態會換。**
+- 待確認：各產品線確認 11 筆功能；「自家訓練」可對外說到哪；新版做好後再請 Terris 確認是否進 Designer。
+
+## 前一版：Jubo AI Hub（2026-12-14，已於 2026-12-15 由 Terris 退回；Draft 上仍是這一版）
+
+- 2026-12-14 Terris 採用 Hub 架構，指定「Jubo AI」橫式標誌，授權新開 CMS 並覆蓋現有 Draft。以下是當時的狀態紀錄。
 
 | 層次 | 狀態 |
 |---|---|

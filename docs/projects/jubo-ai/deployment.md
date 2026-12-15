@@ -2,6 +2,9 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
+| Git（Jubo AI 頁重做） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR | 2026-12-15 | 遠端 head 以 push 後讀回為準 |
+| 本機瀏覽器（Jubo AI 頁重做） | `tools/verify-jubo-ai-hub.js` 全部通過：1440×900、1920×1080、1366×657、1024×768（釘選）；820×1180、390×844、360×640（一般捲動）；減少動態；無 JavaScript | 2026-12-15 | 本機預覽：站上外殼與原頁四段為已發布頁面的原始碼；IX3 為模擬器、Collection List 為種子資料模擬、canvas 為軟體繪製。未做真機與 Lighthouse |
+| Webflow（Jubo AI 頁重做） | **未操作**。Draft `/ai/jubo-ai-v2` 仍是 2026-12-14 的 Hub（頁尾 `motion.js@9593db8`）；CMS 未變更 | 2026-12-15 | 等 Terris 確認 Section Flow 與元件對照表後才寫入；未 Publish |
 | Git（Jubo AI Hub） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR | 2026-12-14；`motion.js` 固定於 `9593db8` | 遠端 head 以 push 後讀回為準 |
 | 本機瀏覽器（Jubo AI Hub） | `tools/verify-jubo-ai-hub.js` 八種情境全部通過：1440×900（釘選、WebGL、敘事、示意操作、篩選）、1366×657、820×1180、390×844、360×640、減少動態、無 WebGL、無 JavaScript | 2026-12-14 | 本機預覽：站上外殼為已發布頁面的原始碼；IX3 為模擬器、Collection List 為種子資料模擬、WebGL 為軟體繪製。未做真機與 Lighthouse |
 | Webflow CMS（Jubo AI Hub） | 新 Collection「AI 功能」`6b1fa17798f199ab3627c5b7`（slug `ai-features`）；11 筆皆 Draft，未發布。範本頁「AI 功能 Template」空白（不能設成 Draft） | 2026-12-14 | 欄位與項目讀回；未呼叫發布項目 |

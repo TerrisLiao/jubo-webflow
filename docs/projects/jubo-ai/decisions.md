@@ -143,3 +143,17 @@ Terris 看過 Draft 上的 Hub 後的回饋（對話 2026-12-15）：「你設�
 維持的界線：沒有寫「自家訓練」；沒有生成假的產品畫面、人物或客戶標誌（流程圖是文字與標籤，不是仿製 UI）；沒有修改共用 Component、utility、Variable 或 Slater 依賴的 class；未 Publish。
 
 環境變更：為了讀參考站，Terris 核准把 `www.contentarchitecture.dev` 與 `contentarchitecture.dev` 加入雲端環境 `jubo_webflow` 的網路允許清單（2026-12-15）。
+
+## 新方向：Quiet 質感＋玻璃與漸層＋雕琢的思考球＋影片式敘事（2026-12-15）
+
+Terris 看過走讀版的截圖後（對話 2026-12-15）：「這種影片敘述就很好」（seasats.com/#heavyfish、varsity.vc）、「你先研究一下他們的 code，也可以在 Mobbin 找到」、「Jubo AI 頁面要以往不一樣，原來有個 draft quiet，他有做出那種風格，可以搭配一些玻璃跟 gradient」、「球的思考動畫不夠好，你可以更雕琢」、「find more motion graphic」；並問能否安裝開源技能庫 iart-ai/motion-skills。
+
+| 決定 | 誰決定 | 依據／原因 | 取代的做法 |
+|---|---|---|---|
+| Jubo AI 頁的視覺不必和其他頁一樣；以原型 v6「Quiet」的質感為基礎，加入磨砂玻璃與漸層 | Terris | 上述指示 | 走讀版只用官網既有元件的做法（內容順序保留） |
+| 思考球重新製作，動態要比 v6／v7 精緻 | Terris | 上述指示 | v6 的球體 |
+| 敘事採影片式（參考 seasats、varsity），先研究參考站的實作 | Terris | 上述指示 | 文字環潛入 |
+| 第三方技能庫先依 `docs/standards/外部AI資源評估與採用紀錄.md` 審查，只收用得到的技能 | Claude | 該文件的規則：未經評估不得引入 | 直接 `npx skills add` |
+| 仍先做本機預覽，Terris 確認後才動 Designer；不 Publish | Claude | 同前 | — |
+
+環境變更：為了研究參考站，Terris 核准把 `seasats.com`、`www.seasats.com`、`varsity.vc`、`www.varsity.vc` 加入雲端環境 `jubo_webflow` 的網路允許清單（2026-12-15）。Instagram 參考連結在這個環境打不開（主機不在允許清單，且貼文需要登入）。
