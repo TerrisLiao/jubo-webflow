@@ -193,7 +193,7 @@
     if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };
     if (sc.persons.length) sc.run = { el: sc.crowd, first: 0.8, every: 7 };
   });
-  var HAND_ORDER = [0, 2, 1, 3];   // 交給負責的人：左上、右上、左下、右下
+  var HAND_ORDER = [0, 2, 1, 3];   // 交給人員確認：左上、右上、左下、右下
   function spanify(el) {                         // 每個字（英數字以一個詞為單位）包成 span，--i 是第幾個；換行（br）留著
     var frag = doc.createDocumentFragment(), tokens = [], spans = [], text = '';
     Array.prototype.forEach.call(el.childNodes, function (node) {
@@ -232,7 +232,7 @@
       });
     }
     var half = sc.rows.length / 2;
-    if (sc.revealAt) {             // 比較：左邊（通用型 AI）先一列一列出現 → 光束穿過球 → 右邊 Jubo AI 的卡片彈出，再一列一列出現
+    if (sc.revealAt) {             // 比較：左邊（自行使用 AI 工具）先一列一列出現 → 光束穿過球 → 右邊 Jubo AI 的卡片彈出，再一列一列出現
       sc.rows = sc.rows.map(function (el, j) { return { el: el, at: j < half ? 0.45 + j * 0.22 : sc.revealAt + 0.35 + (j - half) * 0.2 }; });
       sc.popAt = sc.revealAt + 0.35 + half * 0.2 + 0.45;
     } else {
@@ -271,7 +271,7 @@
     sc.run.el.setAttribute('data-hub-run', k % 2 ? 'b' : 'a');
     if (side) sc.run.el.setAttribute('data-hub-side', side); else sc.run.el.removeAttribute('data-hub-side');
   }
-  function settleParts(sc, wait) {               // 比較的 Jubo AI 卡、交給負責的人、照片：wait 是進場前，否則直接顯示
+  function settleParts(sc, wait) {               // 比較的 Jubo AI 卡、交給人員確認、照片：wait 是進場前，否則直接顯示
     setVerb(sc, -1); setRun(sc, -1); sc.orbK = 0; sc.lit = -2;
     if (sc.reveal) flag(sc.reveal, 'data-hub-wait', wait);
     sc.hands.concat(sc.persons).forEach(function (el) { flag(el, 'data-hub-wait', wait); el.removeAttribute('data-current'); });
@@ -325,7 +325,7 @@
     // 比較：Jubo AI 的卡片在光束穿過球之後彈出；球在光束進來時換成「讀取」，卡片出現後回到待機
     if (sc.reveal && e >= sc.revealAt && sc.reveal.hasAttribute('data-hub-wait')) sc.reveal.removeAttribute('data-hub-wait');
     if (sc.orbAt && pin && state.mode === 'pin' && sc.orbK < sc.orbAt.length && e >= sc.orbAt[sc.orbK][0]) { pin.target = sc.orbAt[sc.orbK][1]; want(pin.target, true); sc.orbK++; }
-    // 交給負責的人：星芒迸發後四張卡依序彈出，之後光束輪流送往其中一張
+    // 交給人員確認：星芒迸發後四張卡依序彈出，之後光束輪流送往其中一張
     for (i = 0; i < sc.hands.length; i++) { var h = sc.hands[HAND_ORDER[i]]; if (h && e >= sc.handAt + i * 0.25 && h.hasAttribute('data-hub-wait')) h.removeAttribute('data-hub-wait'); }
     // 照片：掃光經過時亮起，之後輪流強調其中一張
     for (i = 0; i < sc.persons.length; i++) if (e >= sc.persons[i]._at && sc.persons[i].hasAttribute('data-hub-wait')) sc.persons[i].removeAttribute('data-hub-wait');
@@ -421,7 +421,7 @@
       new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting || state.mode !== 'flow' || state.reduced || sc.seen) return;
         sc.seen = true; sc.t0 = performance.now() + 150; sc.handAt = 0.5; sc.typeAt = sc.hands.length ? 1.8 : 0.6; sc.playing = true; kick();
-      }, { threshold: 0.3 }).observe(sc.el);
+      }, { rootMargin: '0px 0px -25% 0px' }).observe(sc.el);   // 場景上緣進到畫面下方四分之一就開始；用比例門檻的話，比三個畫面還高的場景（小手機上的「運用」）永遠不會開始
       if (!HAS || !sc.slot || !$('.jubo-ai-hub_still', sc.slot)) return;
       var c = doc.createElement('canvas'); c.className = 'jah-canvas'; c.width = c.height = 540;
       if (!c.getContext('2d')) return;

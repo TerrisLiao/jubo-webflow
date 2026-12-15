@@ -139,7 +139,7 @@ if site_css:
     for c in sorted(site_used): assert re.search(r'\.' + re.escape(c) + r'[{,.:\s]', site_css), f'{c} is not in the site stylesheet'
 
 # ---- CMS seed ----
-cms = [{'slug': it['slug'], 'name': it['name'], '一句話': it['summary'], '能力類型': it['type'], '狀態': it['status'], '上線日期': it['date'] or None,
+cms = [{'slug': it['slug'], 'name': it['name'], '卡片標題': it['title'], '介紹': it['summary'], '能力類型': it['type'], '狀態': it['status'], '上線日期': it['date'] or None,
         '讀取的資料': it['reads'], '人員確認': it['check'], '旗艦': it['flagship'], '外部連結': it['link'] or None, '排序': it['order'],
         **{l['field']: l['key'] in it['lines'] for l in feat['lines']}} for it in feat['items']]
 (OUT / 'cms.json').write_text(json.dumps(cms, ensure_ascii=False, indent=1))
@@ -213,7 +213,7 @@ def wf_date(iso):
 def fill(tpl, it):
     """One Collection List item as Webflow renders it: bound text, w-dyn-bind-empty on empty fields, href="#" for an
     empty link field, and w-condition-invisible on a product-line tag whose Switch is off."""
-    vals = {'type': it['type'], 'status': it['status'], 'name': it['name'], 'summary': it['summary'], 'reads': it['reads'], 'check': it['check'],
+    vals = {'type': it['type'], 'status': it['status'], 'name': it['name'], 'title': it['title'], 'summary': it['summary'], 'reads': it['reads'], 'check': it['check'],
             'date': wf_date(it['date']) if it['date'] else ''}
     def bind(m):
         tag, key = m.group(1), m.group(2)

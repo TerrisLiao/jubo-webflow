@@ -1,5 +1,5 @@
 {
-  "_說明": "CMS Collection「AI 功能」的種子資料，也是本機預覽用來模擬 Collection List 的來源。Webflow 上以 CMS 為準；這份檔案只在建立或重建項目時使用。名稱、狀態、日期待各產品線 PM 確認。",
+  "_說明": "CMS Collection「AI 功能」的種子資料（卡片標題與介紹依 2026-12-15 Codex 文案），也是本機預覽用來模擬 Collection List 的來源。Webflow 上以 CMS 為準；這份檔案只在建立或重建項目時使用。名稱、狀態、日期待各產品線 PM 確認。",
   "lines": [
     { "key": "residential", "label": "住宿型", "field": "住宿型" },
     { "key": "daycare", "label": "日照型", "field": "日照型" },
@@ -8,26 +8,26 @@
   ],
   "items": [
     { "slug": "amy", "name": "Amy 全人脈絡透鏡", "type": "摘要", "lines": ["homecare"], "status": "已上線", "date": "2026-08-01", "flagship": true, "order": 10, "link": "/ai/amy",
-      "summary": "家訪前，一頁看懂個案全貌。", "reads": "服務紀錄、居服回報、電訪紀錄、家訪紀錄、ADL／IADL、照顧計畫", "check": "由督導判讀" },
+      "title": "家訪前，先把個案近況看清楚", "summary": "彙整服務紀錄、電訪與日常表單，整理近期變化與訪視重點，讓督導出發前少翻一些紀錄，多掌握一些脈絡。", "reads": "服務紀錄、居服回報、電訪紀錄、家訪紀錄、ADL／IADL、照顧計畫", "check": "由督導判讀" },
     { "slug": "ibee", "name": "iBee 照管小幫手", "type": "自動化", "lines": ["daycare", "homecare"], "status": "已上線", "date": "2026-07-01", "flagship": true, "order": 20, "link": "/contact",
-      "summary": "自動比對照管額度與服務項目，一鍵匯入照顧計畫。", "reads": "照管平台照顧計畫、服務項目次數、照管額度", "check": "不自動送出申報，由人員確認" },
+      "title": "每月核銷，少一點來回比對", "summary": "協助比對照管額度與服務項目次數，並匯入照顧計畫，減少逐筆核對與重複輸入的工作。", "reads": "照管平台照顧計畫、服務項目次數、照管額度", "check": "不自動送出申報，由人員確認" },
     { "slug": "n-copilot", "name": "N.Copilot", "type": "對話", "lines": ["project"], "status": "專案導入", "date": "", "flagship": true, "order": 30, "link": "/contact",
-      "summary": "專為照護工作打造的 AI 智慧助理，依組織資料與資安需求規劃。", "reads": "派案資料、訪談紀錄", "check": "回答附來源，由人員查證" },
+      "title": "從個案資料，到照顧計畫草稿", "summary": "協助整理派案資料、轉錄訪談內容與草擬照顧計畫，依組織的工作流程與需求規劃導入。", "reads": "派案資料、訪談紀錄", "check": "回答附來源，由人員查證" },
     { "slug": "handover-summary", "name": "交班紀錄 AI", "type": "摘要", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 40, "link": "",
-      "summary": "把交班內容與照護紀錄整理成重點摘要，降低漏接與重複查找。", "reads": "外診紀錄、用藥紀錄、生理量測、護理紀錄", "check": "由護理師確認後存入" },
+      "title": "下一班需要知道的，先整理好", "summary": "彙整外診、用藥、量測與護理紀錄，協助草擬交班重點，由護理師確認後存入紀錄。", "reads": "外診紀錄、用藥紀錄、生理量測、護理紀錄", "check": "由護理師確認後存入紀錄" },
     { "slug": "family-message", "name": "家庭聯絡簿 AI", "type": "生成", "lines": ["residential", "daycare"], "status": "已上線", "date": "", "flagship": false, "order": 50, "link": "",
-      "summary": "把照護紀錄轉成家屬更容易理解的訊息，溝通更即時、更有溫度。", "reads": "每日照護紀錄、生理量測", "check": "確認後才送出給家屬" },
+      "title": "把照護近況，寫成家屬看得懂的訊息", "summary": "依每日照護與生理量測紀錄草擬訊息，由人員確認後傳送，減少重複撰寫的時間。", "reads": "每日照護紀錄、生理量測", "check": "由人員確認後傳送" },
     { "slug": "home-visit-summary", "name": "家訪紀錄 AI", "type": "摘要", "lines": ["homecare"], "status": "已上線", "date": "", "flagship": false, "order": 60, "link": "",
-      "summary": "整理家訪、電訪與個案近況，讓追蹤重點更清楚，方便團隊接續服務。", "reads": "家訪紀錄、電訪紀錄、個案近況", "check": "由督導確認" },
+      "title": "訪視之後，把紀錄與追蹤重點整理好", "summary": "協助整理家訪、電訪與個案近況，讓後續需要追蹤的事項更清楚，也方便團隊接續服務。", "reads": "家訪紀錄、電訪紀錄、個案近況", "check": "由督導確認" },
     { "slug": "quality-rewrite", "name": "品監 AI 潤飾", "type": "生成", "lines": ["residential"], "status": "已上線", "date": "2026-07-01", "flagship": false, "order": 70, "link": "",
-      "summary": "把品質監測紀錄換句話說，寫得更清楚。", "reads": "品監紀錄", "check": "由撰寫人確認" },
+      "title": "讓品質監測紀錄表達得更清楚", "summary": "協助調整紀錄的語句與表達方式，由撰寫人核對內容，確認符合原意後使用。", "reads": "品監紀錄", "check": "由撰寫人核對，確認符合原意" },
     { "slug": "vitals-alert", "name": "生命徵象異常提醒", "type": "提醒", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 80, "link": "",
-      "summary": "協助看見需要追蹤的生理量測變化。", "reads": "生命徵象", "check": "由護理師判斷後續處置" },
+      "title": "留意量測變化，協助後續追蹤", "summary": "協助辨識生命徵象中需要留意的變化，由護理師依個別情況判讀，評估後續處置。", "reads": "生命徵象", "check": "由護理師依個別情況判讀" },
     { "slug": "wound-assessment", "name": "傷口自動評估", "type": "評估", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 90, "link": "",
-      "summary": "依傷口照片與評估紀錄，協助完成壓力性損傷評估。", "reads": "傷口照片、傷口評估", "check": "由護理師確認評估結果" },
+      "title": "傷口評估，多一份資料整理協助", "summary": "依傷口照片與評估紀錄提供評估輔助，由護理師確認結果，並依現場狀況進行專業判斷。", "reads": "傷口照片、傷口評估", "check": "由護理師確認結果" },
     { "slug": "nursing-note-suggest", "name": "護理紀錄模組推薦", "type": "生成", "lines": ["residential"], "status": "已上線", "date": "", "flagship": false, "order": 100, "link": "",
-      "summary": "依護理評估內容推薦紀錄模組，減少重複填寫。", "reads": "護理評估", "check": "由護理師選用" },
+      "title": "依評估內容，找到適合的紀錄模組", "summary": "依護理評估內容推薦相關紀錄模組，由護理師選用，減少查找與重複填寫。", "reads": "護理評估", "check": "由護理師選用" },
     { "slug": "voice-input", "name": "語音輸入", "type": "輸入", "lines": ["homecare"], "status": "即將推出", "date": "", "flagship": false, "order": 110, "link": "",
-      "summary": "用說的完成訪視紀錄，自動帶出個案資料並依訪視範本分類。", "reads": "個案資料、訪視範本", "check": "由督導確認" }
+      "title": "用說的，協助完成訪視紀錄", "summary": "透過語音輸入整理訪視內容，搭配個案資料與訪視範本分類，再由督導確認紀錄。", "reads": "個案資料、訪視範本", "check": "由督導確認紀錄" }
   ]
 }

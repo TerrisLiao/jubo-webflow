@@ -93,7 +93,7 @@
 [data-hub-mode="pin"] .jubo-ai-hub_scene:not([data-on]) *,[data-hub-mode="pin"] .jubo-ai-hub_card:not([data-current]){-webkit-backdrop-filter:none;backdrop-filter:none}
 [data-hub-mode="pin"] .jubo-ai-hub_scene-head{grid-row-gap:1rem}
 [data-hub-mode="pin"] .jubo-ai-hub_title{font-size:clamp(2.5rem,min(5.6vw,8.5vh),5.25rem)}
-[data-hub-mode="pin"] .jubo-ai-hub_scene-title{font-size:clamp(1.75rem,min(3.4vw,5.6vh),3.4rem)}
+[data-hub-mode="pin"] .jubo-ai-hub_scene-title{font-size:clamp(1.75rem,min(3vw,5vh),3rem)}   /* 第二輪文案：標題下多了說明，標題略縮 */
 [data-hub-mode="pin"] .jubo-ai-hub_slot{width:min(38vh,28vw);height:min(38vh,28vw)}
 [data-hub-mode="pin"] .jubo-ai-hub_slot.is-large{width:min(48vh,36vw);height:min(48vh,36vw)}
 [data-hub-mode="pin"] .jubo-ai-hub_slot.is-small{display:block;width:22vh;height:22vh}
@@ -124,9 +124,15 @@
  [data-hub-mode="pin"] .jubo-ai-hub_hand-avatar{width:2.75rem;height:2.75rem}
  [data-hub-mode="pin"] .jubo-ai-hub_hand-text{font-size:1rem}
 }
+/* 窄一點的桌機（1024–1180 寬）：球縮一點、比較列小一號，兩側卡片才放得下，每列維持一行、不會擠出畫面。放在高度規則之後，兩者都成立時以這裡為準。 */
+@media (max-width:1180px){
+ [data-hub-mode="pin"] .jubo-ai-hub_slot.is-large{width:min(44vh,30vw);height:min(44vh,30vw)}
+ [data-hub-mode="pin"] .jubo-ai-hub_versus{padding:1.125rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_versus-row{padding-top:.5rem;padding-bottom:.5rem;font-size:1rem}
+}
 
 /* ---------- 光束與光暈（比較、產出）。data-hub-run 由 motion.js 在 a、b 之間切換，動畫才會每次重播。
-   比較：光從左邊（通用型 AI）射進球裡 → 球亮一下 → 從右邊射出，Jubo AI 的卡片接著彈出。產出：星芒迸發後，光往兩側送到負責的人。 ---------- */
+   比較：光從左邊（自行使用 AI 工具）射進球裡 → 球亮一下 → 從右邊射出，Jubo AI 的卡片接著彈出。產出：星芒迸發後，光往兩側送到負責的人。 ---------- */
 [data-hub-mode="pin"] .jubo-ai-hub_beam{display:block;right:88%;width:calc(var(--jah-gap,3rem) + 12%);height:18px;margin-top:-9px;overflow:visible}
 [data-hub-mode="pin"] .jubo-ai-hub_beam.is-out{right:auto;left:88%}
 [data-hub-mode="pin"] .jubo-ai-hub_beam::before{content:"";position:absolute;top:8px;right:0;left:0;height:2px;border-radius:2px;background-image:linear-gradient(90deg,transparent,var(--primary--accent) 70%,var(--gradient--announce-bar-purple));opacity:0}
@@ -154,7 +160,7 @@
 /* 比較：Jubo AI 的卡片在光束穿過之後彈出 */
 [data-hub-reveal]{transition:opacity .8s ease,transform 1.05s cubic-bezier(.34,1.45,.64,1)}
 [data-hub-reveal][data-hub-wait]{opacity:0;transform:translate3d(-1.5rem,0,0) scale(.9)}
-/* 交給負責的人：四張卡從星芒往外彈出；輪到的那張亮起 */
+/* 交給人員確認：四張卡從星芒往外彈出；輪到的那張亮起 */
 [data-hub-hand]{transition:opacity .7s ease,transform .95s cubic-bezier(.34,1.4,.64,1),background-color .6s ease .5s}
 .jubo-ai-hub_side.is-left [data-hub-hand][data-hub-wait]{opacity:0;transform:translate3d(2.5rem,0,0) scale(.88)}
 .jubo-ai-hub_side:not(.is-left) [data-hub-hand][data-hub-wait]{opacity:0;transform:translate3d(-2.5rem,0,0) scale(.88)}
@@ -180,9 +186,13 @@
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"]{justify-content:center;grid-row-gap:3vh}
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"] .jubo-ai-hub_slot.is-small{width:12vh;height:12vh}
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"] .jubo-ai-hub_scene-head{grid-row-gap:1.5vh}
-[data-hub-mode="pin"] .jubo-ai-hub_lede{font-size:clamp(1rem,2.4vh,1.25rem)}
-[data-hub-mode="pin"] .jubo-ai-hub_people{max-width:min(72rem,108vh)}
-[data-hub-mode="pin"] .jubo-ai-hub_person-line{font-size:clamp(1rem,2.4vh,1.25rem)}
+[data-hub-mode="pin"] .jubo-ai-hub_lede{max-width:40rem;font-size:clamp(.9375rem,2.2vh,1.1875rem);line-height:1.55}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="statement"] .jubo-ai-hub_lede{text-align:center}
+[data-hub-mode="pin"] .jubo-ai-hub_people{max-width:min(72rem,125vh)}
+[data-hub-mode="pin"] .jubo-ai-hub_person-line{font-size:clamp(.9375rem,2.2vh,1.25rem)}
+/* 中文短句換行時不要只剩一個字在下一行（不支援的瀏覽器照常換行） */
+.jubo-ai-hub_person-line,.jubo-ai-hub_hand-text,.jubo-ai-hub_versus-row{text-wrap:balance}
+.jubo-ai-hub_lede,.jubo-ai-hub_card-text{text-wrap:pretty}
 /* 結尾的天空帶一點暖光（--gradient--yellow），其他幕不變 */
 .jubo-ai-hub_sky::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background-image:radial-gradient(60% 55% at 50% 72%,var(--gradient--yellow),transparent),radial-gradient(45% 40% at 50% 80%,var(--gradient--yellow),transparent);opacity:0;transition:opacity 1.6s ease}
 [data-hub-at="people"] .jubo-ai-hub_sky::before{opacity:1}

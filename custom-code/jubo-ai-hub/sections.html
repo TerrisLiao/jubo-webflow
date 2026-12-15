@@ -3,11 +3,11 @@
   頁面順序見 build.py 的 FLOW。產品目錄（section:products）與最近更新（section:updates）目前不放上頁面（Terris 2026-12-15：等 CMS 內容補齊再開），
   原始碼留在這份檔案與 Webflow 的隱藏封存區。
 
-  section:film 是一段「影片」：桌機時整段釘在畫面上（一個舞台、六個場景），捲到哪個場景就切到那一幕；
+  section:film 是一段「影片」：桌機時整段釘在畫面上（一個舞台、七個場景），捲到哪個場景就切到那一幕；
   每一幕的動態都照時間播放、不跟著捲動（Terris 2026-12-15：逐格跟捲動不自然）：泡泡球播放該狀態的循環影格，文字像對話式 AI 一樣逐字出現。
-  手機、平板、減少動態或沒有 JS 時，六個場景就是由上到下的一般版面，每個場景放一張靜態的球、所有文字直接顯示。
+  手機、平板、減少動態或沒有 JS 時，七個場景就是由上到下的一般版面，每個場景放一張靜態的球、所有文字直接顯示。
 
-  文案是原頁內容的摘要（Terris 2026-12-15：字太多，要精簡），不再逐字沿用。
+  文案依 Codex 整理的文案稿（Terris 2026-12-15 第二輪提供）。「30 億筆」的統計口徑與截止日期、各功能正式名稱與開放狀態，定稿前要再核對。
   首屏：只有 Jubo AI 標誌、標題與球；沒有 eyebrow、按鈕、往下捲提示，導覽列一開始收起（head.html）。
 
   class 規則：先用官網既有 class（section_tag、gradient-headline、category-tag、text-size-*、padding-*、container-*、section-header_wrapper…），
@@ -42,7 +42,8 @@
 
     <div class="jubo-ai-hub_scene" data-hub-scene="statement">
       <div class="jubo-ai-hub_slot is-small" data-hub-slot="idle" aria-hidden="true"></div>
-      <p class="jubo-ai-hub_statement" data-hub-words="">Jubo AI 為簡單而生<br>少一點文書，多一點照護。</p>
+      <p class="jubo-ai-hub_statement" data-hub-words="">把時間花在<br>真正重要的事情上</p>
+      <p class="jubo-ai-hub_lede">資料彙整、重點摘要與內容草擬，讓 Jubo AI 幫你先做一步。把更多時間留給觀察、溝通，以及每一位需要照顧的人。</p>
       <div class="jubo-ai-hub_chips is-large" data-hub-pop="">
         <div class="jubo-ai-hub_chip is-large">彙整</div>
         <div class="jubo-ai-hub_chip is-large">分析</div>
@@ -53,16 +54,17 @@
 
     <div class="jubo-ai-hub_scene" id="ai-why" data-hub-scene="compare">
       <div class="jubo-ai-hub_scene-head">
-        <h2 class="jubo-ai-hub_scene-title">同樣是 AI<br><span class="gradient-headline">Jubo 特別在哪？</span></h2>
+        <h2 class="jubo-ai-hub_scene-title">為照護工作設計，<br><span class="gradient-headline">從日常需求出發</span></h2>
+        <p class="jubo-ai-hub_lede">照護工作需要前後對照紀錄、掌握個案變化，也需要把資訊交接清楚。Jubo AI 依照不同角色與工作流程設計，協助團隊把資料整理好，接續完成每天的工作。</p>
       </div>
       <div class="jubo-ai-hub_scene-mid">
         <div class="jubo-ai-hub_side is-left">
           <div class="jubo-ai-hub_versus">
-            <div class="jubo-ai-hub_versus-title">通用型 AI</div>
-            <div class="jubo-ai-hub_versus-row" data-hub-row="">日常問答與文字整理</div>
-            <div class="jubo-ai-hub_versus-row" data-hub-row="">背景要使用者自己提供</div>
-            <div class="jubo-ai-hub_versus-row" data-hub-row="">資料來源與正確性較難控管</div>
-            <div class="jubo-ai-hub_versus-row" data-hub-row="">偏向單次問答</div>
+            <div class="jubo-ai-hub_versus-title">自行使用 AI 工具</div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row=""><div class="jubo-ai-hub_versus-key">資料準備</div><div>自行整理資料，提供工作背景</div></div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row=""><div class="jubo-ai-hub_versus-key">使用方式</div><div>自行撰寫指令、調整輸出格式</div></div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row=""><div class="jubo-ai-hub_versus-key">內容確認</div><div>自行比對原始資料與生成內容</div></div>
+            <div class="jubo-ai-hub_versus-row" data-hub-row=""><div class="jubo-ai-hub_versus-key">工作銜接</div><div>將整理結果另行轉入工作流程</div></div>
           </div>
         </div>
         <div class="jubo-ai-hub_center" data-hub-beams="">
@@ -74,36 +76,37 @@
         <div class="jubo-ai-hub_side">
           <div class="jubo-ai-hub_versus is-jubo" data-hub-reveal="">
             <div class="jubo-ai-hub_logo is-card"><img class="jubo-ai-hub_logo-mark is-card" src="{{MARK}}" alt="" width="248" height="120" loading="lazy"><div class="jubo-ai-hub_logo-word is-card">Jubo AI</div></div>
-            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">專為長照與護理情境設計</div>
-            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">串接機構資料與日常工作流程</div>
-            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">依系統資料生成，可檢核、可追溯</div>
-            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row="">嵌入產品與流程，成為工作輔助</div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row=""><div class="jubo-ai-hub_versus-key">資料準備</div><div>依功能讀取系統紀錄，或上傳所需資料</div></div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row=""><div class="jubo-ai-hub_versus-key">使用方式</div><div>配合交班、家訪與照顧計畫等情境設計</div></div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row=""><div class="jubo-ai-hub_versus-key">內容確認</div><div>依各項功能提供的資料來源進行核對</div></div>
+            <div class="jubo-ai-hub_versus-row is-jubo" data-hub-row=""><div class="jubo-ai-hub_versus-key">工作銜接</div><div>依產品功能銜接既有照護作業</div></div>
           </div>
         </div>
       </div>
       <div class="jubo-ai-hub_chips" data-hub-pop="">
-        <div class="jubo-ai-hub_chip">減少幻覺設計</div>
-        <div class="jubo-ai-hub_chip">個資合規</div>
-        <div class="jubo-ai-hub_chip">系統資料整合</div>
-        <div class="jubo-ai-hub_chip">專業人員主導</div>
+        <div class="jubo-ai-hub_chip">依據資料整理</div>
+        <div class="jubo-ai-hub_chip">重視資料保護</div>
+        <div class="jubo-ai-hub_chip">配合工作流程</div>
+        <div class="jubo-ai-hub_chip">由專業人員確認</div>
       </div>
     </div>
 
     <div class="jubo-ai-hub_scene" id="ai-data" data-hub-scene="data">
       <div class="jubo-ai-hub_scene-head">
-        <div class="section_tag"><div class="text-size-tiny">我們收集哪些資料</div></div>
-        <h2 class="jubo-ai-hub_scene-title"><span class="gradient-headline">30 億筆照護資料</span><br>累積成更懂長照的 Jubo&nbsp;AI</h2>
+        <div class="section_tag"><div class="text-size-tiny">AI 運用哪些資料</div></div>
+        <h2 class="jubo-ai-hub_scene-title"><span class="gradient-headline">30 億筆照護資料</span><br>累積對照護工作的理解</h2>
+        <p class="jubo-ai-hub_lede">Jubo 照護系統累積的資料，來自每天的紀錄、量測、交班與訪視。依照不同功能的需求，Jubo AI 協助整理相關資料，讓團隊更容易掌握個案近況與後續工作重點。</p>
       </div>
       <div class="jubo-ai-hub_scene-mid">
         <div class="jubo-ai-hub_side is-left">
           <div class="jubo-ai-hub_counter">
             <div class="jubo-ai-hub_counter-num" data-hub-count="30">30</div>
-            <div class="jubo-ai-hub_counter-unit">億+</div>
+            <div class="jubo-ai-hub_counter-unit">億</div>
           </div>
-          <div class="jubo-ai-hub_counter-label">筆照護資料，來自每天的照護現場</div>
+          <div class="jubo-ai-hub_counter-label">筆照護資料累積</div>
           <div class="jubo-ai-hub_trace" data-hub-trace="">
-            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div data-hub-status="連接資料來源…|擷取紀錄…|讀取生命徵象…|比對前後變化…|推理中…|確認資料來源…|整理脈絡…">讀取資料</div></div>
-            <p class="jubo-ai-hub_trace-text" data-hub-type="">照護紀錄、生命徵象、交班紀錄、家訪紀錄、家屬訊息，都是現場留下的真實脈絡。</p>
+            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div data-hub-status="正在彙整相關紀錄…|擷取照護紀錄…|讀取量測資料…|比對前後變化…|整理個案脈絡…|確認資料來源…">正在彙整相關紀錄</div></div>
+            <p class="jubo-ai-hub_trace-text" data-hub-type="">照護紀錄、生命徵象、交班紀錄、家訪紀錄與家屬訊息</p>
           </div>
         </div>
         <div class="jubo-ai-hub_center">
@@ -111,11 +114,11 @@
         </div>
         <div class="jubo-ai-hub_side">
           <div class="jubo-ai-hub_cards">
-            <div class="jubo-ai-hub_card" data-hub-step="照護紀錄"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:0}}</div><div class="jubo-ai-hub_card-no">01 / 05</div></div><div class="text-size-large is-jubo-ai">照護紀錄</div><div class="jubo-ai-hub_card-text">護理評估、照護計畫、日常服務紀錄</div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="生命徵象"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:1}}</div><div class="jubo-ai-hub_card-no">02 / 05</div></div><div class="text-size-large is-jubo-ai">生命徵象</div><div class="jubo-ai-hub_card-text">血壓、脈搏、體溫、血糖、體重等量測資料</div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="交班紀錄"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:2}}</div><div class="jubo-ai-hub_card-no">03 / 05</div></div><div class="text-size-large is-jubo-ai">交班紀錄</div><div class="jubo-ai-hub_card-text">交班內容、異常狀況、待追蹤事項</div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="家訪紀錄"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:3}}</div><div class="jubo-ai-hub_card-no">04 / 05</div></div><div class="text-size-large is-jubo-ai">家訪紀錄</div><div class="jubo-ai-hub_card-text">個案近況、過去紀錄、追蹤重點</div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="家屬訊息"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:4}}</div><div class="jubo-ai-hub_card-no">05 / 05</div></div><div class="text-size-large is-jubo-ai">家屬訊息</div><div class="jubo-ai-hub_card-text">活動回報、健康更新、日常溝通內容</div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="照護紀錄"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:0}}</div><div class="jubo-ai-hub_card-no">01 / 05</div></div><div class="text-size-large is-jubo-ai">照護紀錄</div><div class="jubo-ai-hub_card-text">護理評估、照顧計畫與日常服務紀錄</div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="生命徵象"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:1}}</div><div class="jubo-ai-hub_card-no">02 / 05</div></div><div class="text-size-large is-jubo-ai">生命徵象</div><div class="jubo-ai-hub_card-text">血壓、脈搏、體溫、血糖與體重等量測資料</div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="交班紀錄"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:2}}</div><div class="jubo-ai-hub_card-no">03 / 05</div></div><div class="text-size-large is-jubo-ai">交班紀錄</div><div class="jubo-ai-hub_card-text">當班狀況、重要事件與待追蹤事項</div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="家訪紀錄"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:3}}</div><div class="jubo-ai-hub_card-no">04 / 05</div></div><div class="text-size-large is-jubo-ai">家訪紀錄</div><div class="jubo-ai-hub_card-text">個案近況、訪視內容與後續追蹤重點</div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="家屬訊息"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:4}}</div><div class="jubo-ai-hub_card-no">05 / 05</div></div><div class="text-size-large is-jubo-ai">家屬訊息</div><div class="jubo-ai-hub_card-text">健康近況、生活回報與日常溝通內容</div></div>
           </div>
         </div>
       </div>
@@ -133,17 +136,18 @@
 
     <div class="jubo-ai-hub_scene" id="ai-abilities" data-hub-scene="think">
       <div class="jubo-ai-hub_scene-head">
-        <div class="section_tag"><div class="text-size-tiny">資料變成什麼</div></div>
-        <h2 class="jubo-ai-hub_scene-title">讓資料成為第一線<br><span class="gradient-headline">照護人員的後盾</span></h2>
+        <div class="section_tag"><div class="text-size-tiny">資料可以如何運用</div></div>
+        <h2 class="jubo-ai-hub_scene-title">從查找紀錄，<br><span class="gradient-headline">到掌握工作重點</span></h2>
+        <p class="jubo-ai-hub_lede">將 AI 運用在查詢、摘要、提醒與內容草擬，減少重複閱讀和整理資料的時間，協助照護團隊接續處理需要關注的事。</p>
       </div>
       <div class="jubo-ai-hub_scene-mid">
         <div class="jubo-ai-hub_side is-left">
           <div class="jubo-ai-hub_cards">
-            <div class="jubo-ai-hub_card" data-hub-step="快速查詢" data-hub-ability="對話"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:5}}</div><div class="jubo-ai-hub_card-no">01 / 05</div></div><h3 class="jubo-ai-hub_card-title">快速查詢</h3><div class="jubo-ai-hub_card-text">用問的找到需要的住民、個案與機構資料。</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="自動摘要" data-hub-ability="摘要"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:6}}</div><div class="jubo-ai-hub_card-no">02 / 05</div></div><h3 class="jubo-ai-hub_card-title">自動摘要</h3><div class="jubo-ai-hub_card-text">從大量紀錄中整理重點與脈絡。</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="異常提醒" data-hub-ability="提醒"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:7}}</div><div class="jubo-ai-hub_card-no">03 / 05</div></div><h3 class="jubo-ai-hub_card-title">異常提醒</h3><div class="jubo-ai-hub_card-text">協助看見需要追蹤的照護變化。</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="內容生成" data-hub-ability="生成"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:8}}</div><div class="jubo-ai-hub_card-no">04 / 05</div></div><h3 class="jubo-ai-hub_card-title">內容生成</h3><div class="jubo-ai-hub_card-text">產出摘要、報告、交班與家屬溝通訊息。</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
-            <div class="jubo-ai-hub_card" data-hub-step="管理洞察" data-hub-ability=""><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:9}}</div><div class="jubo-ai-hub_card-no">05 / 05</div></div><h3 class="jubo-ai-hub_card-title">管理洞察</h3><div class="jubo-ai-hub_card-text">讓主管更快掌握現場與服務品質。</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="快速查詢" data-hub-ability="對話"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:5}}</div><div class="jubo-ai-hub_card-no">01 / 05</div></div><h3 class="jubo-ai-hub_card-title">快速查詢</h3><div class="jubo-ai-hub_card-lead">更快找到需要的資料</div><div class="jubo-ai-hub_card-text">協助查找住民、個案與機構資訊，減少來回翻找紀錄的時間</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="自動摘要" data-hub-ability="摘要"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:6}}</div><div class="jubo-ai-hub_card-no">02 / 05</div></div><h3 class="jubo-ai-hub_card-title">自動摘要</h3><div class="jubo-ai-hub_card-lead">先掌握重點，再查看細節</div><div class="jubo-ai-hub_card-text">彙整不同時間與來源的紀錄，整理重要事件與近期變化</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="異常提醒" data-hub-ability="提醒"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:7}}</div><div class="jubo-ai-hub_card-no">03 / 05</div></div><h3 class="jubo-ai-hub_card-title">異常提醒</h3><div class="jubo-ai-hub_card-lead">留意需要追蹤的變化</div><div class="jubo-ai-hub_card-text">協助辨識值得關注的量測與紀錄變化，供照護人員進一步判讀</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="內容生成" data-hub-ability="生成"><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:8}}</div><div class="jubo-ai-hub_card-no">04 / 05</div></div><h3 class="jubo-ai-hub_card-title">內容生成</h3><div class="jubo-ai-hub_card-lead">先有草稿，再由人員確認</div><div class="jubo-ai-hub_card-text">協助草擬交班摘要、照顧計畫與家屬訊息，減少從頭撰寫的時間</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
+            <div class="jubo-ai-hub_card" data-hub-step="管理洞察" data-hub-ability=""><div class="jubo-ai-hub_card-top"><div class="jubo-ai-hub_card-icon">{{ICON:9}}</div><div class="jubo-ai-hub_card-no">05 / 05</div></div><h3 class="jubo-ai-hub_card-title">管理洞察</h3><div class="jubo-ai-hub_card-lead">從日常紀錄掌握現場狀況</div><div class="jubo-ai-hub_card-text">協助主管整理照護與服務資訊，找出需要進一步了解的事項</div><div class="jubo-ai-hub_card-chips" data-hub-ability-products=""></div></div>
           </div>
         </div>
         <div class="jubo-ai-hub_center">
@@ -151,8 +155,8 @@
         </div>
         <div class="jubo-ai-hub_side">
           <div class="jubo-ai-hub_trace" data-hub-trace="">
-            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div data-hub-status="理解需求…|推理中…|找出異常…|歸納重點…|生成內容…|再次確認…">AI 正在思考</div></div>
-            <p class="jubo-ai-hub_trace-text" data-hub-type="">把每天的紀錄，變成快速查詢、自動摘要、異常提醒、內容生成與管理洞察。</p>
+            <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div data-hub-status="正在整理資料與工作重點…|理解需求…|查找相關紀錄…|歸納重點…|辨識需要留意的變化…|草擬內容…">正在整理資料與工作重點</div></div>
+            <p class="jubo-ai-hub_trace-text" data-hub-type="">快速查詢、自動摘要、異常提醒、內容生成與管理洞察</p>
           </div>
         </div>
       </div>
@@ -170,13 +174,14 @@
 
     <div class="jubo-ai-hub_scene" data-hub-scene="answer">
       <div class="jubo-ai-hub_scene-head">
-        <h2 class="jubo-ai-hub_scene-title">AI 整理好<br><span class="gradient-headline">交給負責的人</span></h2>
+        <h2 class="jubo-ai-hub_scene-title">AI 先整理，<br><span class="gradient-headline">由照護人員確認</span></h2>
+        <p class="jubo-ai-hub_lede">AI 協助彙整資訊、整理重點與草擬內容。照護人員再依原始紀錄與現場情況核對，決定如何使用，以及後續需要採取的行動。</p>
       </div>
       <div class="jubo-ai-hub_scene-mid">
         <div class="jubo-ai-hub_side is-left">
           <div class="jubo-ai-hub_hands">
-            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58bfb0d489ab98367d3_2.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">異常提醒</div><div class="jubo-ai-hub_hand-text">生命徵象一有變化就提醒</div><div class="jubo-ai-hub_hand-to">交給　值班護理師</div></div></div>
-            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58bba6bdd450838c700_3.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">交班摘要</div><div class="jubo-ai-hub_hand-text">一整班的重點整理成一頁</div><div class="jubo-ai-hub_hand-to">交給　下一班同仁</div></div></div>
+            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58bfb0d489ab98367d3_2.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">異常提醒</div><div class="jubo-ai-hub_hand-text">整理需要留意的量測變化，協助安排後續追蹤</div><div class="jubo-ai-hub_hand-to">值班護理師判讀</div></div></div>
+            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58bba6bdd450838c700_3.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">交班摘要</div><div class="jubo-ai-hub_hand-text">彙整當班狀況與待辦事項，讓下一班接續確認</div><div class="jubo-ai-hub_hand-to">交接班人員核對</div></div></div>
           </div>
         </div>
         <div class="jubo-ai-hub_center" data-hub-beams="">
@@ -187,15 +192,15 @@
         </div>
         <div class="jubo-ai-hub_side">
           <div class="jubo-ai-hub_hands">
-            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58c263a2780ef8bf53e_4.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">家屬訊息</div><div class="jubo-ai-hub_hand-text">照護近況寫成好讀的訊息</div><div class="jubo-ai-hub_hand-to">交給　社工與家屬</div></div></div>
-            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58ce42f82c0da515488_1.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">管理洞察</div><div class="jubo-ai-hub_hand-text">現場與服務品質一眼掌握</div><div class="jubo-ai-hub_hand-to">交給　機構主管</div></div></div>
+            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58c263a2780ef8bf53e_4.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">家屬訊息</div><div class="jubo-ai-hub_hand-text">將照護近況草擬成容易理解的訊息</div><div class="jubo-ai-hub_hand-to">負責人員確認後傳送</div></div></div>
+            <div class="jubo-ai-hub_hand" data-hub-hand=""><img class="jubo-ai-hub_hand-avatar" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a43c58ce42f82c0da515488_1.webp" alt="" width="196" height="196" loading="lazy"><div class="jubo-ai-hub_hand-body"><div class="jubo-ai-hub_hand-label">管理洞察</div><div class="jubo-ai-hub_hand-text">彙整照護與服務資訊，協助掌握現場狀況</div><div class="jubo-ai-hub_hand-to">機構主管評估</div></div></div>
           </div>
         </div>
       </div>
       <div class="jubo-ai-hub_foot is-open">
         <div class="jubo-ai-hub_trace is-center" data-hub-trace="">
-          <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div>產出完成</div></div>
-          <p class="jubo-ai-hub_trace-text" data-hub-type="">每一份產出都標明讀取的資料，由人員確認後才使用。</p>
+          <div class="jubo-ai-hub_trace-label"><div class="jubo-ai-hub_trace-dot"></div><div>整理完成，請確認內容</div></div>
+          <p class="jubo-ai-hub_trace-text" data-hub-type="">AI 整理的內容仍可能有遺漏或理解落差，使用前請核對原始紀錄，並依專業判斷處理。</p>
         </div>
       </div>
     </div>
@@ -203,14 +208,14 @@
     <div class="jubo-ai-hub_scene" data-hub-scene="people">
       <div class="jubo-ai-hub_slot is-small" data-hub-slot="answer" aria-hidden="true"></div>
       <div class="jubo-ai-hub_scene-head">
-        <h2 class="jubo-ai-hub_scene-title">判斷與溫度<br><span class="gradient-headline">永遠來自照顧的人</span></h2>
-        <p class="jubo-ai-hub_lede">AI 把整理與提醒做好，把時間還給照護現場。</p>
+        <h2 class="jubo-ai-hub_scene-title">把時間留給<br><span class="gradient-headline">需要你的人</span></h2>
+        <p class="jubo-ai-hub_lede">減少資料整理與文書作業，讓照護人員有更多時間觀察變化、傾聽需求，也讓每一次互動都能多一點關心。</p>
       </div>
       <div class="jubo-ai-hub_people" data-hub-people="">
         <div class="jubo-ai-hub_sweep" aria-hidden="true"></div>
-        <div class="jubo-ai-hub_person" data-hub-person=""><div class="jubo-ai-hub_person-media"><img class="jubo-ai-hub_person-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="照護人員陪著使用助行器的長輩，在機構走廊慢慢散步" width="725" height="635" loading="lazy"><div class="jubo-ai-hub_person-veil"></div></div><div class="jubo-ai-hub_person-text"><div class="jubo-ai-hub_person-label">住宿機構</div><div class="jubo-ai-hub_person-line">多一點時間，陪長輩走一段</div></div></div>
-        <div class="jubo-ai-hub_person" data-hub-person=""><div class="jubo-ai-hub_person-media"><img class="jubo-ai-hub_person-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="日照中心的照護人員和長輩們圍著桌子一起活動、開心拍手" width="725" height="635" loading="lazy"><div class="jubo-ai-hub_person-veil"></div></div><div class="jubo-ai-hub_person-text"><div class="jubo-ai-hub_person-label">日照中心</div><div class="jubo-ai-hub_person-line">多一點時間，一起動手做</div></div></div>
-        <div class="jubo-ai-hub_person" data-hub-person=""><div class="jubo-ai-hub_person-media"><img class="jubo-ai-hub_person-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="居家服務人員坐在客廳沙發上，和長輩面對面聊天" width="725" height="635" loading="lazy"><div class="jubo-ai-hub_person-veil"></div></div><div class="jubo-ai-hub_person-text"><div class="jubo-ai-hub_person-label">居家服務</div><div class="jubo-ai-hub_person-line">多一點時間，好好聊一聊</div></div></div>
+        <div class="jubo-ai-hub_person" data-hub-person=""><div class="jubo-ai-hub_person-media"><img class="jubo-ai-hub_person-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364ef0bcbad6086e9e7df_%E6%88%91%E6%98%AF%E4%BD%8F%E5%AE%BF%E6%A9%9F%E6%A7%8B.webp" alt="照護人員陪著使用助行器的長輩，在機構走廊慢慢散步" width="725" height="635" loading="lazy"><div class="jubo-ai-hub_person-veil"></div></div><div class="jubo-ai-hub_person-text"><div class="jubo-ai-hub_person-label">住宿型機構</div><div class="jubo-ai-hub_person-line">多一點時間，觀察長輩的日常變化</div></div></div>
+        <div class="jubo-ai-hub_person" data-hub-person=""><div class="jubo-ai-hub_person-media"><img class="jubo-ai-hub_person-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f0a_%E6%88%91%E6%98%AF%E6%97%A5%E7%85%A7%E4%B8%AD%E5%BF%83.webp" alt="日照中心的照護人員和長輩們圍著桌子一起活動、開心拍手" width="725" height="635" loading="lazy"><div class="jubo-ai-hub_person-veil"></div></div><div class="jubo-ai-hub_person-text"><div class="jubo-ai-hub_person-label">日照中心</div><div class="jubo-ai-hub_person-line">多一點時間，陪長輩參與活動</div></div></div>
+        <div class="jubo-ai-hub_person" data-hub-person=""><div class="jubo-ai-hub_person-media"><img class="jubo-ai-hub_person-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f152c6cbd76b2a67df_%E6%88%91%E6%98%AF%E5%B1%85%E6%9C%8D%E5%96%AE%E4%BD%8D.webp" alt="居家服務人員坐在客廳沙發上，和長輩面對面聊天" width="725" height="635" loading="lazy"><div class="jubo-ai-hub_person-veil"></div></div><div class="jubo-ai-hub_person-text"><div class="jubo-ai-hub_person-label">居家服務</div><div class="jubo-ai-hub_person-line">多一點時間，了解個案與家屬的需要</div></div></div>
       </div>
     </div>
   </div>
@@ -227,17 +232,17 @@
   <div class="padding-global">
     <div class="container-large">
       <div class="section-header_wrapper">
-        <div class="section_tag"><div class="text-size-tiny">實際有哪些產品</div></div>
-        <h2 class="text-align-center" data-ix-split="">做進產品裡的 <span class="gradient-headline">Jubo AI</span></h2>
-        <p class="text-align-center" data-ix-rise="">新功能上線後，會更新在這裡。</p>
+        <div class="section_tag"><div class="text-size-tiny">AI 應用</div></div>
+        <h2 class="text-align-center" data-ix-split="">找到適合工作需求的 <span class="gradient-headline">AI 應用</span></h2>
+        <p class="text-align-center" data-ix-rise="">依服務類型瀏覽，了解各項應用能協助哪些工作，以及適用的系統與使用方式。</p>
       </div>
       <div class="jubo-ai-hub_explorer" id="ai-product-list" data-ix-rise="">
         <div class="jubo-ai-hub_explorer-bar">
           <div class="jubo-ai-hub_filters" data-hub-filters="">
-            <div class="jubo-ai-hub_filter is-current" data-hub-filter="all">全部</div>
-            <div class="jubo-ai-hub_filter" data-hub-filter="residential">住宿型</div>
-            <div class="jubo-ai-hub_filter" data-hub-filter="daycare">日照型</div>
-            <div class="jubo-ai-hub_filter" data-hub-filter="homecare">居服型</div>
+            <div class="jubo-ai-hub_filter is-current" data-hub-filter="all">全部應用</div>
+            <div class="jubo-ai-hub_filter" data-hub-filter="residential">住宿型機構</div>
+            <div class="jubo-ai-hub_filter" data-hub-filter="daycare">日照中心</div>
+            <div class="jubo-ai-hub_filter" data-hub-filter="homecare">居服單位</div>
             <div class="jubo-ai-hub_filter" data-hub-filter="project">專案導入</div>
           </div>
           <div class="jubo-ai-hub_explorer-count" data-hub-count-label=""></div>
@@ -260,16 +265,16 @@
 <div class="jubo-ai-hub_product-detail" data-hub-product-detail="">
   <div class="jubo-ai-hub_product-tags">
     <div class="jubo-ai-hub_status" data-hub-bind="status">狀態</div>
-    <div class="category-tag" data-hub-show="residential">住宿型</div>
-    <div class="category-tag" data-hub-show="daycare">日照型</div>
-    <div class="category-tag" data-hub-show="homecare">居服型</div>
+    <div class="category-tag" data-hub-show="residential">住宿型機構</div>
+    <div class="category-tag" data-hub-show="daycare">日照中心</div>
+    <div class="category-tag" data-hub-show="homecare">居服單位</div>
     <div class="category-tag" data-hub-show="project">專案導入</div>
   </div>
-  <h3 class="jubo-ai-hub_product-title" data-hub-bind="name">功能名稱</h3>
-  <p class="text-size-medium" data-hub-bind="summary">一句話說明</p>
+  <h3 class="jubo-ai-hub_product-title" data-hub-bind="title">卡片標題</h3>
+  <p class="text-size-medium" data-hub-bind="summary">介紹文案</p>
   <div class="jubo-ai-hub_pipe">
     <div class="jubo-ai-hub_pipe-step">
-      <div class="jubo-ai-hub_pipe-label">讀取的資料</div>
+      <div class="jubo-ai-hub_pipe-label">使用的資料</div>
       <div class="jubo-ai-hub_pipe-text" data-hub-bind="reads" data-hub-chips="">資料</div>
     </div>
     <div class="jubo-ai-hub_pipe-node">
@@ -277,15 +282,15 @@
       <div class="jubo-ai-hub_pipe-state" data-hub-state="">Jubo AI</div>
     </div>
     <div class="jubo-ai-hub_pipe-step is-out">
-      <div class="jubo-ai-hub_pipe-label">產出</div>
+      <div class="jubo-ai-hub_pipe-label">協助完成的工作</div>
       <div class="jubo-ai-hub_pipe-text" data-hub-bind="type">能力</div>
-      <div class="jubo-ai-hub_pipe-label">人員確認</div>
+      <div class="jubo-ai-hub_pipe-label">人員確認方式</div>
       <div class="jubo-ai-hub_pipe-text" data-hub-bind="check">確認方式</div>
     </div>
   </div>
   <div class="jubo-ai-hub_product-foot">
-    <a href="#" class="jubo-ai-hub_product-link" data-hub-bind="link"><div>了解這項產品</div><div class="jubo-ai-hub_arrow">→</div></a>
-    <div class="jubo-ai-hub_product-date"><div>上線</div><div data-hub-bind="date" data-hub-date=""></div></div>
+    <a href="#" class="jubo-ai-hub_product-link" data-hub-bind="link"><div>查看功能介紹</div><div class="jubo-ai-hub_arrow">→</div></a>
+    <div class="jubo-ai-hub_product-date"><div>推出</div><div data-hub-bind="date" data-hub-date=""></div></div>
   </div>
 </div>
 <!-- /section -->
@@ -296,9 +301,9 @@
     <div class="container-large">
       <div class="jubo-ai-hub_split">
         <div class="jubo-ai-hub_sticky">
-          <div class="section_tag"><div class="text-size-tiny">最近更新</div></div>
-          <h2 data-ix-split="">Jubo AI 的<br><span class="gradient-headline">最新進展</span></h2>
-          <p data-ix-rise="">Jubo AI 持續應用在智齡的產品與服務中，這裡依上線時間列出最近的更新。</p>
+          <div class="section_tag"><div class="text-size-tiny">近期更新</div></div>
+          <h2 data-ix-split="">掌握 Jubo AI 的<br><span class="gradient-headline">產品與功能更新</span></h2>
+          <p data-ix-rise="">查看近期推出的應用、功能調整與開放資訊，了解哪些更新與你的日常工作有關。</p>
         </div>
         <div class="jubo-ai-hub_updates" data-ix-rise="">{{LIST:updates}}</div>
       </div>

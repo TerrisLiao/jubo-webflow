@@ -24,11 +24,13 @@ const SCENES = [['hero', 'idle'], ['statement', 'idle'], ['compare', 'idle'], ['
 const ORDER = ['section_ai-hub-film', 'ai-copilot', 'ai-suite', 'section_cta', 'section_footer'];   // Terris round 2: N-Copilot first
 const BUBBLE = { cy: 0.5056, r: 0.296 };
 const FPS = 24;
-// Copy that must be on the page, and copy that must be gone (Terris 2026-12-15).
-const MUST = ['Jubo AI', '讓 AI 真正理解', '為簡單而生', '少一點文書，多一點照護', '同樣是 AI', '通用型 AI', '減少幻覺設計', '個資合規', '系統資料整合', '專業人員主導',
-  '30 億', '照護紀錄', '生命徵象', '交班紀錄', '家訪紀錄', '家屬訊息', '快速查詢', '自動摘要', '異常提醒', '內容生成', '管理洞察',
-  '交給負責的人', '值班護理師', '下一班同仁', '社工與家屬', '機構主管', '產出完成', '永遠來自照顧的人', '住宿機構', '日照中心', '居家服務', 'Jubo AI Suite', '專為照護工作打造的 AI 智慧助理', '想了解更多 Jubo AI'];
-const GONE = ['往下捲', '看看有哪些產品', '做進產品裡的', '最近更新', '最新進展'];
+// Copy that must be on the page, and copy that must be gone (Terris 2026-12-15, round 2: the Codex copy deck).
+// Only the film's copy: the kept original sections (N.Copilot, Suite, CTA) get their new copy in Webflow, not in this preview.
+const MUST = ['Jubo AI', '讓 AI 真正理解', '把時間花在', '真正重要的事情上', '為照護工作設計', '從日常需求出發', '自行使用 AI 工具', '資料準備', '工作銜接',
+  '依據資料整理', '重視資料保護', '配合工作流程', '由專業人員確認', '30 億', '累積對照護工作的理解', '照護紀錄', '生命徵象', '交班紀錄', '家訪紀錄', '家屬訊息',
+  '從查找紀錄', '到掌握工作重點', '快速查詢', '自動摘要', '異常提醒', '內容生成', '管理洞察', '更快找到需要的資料', 'AI 先整理', '由照護人員確認',
+  '值班護理師判讀', '交接班人員核對', '負責人員確認後傳送', '機構主管評估', '整理完成，請確認內容', '把時間留給', '需要你的人', '住宿型機構', '日照中心', '居家服務'];
+const GONE = ['往下捲', '看看有哪些產品', '做進產品裡的', '最近更新', '最新進展', '為簡單而生', '同樣是 AI', '通用型 AI', '減少幻覺設計', '交給負責的人', '永遠來自照顧的人'];
 const BANNED = ['自家訓練', '不用於訓練', '多因子', 'AES', '去識別化'];   // claims not yet confirmed by R&D / security
 const report = [];
 const STEPS = (process.env.STEPS || '1,2,3,4,5,6').split(',');   // STEPS=3,4 runs only those parts
@@ -227,7 +229,7 @@ async function step(name, fn) {
       return { open: !c.hasAttribute('data-hub-wait') && +getComputedStyle(c).opacity > 0.99, logo: c.querySelector('.jubo-ai-hub_logo').textContent.trim(), mark: img.complete && img.naturalWidth > 0,
         run: document.querySelector('[data-hub-scene="compare"] [data-hub-beams]').getAttribute('data-hub-run') }; });
     assert(cmp.open && cmp.logo === 'Jubo AI' && cmp.mark && /^[ab]$/.test(cmp.run || ''), `comparison: the Jubo AI card with its logo should be out after the beam: ${JSON.stringify(cmp)}`);
-    assert(rows.chips.join() === '減少幻覺設計,個資合規,系統資料整合,專業人員主導', `comparison tags: ${rows.chips}`);
+    assert(rows.chips.join() === '依據資料整理,重視資料保護,配合工作流程,由專業人員確認', `comparison tags: ${rows.chips}`);
     // data: counter counts up, the trace types out token by token, cards follow the words, then keep cycling
     await toScene(page, 3, 0.5, 500);
     const t0 = await typed(page, 'data');
@@ -347,13 +349,17 @@ async function step(name, fn) {
       for (const name of names) {
         const b = await box(page, `[data-hub-scene="${name}"]`);
         await go(page, b.top - 10, name === 'answer' ? 5200 : 3600);
+        // reading and thinking pause on every card name now (slower on request), so wait for their typing to finish
+        if (name === 'data' || name === 'think') await page.waitForFunction(n => { const t = document.querySelector(`[data-hub-scene="${n}"] [data-hub-type]`);
+          return !t || +getComputedStyle(t).getPropertyValue('--typed') >= t.querySelectorAll('span').length; }, name, { timeout: 20000 }).catch(() => {});
         if (w === 390 || name === 'hero') await shot(page, `5-${w}-${name}`);
       }
       const end = await page.evaluate(() => ({
-        hidden: [...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *')].filter(e => +getComputedStyle(e).opacity < 0.99).length + document.querySelectorAll('[data-hub-scene] [data-hub-wait]').length,
+        hidden: [...[...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *')].filter(e => +getComputedStyle(e).opacity < 0.99),
+          ...document.querySelectorAll('[data-hub-scene] [data-hub-wait]')].map(e => `${e.closest('[data-hub-scene]').dataset.hubScene}:${e.className || e.parentNode.className}:${(e.textContent || '').trim().slice(0, 12)}`),
         live: document.querySelectorAll('[data-hub-live]').length, slots: [...document.querySelectorAll('[data-hub-slot]')].filter(e => e.querySelector('img')).length,
         count: document.querySelector('[data-hub-count]').textContent }));
-      assert(end.hidden === 0, `${w}×${h}: ${end.hidden} pieces of text never appeared`);
+      assert(!end.hidden.length, `${w}×${h}: ${end.hidden.length} pieces of text never appeared: ${end.hidden.join(' / ')}`);
       assert(end.live === end.slots, `${w}×${h}: ${end.live} of ${end.slots} orbs are playing`);
       assert(end.count === '30', `${w}×${h}: counter ${end.count}`);
       assert(await overflow(page) <= 0, `${w}×${h}: horizontal overflow`);
