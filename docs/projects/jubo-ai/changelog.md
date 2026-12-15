@@ -221,8 +221,11 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - `page.css`：新增 15 個選擇器（標誌、思考模式、比較），拿掉 7 個（按鈕列、捲動提示、膠囊標籤、側邊文字），改 1 個（開場白字級）。自訂 class 共 85 個。
 - `build.py`：段落順序改為影片段 → Jubo AI Suite → N-Copilot → CTA；產品清單與最新進展改列為「停用」（仍會輸出版型）；影格清單支援按段的 id 與 `files`（沿用舊檔名的段落）。
 - `tools/verify-jubo-ai-hub.js` 依新版重寫成六個步驟。
-- Webflow Draft `/ai/jubo-ai-v2`（Designer，未 Publish），到目前為止：用 HTML 匯入寫入新的影片段（六幕）並逐一讀回（197 個元素的 class、屬性、錨點與文字和原始碼一致）；十個原頁圖示搬到新的卡片上；前一版的影片段移除；產品清單與最新進展設為隱藏；原比較段移進 legacy archive，錨點改為 `ai-why-legacy`；新增 15 個樣式、更新 `.jubo-ai-hub_statement`；首屏進場的 IX3 `i-aaaf8f07` 改成標誌與標題兩步。
-- Webflow Assets，到目前為止：上傳標誌、待機循環 96 格與靜態圖；光芒段 44 格上傳時被 Webflow 以內容去重，回到前一版的同一批檔（面板顯示名稱因此被改成 `jubo-ai-orb-loop-burst-*`）。142 個檔從 CDN 抓回，MD5 與本機相同。
-- 影格清單改放 repo 的 `orb-frames.js`（`build.py --manifest --frames-js` 產生），Webflow 頁尾只放 `orb-frames.js` 與 `motion.js` 兩個固定 commit＋SRI 的 `<script>`。Draft 的 head 與 footer 已換成新版並讀回（footer 固定在 `9e5bf66`，影格清單是只有待機與思考兩段的過渡版）。
-- **還在進行**：讀取與產出兩段循環的上傳與算圖；更新 `webflow-assets.json` 與 `orb-frames.js`；用正式影格跑完整驗收。完成後補記在這一段。
+- Webflow Draft `/ai/jubo-ai-v2`（Designer，未 Publish）：用 HTML 匯入寫入新的影片段（六幕）並逐一讀回（197 個元素的 class、屬性、錨點與文字和原始碼一致）；十個原頁圖示搬到新的卡片上；前一版的影片段移除；產品清單與最新進展設為隱藏；原比較段移進 legacy archive，錨點改為 `ai-why-legacy`；新增 15 個樣式、更新 `.jubo-ai-hub_statement`；首屏進場的 IX3 `i-aaaf8f07` 改成標誌與標題兩步。
+- Webflow Assets：分四批上傳標誌、四段循環（各 96 格）、四張靜態圖與三張小圖，共新增 392 個檔；光芒段 44 格上傳時被 Webflow 以內容去重，回到前一版的同一批檔（面板顯示名稱因此被改成 `jubo-ai-orb-loop-burst-*`）。436 個檔從 CDN 抓回，MD5 全部與本機相同。影片段五張靜態圖與產品段三張小圖改指到新的 Asset 並讀回。
+- 影格清單改放 repo 的 `orb-frames.js`（`build.py --manifest --frames-js` 產生），Webflow 頁尾只放 `orb-frames.js` 與 `motion.js` 兩個固定 commit＋SRI 的 `<script>`。上傳期間 Draft 先後用過只有部分段落的過渡清單（`9e5bf66`、`abfa291`），四段都上傳完成後換成完整清單。
+- 正式影格的驗收與修正：第一次完整驗收時，播放節奏那一步不過（1440×900 每格 83–100 毫秒）。逐項關掉來量，球本身畫圖 3 秒合計約 1 毫秒；成本在站上共用的頁面背景（`.home-gradient-bg`：固定滿版、50px 模糊、漸層位置持續變動），它躲在舞台不透明的天空後面看不到，卻每一格都要重畫。`motion.js` 在舞台蓋滿畫面時於 `<html>` 設 `data-hub-cover`，`head.html` 在有這個屬性時把那一層藏起來並暫停；共用元件沒有改。修正後每格 16.7 毫秒、沒有超過 50 毫秒的格。
+- `tools/verify-jubo-ai-hub.js` 增加三項檢查：影片段裡背景有休息、把背景塗成兩種顏色比對畫面四個角確認透不出來、影片段之後背景有回來；影格跨來源讀不到 canvas 時，略過循環接縫那一項並在結果裡註明。
+- 驗收結果：本機建置六個步驟全部通過；代管建置（影格來自 Webflow CDN、程式來自 jsDelivr）步驟 1、3、4、5、6 通過，步驟 2 的播放節奏通過、循環接縫讀不到（以本機建置為準）。細節見 [現況](current-state.md)。
+- Draft 的頁面程式碼最後版本：head 15,166 字元；footer 665 字元，固定在 commit `f50de48`。寫入的內容與 Webflow 回傳的儲存內容都和建置輸出逐字相同。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有變更；沒有建立 Assets 資料夾；沒有刪除任何 Asset。

@@ -178,10 +178,17 @@ async function step(name, fn) {
     await loaded(page);
     await toScene(page, 4, 0.3, 2600);                       // think: the fastest-moving loop
     const before = await page.evaluate(() => document.querySelector('[data-hub-orb]').style.transform);
-    const a = await grab(page, 10), half = await grab(page, 58), b = await grab(page, 10);
-    const same = diff(a, b), far = diff(a, half);
-    assert(same < 1.2, `the loop does not come back to the same picture after 4 s (mean difference ${same.toFixed(2)})`);
-    assert(far > same * 4 && far > 1.5, `the orb is not moving: half a loop apart differs by only ${far.toFixed(2)}`);
+    // The canvas can only be read back when the frames come from this origin (the local build). With frames on the Webflow CDN
+    // the browser refuses (tainted canvas); the loop check is then skipped and said so, pacing and the rest still run.
+    let same = null, far = null;
+    try {
+      const a = await grab(page, 10), half = await grab(page, 58), b = await grab(page, 10);
+      same = diff(a, b); far = diff(a, half);
+    } catch (e) { if (!/tainted/.test(String(e))) throw e; }
+    if (same !== null) {
+      assert(same < 1.2, `the loop does not come back to the same picture after 4 s (mean difference ${same.toFixed(2)})`);
+      assert(far > same * 4 && far > 1.5, `the orb is not moving: half a loop apart differs by only ${far.toFixed(2)}`);
+    }
     const bg = await siteBg(page);
     assert(bg.cover && bg.vis === 'hidden' && bg.play === 'paused', `the site's page background is not resting behind the stage: ${JSON.stringify(bg)}`);
     const pace = await pacing(page, 3000);                    // no scrolling during these 3 s
@@ -193,7 +200,7 @@ async function step(name, fn) {
     const leak = await seeThrough(page);
     assert(leak === 0, `the page background shows through the stage in ${leak} corner(s), so hiding it would change the picture`);
     await context.close();
-    return { loop: +same.toFixed(2), halfLoop: +far.toFixed(2), pace, siteBackground: 'rested, invisible behind the stage' };
+    return { loop: same === null ? 'not readable: frames are cross-origin' : +same.toFixed(2), halfLoop: far === null ? null : +far.toFixed(2), pace, siteBackground: 'rested, invisible behind the stage' };
   });
 
   if (STEPS.includes('3')) await step('3 scene timelines: statement lights up and tags pop one by one, comparison rows, typing thinking mode, cards cycle, burst then star', async () => {

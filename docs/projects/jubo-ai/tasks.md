@@ -4,12 +4,12 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
-| P0 | **沉浸式循環版：依 Terris 2026-12-15 的回饋改 Draft `/ai/jubo-ai-v2`** | Claude | 球改為四段循環、首屏只留標誌與標題並隱藏導覽列、一句話＋四個標籤、比較幕、思考模式打字、產品清單與最新進展隱藏；逐項讀回；未 Publish | 進行中 2026-12-15：Draft 的結構、樣式與 IX3 已改並讀回；頁面程式碼已換成新版；影格還有兩段在算與上傳，清單是過渡版。見 [現況](current-state.md) 與 [決策](decisions.md)；未發布 |
-| P0 | 確認這一版裡 Claude 自己做的判斷 | Terris | 各幕的小標要不要也拿掉；原頁的 Jubo AI Suite 與 N-Copilot 兩段要不要留；開場白「Jubo AI 為簡單而生／少一點文書，多一點照護。」與四個標籤、比較幕的用字 | 待 Terris 回覆 |
-| P1 | 產品清單與最新進展內容齊了之後重新開啟 | Terris／未認領 | 在 Designer 把兩段的顯示打開；CMS 11 筆經產品線確認；把三張思考過程小圖換成新的 `jubo-ai-orb-loop-*-s` | 待辦；兩段目前設為隱藏，元素、Collection List 與綁定都留著 |
+| P0 | **沉浸式循環版：依 Terris 2026-12-15 的回饋改 Draft `/ai/jubo-ai-v2`** | Claude | 球改為四段循環、首屏只留標誌與標題並隱藏導覽列、一句話＋四個標籤、比較幕、思考模式打字、產品清單與最新進展隱藏；逐項讀回；未 Publish | 完成 2026-12-15：結構、樣式、IX3、圖的 Asset 與頁面程式碼都已寫入並讀回；436 個代管檔 MD5 相同；驗收六步通過（見 [現況](current-state.md)、[部署紀錄](deployment.md)）；畫布未目視；未發布 |
+| P0 | 確認這一版裡 Claude 自己做的判斷 | Terris | 各幕的小標要不要也拿掉；原頁的 Jubo AI Suite 與 N-Copilot 兩段要不要留；開場白「Jubo AI 為簡單而生／少一點文書，多一點照護。」與四個標籤、比較幕的用字；影片段蓋滿畫面時讓站上的頁面背景休息（只用這一頁的程式碼，沒有改共用元件） | 待 Terris 回覆 |
+| P1 | 產品清單與最新進展內容齊了之後重新開啟 | Terris／未認領 | 在 Designer 把兩段的顯示打開；CMS 11 筆經產品線確認 | 待辦；兩段目前設為隱藏，元素、Collection List 與綁定都留著；產品段三張思考過程小圖已換成新的 `jubo-ai-orb-loop-*-s` |
 | P0 | 選定球與動畫的配色 | Terris | 六組擇一（A Jubo 青／B 官網青藍紫／C 青＋粉／D 珍珠白／E 晨光／F 淡紫），或指出要調的地方 | 完成 2026-12-15：**A Jubo 青**（Terris：「The current color in the draft is perfect」） |
 | P0 | 配色定案後重算並換上正式影格 | Claude | 上傳影格、更新 `webflow-assets.json`、樣式與頁面程式碼；讀回 | 完成 2026-12-15：球改成四段循環時整批重算並換上（見下一列）。顏色仍是原始算圖經 `grade.py teal` 後製換色，不是在 Blender 裡直接用青色材質算 |
-| P0 | 在 Designer 預覽目視沉浸式循環版並測真機 | Terris | 進頁時導覽列隱藏、首屏標誌與標題、六幕的切換與球的循環是否順、思考模式的打字、IX3 進場；真機與 Safari 的流暢度 | 待辦；Claude 無法看 Designer 畫布，只做了讀回與本機預覽驗收 |
+| P0 | 在 Designer 預覽目視沉浸式循環版並測真機 | Terris | 進頁時導覽列隱藏、首屏標誌與標題、六幕的切換與球的循環是否順、思考模式的打字、IX3 進場；真機與 Safari 的流暢度；一般網路下影格載入要多久 | 待辦；Claude 無法看 Designer 畫布，只做了讀回與本機預覽驗收。Designer 的預覽模式會執行頁面程式碼，不必發布就能看 |
 | P1 | 決定 Webflow Assets 要不要建資料夾收納球的影格，以及要不要刪掉前一版的檔案 | Terris | 建立資料夾並移入，或維持在根目錄；前一版留下、面板上仍叫 `jubo-ai-orb-teal-*` 的 190 個檔可刪 | 待決定；資料夾建立後不能用 API 刪除，所以沒有先建。**刪檔時看面板顯示的名稱，不要看網址**：網址含 `jubo-ai-orb-teal-0172`–`0215` 的 44 個檔是現在的光芒段（面板名稱 `jubo-ai-orb-loop-burst-*`），見資料夾 README |
 | P1 | 清掉前幾版留下、已沒有元素使用的 `jubo-ai-hub_*` 樣式（約 140 個） | 未認領 | Style Manager 清除未使用樣式；先確認不影響其他頁 | 待辦；含這一版拿掉的 `_actions`、`_hint`、`_pill`、`_side-text` 等 |
 | P0 | **依新參考研究製作工具並重做 Jubo AI 動畫（玻璃泡泡思考球＋標誌收尾段）** | Claude | 與參考並排對照；四個狀態；最後一格為未變形的正式標誌 | 完成第一版 2026-12-15：Blender 影片（`custom-code/brand/jubo-ai/blender/`）與即時 WebGL 版（`custom-code/jubo-ai-hub/orb.js`）；待 Terris 看過回饋 |
