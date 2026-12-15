@@ -9,7 +9,7 @@ Outputs (default dist/ under this folder, not committed):
   media/        with --media: the orb loops and stills (output of frames.py) and the star-flare mark, copied next to the preview
   head.html     page custom code, Inside <head>
   webflow.json  the new sections, the list item templates and the style rules, as they go into the Designer
-  footer.html   page custom code, Before </body>: inline motion.js, or with --cdn the jsDelivr loader pinned to a commit
+  footer.html   page custom code, Before </body>: inline frame list + motion.js, or with --cdn two jsDelivr script tags pinned to a commit
   ix3.json      IX3 interaction payloads (the three page-scoped interactions already on the Draft use the same hooks)
   cms.json      Collection「AI 功能」field values per item, from features.json
 
@@ -18,7 +18,7 @@ defined in page.css or present in the site stylesheet; no element stacks more th
 The copy is a summary of the published page (Terris 2026-12-15), so published sentences that are no longer on the page are
 only listed in the output (`dropped_copy`), not treated as an error.
 
-Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--media <frames.py output>] [--media-url <base url>] [--manifest <webflow assets json>] [--cdn <pushed commit>] [--out dir]
+Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--media <frames.py output>] [--media-url <base url>] [--manifest <webflow assets json> [--frames-js]] [--cdn <pushed commit>] [--out dir]
 """
 import argparse, html as htmllib, json, re, shutil
 from html.parser import HTMLParser
@@ -40,8 +40,9 @@ ap.add_argument('--shell', required=True, help='HTML of the published /ai/jubo-a
 ap.add_argument('--site-css', help='published site stylesheet; checks that reused site classes exist')
 ap.add_argument('--media', help='output folder of frames.py (frames/, orb-*.webp, frames.json); copied to <out>/media')
 ap.add_argument('--media-url', default='media/', help='base URL of the orb media in the markup (default: media/, next to the preview)')
-ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads motion.js from jsDelivr at that commit with SRI')
-ap.add_argument('--manifest', help='JSON written after the media went to Webflow Assets: {base, name, clips{clip: ids[]}, files{clip: [prefix, first]} (optional), stills{file: url}, mark}. The markup then uses the hosted stills and mark, and footer.html sets window.JUBO_AI_ORB so motion.js finds each frame')
+ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads orb-frames.js (with --manifest) and motion.js from jsDelivr at that commit with SRI')
+ap.add_argument('--frames-js', action='store_true', help='with --manifest: (re)write orb-frames.js, the frame list motion.js reads; commit and push it before building with --cdn')
+ap.add_argument('--manifest', help='JSON written after the media went to Webflow Assets: {base, name, clips{clip: ids[]}, files{clip: [prefix, first]} (optional), stills{file: url}, mark}. The markup then uses the hosted stills and mark, and the frame list (window.JUBO_AI_ORB) goes into orb-frames.js / footer.html so motion.js finds each frame')
 ap.add_argument('--out', default=str(HERE / 'dist'))
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
@@ -155,15 +156,27 @@ head = head.replace('</style>', '\n/* 帶變數的漸層（由 build.py 從 page
                     + '\n'.join(bound) + '\n</style>', 1)
 motion = (HERE / 'motion.js').read_text()
 footer = f'<script>\n{motion}</script>'
+# The frame list as its own small script (orb-frames.js). It is generated here from the manifest, committed, and served from jsDelivr next to motion.js,
+# so the page footer stays two short script tags instead of several hundred asset ids pasted into Webflow by hand.
+frames_js = None
+if man:
+    frames_js = ('/* Jubo AI 球體的循環影格：Webflow Assets 的檔案 id，每段依影格順序。由 build.py --manifest --frames-js 從 webflow-assets.json 產生，勿手改。 */\n'
+                 'window.JUBO_AI_ORB=' + json.dumps({'base': man['base'], 'name': man['name'], 'clips': {k: ','.join(v) for k, v in man['clips'].items()}, **({'files': man_files} if man_files else {})}, separators=(',', ':')) + ';\n')
+    if args.frames_js: (HERE / 'orb-frames.js').write_text(frames_js)
 if args.cdn:
     import base64, hashlib, subprocess
     sha = subprocess.run(['git', 'rev-parse', args.cdn], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
-    blob = subprocess.run(['git', 'show', f'{sha}:custom-code/jubo-ai-hub/motion.js'], cwd=REPO, capture_output=True, check=True).stdout
-    sri = 'sha384-' + base64.b64encode(hashlib.sha384(blob).digest()).decode()
-    footer = ('<!-- Jubo AI 頁動態。來源：repo custom-code/jubo-ai-hub/motion.js，固定在 commit ' + sha[:7] + '；修改時先改 repo，再更新此處 commit 與 integrity。 -->\n'
-              + f'<script src="https://cdn.jsdelivr.net/gh/TerrisLiao/jubo-webflow@{sha}/custom-code/jubo-ai-hub/motion.js" integrity="{sri}" crossorigin="anonymous"></script>\n')
-if man:
-    footer = '<!-- Jubo AI 球體的循環影格：Webflow Assets 的檔案 id，每段依影格順序。重算影格後由 build.py --manifest 重新產生。 -->\n<script>window.JUBO_AI_ORB=' + json.dumps({'base': man['base'], 'name': man['name'], 'clips': {k: ','.join(v) for k, v in man['clips'].items()}, **({'files': man_files} if man_files else {})}, separators=(',', ':')) + ';</script>\n' + footer
+    def pinned(name):
+        blob = subprocess.run(['git', 'show', f'{sha}:custom-code/jubo-ai-hub/{name}'], cwd=REPO, capture_output=True, check=True).stdout
+        return blob, f'<script src="https://cdn.jsdelivr.net/gh/TerrisLiao/jubo-webflow@{sha}/custom-code/jubo-ai-hub/{name}" integrity="sha384-{base64.b64encode(hashlib.sha384(blob).digest()).decode()}" crossorigin="anonymous"></script>\n'
+    footer = ('<!-- Jubo AI 頁動態。來源：repo custom-code/jubo-ai-hub/ 的 orb-frames.js（影格清單）與 motion.js，固定在 commit ' + sha[:7] + '；修改時先改 repo，再更新此處 commit 與 integrity。 -->\n')
+    if man:
+        blob, tag = pinned('orb-frames.js')
+        assert blob.decode() == frames_js, 'orb-frames.js at that commit does not match the manifest: run with --frames-js, commit and push first'
+        footer += tag
+    footer += pinned('motion.js')[1]
+elif man:
+    footer = '<script>' + frames_js.split('\n', 1)[1].strip() + '</script>\n' + footer
 (OUT / 'head.html').write_text(head); (OUT / 'footer.html').write_text(footer)
 # What goes into the Designer by hand or through the Webflow tools: the new sections (Collection Lists still as {{LIST:…}}), the two list item templates, and the rules for Webflow styles.
 (OUT / 'webflow.json').write_text(json.dumps({'sections': sections, 'css': css.strip()}, ensure_ascii=False, indent=1))

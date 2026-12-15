@@ -51,7 +51,7 @@
   var CROP = 0.94;         // 靜態圖與小畫布取影格中央的正方形，邊長佔影格高度的比例
   var BUBBLE = { cy: 0.5056, r: 0.296 };   // 球心與半徑，佔影格高度的比例（算圖量出來的）
   // 影格的位置：預設是 data-hub-frames 資料夾下的 <段名>/0000.webp…。放在 Webflow Assets 時每張的網址都不同，
-  // 由頁尾程式碼先給 window.JUBO_AI_ORB = { base, name, clips: { 段名: 'id,id,…' } }（網址是 base + id + '_' + name + 段名 + '-0000.webp'）。
+  // 由排在前面的 orb-frames.js（本機預覽則是頁尾程式碼）先給 window.JUBO_AI_ORB = { base, name, clips: { 段名: 'id,id,…' } }（網址是 base + id + '_' + name + 段名 + '-0000.webp'）。
   // Webflow 以檔案內容去重：內容跟舊檔相同的影格會沿用舊檔的檔名，這種段落另外在 files: { 段名: [檔名前綴, 起始編號] } 註明。
   var MAN = window.JUBO_AI_ORB && window.JUBO_AI_ORB.clips ? window.JUBO_AI_ORB : null;
   var BASE = film.getAttribute('data-hub-frames') || '';
