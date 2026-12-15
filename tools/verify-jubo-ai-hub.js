@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser acceptance for the Jubo AI page preview (custom-code/jubo-ai-hub), immersive film version:
-// a pinned stage of six scenes; scroll only picks the scene, everything inside a scene runs on time
+// a pinned stage of seven scenes; scroll only picks the scene, everything inside a scene runs on time
 // (the orb plays a seamless loop of pre-rendered frames, text types out, tags pop, cards cycle).
 // Usage: node tools/verify-jubo-ai-hub.js <preview.html> [output-directory]
 // Build the preview first: python3 custom-code/jubo-ai-hub/frames.py <graded loops> <media dir>, then
@@ -20,14 +20,14 @@ if (!PREVIEW || !fs.existsSync(PREVIEW)) { console.error('Usage: node tools/veri
 fs.mkdirSync(OUT, { recursive: true });
 
 // Scenes in order, the loop each one's orb plays, and the sections that follow the film.
-const SCENES = [['hero', 'idle'], ['statement', 'idle'], ['compare', 'idle'], ['data', 'read'], ['think', 'think'], ['answer', 'answer']];
-const ORDER = ['section_ai-hub-film', 'ai-suite', 'ai-copilot', 'section_cta', 'section_footer'];
+const SCENES = [['hero', 'idle'], ['statement', 'idle'], ['compare', 'idle'], ['data', 'read'], ['think', 'think'], ['answer', 'answer'], ['people', 'answer']];
+const ORDER = ['section_ai-hub-film', 'ai-copilot', 'ai-suite', 'section_cta', 'section_footer'];   // Terris round 2: N-Copilot first
 const BUBBLE = { cy: 0.5056, r: 0.296 };
 const FPS = 24;
 // Copy that must be on the page, and copy that must be gone (Terris 2026-12-15).
 const MUST = ['Jubo AI', '讓 AI 真正理解', '為簡單而生', '少一點文書，多一點照護', '同樣是 AI', '通用型 AI', '減少幻覺設計', '個資合規', '系統資料整合', '專業人員主導',
   '30 億', '照護紀錄', '生命徵象', '交班紀錄', '家訪紀錄', '家屬訊息', '快速查詢', '自動摘要', '異常提醒', '內容生成', '管理洞察',
-  '讀取資料', 'AI 正在思考', '產出，交給人員確認', '最終判斷回到照護專業', 'Jubo AI Suite', '專為照護工作打造的 AI 智慧助理', '想了解更多 Jubo AI'];
+  '交給負責的人', '值班護理師', '下一班同仁', '社工與家屬', '機構主管', '產出完成', '永遠來自照顧的人', '住宿機構', '日照中心', '居家服務', 'Jubo AI Suite', '專為照護工作打造的 AI 智慧助理', '想了解更多 Jubo AI'];
 const GONE = ['往下捲', '看看有哪些產品', '做進產品裡的', '最近更新', '最新進展'];
 const BANNED = ['自家訓練', '不用於訓練', '多因子', 'AES', '去識別化'];   // claims not yet confirmed by R&D / security
 const report = [];
@@ -87,6 +87,7 @@ const seeThrough = async page => {
   await page.evaluate(() => { const t = document.getElementById('jah-probe'); if (t) t.remove(); });
   return grabs[0].filter((b, i) => !b.equals(grabs[1][i])).length;
 };
+const verb = (page, name) => page.evaluate(n => { const el = document.querySelector(`[data-hub-scene="${n}"] [data-hub-status]`); return { text: el.textContent, list: el.getAttribute('data-hub-status').split('|') }; }, name);
 const loaded = page => page.waitForFunction(n => Object.keys(window.__jahState.ready).length >= n, 5, { timeout: 60000 });
 // The pinned stage right now: active scenes, where the orb's bubble is against the active scene's slot, and whether the bubble covers any text.
 const stage = page => page.evaluate(B => {
@@ -142,7 +143,7 @@ async function step(name, fn) {
   const server = await serve();
   const browser = await chromium.launch({ proxy });
 
-  if (STEPS.includes('1')) await step('1 desktop 1440×900: immersive entry, six scenes, orb glides to each slot and plays that scene\'s loop', async () => {
+  if (STEPS.includes('1')) await step('1 desktop 1440×900: immersive entry, seven scenes, orb glides to each slot and plays that scene\'s loop', async () => {
     const { page, context, errors } = await open(browser, 1440, 900);
     const s0 = await st(page);
     assert(s0.mode === 'pin' && s0.film === 'on', `stage not pinned or orb not drawing: ${JSON.stringify(s0)}`);
@@ -219,26 +220,35 @@ async function step(name, fn) {
     // comparison: rows arrive in pairs
     await toScene(page, 2, 0.5, 1400);
     const rowsEarly = await page.evaluate(() => [...document.querySelectorAll('[data-hub-row]')].filter(r => !r.hasAttribute('data-hub-wait')).length);
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(3600);
     const rows = await page.evaluate(() => ({ shown: [...document.querySelectorAll('[data-hub-row]')].filter(r => +getComputedStyle(r).opacity > 0.99).length, chips: [...document.querySelectorAll('[data-hub-scene="compare"] .jubo-ai-hub_chip')].map(c => c.textContent.trim()) }));
     assert(rowsEarly > 0 && rowsEarly < 8 && rows.shown === 8, `comparison rows: ${rowsEarly} early, ${rows.shown} at the end`);
+    const cmp = await page.evaluate(() => { const c = document.querySelector('[data-hub-scene="compare"] [data-hub-reveal]'), img = c.querySelector('.jubo-ai-hub_logo-mark');
+      return { open: !c.hasAttribute('data-hub-wait') && +getComputedStyle(c).opacity > 0.99, logo: c.querySelector('.jubo-ai-hub_logo').textContent.trim(), mark: img.complete && img.naturalWidth > 0,
+        run: document.querySelector('[data-hub-scene="compare"] [data-hub-beams]').getAttribute('data-hub-run') }; });
+    assert(cmp.open && cmp.logo === 'Jubo AI' && cmp.mark && /^[ab]$/.test(cmp.run || ''), `comparison: the Jubo AI card with its logo should be out after the beam: ${JSON.stringify(cmp)}`);
     assert(rows.chips.join() === '減少幻覺設計,個資合規,系統資料整合,專業人員主導', `comparison tags: ${rows.chips}`);
     // data: counter counts up, the trace types out token by token, cards follow the words, then keep cycling
     await toScene(page, 3, 0.5, 500);
     const t0 = await typed(page, 'data');
     await page.waitForTimeout(1300);
     const t1 = await typed(page, 'data'), c1 = await current(page, 'data');
-    await page.waitForTimeout(900);
-    const t2 = await typed(page, 'data');
+    const v1 = await verb(page, 'data');
+    await page.waitForTimeout(1200);
+    const c2 = await current(page, 'data');
+    await page.waitForTimeout(1300);
+    const t2 = await typed(page, 'data'), v2 = await verb(page, 'data');
     assert(t0.typed === 0 && t1.typed > 0 && t1.typed < t1.total && t2.typed > t1.typed, `typing is not progressive: ${t0.typed} → ${t1.typed} → ${t2.typed} of ${t1.total}`);
     assert(t1.caret && t1.thinking && t1.shown <= t1.typed + 1, `typing state: ${JSON.stringify(t1)}`);
-    await page.waitForFunction(() => { const el = document.querySelector('[data-hub-scene="data"] [data-hub-type]'); return +el.style.getPropertyValue('--typed') >= el.querySelectorAll('span').length; }, null, { timeout: 9000 }).catch(() => {});
+    assert(c2.card === c1.card, `the first card should stay up while the typing pauses on its name (slower cards): ${c1.card} → ${c2.card}`);
+    assert(v1.list.length >= 4 && v1.list.length <= 7 && v1.list.includes(v1.text) && v1.list.includes(v2.text) && v1.text !== v2.text, `thinking mode should rotate 4–7 status words: ${JSON.stringify([v1, v2.text])}`);
+    await page.waitForFunction(() => { const el = document.querySelector('[data-hub-scene="data"] [data-hub-type]'); return +el.style.getPropertyValue('--typed') >= el.querySelectorAll('span').length; }, null, { timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(800);
     const t3 = await typed(page, 'data'), c3 = await current(page, 'data'), count = await page.evaluate(() => document.querySelector('[data-hub-count]').textContent);
     assert(t3.typed === t3.total && t3.shown === t3.total && !t3.caret, `typing did not finish: ${JSON.stringify(t3)}`);
     assert(count === '30', `counter ended on ${count}`);
     assert(c3.card === 4 && c3.tabs === '00001', `after the last word the fifth card should be current: ${JSON.stringify(c3)}`);
-    await page.waitForTimeout(3400);
+    await page.waitForTimeout(4200);
     const c4 = await current(page, 'data');
     assert(c4.card !== c3.card, 'cards do not keep cycling on their own');
     await page.click('[data-hub-scene="data"] [data-hub-tab]:nth-child(3)');
@@ -250,16 +260,29 @@ async function step(name, fn) {
     await toScene(page, 5, 0.5, 500);
     const mid = await st(page);
     await shot(page, '3-answer-burst');
-    await page.waitForTimeout(5200);
-    const a = await typed(page, 'answer'), ca = await current(page, 'answer');
-    assert(mid.orb === 'answer' && a.typed === a.total && !a.thinking && ca.tabs === '111', `answer scene: ${JSON.stringify({ orb: mid.orb, a, ca })}`);
+    await page.waitForTimeout(6800);
+    const a = await typed(page, 'answer');
+    const hands = await page.evaluate(() => { const hs = [...document.querySelectorAll('[data-hub-scene="answer"] [data-hub-hand]')];
+      return { out: hs.filter(h => !h.hasAttribute('data-hub-wait') && +getComputedStyle(h).opacity > 0.99).length, current: hs.filter(h => h.hasAttribute('data-current')).length,
+        faces: hs.filter(h => { const i = h.querySelector('img'); return i.complete && i.naturalWidth > 0; }).length }; });
+    assert(mid.orb === 'answer' && a.typed === a.total && !a.thinking, `answer scene: ${JSON.stringify({ orb: mid.orb, a })}`);
+    assert(hands.out === 4 && hands.current === 1 && hands.faces === 4, `hand-off cards: ${JSON.stringify(hands)}`);
     await shot(page, '3-answer-star');
+    // people: the photos come out of the white as the light sweeps over them, then one at a time is brought forward
+    await toScene(page, 6, 0.5, 600);
+    const p0 = await page.evaluate(() => [...document.querySelectorAll('[data-hub-person]')].filter(p => p.hasAttribute('data-hub-wait')).length);
+    await page.waitForTimeout(4600);
+    const people = await page.evaluate(() => { const ps = [...document.querySelectorAll('[data-hub-person]')];
+      return { out: ps.filter(p => !p.hasAttribute('data-hub-wait')).length, current: ps.filter(p => p.hasAttribute('data-current')).length,
+        photos: ps.filter(p => { const i = p.querySelector('img'); return i.complete && i.naturalWidth > 0 && i.alt.length > 8; }).length, run: document.querySelector('[data-hub-people]').getAttribute('data-hub-run') }; });
+    assert(p0 === 3 && people.out === 3 && people.current === 1 && people.photos === 3 && /^[ab]$/.test(people.run || ''), `people scene: ${p0} waiting at first, then ${JSON.stringify(people)}`);
+    await shot(page, '3-people');
     assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
     await context.close();
-    return { typing: [t0.typed, t1.typed, t2.typed, t3.typed], firstCard: c1.card, tagDelays: chips.delays };
+    return { typing: [t0.typed, t1.typed, t2.typed, t3.typed], firstCard: c1.card, verbs: [v1.text, v2.text], tagDelays: chips.delays };
   });
 
-  if (STEPS.includes('4')) await step('4 page content: order, copy, navbar comes back, other desktop sizes fit', async () => {
+  if (STEPS.includes('4')) await step('4 page content: order, copy, navbar stays hidden, smooth scroll starts at load, other desktop sizes fit', async () => {
     const { page, context, errors } = await open(browser, 1440, 900);
     const info = await page.evaluate(() => ({ order: [...document.querySelector('.all-sections-wrapper').children].map(e => e.id || e.className.split(' ')[0]),
       h1: document.querySelectorAll('h1').length, ids: ['ai-products', 'ai-updates'].filter(i => document.getElementById(i)), all: document.body.textContent.replace(/\s+/g, ' ') }));
@@ -267,12 +290,25 @@ async function step(name, fn) {
     const missing = MUST.filter(t => !info.all.includes(t)), still = GONE.filter(t => info.all.includes(t)), banned = BANNED.filter(t => info.all.includes(t));
     assert(!missing.length, `missing copy: ${missing}`); assert(!still.length, `copy that should be gone: ${still}`); assert(!banned.length, `unconfirmed claims: ${banned}`);
     assert(info.h1 === 1 && !info.ids.length, `h1 count ${info.h1}, parked sections on the page: ${info.ids}`);
-    // navbar: hidden on entry, back after a look down the page and a return to the top
+    // Lenis (the site's smooth scroll, started by Slater on the load event) must not wait for the orb frames:
+    // no frame may start downloading before the load event, and window.lenis exists soon after it
+    await page.waitForFunction(() => !!window.lenis, null, { timeout: 8000 }).catch(() => {});
+    const lenis = await page.evaluate(() => { const nav = performance.getEntriesByType('navigation')[0], end = nav ? nav.loadEventStart : 0;
+      return { lenis: !!window.lenis, early: performance.getEntriesByType('resource').filter(r => /\/(idle|read|think|answer|burst)\/\d{4}\.webp$|jubo-ai-orb-[a-z]+-\d{4}\.webp$/.test(r.name) && r.startTime < end).length, load: Math.round(end) }; });
+    assert(lenis.lenis && lenis.early === 0, `smooth scroll: ${JSON.stringify(lenis)}`);
+    // navbar: hidden on entry and stays hidden, also back at the very top after a look down the page and with the pointer at the top edge;
+    // only keyboard focus brings it out (and only while focus is inside it)
     const b = await box(page, '[data-hub="film"]');
-    await go(page, b.top + 900, 700); await go(page, 0, 300);
-    await page.waitForFunction(() => document.documentElement.dataset.hubNav === 'show', null, { timeout: 4000 }).catch(() => {});
-    await page.waitForTimeout(900);
-    assert((await st(page)).nav === 'show' && await navOpacity(page) > 0.95, `navbar did not come back at the top: ${JSON.stringify(await st(page))} opacity ${await navOpacity(page)}`);
+    await go(page, b.top + 900, 700); await go(page, 0, 900);
+    await page.mouse.move(700, 300); await page.mouse.move(700, 20); await page.waitForTimeout(800);
+    assert((await st(page)).nav === 'hide' && await navOpacity(page) < 0.05, `navbar came back: ${JSON.stringify(await st(page))} opacity ${await navOpacity(page)}`);
+    // the first link in the markup sits inside the closed mega menu (zero size, cannot take focus): use the first one that is laid out
+    await page.evaluate(() => { const a = [...document.querySelectorAll('.section_nav a[href], .section_nav button')].find(x => x.getBoundingClientRect().width > 0); if (a) a.focus(); });
+    await page.waitForTimeout(800);
+    const navFocus = await navOpacity(page);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.waitForTimeout(800);
+    assert(navFocus > 0.95 && await navOpacity(page) < 0.05, `keyboard focus should show the navbar only while focus is inside it: ${navFocus}`);
     await go(page, b.top + b.height + 200, 1200);
     await shot(page, '4-after-film');
     const bg = await siteBg(page);
@@ -280,12 +316,6 @@ async function step(name, fn) {
     assert(await seeThrough(page) > 0, 'the see-through probe found nothing after the film, where the page background is in plain view');
     assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
     await context.close();
-    // a fresh visit: the pointer at the top edge brings the navbar back
-    const again = await open(browser, 1440, 900);
-    await again.page.mouse.move(700, 300); await again.page.mouse.move(700, 20);
-    await again.page.waitForTimeout(900);
-    assert((await st(again.page)).nav === 'show', 'pointer at the top edge did not bring the navbar back');
-    await again.context.close();
     const fit = [];
     for (const [w, h] of [[1920, 1080], [1366, 680], [1280, 720], [1024, 768]]) {
       const v = await open(browser, w, h);
@@ -300,7 +330,7 @@ async function step(name, fn) {
       fit.push(`${w}×${h}`);
       await v.context.close();
     }
-    return { order: info.order, fit };
+    return { order: info.order, smoothScroll: lenis, fit };
   });
 
   if (STEPS.includes('5')) await step('5 tablet and phones: normal scroll, each scene plays its own loop and its text once', async () => {
@@ -320,7 +350,7 @@ async function step(name, fn) {
         if (w === 390 || name === 'hero') await shot(page, `5-${w}-${name}`);
       }
       const end = await page.evaluate(() => ({
-        hidden: [...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *')].filter(e => +getComputedStyle(e).opacity < 0.99).length,
+        hidden: [...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *')].filter(e => +getComputedStyle(e).opacity < 0.99).length + document.querySelectorAll('[data-hub-scene] [data-hub-wait]').length,
         live: document.querySelectorAll('[data-hub-live]').length, slots: [...document.querySelectorAll('[data-hub-slot]')].filter(e => e.querySelector('img')).length,
         count: document.querySelector('[data-hub-count]').textContent }));
       assert(end.hidden === 0, `${w}×${h}: ${end.hidden} pieces of text never appeared`);

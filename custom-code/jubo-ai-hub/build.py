@@ -29,8 +29,9 @@ REPO = HERE.parent.parent
 PAGE_ID = '6a8e58aec01bc6cda7004324'  # /ai/jubo-ai-v2 Draft
 P = 'jubo-ai-hub_'
 # Published /ai/jubo-ai sections, in their order there: 0 hero, 1 N-Copilot, 2 「同樣是 AI」, 3 30 億筆資料, 4 Jubo AI Suite, 5 CTA.
-# 0, 2 and 3 are rebuilt as scenes of new:film (summarised); 4, 1 and 5 move as they are.
-FLOW = ['new:film', 'keep:4', 'keep:1', 'keep:5']
+# 0, 2 and 3 are rebuilt as scenes of new:film (summarised); 1, 4 and 5 move as they are.
+# Terris 2026-12-15 (round 2): N-Copilot comes right after the film, then Jubo AI Suite.
+FLOW = ['new:film', 'keep:1', 'keep:4', 'keep:5']
 KEPT = {4: 'ai-suite', 1: 'ai-copilot'}  # id added to kept sections
 PARKED = ['products', 'updates']  # Terris 2026-12-15: off the page until the CMS has enough content; the source stays here
 TEMPLATES = ['product', 'update']

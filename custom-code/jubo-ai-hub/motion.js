@@ -66,6 +66,11 @@
   });
   var HAS = !!clips.idle && !saveData;
   function frameUrl(c, i) { var n = ('000' + (i + c.off)).slice(-4) + '.webp'; return c.ids ? MAN.base + c.ids[i] + '_' + c.file + n : BASE + c.name + '/' + n; }
+  // 影格等頁面的 load 事件之後才開始下載：用 new Image() 載入的圖會延後 load 事件，而站上 Slater 要等到 load 才啟動 Lenis（平滑捲動）。
+  // 四百多張影格若在 load 之前開始下載，平滑捲動要等它們全部下載完才會出現。首屏在這之前顯示靜態的球。最多等 6 秒。
+  var loaded = doc.readyState === 'complete';
+  function go() { if (loaded) return; loaded = true; pump(); }
+  if (!loaded) { window.addEventListener('load', go); setTimeout(go, 6000); }
   var queue = [], inflight = 0;
   function loadFrame(c, i) {
     var im = new Image(); inflight++; im.decoding = 'async';
@@ -73,7 +78,7 @@
     im.onerror = function () { inflight--; pump(); };
     im.src = frameUrl(c, i);
   }
-  function pump() { while (inflight < 8 && queue.length) { var q = queue.shift(); loadFrame(q[0], q[1]); } }
+  function pump() { if (!loaded) return; while (inflight < 8 && queue.length) { var q = queue.shift(); loadFrame(q[0], q[1]); } }
   function want(name, first) {
     var c = clips[name]; if (!c || !HAS) return;
     if (!c.asked) { c.asked = true; for (var i = 0; i < c.n; i++) queue.push([c, i]); }
@@ -168,14 +173,27 @@
    * 場景與每一幕的時間表（單位：秒，從進到那一幕算起）
    * ------------------------------------------------------------------ */
   var stage = $('[data-hub-stage]', film), host = $('[data-hub-orb]', film), nav = $('.section_nav');
+  var EVERY = 3.6;         // 讀取、思考：打完之後每幾秒換下一張卡
+  var HOLD = 2.1;          // 讀取、思考：打到一張卡的名稱後停多久再繼續打（Terris：卡片換得太快）
+  var VERB = 1.9;          // 思考模式的狀態字每幾秒換一個
   var scenes = $$('[data-hub-scene]', film).map(function (el, i) {
-    var slot = $('[data-hub-slot]', el);
+    var slot = $('[data-hub-slot]', el), status = $('[data-hub-status]', el);
     return { el: el, name: el.getAttribute('data-hub-scene'), i: i, on: false, t0: 0, playing: false, seen: false, step: -2, base: null, o: null,
       slot: slot, orb: (slot && slot.getAttribute('data-hub-slot')) || 'idle',
       steps: $$('[data-hub-step]', el), tabs: $$('[data-hub-tab]', el), fill: $('[data-hub-fill]', el),
       words: $('[data-hub-words]', el), count: $('[data-hub-count]', el), type: $('[data-hub-type]', el), trace: $('[data-hub-trace]', el),
-      rows: $$('[data-hub-row]', el), pops: $$('[data-hub-pop]', el), chars: 0, spans: [], sched: [], keyAt: [], typeAt: 0.6, typeEnd: 0, popAt: 0.4, end: 1 };
+      rows: $$('[data-hub-row]', el), pops: $$('[data-hub-pop]', el), chars: 0, spans: [], sched: [], keyAt: [], typeAt: 0.6, typeEnd: 0, popAt: 0.4, end: 1,
+      status: status, verbs: status ? status.getAttribute('data-hub-status').split('|') : null, label: status ? status.textContent : '', verb: -1,
+      beams: $('[data-hub-beams]', el), reveal: $('[data-hub-reveal]', el), hands: $$('[data-hub-hand]', el),
+      crowd: $('[data-hub-people]', el), persons: $$('[data-hub-person]', el), run: null, runK: -1, orbK: 0, lit: -2, handAt: 0.5 };
   });
+  // 每一幕的光：run 是光束／掃光第一次出現的時間與之後每隔幾秒再來一次；orbAt 是這一幕裡球換成哪一段循環
+  scenes.forEach(function (sc) {
+    if (sc.name === 'compare') { sc.run = { el: sc.beams, first: 1.5, every: 5.5 }; sc.orbAt = [[2.05, 'read'], [3.6, 'idle']]; sc.revealAt = 2.75; }
+    if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };
+    if (sc.persons.length) sc.run = { el: sc.crowd, first: 0.8, every: 7 };
+  });
+  var HAND_ORDER = [0, 2, 1, 3];   // 交給負責的人：左上、右上、左下、右下
   function spanify(el) {                         // 每個字（英數字以一個詞為單位）包成 span，--i 是第幾個；換行（br）留著
     var frag = doc.createDocumentFragment(), tokens = [], spans = [], text = '';
     Array.prototype.forEach.call(el.childNodes, function (node) {
@@ -193,17 +211,20 @@
     if (sc.words) sc.chars = spanify(sc.words).tokens.length;
     if (sc.type) {
       // 打字的節奏：中文一個字約 50 毫秒、英數一個詞 70 毫秒，逗號頓號停一下、句號破折號停久一點；用固定的亂數讓每次都一樣
+      // 有卡片的場景（讀取、思考）：打到一張卡的名稱就停 HOLD 秒，卡片看得清楚了再往下打
       var sp = spanify(sc.type), t = 0, seed = 7, offs = [], pos = 0;
+      var keys = sc.steps.length ? sc.steps.map(function (el) { return el.getAttribute('data-hub-step'); }) : sc.tabs.map(function (el) { return el.textContent.trim(); });
+      var ends = keys.map(function (key) { var at = key ? sp.text.indexOf(key) : -1; return at < 0 ? -1 : at + key.length; });
       sc.spans = sp.spans;
       sp.tokens.forEach(function (tk) {
         seed = (seed * 9301 + 49297) % 233280;
         t += /[A-Za-z0-9]/.test(tk) ? 0.07 : 0.034 + 0.03 * seed / 233280;
         sc.sched.push(t); pos += tk.length; offs.push(pos);
-        if (/[，、]/.test(tk)) t += 0.16; else if (/[。：；—？！]/.test(tk)) t += 0.26;
+        if (sc.steps.length && ends.indexOf(pos) > -1) t += HOLD;
+        else if (/[，、]/.test(tk)) t += 0.16; else if (/[。：；—？！]/.test(tk)) t += 0.26;
       });
       sc.typeEnd = t;
       // 打到某一步的名稱時，那一步跟著亮起
-      var keys = sc.steps.length ? sc.steps.map(function (el) { return el.getAttribute('data-hub-step'); }) : sc.tabs.map(function (el) { return el.textContent.trim(); });
       sc.keyAt = keys.map(function (key) {
         var at = key ? sp.text.indexOf(key) : -1; if (at < 0) return -1;
         for (var j = 0; j < offs.length; j++) if (offs[j] >= at + key.length) return sc.sched[j];
@@ -211,13 +232,19 @@
       });
     }
     var half = sc.rows.length / 2;
-    sc.rows = sc.rows.map(function (el, j) { return { el: el, at: 0.45 + (j % half) * 0.34 + (j >= half ? 0.17 : 0) }; });   // 左右一對一對出現
-    sc.popAt = sc.words ? 1.25 : sc.rows.length ? 0.45 + half * 0.34 + 0.3 : 0.4;
+    if (sc.revealAt) {             // 比較：左邊（通用型 AI）先一列一列出現 → 光束穿過球 → 右邊 Jubo AI 的卡片彈出，再一列一列出現
+      sc.rows = sc.rows.map(function (el, j) { return { el: el, at: j < half ? 0.45 + j * 0.22 : sc.revealAt + 0.35 + (j - half) * 0.2 }; });
+      sc.popAt = sc.revealAt + 0.35 + half * 0.2 + 0.45;
+    } else {
+      sc.rows = sc.rows.map(function (el, j) { return { el: el, at: 0.45 + (j % half) * 0.34 + (j >= half ? 0.17 : 0) }; });   // 左右一對一對出現
+      sc.popAt = sc.words ? 1.25 : sc.rows.length ? 0.45 + half * 0.34 + 0.3 : 0.4;
+    }
     sc.pops = sc.pops.map(function (el) { $$('.jubo-ai-hub_chip', el).forEach(function (c, j) { c.style.setProperty('--i', j); }); return { el: el, done: false }; });
-    sc.end = Math.max(1.4, sc.popAt + 1.2, sc.type ? 2 + sc.typeEnd + 0.6 : 0);
+    sc.persons.forEach(function (el, j) { el._at = 0.65 + 1.8 * (j + 0.5) / sc.persons.length; });   // 掃光經過那張照片時亮起
+    sc.end = Math.max(1.4, sc.popAt + 1.2, sc.type ? 2 + sc.typeEnd + 0.6 : 0, sc.hands.length ? 3.4 : 0, sc.persons.length ? 3.6 : 0);
     sc.tabs.forEach(function (el, i) {
       if (!sc.steps.length) return;
-      el.addEventListener('click', function () { if (state.mode === 'pin' && sc.on) sc.base = { k: i, e: (performance.now() - sc.t0) / 1000 + 4, every: 2.8 }; });
+      el.addEventListener('click', function () { if (state.mode === 'pin' && sc.on) sc.base = { k: i, e: (performance.now() - sc.t0) / 1000 + 4, every: EVERY }; });
     });
   });
 
@@ -229,8 +256,29 @@
     sc.tabs.forEach(function (el, i) { el.classList.toggle('is-current', fillAll ? i <= k : i === k); });
     if (sc.fill) sc.fill.style.setProperty('--f', (n ? clamp((k + 1) / n, 0, 1) : 0).toFixed(3));
   }
+  function lightUp(list, k) { list.forEach(function (el, i) { flag(el, 'data-current', i === k); }); }
+  function setVerb(sc, i) {                      // 思考模式的狀態字（擷取紀錄…、推理中…），每換一個就重新播一次淡入
+    if (!sc.status || sc.verb === i) return;
+    sc.verb = i;
+    if (i < 0) { sc.status.textContent = sc.label; sc.status.removeAttribute('data-hub-verb'); return; }
+    sc.status.textContent = sc.verbs[i];
+    sc.status.setAttribute('data-hub-verb', sc.status.getAttribute('data-hub-verb') === 'a' ? 'b' : 'a');
+  }
+  function setRun(sc, k, side) {                 // 光束／掃光：a、b 輪流換，CSS 動畫才會每次重播
+    if (!sc.run || !sc.run.el || k === sc.runK) return;
+    sc.runK = k;
+    if (k < 0) { sc.run.el.removeAttribute('data-hub-run'); sc.run.el.removeAttribute('data-hub-side'); return; }
+    sc.run.el.setAttribute('data-hub-run', k % 2 ? 'b' : 'a');
+    if (side) sc.run.el.setAttribute('data-hub-side', side); else sc.run.el.removeAttribute('data-hub-side');
+  }
+  function settleParts(sc, wait) {               // 比較的 Jubo AI 卡、交給負責的人、照片：wait 是進場前，否則直接顯示
+    setVerb(sc, -1); setRun(sc, -1); sc.orbK = 0; sc.lit = -2;
+    if (sc.reveal) flag(sc.reveal, 'data-hub-wait', wait);
+    sc.hands.concat(sc.persons).forEach(function (el) { flag(el, 'data-hub-wait', wait); el.removeAttribute('data-current'); });
+  }
   // 進場前的樣子：文字還沒出現、標籤還沒跳出來、數字從 00 開始
   function arm(sc) {
+    settleParts(sc, true);
     sc.base = null; sc.playing = false;
     if (sc.words) setVar(sc.words, '--lit', 0);
     if (sc.type) { setVar(sc.type, '--typed', 0); caret(sc, -1); }
@@ -242,6 +290,7 @@
   }
   // 靜態版面：全部直接顯示
   function rest(sc) {
+    settleParts(sc, false);
     sc.base = null; sc.playing = false; sc.on = false; sc.el.removeAttribute('data-on');
     if (sc.words) setVar(sc.words, '--lit', null);
     if (sc.type) { setVar(sc.type, '--typed', null); caret(sc, -1); }
@@ -272,12 +321,27 @@
       caret(sc, typing && typed > 0 ? typed - 1 : -1);
       if (sc.trace) flag(sc.trace, 'data-hub-thinking', sc.steps.length ? e >= 0 : typing);   // 讀取、思考：整幕都在進行；產出：打完就結束
     }
+    if (sc.verbs) setVerb(sc, sc.trace && sc.trace.hasAttribute('data-hub-thinking') ? Math.floor(Math.max(0, e) / VERB) % sc.verbs.length : -1);
+    // 比較：Jubo AI 的卡片在光束穿過球之後彈出；球在光束進來時換成「讀取」，卡片出現後回到待機
+    if (sc.reveal && e >= sc.revealAt && sc.reveal.hasAttribute('data-hub-wait')) sc.reveal.removeAttribute('data-hub-wait');
+    if (sc.orbAt && pin && state.mode === 'pin' && sc.orbK < sc.orbAt.length && e >= sc.orbAt[sc.orbK][0]) { pin.target = sc.orbAt[sc.orbK][1]; want(pin.target, true); sc.orbK++; }
+    // 交給負責的人：星芒迸發後四張卡依序彈出，之後光束輪流送往其中一張
+    for (i = 0; i < sc.hands.length; i++) { var h = sc.hands[HAND_ORDER[i]]; if (h && e >= sc.handAt + i * 0.25 && h.hasAttribute('data-hub-wait')) h.removeAttribute('data-hub-wait'); }
+    // 照片：掃光經過時亮起，之後輪流強調其中一張
+    for (i = 0; i < sc.persons.length; i++) if (e >= sc.persons[i]._at && sc.persons[i].hasAttribute('data-hub-wait')) sc.persons[i].removeAttribute('data-hub-wait');
+    if (sc.persons.length) { var pk = e < 3.4 ? -1 : Math.floor((e - 3.4) / 3.2) % sc.persons.length; if (pk !== sc.lit) { sc.lit = pk; lightUp(sc.persons, pk); } }
+    if (sc.run) {
+      var first = sc.hands.length ? sc.handAt - 0.2 : sc.run.first, rk = e < first ? -1 : Math.floor((e - first) / sc.run.every);
+      var hk = sc.hands.length && rk >= 1 ? HAND_ORDER[(rk - 1) % sc.hands.length] : -1;
+      setRun(sc, rk, hk < 0 ? null : hk < 2 ? 'l' : 'r');
+      if (sc.hands.length && hk !== sc.lit) { sc.lit = hk; lightUp(sc.hands, hk); }
+    }
     if (n) {
       var k = sc.steps.length ? 0 : -1;
       if (sc.base) k = (sc.base.k + Math.floor(Math.max(0, e - sc.base.e) / sc.base.every)) % n;
       else {
         for (i = 0; i < n; i++) if (sc.keyAt[i] >= 0 && te >= sc.keyAt[i]) k = i;
-        if (sc.steps.length && state.mode === 'pin' && te >= sc.typeEnd + 1.8) sc.base = { k: (k + 1) % n, e: e, every: 2.8 };   // 打完之後每 2.8 秒換下一張，一直循環
+        if (sc.steps.length && state.mode === 'pin' && te >= sc.typeEnd + 1.2) sc.base = { k: (k + 1) % n, e: e, every: EVERY };   // 打完之後每 EVERY 秒換下一張，一直循環
       }
       setSteps(sc, e < 0 ? (sc.steps.length ? 0 : -1) : k);
     }
@@ -331,7 +395,8 @@
     state.idx = i; state.scene = sc.name;
     sc.on = true; sc.el.setAttribute('data-on', ''); stage.setAttribute('data-hub-at', sc.name);
     var burst = sc.orb === 'answer' && !!prev && prev.orb === 'think' && i > prev.i && !instant;   // 從「思考」往下進到「產出」：先迸發一次
-    sc.typeAt = burst ? 1.9 : 0.6;
+    sc.handAt = burst ? 1.7 : 0.5;
+    sc.typeAt = sc.hands.length ? sc.handAt + 1.3 : burst ? 1.9 : 0.6;
     sc.t0 = now + (instant ? 0 : 350); sc.base = null;
     place(sc, !instant);
     state.orb = sc.orb; want(sc.orb, true);
@@ -355,7 +420,7 @@
     scenes.forEach(function (sc) {
       new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting || state.mode !== 'flow' || state.reduced || sc.seen) return;
-        sc.seen = true; sc.t0 = performance.now() + 150; sc.typeAt = 0.6; sc.playing = true; kick();
+        sc.seen = true; sc.t0 = performance.now() + 150; sc.handAt = 0.5; sc.typeAt = sc.hands.length ? 1.8 : 0.6; sc.playing = true; kick();
       }, { threshold: 0.3 }).observe(sc.el);
       if (!HAS || !sc.slot || !$('.jubo-ai-hub_still', sc.slot)) return;
       var c = doc.createElement('canvas'); c.className = 'jah-canvas'; c.width = c.height = 540;
@@ -425,16 +490,8 @@
     kick();
   }
 
-  /* ------------------------------------------------------------------ *
-   * 導覽列：進場時收起，需要時出現，出現後不再收起
-   * ------------------------------------------------------------------ */
-  var deepest = 0;
-  function showNav() { if (state.nav === 'show') return; state.nav = 'show'; html.setAttribute('data-hub-nav', 'show'); }
-  if (state.nav === 'hide') {
-    window.addEventListener('scroll', function () { var y = window.pageYOffset; if (y > deepest) deepest = y; if (y < 8 && deepest > window.innerHeight * 0.5) showNav(); }, { passive: true });
-    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && e.clientY < 64 && window.pageYOffset < (nav ? nav.offsetHeight : 0)) showNav(); }, { passive: true });
-    if (nav) nav.addEventListener('focusin', showNav);
-  }
+  /* 導覽列：這一頁一直收起（Terris 2026-12-15：往上捲回首屏也不要出現）。只在鍵盤 focus 進到導覽列時由 head 的 CSS 暫時顯示，
+   * 所以這裡不需要程式；導覽列不是固定在畫面上的，捲過影片段之後本來就不在畫面裡。 */
 
   /* ------------------------------------------------------------------ *
    * 站上的頁面背景：舞台蓋滿畫面時讓它休息
