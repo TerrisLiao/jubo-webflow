@@ -1,40 +1,32 @@
 <!--
-  /news 文章 CMS Content（Rich Text）v2｜2026-12-14
+  /news 文章 CMS Content（Rich Text）v3｜2026-12-15 從 Webflow CMS 讀回同步
   主題：宣傳 i照護 AI 新功能 YouTube 線上說明會（12/22 上午場 z2COp5SbGEo、12/23 下午場 aW2uE_4qGRY），附兩項功能簡介
   CMS Item：6b1f7e1a6c940064f67bd86a（Draft）
-  v1（功能介紹＋主管機關原則段）已改寫；圖片沿用 CMS 路徑，只留語音錄音視窗與 Amy 總覽兩張。
+  v3 與 v2 差異（使用者在 Webflow 修改）：導言改寫、表格改兩欄並加樣式、Amy 段加「每月 100 次免費」、FAQ 由 3 題改 2 題。
   狀態：Webflow CMS Draft，未 Publish。
 -->
 
-<p>智齡科技將在 12 月 22 日（二）上午 11:00 與 12 月 23 日（三）下午 3:00 舉辦兩場 YouTube 線上說明會，介紹 i照護 居服系統 12 月 22 日起上線的兩項 AI 功能：督導訪視語音填表，以及 Amy 全人脈絡透鏡。每場一小時，說明兩項功能在哪裡開啟、怎麼使用。</p>
+<p>i照護 居服系統 12 月 22 日起推出督導訪視語音填表與 Amy 全人脈絡透鏡。兩場 YouTube 線上說明會分別在 12 月 22 日（二）上午 11:00 與 12 月 23 日（三）下午 3:00 舉行。每場一小時，示範功能入口與操作。</p>
 
 <p>說明會適合 i照護 居服系統的居服督導，以及負責系統設定的機構管理者。選一個方便的時段，點下方連結就能進入直播。</p>
 
 <h2>兩場說明會時間與直播連結</h2>
 
 <div class="w-embed">
-  <div>
-    <table>
-      <thead>
-        <tr>
-          <th>場次</th>
-          <th>日期</th>
-          <th>時間</th>
-          <th>直播連結</th>
-        </tr>
-      </thead>
+  <div style="overflow-x:auto;margin:1.5rem 0;border:0;border-radius:2rem;background:var(--neutral--white);">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:1rem;line-height:1.5;color:var(--neutral--black);">
+      <thead><tr>
+        <th scope="col" style="width:55%;text-align:left;padding:1rem 1.5rem;background:var(--neutral--bg-grey);color:var(--neutral--black);font-weight:600;">場次與時間</th>
+        <th scope="col" style="text-align:left;padding:1rem 1.5rem;background:var(--neutral--bg-grey);color:var(--neutral--black);font-weight:600;">直播連結</th>
+      </tr></thead>
       <tbody>
         <tr>
-          <td>上午場</td>
-          <td>12 月 22 日（二）</td>
-          <td>上午 11:00–12:00</td>
-          <td><a href="https://www.youtube.com/live/z2COp5SbGEo" target="_blank" rel="noopener">YouTube 直播（上午場）</a></td>
+          <td style="text-align:left;padding:1rem 1.5rem;color:var(--neutral--black);border-bottom:1px solid var(--neutral--line);">上午場<br>12 月 22 日（二）<br>11:00–12:00</td>
+          <td style="text-align:left;padding:1rem 1.5rem;color:var(--neutral--black);border-bottom:1px solid var(--neutral--line);"><a href="https://www.youtube.com/live/z2COp5SbGEo" target="_blank" rel="noopener">YouTube 直播（上午場）</a></td>
         </tr>
         <tr>
-          <td>下午場</td>
-          <td>12 月 23 日（三）</td>
-          <td>下午 3:00–4:00</td>
-          <td><a href="https://www.youtube.com/live/aW2uE_4qGRY" target="_blank" rel="noopener">YouTube 直播（下午場）</a></td>
+          <td style="text-align:left;padding:1rem 1.5rem;color:var(--neutral--black);">下午場<br>12 月 23 日（三）<br>15:00–16:00</td>
+          <td style="text-align:left;padding:1rem 1.5rem;color:var(--neutral--black);"><a href="https://www.youtube.com/live/aW2uE_4qGRY" target="_blank" rel="noopener">YouTube 直播（下午場）</a></td>
         </tr>
       </tbody>
     </table>
@@ -43,23 +35,34 @@
 
 <h2>督導訪視語音填表：用說的填訪視紀錄</h2>
 
-<p>在 i照護 居服系統的「督導訪視紀錄總表」新增訪視紀錄、選好個案後，表單右下角會出現「語音填寫」。按下去會跳出錄音視窗，依督導選的訪視內容架構列出「記得講到」的提示，例如個案近況、服務品質評值、案家回饋與意見。說完按「開始填表」，AI 才會把內容整理進對應欄位。</p>
-
 <figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b1f7e1a6c940064f67bd837_6b1f7ce339ed29bf4b5d22cc_icare-voice-dictation.webp" loading="lazy" alt="語音填寫視窗，顯示計時、記得講到的提示項目與即時轉出的文字"></div><figcaption>錄音視窗會依選定的架構列出「記得講到」的提示。</figcaption></figure>
 
-<p>AI 填好的欄位會標上「✦ AI」，督導沒提到的欄位會留白，系統也不會自動存檔，督導逐欄確認後再自己按儲存。說話內容由瀏覽器即時轉成文字，系統只保留文字，不留錄音檔。</p>
+<ul>
+<li>在「督導訪視紀錄總表」新增紀錄、選好個案，就能按右下角的「語音填寫」。</li>
+<li>錄音視窗會依選定的訪視內容架構，提示「記得講到」的內容，例如個案近況、服務品質評值、案家回饋與意見。說完按「開始填表」，AI 會將內容整理進對應欄位。</li>
+
+<li>AI 填好的欄位會標上「✦ AI」，未提到的欄位留白。系統不會自動存檔，督導逐欄確認後再按儲存。</li>
+</ul>
 
 <h2>Amy 全人脈絡透鏡：家訪前先看一頁訪前重點</h2>
 
-<p>在個案頁右上角按「AI特助」，右側會開出 Amy 面板，把個案近三個月的服務紀錄、評估與照顧計畫整理成三段：個案輪廓與能力現況、照顧計畫與給付使用、服務落實動態。每位督導每月可以產生 100 次報告，當天產生過的報告再打開不另外計次。</p>
-
 <figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" data-rt-type="image" data-rt-align="fullwidth"><div><img src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b1f8760b175341ac4db8af1_6b1f85dab7b3f33f61e30c38_amy-icare-overview.webp" loading="lazy" alt="i照護 居服系統個案頁，右上角 AI特助 按鈕開啟右側 Amy 全人脈絡透鏡面板的操作示意圖"></div><figcaption>在個案頁按「AI特助」，右側會開出 Amy 面板（示意畫面，個案資料為虛構）。</figcaption></figure>
 
-<p>兩項功能的原則一樣：AI 負責整理與草擬，判斷和確認交給督導。Amy 透鏡的功能介紹可以參考 <a href="https://www.jubo-health.com/ai/amy">Amy 透鏡產品頁</a>。</p>
+<ul>
+<li>在個案頁右上角按「AI特助」，就能開啟 Amy 面板。</li>
+<li>Amy 會把個案近三個月的服務紀錄、評估與照顧計畫，整理成「個案輪廓與能力現況」「照顧計畫與給付使用」「服務落實動態」。</li>
+<li>Amy 透鏡每位督導每月 100 次免費使用；當天產生過的報告再打開不另外計次。</li>
+</ul>
+
+<p>AI 負責整理與草擬，判斷和確認交給督導。Amy 透鏡的功能介紹可以參考 <a href="https://www.jubo-health.com/ai/amy">Amy 透鏡產品頁</a>。</p>
 
 <h2>參加前可以先準備的事</h2>
 
-<p>12 月 22 日起，i照護 居服系統的居服督導用自己的帳號登入就能使用 Amy 透鏡，不必另外申請。語音填表需要機構開啟「語音辨識」，如果看不到「語音填寫」按鈕，請機構管理者到「平台管理 → 版本功能設定」確認。用手機操作的話，第一次使用要允許瀏覽器使用麥克風。</p>
+<ul>
+<li>12 月 22 日起，i照護 居服系統的居服督導用自己的帳號登入就能使用 Amy 透鏡，不必另外申請。</li>
+<li>語音填表需要機構開啟「語音辨識」，如果看不到「語音填寫」按鈕，請機構管理者到「平台管理 → 版本功能設定」確認。</li>
+<li>用手機操作的話，第一次使用要允許瀏覽器使用麥克風。</li>
+</ul>
 
 <h2>常見問題</h2>
 
@@ -83,18 +86,6 @@
     @media (max-width:767px){.aeo-faq summary{gap:1rem;padding:1.5rem;font-size:1rem}.aeo-faq__answer-inner{padding:0 1.5rem 1.5rem}}
     @media (prefers-reduced-motion:reduce){.aeo-faq__icon::before,.aeo-faq__icon::after{transition:none}}
   </style>
-
-  <details>
-    <summary>
-      <span>說明會要在哪裡看？需要準備什麼？</span>
-      <span class="aeo-faq__icon" aria-hidden="true"></span>
-    </summary>
-    <div class="aeo-faq__answer">
-      <div class="aeo-faq__answer-inner">
-        <p>兩場都在 YouTube 直播：12 月 22 日（二）上午 11:00 的<a href="https://www.youtube.com/live/z2COp5SbGEo" target="_blank" rel="noopener">上午場</a>，以及 12 月 23 日（三）下午 3:00 的<a href="https://www.youtube.com/live/aW2uE_4qGRY" target="_blank" rel="noopener">下午場</a>，點連結就能進入直播頁面。想邊看邊操作的話，可以先請機構管理者確認語音辨識已開啟。</p>
-      </div>
-    </div>
-  </details>
 
   <details>
     <summary>
