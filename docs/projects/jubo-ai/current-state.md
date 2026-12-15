@@ -21,6 +21,12 @@
 - **Terris 看過截圖後的新方向（2026-12-15）**：這一頁要跟以往的頁面不一樣；回到「Quiet」草稿（原型 v6）的質感，搭配玻璃與漸層；思考球的動畫要更雕琢；敘事參考 seasats.com/#heavyfish 與 varsity.vc 的影片式敘述；先研究它們的程式碼，並在 Mobbin 找更多 motion graphic。另附四張參考圖（磨砂玻璃卡疊在柔焦影像上、柔和光球「Analysing your insights…」、Verba AI 提示卡、三個狀態分頁的動態卡）。**研究進行中，下一版尚未開始製作；上面這一版的內容順序會沿用，視覺與動態會換。**
 - 待確認：各產品線確認 11 筆功能；「自家訓練」可對外說到哪；新版做好後再請 Terris 確認是否進 Designer。
 
+## 標誌動畫與動畫技能（2026-12-15，只在 Git）
+
+- `custom-code/brand/jubo-ai/logo-motion.*`：把星芒標誌拆成上翼、下翼、負形星芒、四角星與字標逐字，做成進場、待機、思考、回答四個狀態。示範頁 `logo-motion.html`。字標暫用 N.Copilot。**沒有放進任何 Webflow 頁面。**
+- `.claude/skills/` 新增 5 個第三方動畫技能與自寫的 `motion-jubo-context`（見 `ATTRIBUTION.md`）。
+- 新版頁面（Quiet 質感＋玻璃與漸層＋思考球＋影片式敘事）製作中，尚無預覽。
+
 ## 前一版：Jubo AI Hub（2026-12-14，已於 2026-12-15 由 Terris 退回；Draft 上仍是這一版）
 
 - 2026-12-14 Terris 採用 Hub 架構，指定「Jubo AI」橫式標誌，授權新開 CMS 並覆蓋現有 Draft。以下是當時的狀態紀錄。

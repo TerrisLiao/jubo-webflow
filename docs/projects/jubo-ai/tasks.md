@@ -4,6 +4,10 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | **新版 Jubo AI 頁：Quiet 質感＋玻璃與漸層＋雕琢的思考球＋影片式敘事（本機預覽）** | Claude | 原頁內容與邏輯保留；思考球有待機、讀取、思考、回答四個狀態；桌機釘選、手機順向、減少動態、無 JavaScript 皆可讀；驗收腳本通過 | 進行中 2026-12-15；參考研究完成（Quiet v6／v7、Mobbin、Lassie），seasats／varsity 研究中 |
+| P0 | **拆解 Jubo AI 標誌並製作標誌動畫** | Claude | 零件帶 `data-part`；進場、待機、思考、回答四個狀態；結束畫面為正式標誌；逐格檢查 | 完成 2026-12-15（本機）；`custom-code/brand/jubo-ai/logo-motion.*`；字標暫用 N.Copilot |
+| P0 | 提供 Jubo AI 字標的 `.ai`（已轉外框） | Terris | 收到後換進 `build_logo_motion.py` 重跑 | 待 Terris 提供 |
+| P1 | 修正 `custom-code/brand/n-copilot/n-copilot-horizontal.svg`（少了下翼、i 的點是純黑） | 未認領 | 以 `N-Copilot_Logo_final_op.ai` 重新轉出並與原稿比對 | 待 Terris 決定；2026-12-15 發現，既有問題 |
 | P0 | **重做 Jubo AI 頁：官網元件＋contentarchitecture.dev 的走讀敘事，原頁內容全部保留（本機預覽）** | Claude | class 與原頁文字檢查通過；桌機釘選、平板手機一般捲動、減少動態、無 JavaScript 驗收；不動 Webflow | 本機預覽完成 2026-12-15；[`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)、`tools/verify-jubo-ai-hub.js`。驗收結果見 deployment |
 | P0 | 確認新版的 Section Flow、元件對照表與預覽 | Terris | 回覆可以進 Designer，或指出要改的地方；回答深色段落是否要例外 | 待辦；確認前 Draft 仍是被退回的 Hub |
 | P0 | 確認後把新版寫進 Draft `/ai/jubo-ai-v2` | Claude（Terris 確認後） | 依資料夾 README「確認後進 Webflow 的順序」；逐項讀回；未 Publish | 待 Terris 確認 |

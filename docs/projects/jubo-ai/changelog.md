@@ -180,3 +180,8 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 走讀版驗收：`tools/verify-jubo-ai-hub.js` 九項全部通過（1440×900、1920×1080、1366×657、1024×768、820×1180、390×844、360×640、減少動態、無 JavaScript）。過程中腳本自己錯了三處（保留段落的選取器、章節導覽的點擊位置、無 JavaScript 的計數），都是腳本問題，已修正。另錄了一段約 80 秒的走讀影片（未進 repo）。
 - 走讀版資料段標題在手機上把「AI」單獨掉行，改用不斷行空白（建置檢查通過；這一處沒有另外重跑瀏覽器驗收）。
 - Terris 看過截圖後給了新方向：Quiet 草稿的質感＋玻璃與漸層＋更雕琢的思考球＋影片式敘事（seasats、varsity），並問能否安裝 iart-ai/motion-skills。開始研究參考站、Mobbin、原型 v6／v7，並審查 motion-skills。下一版尚未製作。
+- 標誌拆解與動畫（Terris 指示先做）：比對新提供的 `N-Copilot_Logo_final_op.ai`，兩片翼與 repo 的標誌一致；新增 `custom-code/brand/jubo-ai/logo-motion.js`、`build_logo_motion.py`、`logo-motion.template.html`，產生 `logo-parts.svg` 與示範頁 `logo-motion.html`。狀態：進場、待機、思考、回答；每個狀態結束都回到正式標誌。逐格轉出 278 格檢查，修正兩處（思考的起始值滲進靜止畫面；示範一開始就顯示完整標誌）。字標暫用 N.Copilot，等 Jubo AI 字標檔。**只在本機，Webflow 未操作。**
+- 發現既有素材問題：`custom-code/brand/n-copilot/n-copilot-horizontal.svg` 只有上翼、少了下翼，i 的點是純黑。未修正，已回報 Terris。
+- 審查 iart-ai 的三個技能 repo（186 個檔案）：22 個技能裡裝 5 個（`glassmorphism`、`60fps-animation`、`accessible-animation`、`gsap-web`、`shader-glsl`），原樣複製到 `.claude/skills/`，另寫 `motion-jubo-context` 約束層；`motion-skills`（影片製作）整包不裝。沒有使用它的安裝指令。紀錄在 `docs/standards/外部AI資源評估與採用紀錄.md` 與 `.claude/skills/ATTRIBUTION.md`。
+- 參考研究結果：Quiet 草稿 v6／v7 的球其實沒有「思考」狀態（只有待機、指標、點擊脈衝），對話進行時球幾乎看不見；v6 的玻璃底下沒有顏色，所以只像白卡，v7 有光才像玻璃。Mobbin 找到 20 個動態與質感參考（ElevenLabs、Tiimo、Bevel、SchoolAI、Runner、Amigo 等）與 Lassie 的 7 個區塊。Instagram 貼文在這個環境打不開。
+
