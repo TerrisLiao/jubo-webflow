@@ -93,3 +93,9 @@
   - staging：09:10:04 UTC 發布後讀回，IoT 按鈕的空格不見（Glass Button 拆字後一般空格寬度 0）；prop 改成不換行空格後同輪重發，09:14:37 UTC。兩次都在 curl 讀到新內容後恢復 Draft；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。
   - 驗證：curl 讀回 head／footer 原文與新元素；Playwright 在 iPhone 13、SE、Pixel 7、820、1440 沒有橫向溢出與破圖，卡片牆只在手機顯示並在動，切換鈕與 pane 正常，按鈕連到 `/resources/iot-partners`。手機截圖已交付。
   - Git：預覽的套用修正（按鈕不換行空格、bar-link hover、刪一行沒用到的樣式、註解版本）與文件在本次 commit，無 PR。
+- 2026-12-15：v8.8 預覽（只改本機預覽，Webflow 與 staging 沒有動）。Terris 回饋表單內容不夠、手機表單不好看，要求先查官網 contact 收哪些資訊。
+  - 查證：讀 `/contact`（機構類型分流、5 位區域客戶經理、合作表單 7 欄）、站上 Webflow 表單清單（本頁 5 欄、三三分享會、Jubo Japan），其他主要頁面沒有預約表單。居服的 Microsoft Forms 沙箱連不到。
+  - 表單：分成機構資訊（機構類型膠囊、名稱、縣市、床數／人數）、聯絡方式（聯絡人、職稱、電話、Email、方便來電時段）、想了解什麼（8 個勾選、其他需求）；必填只留機構類型、名稱、縣市、聯絡人、電話、同意；同意文字連到 `/privacy`；成功／失敗訊息加 role。
+  - 版面：桌機左欄介紹、三步驟、照片、「展示時會帶你看」、代表號與客戶經理連結、ISO 標章，右欄表單卡；手機單欄，表單緊接在介紹後，成對欄位兩欄。
+  - 驗證：Playwright 本機預覽 1440、820、iPhone 13、SE 無溢出；分頁帶入、膠囊切換、必填檢查、鍵盤操作正常。另發現 staging 的聯絡人／電話 placeholder 是「Example Text」，列入套用待辦。
+  - Git：預覽與文件在本次 commit，無 PR。

@@ -25,7 +25,6 @@
 .ltc6-type_share{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);left:1.5rem;right:1.5rem;bottom:1.5rem;display:grid;grid-template-columns:7rem 1fr;grid-column-gap:1.25rem;align-items:center;padding:1rem 1.5rem 1rem 1rem}
 .ltc6-service_card{position:relative;z-index:1;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:1.5rem;background-color:var(--neutral--white);box-shadow:0 26px 50px -32px rgba(20,33,61,.32);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .ltc6-service_edu{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;margin-top:1.25rem;overflow:hidden;border:1px solid rgba(255,255,255,.95);border-radius:1.5rem;background-color:var(--neutral--white);box-shadow:0 26px 50px -32px rgba(20,33,61,.32)}
-.ltc6-book_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:1.25rem;min-width:0;margin-left:-7rem;padding:2.75rem}
 .ltc6-about_card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.88);border-radius:1.5rem;background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.54));box-shadow:0 26px 50px -28px rgba(20,33,61,.32),inset 0 1px 0 rgba(255,255,255,.95);display:flex;flex-direction:column;grid-row-gap:.875rem;padding:2rem 1.75rem}
 .ltc6_note{position:relative;z-index:1;margin:1.5rem 0 0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.6}
 .ltc6_chips{display:flex;flex-wrap:wrap;grid-column-gap:.375rem;grid-row-gap:.375rem}
@@ -204,16 +203,6 @@
 .ltc6-service_edu-body{display:flex;flex-direction:column;justify-content:center;grid-row-gap:1.5rem;padding:2.75rem 3rem}
 .ltc6-service_edu-title{margin:0;font-size:1.875rem;line-height:1.4;font-weight:400}
 .ltc6-service_edu-text{margin:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.75}
-.ltc6-book_grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;align-items:center}
-.ltc6-book_photo{position:relative;min-width:0;overflow:hidden;aspect-ratio:5/5.8;border-radius:1.5rem}
-.ltc6-book_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
-.ltc6-book_h2{margin:0;font-size:2.625rem;line-height:1.3;font-weight:300;word-break:keep-all}
-.ltc6-book_steps{display:flex;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;margin:0;padding:0;list-style:none}
-.ltc6-book_step{display:flex;align-items:center;grid-column-gap:.5rem;padding:.3125rem .875rem .3125rem .375rem;border-radius:80rem;background-color:rgba(157,248,255,.28);font-size:.875rem}
-.ltc6-book_step-no{display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background-color:var(--primary--accent);color:var(--neutral--white);font-size:.75rem;font-weight:500}
-.ltc6-book_form{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:.875rem;grid-row-gap:.875rem}
-.ltc6-book_trust{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.75rem;grid-row-gap:.5rem;padding-top:1.25rem;border-top:1px solid rgba(21,23,23,.08);color:var(--neutral--black-60);font-size:.8125rem}
-.ltc6-book_badge{width:auto;height:2.25rem}
 .ltc6-foot{position:relative;padding-top:3rem;padding-bottom:3rem;background-color:#0b3439;color:rgba(255,255,255,.7)}
 .ltc6-foot_row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;grid-column-gap:2rem;grid-row-gap:1.25rem}
 .ltc6-foot_brand{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:1.5rem;grid-row-gap:.75rem}
@@ -224,19 +213,6 @@
 .ltc6-foot_link:hover{color:var(--neutral--white)}
 .ltc6-sticky{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:50;display:none;justify-content:center;pointer-events:none;transition:transform .4s,opacity .4s}
 .ltc6-sticky.is-hidden{transform:translateY(140%);opacity:0}
-.ltc6-book_form-wrap{margin-bottom:0}
-.ltc6-book_field{display:flex;flex-direction:column;grid-row-gap:.375rem;min-width:0}
-.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
-.ltc6-book_label{margin-bottom:0;color:var(--neutral--black-60);font-size:.875rem;line-height:1.4;font-weight:400}
-.ltc6-book_input{width:100%;min-width:0;height:3rem;margin-bottom:0;padding:0 1rem;border:1px solid rgba(21,23,23,.12);border-radius:.75rem;background-color:rgba(255,255,255,.9);color:var(--neutral--black);font-size:1rem;line-height:1.4}
-.ltc6-book_input:focus{border-color:var(--primary--accent);outline:2px solid rgba(0,178,192,.35);outline-offset:0}
-.ltc6-book_consent{display:flex;align-items:flex-start;grid-column-start:1;grid-column-end:-1;grid-column-gap:.5rem;margin-bottom:0;padding-left:0}
-.ltc6-book_check{flex-grow:0;flex-shrink:0;flex-basis:auto;margin:.2rem 0 0 0}
-.ltc6-book_consent-text{margin-bottom:0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5;font-weight:400}
-.ltc6-book_submit{grid-column-start:1;grid-column-end:-1;width:100%;padding:1rem 1.75rem;border-radius:80rem;background-color:var(--primary--accent);color:var(--neutral--white);font-size:1rem;line-height:1;text-align:center;transition:background-color .3s}
-.ltc6-book_submit:hover{background-color:var(--primary--ocean)}
-.ltc6-book_done{padding:1.5rem;border-radius:1rem;background-color:rgba(157,248,255,.28);color:var(--neutral--black);text-align:left}
-.ltc6-book_fail{margin-top:.75rem;padding:.75rem 1rem;border-radius:.75rem;background-color:#ffe9e4;color:#9b2c0e;font-size:.875rem}
 .ltc6_btn-wrap.is-hero{border-radius:80rem;box-shadow:0 18px 36px -18px rgba(0,120,140,.7)}
 .ltc6-product_ai-logo{display:flex;flex-direction:column;align-items:center;grid-row-gap:.875rem}
 .ltc6-product_ai-icon{width:8.5rem}
@@ -248,6 +224,74 @@
 .ltc6-service_img.is-top{object-position:50% 30%}
 .ltc6-service_body{display:flex;flex-direction:column;grid-row-gap:.625rem;padding:1.5rem 1.75rem 2rem}
 .ltc6_btn-wrap.is-sticky{border-radius:80rem;box-shadow:0 16px 32px -14px rgba(0,110,130,.7);pointer-events:auto}
+.ltc6-book_grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;grid-column-gap:4.5rem;grid-row-gap:2.5rem;align-items:start}
+.ltc6-book_intro{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:1.25rem;grid-column-start:1;grid-column-end:2;grid-row-start:1;grid-row-end:2;padding-top:1.5rem}
+.ltc6-book_h2{margin:0;font-size:2.625rem;line-height:1.3;font-weight:300;word-break:keep-all}
+.ltc6-book_lead{max-width:30rem;margin:0;color:var(--neutral--black-60);font-size:1.0625rem;line-height:1.75}
+.ltc6-book_steps{display:grid;grid-template-columns:1fr 1fr 1fr;grid-column-gap:.75rem;align-self:stretch;margin:.75rem 0 0;padding:0;list-style:none}
+.ltc6-book_step{position:relative;display:flex;flex-direction:column;align-items:flex-start;grid-column-gap:0;grid-row-gap:.125rem;min-width:0;padding:0;border-radius:0;background-color:transparent;font-size:1rem}
+.ltc6-book_step-line{position:absolute;top:1rem;left:2.75rem;right:-.375rem;height:1px;background-image:linear-gradient(90deg,rgba(0,178,192,.6),rgba(0,178,192,.12))}
+.ltc6-book_step-no{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;margin-bottom:.625rem;border-radius:50%;background-color:var(--primary--accent);box-shadow:0 0 0 5px rgba(0,178,192,.14);color:var(--neutral--white);font-size:.8125rem;line-height:1;font-weight:500}
+.ltc6-book_step-title{color:var(--neutral--black);font-size:.9375rem;line-height:1.4;font-weight:500}
+.ltc6-book_step-sub{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5}
+.ltc6-book_card{position:relative;z-index:1;display:flex;flex-direction:column;grid-row-gap:1.75rem;min-width:0;grid-column-start:2;grid-column-end:3;grid-row-start:1;grid-row-end:3;margin:0;padding:2.5rem 2.5rem 2rem;border:1px solid rgba(21,23,23,.06);border-radius:1.75rem;background-color:var(--neutral--white);background-image:none;backdrop-filter:none;box-shadow:0 48px 80px -56px rgba(20,33,61,.5),0 12px 24px -20px rgba(20,33,61,.18)}
+.ltc6-book_card-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1rem;grid-row-gap:.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--neutral--line)}
+.ltc6-book_card-title{font-size:1.375rem;line-height:1.3;font-weight:500}
+.ltc6-book_card-note{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5}
+.ltc6-book_req{margin-left:.125rem;color:var(--primary--accent);font-weight:500}
+.ltc6-book_opt{margin-left:.375rem;color:rgba(21,23,23,.42);font-size:.75rem;font-weight:400}
+.ltc6-book_form-wrap{margin-bottom:0}
+.ltc6-book_form{display:flex;flex-direction:column;grid-column-gap:0;grid-row-gap:2rem}
+.ltc6-book_group{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:.875rem;grid-row-gap:1.125rem}
+.ltc6-book_group-title{display:flex;align-items:center;grid-column-start:1;grid-column-end:-1;grid-column-gap:.625rem;color:var(--neutral--black);font-size:1rem;line-height:1.4;font-weight:500}
+.ltc6-book_group-no{display:flex;align-items:center;justify-content:center;height:1.5rem;padding:0 .5rem;border-radius:80rem;background-color:rgba(0,178,192,.1);color:var(--primary--ocean);font-size:.75rem;line-height:1;font-weight:500;letter-spacing:.04em}
+.ltc6-book_field{display:flex;flex-direction:column;grid-row-gap:.5rem;min-width:0}
+.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_label{margin-bottom:0;color:var(--neutral--black);font-size:.875rem;line-height:1.4;font-weight:400}
+.ltc6-book_input{width:100%;min-width:0;height:3rem;margin-bottom:0;padding:0 1rem;border:1px solid rgba(21,23,23,.1);border-radius:.75rem;background-color:var(--neutral--bg-grey);color:var(--neutral--black);font-size:1rem;line-height:1.4;transition:border-color .2s,background-color .2s}
+.ltc6-book_input:hover{border-color:rgba(0,178,192,.45)}
+.ltc6-book_input:focus{border-color:var(--primary--accent);outline:3px solid rgba(0,178,192,.18);outline-offset:0;background-color:var(--neutral--white)}
+.ltc6-book_input.is-select{padding-right:2.5rem;cursor:pointer}
+.ltc6-book_input.is-area{height:auto;min-height:6rem;padding-top:.75rem;padding-bottom:.75rem;resize:vertical}
+.ltc6-book_chips{display:flex;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;grid-column-start:1;grid-column-end:-1}
+.ltc6-book_chips.is-type{display:grid;grid-template-columns:1fr 1fr 1fr 1fr}
+.ltc6-book_chips.is-time{display:grid;grid-template-columns:1fr 1fr 1fr}
+.ltc6-book_chips.is-multi{display:grid;grid-template-columns:1fr 1fr 1fr 1fr}
+.ltc6-book_chip{position:relative;display:flex;align-items:center;justify-content:center;min-height:2.75rem;margin-bottom:0;padding:.5rem .875rem;border:1px solid rgba(21,23,23,.1);border-radius:.75rem;background-color:var(--neutral--bg-grey);color:var(--neutral--black);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.ltc6-book_chip:hover{border-color:rgba(0,178,192,.45)}
+.ltc6-book_chip.is-multi{justify-content:flex-start;min-height:2.5rem;padding:.375rem .75rem;border-radius:80rem}
+.ltc6-book_chip-input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0}
+.ltc6-book_chip-text{display:flex;align-items:center;margin-bottom:0;font-size:.9375rem;line-height:1.3;font-weight:400;white-space:nowrap}
+.ltc6-book_end{display:flex;flex-direction:column;grid-row-gap:1rem;padding-top:1.5rem;border-top:1px solid var(--neutral--line)}
+.ltc6-book_consent{display:flex;align-items:flex-start;grid-column-start:auto;grid-column-end:auto;grid-column-gap:0;margin-bottom:0;padding-left:0}
+.ltc6-book_check{flex-grow:0;flex-shrink:0;flex-basis:auto;width:1rem;height:1rem;margin:.1875rem .625rem 0 0}
+.ltc6-book_consent-text{margin-bottom:0;color:var(--neutral--black-60);font-size:.8125rem;line-height:1.6;font-weight:400}
+.ltc6-book_consent-link{color:var(--primary--ocean);font-size:.8125rem;line-height:1.6;text-decoration:underline}
+.ltc6-book_submit{grid-column-start:auto;grid-column-end:auto;width:100%;height:3.5rem;padding:0 1.75rem;border-radius:80rem;background-color:var(--primary--accent);box-shadow:0 16px 28px -16px rgba(0,140,152,.75);color:var(--neutral--white);font-size:1.0625rem;line-height:1;font-weight:500;letter-spacing:.04em;text-align:center;transition:background-color .3s}
+.ltc6-book_submit:hover{background-color:var(--primary--ocean)}
+.ltc6-book_note{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5;text-align:center}
+.ltc6-book_done{padding:1.5rem;border-radius:1rem;background-color:rgba(157,248,255,.28);color:var(--neutral--black);text-align:left}
+.ltc6-book_fail{margin-top:.75rem;padding:.75rem 1rem;border-radius:.75rem;background-color:#ffe9e4;color:#9b2c0e;font-size:.875rem}
+.ltc6-book_trust{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.875rem;grid-row-gap:.5rem;padding:1rem 1.25rem;border:1px solid rgba(255,255,255,.9);border-radius:1.25rem;background-color:rgba(255,255,255,.72);color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5}
+.ltc6-book_badges{display:flex;align-items:center;grid-column-gap:.5rem}
+.ltc6-book_badge{width:auto;height:2.25rem}
+.ltc6-book_trust-text{flex-grow:1;flex-shrink:1;flex-basis:12rem}
+.ltc6-book_aside{display:flex;flex-direction:column;grid-row-gap:1rem;min-width:0;grid-column-start:1;grid-column-end:2;grid-row-start:2;grid-row-end:3}
+.ltc6-book_photo{position:relative;min-width:0;overflow:hidden;aspect-ratio:16/10;border-radius:1.5rem}
+.ltc6-book_photo-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.ltc6-book_info{display:flex;flex-direction:column;grid-row-gap:1rem;padding:1.5rem 1.5rem 1.375rem;border:1px solid rgba(255,255,255,.9);border-radius:1.5rem;background-color:rgba(255,255,255,.72);box-shadow:0 24px 44px -34px rgba(20,33,61,.35)}
+.ltc6-book_info-title{color:var(--neutral--black);font-size:1.0625rem;line-height:1.4;font-weight:500}
+.ltc6-book_list{display:flex;flex-direction:column;grid-row-gap:.75rem;margin:0;padding:0;list-style:none}
+.ltc6-book_item{display:flex;align-items:flex-start;grid-column-gap:.75rem;color:var(--neutral--black-60);font-size:.9375rem;line-height:1.6}
+.ltc6-book_item-icon{display:flex;align-items:center;justify-content:center;flex-grow:0;flex-shrink:0;flex-basis:auto;width:1.375rem;height:1.375rem;margin-top:.125rem;border-radius:50%;background-color:rgba(0,178,192,.12);color:var(--primary--ocean);font-size:.75rem;line-height:1;font-weight:500}
+.ltc6-book_direct{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;grid-column-gap:1rem;grid-row-gap:.75rem;margin-top:.25rem;padding-top:1.125rem;border-top:1px solid var(--neutral--line)}
+.ltc6-book_direct-text{display:flex;flex-direction:column;grid-row-gap:.125rem}
+.ltc6-book_direct-title{color:var(--neutral--black);font-size:.9375rem;line-height:1.4;font-weight:500}
+.ltc6-book_direct-sub{color:var(--neutral--black-60);font-size:.8125rem;line-height:1.5}
+.ltc6-book_direct-links{display:flex;align-items:center;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem}
+.ltc6-book_direct-tel{padding:.5rem .875rem;border:1px solid rgba(21,23,23,.12);border-radius:80rem;background-color:var(--neutral--white);color:var(--neutral--black);font-size:.875rem;line-height:1;font-weight:500;text-decoration:none;white-space:nowrap}
+.ltc6-book_direct-link{padding:.5rem .25rem;color:var(--primary--ocean);font-size:.875rem;line-height:1;font-weight:500;text-decoration:none;white-space:nowrap}
+.ltc6-book_direct-link:hover{text-decoration:underline}
 @media screen and (max-width:991px){
 .ltc6-product_proof{margin-top:4rem}
 .ltc6-hero_stage{flex-direction:column;justify-content:center;padding:2.5rem 2rem 4rem}
@@ -268,11 +312,14 @@
 .ltc6-service_grid{grid-template-columns:1fr 1fr}
 .ltc6-service_edu{grid-template-columns:1fr}
 .ltc6-service_edu-photo{min-height:18rem}
-.ltc6-book_grid{grid-template-columns:1fr}
-.ltc6-book_photo{aspect-ratio:16/10}
-.ltc6-book_card{margin:-5rem 1.25rem 0}
 .ltc6-hero_orbit{display:none}
 .ltc6-hero_tile{display:none}
+.ltc6-book_grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-row-gap:2rem}
+.ltc6-book_intro{grid-column-start:1;grid-column-end:2;grid-row-start:1;grid-row-end:2;padding-top:0}
+.ltc6-book_card{grid-column-start:1;grid-column-end:2;grid-row-start:2;grid-row-end:3;margin:0}
+.ltc6-book_aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column-gap:1rem;align-items:stretch;grid-column-start:1;grid-column-end:2;grid-row-start:3;grid-row-end:4}
+.ltc6-book_photo{aspect-ratio:auto;min-height:16rem}
+.ltc6-book_trust{grid-column-start:1;grid-column-end:-1}
 }
 @media screen and (max-width:767px){
 .ltc6-product_proof{grid-row-gap:1.75rem;margin-top:3rem}
@@ -294,7 +341,6 @@
 .ltc6-type_pane{border-radius:1.25rem}
 .ltc6-type_switch{display:block;margin-bottom:1rem}
 .ltc6-type_share{border-radius:1.25rem;left:.75rem;right:.75rem;bottom:.75rem;grid-template-columns:5rem 1fr;grid-column-gap:.875rem;padding:.75rem 1rem .75rem .75rem}
-.ltc6-book_card{border-radius:1.25rem;margin:-3rem .5rem 0;padding:1.75rem 1.25rem}
 .ltc6-product_card.is-main{grid-column-start:span 6;grid-column-end:auto}
 .ltc6-product_body{padding:1.25rem 1.125rem 1.5rem}
 .ltc6-product_title{font-size:1.25rem}
@@ -326,12 +372,8 @@
 .ltc6-team_step-title{font-size:1.25rem}
 .ltc6-service_edu-body{padding:1.75rem 1.5rem}
 .ltc6-service_edu-title{font-size:1.5rem}
-.ltc6-book_h2{font-size:1.875rem}
-.ltc6-book_form{grid-template-columns:1fr}
 .ltc6-foot{padding-bottom:6.5rem}
 .ltc6-sticky{display:flex}
-.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
-.ltc6-book_field{grid-column-start:1;grid-column-end:-1}
 /* 手機首屏（v8.7，參考 Dovetail、Twenty、incident.io 等 SaaS 首頁）：導覽列標誌靠左、深色按鈕靠右；文案靠左放在上面（使用機構數標籤、主標、說明、主要按鈕＋看產品介紹）；下面是斜放的真實系統畫面卡片牆，第一屏底部先露出上緣；最後一排三個數字。首屏高度依內容，不再撐滿一屏 */
 .section_ltc6-hero{min-height:0}
 .ltc6-hero_wash{background-image:linear-gradient(180deg,rgba(248,248,248,0) 88%,#f8f8f8 100%),linear-gradient(165deg,#bff3f7 0%,#d7ecff 36%,#e6e0ff 68%,#f3edff 100%)}
@@ -363,15 +405,50 @@
 .ltc6-service_media{height:11rem;padding:1.25rem 1.25rem 0}
 .ltc6-service_body{padding:1.25rem 1.25rem 1.5rem}
 .ltc6-service_edu{border-radius:1.25rem}
+.ltc6-book_grid{grid-row-gap:1.75rem}
+.ltc6-book_intro{grid-row-gap:1rem}
+.ltc6-book_h2{font-size:1.875rem}
+.ltc6-book_lead{font-size:.9375rem;line-height:1.7}
+.ltc6-book_steps{grid-column-gap:.5rem;margin-top:.5rem;padding:1rem .875rem;border:1px solid rgba(255,255,255,.9);border-radius:1rem;background-color:rgba(255,255,255,.6)}
+.ltc6-book_step-line{left:2.375rem;top:.8125rem}
+.ltc6-book_step-no{width:1.625rem;height:1.625rem;margin-bottom:.5rem;box-shadow:0 0 0 4px rgba(0,178,192,.14);font-size:.75rem}
+.ltc6-book_step-title{font-size:.875rem}
+.ltc6-book_step-sub{font-size:.75rem;line-height:1.45}
+.ltc6-book_card{grid-row-gap:1.5rem;margin:0;padding:1.5rem 1.125rem 1.25rem;border-radius:1.25rem}
+.ltc6-book_card-head{padding-bottom:1rem}
+.ltc6-book_card-title{font-size:1.1875rem}
+.ltc6-book_card-note{font-size:.75rem}
+.ltc6-book_form{grid-row-gap:1.75rem}
+.ltc6-book_group{grid-column-gap:.625rem;grid-row-gap:1rem}
+.ltc6-book_field{grid-column-start:auto;grid-column-end:auto}
+.ltc6-book_field.is-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_group-title{font-size:.9375rem}
+.ltc6-book_chips.is-type{grid-template-columns:1fr 1fr}
+.ltc6-book_chips.is-multi{grid-template-columns:1fr 1fr}
+.ltc6-book_chip{min-height:2.75rem;padding-right:.5rem;padding-left:.5rem}
+.ltc6-book_chip.is-multi{padding-right:.625rem;padding-left:.75rem}
+.ltc6-book_chip-text{font-size:.875rem}
+.ltc6-book_input{padding-right:.875rem;padding-left:.875rem}
+.ltc6-book_input.is-select{padding-right:2.25rem}
+.ltc6-book_end{padding-top:1.25rem}
+.ltc6-book_trust{padding:.875rem 1rem}
+.ltc6-book_badge{height:2rem}
+.ltc6-book_aside{display:flex;flex-direction:column;grid-row-gap:.875rem}
+.ltc6-book_photo{aspect-ratio:16/9;min-height:0;border-radius:1.25rem}
+.ltc6-book_info{padding:1.25rem 1.125rem;border-radius:1.25rem}
+.ltc6-book_direct-links{flex-grow:1;justify-content:space-between}
 }
 @media screen and (max-width:479px){
 .ltc6-hero_h1{font-size:3rem}
+.ltc6-book_field.is-tiny-full{grid-column-start:1;grid-column-end:-1}
+.ltc6-book_steps{padding-right:.625rem;padding-left:.625rem}
+.ltc6-book_chip-text{font-size:.8125rem}
 }
 </style>
 
 <style>
 /* B. Webflow 頁面自訂程式碼（Head）原文 */
-/* 智齡 v8.7 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
+/* 智齡 v8.8 通用落地頁：進場動畫、keyframes 與 Webflow class 做不到的樣式（只作用於本頁） */
 /* 不要在 html 加 scroll-behavior:smooth：全站 Lenis 已處理平滑捲動與錨點，ScrollTrigger 也會把 smooth 寫回 html，捲動會延遲約 1 秒 */
 [data-reveal]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].is-in{opacity:1;transform:none}
@@ -516,6 +593,21 @@
 .ltc6-service_edu-numbers .stats-numbers{font-size:1.875rem;line-height:1}
 .ltc6-service_edu-numbers .stats-unit{font-size:.8125rem}
 }
+/* v8.8 預約表單：選項膠囊的選取狀態與記號、下拉箭頭、placeholder 顏色（Webflow class 做不到 :has、偽元素與 appearance） */
+.ltc6-book_chip::before,.ltc6-book_chip::after,.ltc6-book_consent::before,.ltc6-book_consent::after{content:none;display:none}
+.ltc6-book_chip-text::before{content:"";flex:none;width:.875rem;height:.875rem;margin-right:.5rem;border:1.5px solid rgba(21,23,23,.28);border-radius:50%;background-color:#fff;background-position:50% 50%;background-repeat:no-repeat;background-size:100%;transition:background-color .2s,border-color .2s,box-shadow .2s}
+.ltc6-book_chip.is-multi .ltc6-book_chip-text::before{border-radius:.25rem}
+.ltc6-book_chip.is-plain .ltc6-book_chip-text::before{display:none}
+.ltc6-book_chip:has(input:checked){border-color:var(--primary--accent);background-color:rgba(0,178,192,.09);color:var(--primary--ocean)}
+.ltc6-book_chip:has(input:checked) .ltc6-book_chip-text{font-weight:500}
+.ltc6-book_chip:has(input:checked) .ltc6-book_chip-text::before{border-color:var(--primary--accent);background-color:var(--primary--accent);box-shadow:inset 0 0 0 2.5px #fff}
+.ltc6-book_chip.is-multi:has(input:checked) .ltc6-book_chip-text::before{box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ltc6-book_chip:has(input:focus-visible){outline:2px solid rgba(0,178,192,.55);outline-offset:2px}
+.ltc6-book_input.is-select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23151717' stroke-opacity='.5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:.75rem}
+.ltc6-book_input.is-select:has(option[value=""]:checked){color:rgba(21,23,23,.4)}
+.ltc6-book_input.is-select option{color:var(--neutral--black)}
+.ltc6-book_input::placeholder{color:rgba(21,23,23,.38)}
+.ltc6-book_check{accent-color:var(--primary--accent)}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 [data-reveal]{opacity:1;transform:none}
@@ -898,24 +990,85 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
   </div></div>
 </section>
 
-<!-- ============ 06 預約展示 ============ -->
+<!-- ============ 06 預約展示（v8.8：欄位依官網 contact 與合作表單補齊，分三組；手機單欄重排） ============ -->
 <section id="book-demo" class="section_ltc6-book" data-ltc-hide-sticky>
   <div class="padding-global padding-section-large"><div class="container-large">
     <div class="ltc6-book_grid">
-      <div class="ltc6-book_photo" data-reveal><img class="ltc6-book_photo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f11_%E5%A4%A7%E5%9E%8B%E6%95%B4%E5%90%88.webp" alt="智齡顧問與機構主管一起討論導入規劃" loading="lazy"></div>
-      <div class="ltc6-book_card" data-reveal>
+      <div class="ltc6-book_intro" data-reveal>
         <div class="ltc6-book_tag"><div class="section_tag"><div class="text-size-tiny">預約展示</div></div></div>
         <h2 class="ltc6-book_h2">預約一場展示<br><span class="gradient-headline">看看能省下多少時間</span></h2>
-        <ol class="ltc6-book_steps"><li class="ltc6-book_step"><div class="ltc6-book_step-no">1</div>留下資料</li><li class="ltc6-book_step"><div class="ltc6-book_step-no">2</div>顧問了解機構流程</li><li class="ltc6-book_step"><div class="ltc6-book_step-no">3</div>安排系統展示</li></ol>
-        <!--WF:FORM--><div class="ltc6-book_form-wrap w-form"><form id="ltc-demo-form" class="ltc6-book_form" onsubmit="return false">
-          <div class="ltc6-book_field is-full"><label for="org-type" class="ltc6-book_label">機構類型</label><select id="org-type" name="機構類型" required class="ltc6-book_input w-select"><option value="">請選擇機構類型</option><option value="住宿型機構">住宿型機構</option><option value="日間照顧中心">日間照顧中心</option><option value="居家服務單位">居家服務單位</option><option value="其他">其他</option></select></div>
-          <div class="ltc6-book_field is-full"><label for="org-name" class="ltc6-book_label">機構名稱</label><input id="org-name" class="ltc6-book_input w-input" placeholder="例：○○護理之家" required></div>
-          <div class="ltc6-book_field"><label for="contact-name" class="ltc6-book_label">聯絡人</label><input id="contact-name" class="ltc6-book_input w-input" placeholder="你的稱呼" required></div>
-          <div class="ltc6-book_field"><label for="contact-phone" class="ltc6-book_label">聯絡電話</label><input id="contact-phone" class="ltc6-book_input w-input" type="tel" placeholder="手機或市話" required></div>
-          <label class="ltc6-book_consent w-checkbox"><input id="privacy-consent" type="checkbox" required class="ltc6-book_check w-checkbox-input"><span class="ltc6-book_consent-text w-form-label">我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。</span></label>
-          <input type="submit" class="ltc6-book_submit w-button" value="送出預約">
-        </form></div><!--/WF:FORM-->
-        <div class="ltc6-book_trust"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6ab0cdb6ca5f528a582cf986_jubo-cert-iso-27001-slate-v3.webp" alt="ISO/IEC 27001"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6ab0cdb6fce834217f61d177_jubo-cert-iso-27701-slate-v3.webp" alt="ISO/IEC 27701"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6af471398e5b13707f905cc1_jubo-cert-iso-29191-slate-v3.webp" alt="ISO/IEC 29191"><div>資訊安全與個資管理通過國際驗證</div></div>
+        <p class="ltc6-book_lead">告訴我們機構的狀況，顧問會先了解你的照護流程，再依機構類型安排系統展示。</p>
+        <ol class="ltc6-book_steps">
+          <li class="ltc6-book_step"><div class="ltc6-book_step-line"></div><div class="ltc6-book_step-no">1</div><div class="ltc6-book_step-title">留下資料</div><div class="ltc6-book_step-sub">約 1 分鐘</div></li>
+          <li class="ltc6-book_step"><div class="ltc6-book_step-line"></div><div class="ltc6-book_step-no">2</div><div class="ltc6-book_step-title">顧問來電</div><div class="ltc6-book_step-sub">了解機構流程</div></li>
+          <li class="ltc6-book_step"><div class="ltc6-book_step-no">3</div><div class="ltc6-book_step-title">系統展示</div><div class="ltc6-book_step-sub">依機構類型安排</div></li>
+        </ol>
+      </div>
+      <div class="ltc6-book_card" data-reveal>
+        <div class="ltc6-book_card-head"><div class="ltc6-book_card-title">預約資料</div><div class="ltc6-book_card-note"><span class="ltc6-book_req">*</span> 為必填，約 1 分鐘完成</div></div>
+        <!--WF:FORM--><div class="ltc6-book_form-wrap w-form"><form id="ltc-demo-form" name="通用落地頁｜預約系統展示" class="ltc6-book_form" onsubmit="return false">
+          <div class="ltc6-book_group">
+            <div class="ltc6-book_group-title"><div class="ltc6-book_group-no">01</div>機構資訊</div>
+            <div class="ltc6-book_field is-full" role="radiogroup" aria-labelledby="org-type-label"><div id="org-type-label" class="ltc6-book_label">機構類型<span class="ltc6-book_req">*</span></div>
+              <div class="ltc6-book_chips is-type">
+                <label class="ltc6-book_chip w-radio"><input type="radio" name="機構類型" id="org-type-1" value="住宿型機構" required class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="org-type-1">住宿型機構</span></label>
+                <label class="ltc6-book_chip w-radio"><input type="radio" name="機構類型" id="org-type-2" value="日間照顧中心" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="org-type-2">日照中心</span></label>
+                <label class="ltc6-book_chip w-radio"><input type="radio" name="機構類型" id="org-type-3" value="居家服務單位" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="org-type-3">居服單位</span></label>
+                <label class="ltc6-book_chip w-radio"><input type="radio" name="機構類型" id="org-type-4" value="其他" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="org-type-4">其他</span></label>
+              </div></div>
+            <div class="ltc6-book_field is-full"><label for="org-name" class="ltc6-book_label">機構名稱<span class="ltc6-book_req">*</span></label><input id="org-name" name="機構名稱" class="ltc6-book_input w-input" maxlength="256" placeholder="例：○○護理之家" autocomplete="organization" required></div>
+            <div class="ltc6-book_field"><label for="org-city" class="ltc6-book_label">所在縣市<span class="ltc6-book_req">*</span></label><select id="org-city" name="所在縣市" required class="ltc6-book_input is-select w-select"><option value="">請選擇</option><option value="基隆市">基隆市</option><option value="台北市">台北市</option><option value="新北市">新北市</option><option value="桃園市">桃園市</option><option value="新竹市">新竹市</option><option value="新竹縣">新竹縣</option><option value="苗栗縣">苗栗縣</option><option value="台中市">台中市</option><option value="彰化縣">彰化縣</option><option value="南投縣">南投縣</option><option value="雲林縣">雲林縣</option><option value="嘉義市">嘉義市</option><option value="嘉義縣">嘉義縣</option><option value="台南市">台南市</option><option value="高雄市">高雄市</option><option value="屏東縣">屏東縣</option><option value="宜蘭縣">宜蘭縣</option><option value="花蓮縣">花蓮縣</option><option value="台東縣">台東縣</option><option value="澎湖縣">澎湖縣</option><option value="金門縣">金門縣</option><option value="連江縣">連江縣</option></select></div>
+            <div class="ltc6-book_field"><label for="org-size" class="ltc6-book_label">床數／人數<span class="ltc6-book_opt">選填</span></label><select id="org-size" name="機構規模" class="ltc6-book_input is-select w-select"><option value="">請選擇</option><option value="49 以下">49 以下</option><option value="50–99">50–99</option><option value="100–199">100–199</option><option value="200 以上">200 以上</option><option value="多據點／集團">多據點／集團</option></select></div>
+          </div>
+          <div class="ltc6-book_group">
+            <div class="ltc6-book_group-title"><div class="ltc6-book_group-no">02</div>聯絡方式</div>
+            <div class="ltc6-book_field"><label for="contact-name" class="ltc6-book_label">聯絡人<span class="ltc6-book_req">*</span></label><input id="contact-name" name="聯絡人" class="ltc6-book_input w-input" maxlength="256" placeholder="你的稱呼" autocomplete="name" required></div>
+            <div class="ltc6-book_field"><label for="contact-title" class="ltc6-book_label">職稱<span class="ltc6-book_opt">選填</span></label><input id="contact-title" name="職稱" class="ltc6-book_input w-input" maxlength="256" placeholder="例：主任" autocomplete="organization-title"></div>
+            <div class="ltc6-book_field is-tiny-full"><label for="contact-phone" class="ltc6-book_label">聯絡電話<span class="ltc6-book_req">*</span></label><input id="contact-phone" name="聯絡電話" class="ltc6-book_input w-input" type="tel" maxlength="256" placeholder="手機或市話" autocomplete="tel" required></div>
+            <div class="ltc6-book_field is-tiny-full"><label for="contact-email" class="ltc6-book_label">電子郵件<span class="ltc6-book_opt">選填</span></label><input id="contact-email" name="電子郵件" class="ltc6-book_input w-input" type="email" maxlength="256" placeholder="name@example.com" autocomplete="email"></div>
+            <div class="ltc6-book_field is-full" role="radiogroup" aria-labelledby="contact-time-label"><div id="contact-time-label" class="ltc6-book_label">方便來電的時段<span class="ltc6-book_opt">選填</span></div>
+              <div class="ltc6-book_chips is-time">
+                <label class="ltc6-book_chip is-plain w-radio"><input type="radio" name="方便聯絡時段" id="contact-time-1" value="平日上午" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="contact-time-1">平日上午</span></label>
+                <label class="ltc6-book_chip is-plain w-radio"><input type="radio" name="方便聯絡時段" id="contact-time-2" value="平日下午" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="contact-time-2">平日下午</span></label>
+                <label class="ltc6-book_chip is-plain w-radio"><input type="radio" name="方便聯絡時段" id="contact-time-3" value="都可以" class="ltc6-book_chip-input w-radio-input"><span class="ltc6-book_chip-text w-form-label" for="contact-time-3">都可以</span></label>
+              </div></div>
+          </div>
+          <div class="ltc6-book_group">
+            <div class="ltc6-book_group-title"><div class="ltc6-book_group-no">03</div>想先了解什麼<span class="ltc6-book_opt">選填，可複選</span></div>
+            <div class="ltc6-book_chips is-multi">
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：照護紀錄" id="want-1" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-1">照護紀錄</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：Jubo AI" id="want-2" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-2">Jubo AI</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：行動 App" id="want-3" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-3">行動 App</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：家屬 LINE" id="want-4" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-4">家屬 LINE</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：IoT 量測" id="want-5" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-5">IoT 量測</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：評鑑準備" id="want-6" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-6">評鑑準備</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：居服派班" id="want-7" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-7">居服派班</span></label>
+              <label class="ltc6-book_chip is-multi w-checkbox"><input type="checkbox" name="想了解：教育課程" id="want-8" class="ltc6-book_chip-input w-checkbox-input"><span class="ltc6-book_chip-text w-form-label" for="want-8">教育課程</span></label>
+            </div>
+            <div class="ltc6-book_field is-full"><label for="contact-note" class="ltc6-book_label">其他想先讓顧問知道的事<span class="ltc6-book_opt">選填</span></label><textarea id="contact-note" name="其他需求" maxlength="5000" class="ltc6-book_input is-area w-input" placeholder="例：目前用紙本交班、明年要評鑑、想串接血壓計"></textarea></div>
+          </div>
+          <div class="ltc6-book_end">
+            <label class="ltc6-book_consent w-checkbox"><input id="privacy-consent" name="個資同意" type="checkbox" required class="ltc6-book_check w-checkbox-input"><span class="ltc6-book_consent-text w-form-label" for="privacy-consent">我同意智齡科技依<a href="/privacy" class="ltc6-book_consent-link" target="_blank">隱私權政策</a>蒐集並使用以上資料，用於聯繫系統展示。</span></label>
+            <input type="submit" data-wait="送出中…" class="ltc6-book_submit w-button" value="送出預約">
+            <div class="ltc6-book_note">送出後，顧問會先打電話確認你的需求與展示時間。</div>
+          </div>
+        </form><div class="ltc6-book_done w-form-done" role="status" tabindex="-1"><div>已收到你的預約資料。</div></div><div class="ltc6-book_fail w-form-fail" role="alert"><div>送出未成功，請稍後再試。</div></div></div><!--/WF:FORM-->
+      </div>
+      <div class="ltc6-book_aside" data-reveal>
+        <div class="ltc6-book_photo"><img class="ltc6-book_photo-img" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6a4364f151250af4c2fe0f11_%E5%A4%A7%E5%9E%8B%E6%95%B4%E5%90%88.webp" alt="智齡顧問與機構主管一起討論導入規劃" loading="lazy"></div>
+        <div class="ltc6-book_info">
+          <div class="ltc6-book_info-title">展示時會帶你看</div>
+          <ul class="ltc6-book_list">
+            <li class="ltc6-book_item"><div class="ltc6-book_item-icon">✓</div><div>用你的機構類型，操作真實的系統畫面</div></li>
+            <li class="ltc6-book_item"><div class="ltc6-book_item-icon">✓</div><div>AI 交班、IoT 量測與家屬 LINE 怎麼串在一起</div></li>
+            <li class="ltc6-book_item"><div class="ltc6-book_item-icon">✓</div><div>導入流程、教育訓練與專屬顧問怎麼安排</div></li>
+          </ul>
+          <div class="ltc6-book_direct">
+            <div class="ltc6-book_direct-text"><div class="ltc6-book_direct-title">想直接聊聊？</div><div class="ltc6-book_direct-sub">可以來電，或找你所在區域的客戶經理</div></div>
+            <div class="ltc6-book_direct-links"><a href="tel:+886255686435" class="ltc6-book_direct-tel">(02) 5568-6435</a><a href="/contact" class="ltc6-book_direct-link">各區客戶經理 →</a></div>
+          </div>
+        </div>
+        <div class="ltc6-book_trust"><div class="ltc6-book_badges"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6ab0cdb6ca5f528a582cf986_jubo-cert-iso-27001-slate-v3.webp" alt="ISO/IEC 27001"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6ab0cdb6fce834217f61d177_jubo-cert-iso-27701-slate-v3.webp" alt="ISO/IEC 27701"><img class="ltc6-book_badge" src="https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6af471398e5b13707f905cc1_jubo-cert-iso-29191-slate-v3.webp" alt="ISO/IEC 29191"></div><div class="ltc6-book_trust-text">資訊安全與個資管理通過國際驗證</div></div>
       </div>
     </div>
   </div></div>
@@ -949,6 +1102,9 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
     <tr><td>教育平台 70+／100+／4.6 萬</td><td>05</td><td>/resources/education</td><td>數字會隨時間更新；v8.3 拿掉 6.3 千，改用官網 Stats 元件；卓越教育平台 logo 是佔位，待取得正式檔</td></tr>
     <tr><td>手機首屏產品畫面</td><td>首屏（手機）</td><td>正式站產品頁既有素材：Hi 居服 APP「今天班表」（ProductPage-UI-hiapp，asset 6a3cdfb1e0fdd27ee9a6a37d）、家屬 LINE 血壓趨勢卡（ProductPage-UI-familyline-residential，asset 6af52b0a82e1b1efb1d5c0e2），用 CSS 從原圖裁出手機與小卡</td><td>v8.4 新增；畫面日期是 2022-03-25，若要換成新畫面需要新的直式截圖</td></tr>
     <tr><td>系統畫面 System-UI-02、Jubo AI 標誌</td><td>01</td><td>系統畫面是正式站首頁既有素材；Jubo AI 標誌是 N.Copilot 品牌檔的幾何圖形（n-copilot-mark，Terris 指定），下方「Jubo AI」字樣用正式站 Jubo 字標向量加上漸層「AI」</td><td>已公開（字樣組法待確認）</td></tr>
+    <tr><td>預約表單欄位（v8.8）</td><td>06</td><td>2026-12-15 讀取：/contact 合作表單（姓氏、名字、公司名稱、職稱、電子郵件、電話、合作內容）、/contact 住宿・日照依區域分給 5 位客戶經理、居服導向 Microsoft Forms、Jubo Japan 表單、三三分享會表單（「得知管道：…」勾選欄位命名）</td><td class="is-warn">新增所在縣市（必填，給業務分區）、床數／人數、職稱、電子郵件、方便來電時段、想了解的功能（8 個「想了解：…」勾選）、其他需求；欄位多寡請業務確認</td></tr>
+    <tr><td>代表號 (02) 5568-6435、各區客戶經理連結</td><td>06</td><td>/contact 台北研發總部電話與客戶經理區塊</td><td class="is-warn">請確認廣告頁要不要放電話與 /contact 連結（會讓訪客離開本頁）</td></tr>
+    <tr><td>隱私權政策連結</td><td>06</td><td>/privacy（正式站頁尾）</td><td>同意文字加上連結，新分頁開啟</td></tr>
   </table>
 </aside>
 
@@ -958,7 +1114,7 @@ body{background-color:var(--neutral--bg-grey);overflow-x:hidden}
 
 <script>
 /* C. Webflow 頁面自訂程式碼（Footer）原文 */
-/* 智齡 v8.5 通用落地頁：進場、市佔環、機構類型分頁、表單帶入、手機 sticky（數字卡由官網 Stats 元件與 Flowbase countup 處理） */
+/* 智齡 v8.8 通用落地頁：進場、市佔環、機構類型分頁、表單帶入、手機 sticky（數字卡由官網 Stats 元件與 Flowbase countup 處理） */
 (function(){
 var d=document,W=window;
 var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -999,8 +1155,8 @@ qa('[data-ltc-tabs]').forEach(function(root){
   set(0);
 });
 
-/* 分頁裡的預約按鈕：自動帶入表單的機構類型 */
-qa('[data-ltc-org]').forEach(function(w){w.addEventListener('click',function(){var s=d.getElementById('org-type'),v=w.getAttribute('data-ltc-org');if(!s)return;qa('option',s).forEach(function(o){if((o.value||o.textContent).trim()===v)s.value=o.value||o.textContent})})});
+/* 分頁裡的預約按鈕：自動勾選表單的機構類型（v8.8 改成選項膠囊） */
+qa('[data-ltc-org]').forEach(function(w){w.addEventListener('click',function(){var v=w.getAttribute('data-ltc-org');qa('#ltc-demo-form input[name="機構類型"]').forEach(function(r){if(r.value===v)r.checked=true})})});
 
 /* 手機 sticky：首屏與表單可見、輸入聚焦或 Cookie 橫幅顯示時隱藏 */
 var sticky=d.querySelector('[data-ltc-sticky]'),vis={},focus=false;

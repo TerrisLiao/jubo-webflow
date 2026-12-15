@@ -1,8 +1,9 @@
 # 現況
 
-- 文件更新日期：2026-12-14
+- 文件更新日期：2026-12-15
 - 採用版本：v8.7（含 v8.5 的改動），已套用到 v6 建立的同一個 Draft 頁，2026-12-14 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`；套用時的小修正在本次 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
 - staging 是 v8.7（2026-12-14 09:14:37 UTC，Terris 授權：「okay go staging」；同輪先在 09:10:04 UTC 發布一次，修正按鈕空格後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。
+- v8.8 預覽（2026-12-15，只在本機預覽，未套用 Webflow、未發布）：重做 06 預約表單，欄位依官網表單補齊並分三組，手機版重排。見下方「v8.8 預覽」。Designer 與 staging 仍是 v8.7。
 
 ## Webflow 頁面
 
@@ -13,6 +14,65 @@
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
 - 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。這次嘗試刪除，被工作環境的權限檢查擋下，沒有刪；待 Terris 同意後刪除，或在 Designer 的 Interactions 面板手動刪除。
+
+## v8.8 預覽：預約表單（2026-12-15，未套用）
+
+Terris 看 v8.7 staging 的表單後回饋：「最後的表單我覺得內容不夠豐富 幫我檢查一下contact 我們都是留什麼資訊 然後再重新調整 同時手機版的頁面這個表格設計不良 不太好看 請你重新過查」。只改本機預覽，Webflow 沒有動。
+
+### 官網現在收的資訊（2026-12-15 讀取）
+
+- `/contact`：先選機構類型。居服單位導向 Microsoft Forms（「立即預約居服展示」；沙箱連不到 forms.cloud.microsoft，欄位未讀到）。住宿・日照依所在區域列出 5 位客戶經理（北北基桃、台北宜花東離島、竹苗中、彰投雲嘉、南高屏），附 Email、手機、LINE。頁面下方的「聯絡表單」是合作表單（`data-ga-form-type="partnership"`）：姓氏、名字、公司名稱、職稱、電子郵件、電話號碼、合作內容，全部必填。
+- 服務據點：台北研發總部 (02) 5568-6435、info@jubo.health；台南辦公室；北美與國際業務信箱。
+- Webflow 表單清單（`list_forms`，170 筆，多數是每頁的 Cookie 偏好表單）：
+  - 本頁「通用落地頁｜預約系統展示」：機構類型、機構名稱、聯絡人、聯絡電話、個資同意。
+  - 「三三分享會簡報索取」：機構名稱、姓名、職稱、Email、電話、建議或提問；多選欄位命名成「得知管道：…」。
+  - Jubo Japan 表單：公司名稱、姓名、電子郵件、電話（選填）、詢問內容。
+- 首頁、三個 solutions 頁、產品頁、Jubo AI、生態圈、教育、教學報名、公司頁都沒有預約表單（只有 Cookie 表單）。
+
+### 新表單欄位
+
+| 組 | 欄位（name） | 型態 | 必填 | 理由 |
+|---|---|---|---|---|
+| 01 機構資訊 | 機構類型 | 4 個選項膠囊（radio），值沿用原本的住宿型機構／日間照顧中心／居家服務單位／其他，畫面顯示住宿型機構／日照中心／居服單位／其他 | 是 | 原有欄位；/contact 依機構類型分流 |
+| | 機構名稱 | 文字 | 是 | 原有欄位 |
+| | 所在縣市 | 下拉，22 縣市 | 是 | /contact 依區域分給客戶經理 |
+| | 機構規模（標示「床數／人數」） | 下拉：49 以下、50–99、100–199、200 以上、多據點／集團 | 否 | 業務評估規模 |
+| 02 聯絡方式 | 聯絡人 | 文字 | 是 | 原有欄位 |
+| | 職稱 | 文字 | 否 | 合作表單、三三分享會表單都有 |
+| | 聯絡電話 | tel | 是 | 原有欄位；顧問先打電話 |
+| | 電子郵件 | email | 否 | 合作表單有；廣告頁先不設必填 |
+| | 方便聯絡時段 | 3 個選項膠囊：平日上午、平日下午、都可以 | 否 | 顧問回電用 |
+| 03 想先了解什麼 | 想了解：照護紀錄／Jubo AI／行動 App／家屬 LINE／IoT 量測／評鑑準備／居服派班／教育課程 | 8 個勾選膠囊 | 否 | 對應頁面 01、02、05 的內容；命名沿用三三分享會的「主題：…」 |
+| | 其他需求 | 多行文字 | 否 | 合作表單的「合作內容」 |
+| — | 個資同意 | 勾選 | 是 | 原有欄位；文字加上 `/privacy` 連結（新分頁） |
+
+### 版面
+
+- 桌機：左欄是標籤、標題、說明（「告訴我們機構的狀況…」）、三步驟（留下資料／顧問來電／系統展示，數字圓點加連接線）、照片、「展示時會帶你看」三點與「想直接聊聊？」（代表號與各區客戶經理連結）、ISO 標章；右欄是白色表單卡，標題「預約資料」與「* 為必填，約 1 分鐘完成」，三組欄位、同意、送出鈕與「送出後，顧問會先打電話確認你的需求與展示時間。」
+- 平板：單欄，介紹 → 表單 → 照片與說明兩欄並排 → 標章。
+- 手機：單欄，介紹與步驟（步驟放進半透明卡）→ 表單 → 照片 → 說明與聯絡 → 標章。機構類型 2×2，時段 3 格，想了解 2 欄；縣市／床數、聯絡人／職稱兩欄；電話與 Email 在 ≤479 改成單欄。輸入框字級 16px（iOS 不會放大）。v8.7 的照片疊卡片做法拿掉。
+- 選項膠囊選取後變青綠框與淡底，單選有圓點、多選有勾；鍵盤可用方向鍵切換，有焦點框。下拉改自訂箭頭，未選時字色變淡。
+- 成功／失敗訊息加 `role="status"`／`role="alert"`（全站無障礙稽核列的問題，本頁先做）。
+
+### 程式碼
+
+- class：沿用 `ltc6-book_*` 的 grid、card、h2、steps、step、step-no、form、field、label、input、consent、check、submit、done、fail、trust、badge、photo；新增 intro、lead、step-line、step-title、step-sub、card-head、card-title、card-note、req、opt、group、group-title、group-no、chips（is-type、is-time、is-multi）、chip（is-multi、is-plain）、chip-input、chip-text、end、note、consent-link、badges、trust-text、aside、info、info-title、list、item、item-icon、direct、direct-text、direct-title、direct-sub、direct-links、direct-tel、direct-link；input 加 is-select、is-area，field 加 is-tiny-full。
+- 正式站 shared CSS 裡仍存著 v8 這些 class 的舊值（例如 card 的 `margin-left:-7rem`、玻璃背景，step 的膠囊底色，手機 field 全寬）。新 CSS 明寫了要蓋掉的屬性（margin、background-image、backdrop-filter、padding、border、grid-column 等）；套用 Webflow 時也要逐一確認舊值被覆寫。
+- head 加約 2.3 KB（選項膠囊選取狀態與記號、下拉箭頭、placeholder 顏色、取消 `.w-checkbox` 的 ::before／::after），版本註解改 v8.8。
+- footer：分頁按鈕帶入改成勾選機構類型的 radio（原本是設定下拉），版本註解改 v8.8。
+
+### 驗證（本機預覽，Playwright）
+
+- 1440、820、iPhone 13、iPhone SE：沒有橫向溢出，選項文字沒有被截。
+- iPhone 13 互動：點「預約日照系統展示」後機構類型勾在日間照顧中心；點選項膠囊可切換；空白送出時擋在機構名稱、所在縣市、聯絡人、聯絡電話、個資同意與機構類型；方向鍵可在機構類型間移動並有焦點框；表單可見時手機 sticky 隱藏。
+- 沒有測 Webflow 實際送出（預覽 `onsubmit="return false"`）。
+
+### 套用到 Webflow 前要處理
+
+- staging 現在的聯絡人、聯絡電話 placeholder 是 Webflow 預設的「Example Text」，機構名稱沒有 placeholder（`list_forms` 也讀到「Example Text」）；v8.8 套用時一併設定。
+- 選項膠囊需要 Webflow 的 Radio／Checkbox 表單元素；先確認 MCP 能建立並設定 name、value、required。做不到時機構類型退回下拉。
+- 新欄位會讓這份表單的提交資料多出欄位；通知信與後續處理名單要請業務確認。
+- 需要 Terris 確認後再套用；發布 staging 仍要另外授權。
 
 ## v8.5–v8.7 異動（2026-12-14）
 
@@ -305,7 +365,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 「真人專屬顧問」服務卡仍用 /contact 的顧問諮詢圖，看起來是 AI 生成，待 Terris 提供真實團隊照片後替換。
 - 每月線上講座卡用三三分享會 EP23 封面，上面印有日期，正式上線前換成不帶日期的主視覺。
 - 創辦人引言原句有逗號，改成兩行後的斷句需要確認。
-- 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（文字中沒有連結），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
+- 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（v8.7 文字中沒有連結；v8.8 預覽把「隱私權政策」連到 `/privacy`），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
 - 見證（v8.3 起 3 則）只放機構與職稱，不放姓名與頭像；出處見 v8 預覽的審稿附註。要放頭像需要機構提供照片與同意。
 - v8.3「真人專屬顧問」照片：Terris 指定 /internship 戴耳機麥克風的顧問照，但素材檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成（v7 時 Terris 說過 /contact 的 AI 顧問圖「是假的」）。需要確認這張是真人照片，或接受用在廣告頁。
 - v8.7 手機首屏卡片牆用的是官網既有的系統畫面與 UI Card（見 v8.5–v8.7 異動），裡面有示意的住民與數值；ProductPage-UI-01 是家屬 LINE 畫面。投放前需要確認這些畫面可以用在廣告頁，或換成較新的截圖。（v8.4 用的 2022-03-25 Hi 居服 APP 畫面已經拿掉。）
@@ -315,3 +375,4 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。
 - v8 01 的示意內容：Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）、v8.5 App 與安心寶的通知小卡文字都是示意，不是真實畫面。投放前需要確認可以這樣呈現。（v8 的 IoT 量測面板 v8.5 已經拿掉。）
 - 舊頁的三個 IX3（`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed`）仍在，刪除被工作環境的權限檢查擋下，待 Terris 同意或在 Designer 手動刪除。
+- v8.8 表單欄位與必填（見「v8.8 預覽」）：所在縣市設必填、Email 選填、多選 8 項，需要業務確認；也要確認廣告頁放代表號 (02) 5568-6435 與 `/contact` 客戶經理連結（訪客可能離開本頁）。
