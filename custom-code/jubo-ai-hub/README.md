@@ -26,6 +26,7 @@ Jubo AI 的總覽頁。2026-12-15 依 Terris 看過 Draft 後的回饋再改一�
 | `frames.py` | 把 Blender 算好、`grade.py` 調過色的 PNG 轉成頁面要載入的影格（WebP）與靜態圖。產物不進 repo。 |
 | `grade.py` | 配色：把算好的 PNG 的色相重新對應（OKLab），不必重算 3D。`python3 grade.py <配色> <png 資料夾> <輸出資料夾> [第一格 最後一格]`。 |
 | `webflow-assets.json` | 影格與靜態圖傳到 Webflow Assets 之後的清單：每一段每一格的檔案 id、靜態圖與標誌的網址。`build.py --manifest` 讀它。 |
+| `orb-frames.js` | 上面那份清單裡 `motion.js` 需要的部分（`window.JUBO_AI_ORB`），由 `build.py --manifest --frames-js` 產生，**不要手改**。頁面從 jsDelivr 載入它，排在 `motion.js` 前面。 |
 | `features.json` | CMS「AI 功能」的種子資料，也是本機預覽模擬 Collection List 的來源。Webflow 上以 CMS 為準。 |
 | `build.py` | 把新段落和已發布原頁的段落組成本機預覽，並做 class 與內容檢查；另產出 head、footer、IX3、CMS 欄位值，以及寫進 Designer 用的段落與樣式（`webflow.json`）。 |
 | `orb.js`、`orb-demo.html` | 同一顆球的即時 WebGL 版（Three.js shader）。**這一版頁面沒有用它**，保留作為需要即時互動時的替代方案。 |
@@ -107,8 +108,10 @@ python3 custom-code/jubo-ai-hub/frames.py <graded> <media>
 影格、靜態圖與標誌放在 Webflow Assets 的根目錄，檔名 `jubo-ai-orb-loop-<段>-0000.webp`…、`jubo-ai-orb-loop-<狀態>.webp`、`jubo-ai-mark.svg`。
 Webflow 會在每個檔名前加上各自的 id，網址無法用編號推出來，所以：
 
-- `webflow-assets.json` 記下每一段每一格的 id；`build.py --manifest webflow-assets.json` 會把靜態圖與標誌換成 Webflow 的網址，
-  並在頁尾程式碼最前面放一行 `window.JUBO_AI_ORB={base,name,clips,files}`。
+- `webflow-assets.json` 記下每一段每一格的 id；`build.py --manifest webflow-assets.json` 會把靜態圖與標誌換成 Webflow 的網址。
+- 影格清單（`window.JUBO_AI_ORB={base,name,clips,files}`）放在 repo 的 `orb-frames.js`，和 `motion.js` 一樣由 jsDelivr 以固定 commit＋SRI 提供。
+  這樣 Webflow 的頁尾程式碼只有兩個 `<script>`，不必把四百多個 id 手動貼進 Designer；重算影格後改 repo、換 commit 即可。
+  本機預覽（沒有 `--cdn`）則把同一份清單直接寫在頁尾。
 - `motion.js` 有這份清單時用 `base + id + '_' + name + 段 + '-' + 編號.webp` 組出網址；沒有時用 `data-hub-frames`（本機預覽的 `media/<段>/`）。
 - **Webflow 會用檔案內容去重**：上傳一個內容跟既有檔案完全相同的檔，不會多一個檔，而是回傳既有的那一個
   （id 與網址上的檔名不變，只有 Assets 面板顯示的名稱改成新的）。`burst` 的 44 格跟前一版影片的第 172–215 格逐位元組相同，
@@ -196,7 +199,8 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 - `--media` 會把影格、靜態圖與標誌複製到預覽檔旁邊的 `media/`。不給 `--media` 時頁面只有靜態版面。
 - `build.py` 的檢查：自訂 class 都有樣式、重用的站上 class 確實存在於站上樣式表、每個元素最多 4 個 class、combo 都有定義。
 - IX3 由預覽內的模擬器用站上的 GSAP 播放，不是 Webflow 的執行環境。
-- `--cdn <已推送的 commit>` 產出 Webflow 頁尾用的載入碼：jsDelivr 固定在該 commit，並附 SRI。
+- `--cdn <已推送的 commit>` 產出 Webflow 頁尾用的載入碼：jsDelivr 固定在該 commit，並附 SRI（有 `--manifest` 時是 `orb-frames.js` 與 `motion.js` 兩個）。
+- `--manifest webflow-assets.json --frames-js` 重新產生 `orb-frames.js`。影格重傳後的順序：更新 `webflow-assets.json` → `--frames-js` → commit、push → 用新的 commit 跑 `--cdn` → 把 `footer.html` 貼到 Draft。`--cdn` 會檢查該 commit 裡的 `orb-frames.js` 和清單一致，不一致就停下來。
 - `--manifest webflow-assets.json` 產出「影格在 Webflow Assets」的版本。Draft 上貼的就是 `--manifest webflow-assets.json --cdn <commit>` 的 `head.html` 與 `footer.html`。
 - `head.html` 的最後一段「帶變數的漸層」是 `build.py` 從 `page.css` 產生的（原因見下一節），不要手改；要改就改 `page.css`。
 - 驗收腳本自己開一個本機 HTTP 伺服器來開預覽（要讀回 canvas 的像素），分六項：桌機六幕與球位、照時間播放（循環 4 秒後回到同一張圖、畫面更新間隔、
@@ -216,7 +220,7 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 - **匯入後要手動補的**：`<img>` 要另外指定 Asset（匯入時只是外部網址）；元素的 `id` 不能用屬性設，要用「DOM id」設定。
 - **原頁的十個圖示**：同一批 HtmlEmbed，從前一版的玻璃卡搬到這一版的玻璃卡上。
 - **停用的段落**：產品目錄、最新進展用元素的「顯示」設定關掉（發布時不會輸出），位置不動；Terris 要開時在 Designer 把顯示打開，並把 `build.py` 的 `FLOW` 加回去重建程式碼。
-- **頁面程式碼**：head 貼 `head.html`、footer 貼 `footer.html`（都來自 `--manifest … --cdn <commit>` 的輸出）。改 `motion.js` 之後要 commit、push，重建並更新頁尾的 commit 與 integrity。
+- **頁面程式碼**：head 貼 `head.html`、footer 貼 `footer.html`（都來自 `--manifest … --cdn <commit>` 的輸出）。改 `motion.js` 或 `orb-frames.js` 之後要 commit、push，重建並更新頁尾的 commit 與 integrity（兩個 `<script>` 用同一個 commit）。
 - **IX3**：首屏進場（`i-aaaf8f07`）兩步：標誌（`[data-ix-intro="logo"]`）、標題逐行（`[data-ix-intro="title"]`）。另外兩個頁面互動（標題逐行、柔和浮現）只有停用的段落在用。
 
 ## 發布前要一起處理的事

@@ -214,3 +214,4 @@ Terris 在 Designer 看過 Draft 後的回饋（語音輸入的英文，原文�
 | 原頁的 Jubo AI Suite 與 N-Copilot 兩段留在影片段之後 | 實作決定（Claude），待 Terris 確認 | 回饋只點名產品清單、最新進展與比較段 | — |
 | 四段循環共用同一個相位、每段 4 秒 96 格；換幕時交叉淡化 | 實作決定（Claude） | 任何時候切換，泡泡都在同一個位置與大小，不會跳 | 一條 12 秒的連續影片 |
 | 回答幕開頭的光芒（`burst`）沿用前一版影片的第 172–215 格 | 實作決定（Claude） | 這 44 格已經是 Jubo 青，內容沒變。Webflow 以內容去重，上傳時直接回到原有的 44 個檔（網址檔名不變、面板顯示名稱變了） | 重算一段 |
+| 影格清單放進 repo 的 `orb-frames.js`，和 `motion.js` 一樣由 jsDelivr 以固定 commit＋SRI 提供；Webflow 頁尾只放兩個 `<script>` | 實作決定（Claude） | 四段循環加光芒段共 428 個 Asset id（約 11,000 字元）。手動貼進 Designer 容易出錯，也不好維護；清單進 repo 後有版本紀錄，重算影格只要改 repo、換 commit | 把 id 清單直接寫在 Webflow 的頁尾程式碼（前一版 227 個 id 的做法） |

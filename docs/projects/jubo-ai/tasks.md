@@ -4,7 +4,7 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
-| P0 | **沉浸式循環版：依 Terris 2026-12-15 的回饋改 Draft `/ai/jubo-ai-v2`** | Claude | 球改為四段循環、首屏只留標誌與標題並隱藏導覽列、一句話＋四個標籤、比較幕、思考模式打字、產品清單與最新進展隱藏；逐項讀回；未 Publish | 進行中 2026-12-15：Draft 的結構、樣式與 IX3 已改並讀回；影格還在算與上傳，頁面程式碼尚未更換。見 [現況](current-state.md) 與 [決策](decisions.md)；未發布 |
+| P0 | **沉浸式循環版：依 Terris 2026-12-15 的回饋改 Draft `/ai/jubo-ai-v2`** | Claude | 球改為四段循環、首屏只留標誌與標題並隱藏導覽列、一句話＋四個標籤、比較幕、思考模式打字、產品清單與最新進展隱藏；逐項讀回；未 Publish | 進行中 2026-12-15：Draft 的結構、樣式與 IX3 已改並讀回；頁面程式碼已換成新版；影格還有兩段在算與上傳，清單是過渡版。見 [現況](current-state.md) 與 [決策](decisions.md)；未發布 |
 | P0 | 確認這一版裡 Claude 自己做的判斷 | Terris | 各幕的小標要不要也拿掉；原頁的 Jubo AI Suite 與 N-Copilot 兩段要不要留；開場白「Jubo AI 為簡單而生／少一點文書，多一點照護。」與四個標籤、比較幕的用字 | 待 Terris 回覆 |
 | P1 | 產品清單與最新進展內容齊了之後重新開啟 | Terris／未認領 | 在 Designer 把兩段的顯示打開；CMS 11 筆經產品線確認；把三張思考過程小圖換成新的 `jubo-ai-orb-loop-*-s` | 待辦；兩段目前設為隱藏，元素、Collection List 與綁定都留著 |
 | P0 | 選定球與動畫的配色 | Terris | 六組擇一（A Jubo 青／B 官網青藍紫／C 青＋粉／D 珍珠白／E 晨光／F 淡紫），或指出要調的地方 | 完成 2026-12-15：**A Jubo 青**（Terris：「The current color in the draft is perfect」） |

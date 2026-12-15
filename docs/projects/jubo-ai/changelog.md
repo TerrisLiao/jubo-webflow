@@ -223,5 +223,6 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - `tools/verify-jubo-ai-hub.js` 依新版重寫成六個步驟。
 - Webflow Draft `/ai/jubo-ai-v2`（Designer，未 Publish），到目前為止：用 HTML 匯入寫入新的影片段（六幕）並逐一讀回（197 個元素的 class、屬性、錨點與文字和原始碼一致）；十個原頁圖示搬到新的卡片上；前一版的影片段移除；產品清單與最新進展設為隱藏；原比較段移進 legacy archive，錨點改為 `ai-why-legacy`；新增 15 個樣式、更新 `.jubo-ai-hub_statement`；首屏進場的 IX3 `i-aaaf8f07` 改成標誌與標題兩步。
 - Webflow Assets，到目前為止：上傳標誌、待機循環 96 格與靜態圖；光芒段 44 格上傳時被 Webflow 以內容去重，回到前一版的同一批檔（面板顯示名稱因此被改成 `jubo-ai-orb-loop-burst-*`）。142 個檔從 CDN 抓回，MD5 與本機相同。
-- **還在進行**：讀取、思考、產出三段循環的算圖與上傳；更新 `webflow-assets.json`；把 Draft 的 head／footer 程式碼換成新版；用正式影格跑完整驗收。完成後補記在這一段。
+- 影格清單改放 repo 的 `orb-frames.js`（`build.py --manifest --frames-js` 產生），Webflow 頁尾只放 `orb-frames.js` 與 `motion.js` 兩個固定 commit＋SRI 的 `<script>`。Draft 的 head 與 footer 已換成新版並讀回（footer 固定在 `9e5bf66`，影格清單是只有待機與思考兩段的過渡版）。
+- **還在進行**：讀取與產出兩段循環的上傳與算圖；更新 `webflow-assets.json` 與 `orb-frames.js`；用正式影格跑完整驗收。完成後補記在這一段。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有變更；沒有建立 Assets 資料夾；沒有刪除任何 Asset。

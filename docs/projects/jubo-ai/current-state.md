@@ -1,14 +1,14 @@
 # 現況
 
 - 文件更新：2026-12-15（Asia/Taipei）。
-- **現行：Jubo AI 頁沉浸式循環版，「Jubo 青」配色定案（2026-12-15 進行中：Draft 的結構與樣式已改，頁面程式碼與球的影格還沒換完；未發布）**。Terris 在 Designer 看過前一版後回饋：配色很好；球的動畫卡頓、捲動逐格不自然，改成進到某一幕就循環；首屏只留 Jubo AI 標誌與標題並先隱藏導覽列；文字精簡；產品清單與最新進展先收起來；比較移進影片段。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- **現行：Jubo AI 頁沉浸式循環版，「Jubo 青」配色定案（2026-12-15 進行中：Draft 的結構、樣式與頁面程式碼已換成新版，球的影格還有兩段沒上完；未發布）**。Terris 在 Designer 看過前一版後回饋：配色很好；球的動畫卡頓、捲動逐格不自然，改成進到某一幕就循環；首屏只留 Jubo AI 標誌與標題並先隱藏導覽列；文字精簡；產品清單與最新進展先收起來；比較移進影片段。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；頁面原始碼、算圖腳本、驗收腳本與文件已推送；未開 PR。**`webflow-assets.json` 還是前一版的清單**，新影格上傳完才會更新。影格與靜態圖是建置產物，不在 repo |
+| Git | 分支 `claude/inspiring-cori-j63698`；頁面原始碼、算圖腳本、驗收腳本與文件已推送；未開 PR。**`webflow-assets.json` 還是前一版的清單**，新影格全部上傳完才會更新；`orb-frames.js` 目前是過渡版（只有待機與思考兩段）。影格與靜態圖是建置產物，不在 repo |
 | 本機預覽 | 進行中。用暫代影格的預覽跑過 `tools/verify-jubo-ai-hub.js` 六個步驟中的五個（桌機六幕、每一幕的時間表、段落順序與文案、平板手機、減少動態與無 JavaScript），都通過；**循環接縫與播放節奏那一步還沒跑**，要等正式影格算完 |
-| Webflow Assets | 進行中。已上傳並比對 MD5：標誌 `jubo-ai-mark.svg`、待機循環 96 格、待機靜態圖、光芒段 44 格（沿用前一版的檔）。讀取、思考、產出三段循環還在算，尚未上傳 |
-| Webflow Designer | Draft `/ai/jubo-ai-v2` **處於中間狀態**：影片段已換成六幕的新版（197 個元素讀回與原始碼一致），產品清單與最新進展設為隱藏，原比較段移到 legacy archive，15 個新樣式與首屏進場的 IX3 已寫入並讀回。**head／footer 程式碼還是前一版（捲動逐格）的**，要等影格上傳完才換；在那之前 Draft 的預覽不會正常播放。**畫布沒有人目視過** |
+| Webflow Assets | 進行中。已上傳並比對 MD5（240 個檔）：標誌 `jubo-ai-mark.svg`、待機與思考兩段循環各 96 格、兩段的靜態圖、光芒段 44 格（沿用前一版的檔）。讀取那一段正在上傳，產出那一段還在算 |
+| Webflow Designer | Draft `/ai/jubo-ai-v2` **處於中間狀態**：影片段已換成六幕的新版（197 個元素讀回與原始碼一致），產品清單與最新進展設為隱藏，原比較段移到 legacy archive，15 個新樣式與首屏進場的 IX3 已寫入並讀回。head 已換成新版（讀回與建置輸出相同）；footer 已換成兩個固定在 commit `9e5bf66` 的 `<script>`（`orb-frames.js`、`motion.js`，附 SRI）。**影格清單是過渡版**：資料那一幕的球暫時播待機循環，最後一幕停在思考的環，等另外兩段上傳後更新。**畫布沒有人目視過** |
 | Webflow CMS | 未變更：「AI 功能」11 筆，全部 Draft |
 | staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
 
