@@ -6,7 +6,7 @@
 
 /* ---------- 影片段：舞台與天空 ---------- */
 .section_ai-hub-film{position:relative;}
-.section_ai-hub-products{position:relative;padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--large);}
+.section_ai-hub-products{position:relative;padding-bottom:var(--desktop-spacer--large);}
 .section_ai-hub-updates{position:relative;}
 .jubo-ai-hub_stage{position:relative;display:flex;flex-direction:column;overflow:clip;}
 .jubo-ai-hub_sky{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-color:var(--neutral--white);overflow:clip;pointer-events:none;}
@@ -67,7 +67,6 @@
 /* ---------- 場景底部：步驟列 ---------- */
 .jubo-ai-hub_foot{display:none;flex-direction:column;align-items:center;grid-row-gap:.75rem;}
 .jubo-ai-hub_foot.is-open{display:flex;grid-row-gap:var(--desktop-spacer--xsmall);}
-.jubo-ai-hub_foot-text{max-width:36rem;margin-bottom:0;color:var(--neutral--black-60);font-size:1.125rem;line-height:1.6;}
 .jubo-ai-hub_tabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;grid-column-gap:.25rem;grid-row-gap:.25rem;padding:.25rem;border:1px solid var(--neutral--white);border-radius:50px;background-color:var(--neutral--white-30);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);}
 .jubo-ai-hub_tab{padding:.375rem 1rem;border-radius:50px;color:var(--neutral--black-60);font-size:.875rem;line-height:1.5;white-space:nowrap;transition:background-color .4s,color .4s,box-shadow .4s;}
 .jubo-ai-hub_tab.is-current{background-color:var(--neutral--white);box-shadow:0 0 8px rgba(8,72,78,.08);color:var(--neutral--black);}
@@ -149,7 +148,6 @@
   .jubo-ai-hub_counter-num{font-size:6rem;}
   .jubo-ai-hub_counter-unit{font-size:1.75rem;}
   .jubo-ai-hub_card{border-radius:1.25rem;}
-  .jubo-ai-hub_foot-text{font-size:1rem;}
   .jubo-ai-hub_explorer{border-radius:var(--mobile-spacer--regular);}
   .jubo-ai-hub_explorer-bar{flex-direction:column;align-items:flex-start;padding:.75rem;}
   .jubo-ai-hub_filter{padding:.375rem .875rem;font-size:.875rem;}

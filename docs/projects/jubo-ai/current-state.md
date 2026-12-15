@@ -1,32 +1,34 @@
 # 現況
 
 - 文件更新：2026-12-15（Asia/Taipei）。
-- **現行：Jubo AI 頁重做（2026-12-15，本機預覽，待 Terris 確認）**。Terris 退回 2026-12-14 的 Hub，要求符合官網規範、保留原頁全部內容，並參考 contentarchitecture.dev 的走讀敘事。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- **現行：Jubo AI 頁影片敘事版（2026-12-15，本機預覽，待 Terris 確認）**。Terris 看過走讀版後要求換方向：這一頁要跟以往不一樣，回到「Quiet」草稿的質感，搭配玻璃與漸層、更雕琢的思考球，以及 seasats／varsity 那種影片式敘事。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；新版頁面原始碼、驗收腳本與文件已推送；未開 PR |
+| Git | 分支 `claude/inspiring-cori-j63698`；影片敘事版的頁面原始碼、驗收腳本與文件已推送；未開 PR。影格與靜態圖是建置產物，不在 repo |
 | 本機預覽 | 完成；`tools/verify-jubo-ai-hub.js` 通過（見下） |
 | Webflow Designer | **未更新**。Draft `/ai/jubo-ai-v2` 仍是被退回的 Hub，頁尾仍載入 `motion.js@9593db8` |
 | Webflow CMS | 未變更：「AI 功能」11 筆，全部 Draft |
 | staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
 
-- 頁面順序：首屏（左文右圖，右側是同心資料環；桌機往下捲時資料環展開並潛入核心）→ 我們收集哪些資料（30 億筆計數＋五類資料逐列出現，桌機釘選）→ 資料變成什麼（001–005 五種能力，各自標出對應產品）→ 實際有哪些產品（CMS 總覽，依產品線篩選；選一項顯示「讀取的資料 → Jubo AI → 產出／人員確認」）→ 原頁的 Jubo AI Suite、N-Copilot、「同樣是 AI，Jubo 特別在哪？」→ 最新進展（CMS）→ 原頁 CTA → Footer。
-- 視覺：全站的淺色漸層底與既有 class（`section_tag`、`gradient-headline`、`cta-button`、`category-tag`、`section-header_wrapper` 等）；沒有深色滿版區塊。參考站的深色段落改用淺色，是否例外待 Terris 決定。
-- 內容：原頁四段直接沿用已發布的元素；首屏、資料、能力三段的文字取自原頁。`build.py` 檢查原頁文字沒有遺漏。沒有寫「自家訓練」。
-- 驗收（本機預覽，2026-12-15）：`tools/verify-jubo-ai-hub.js` 全部通過——1440×900（段落順序、原頁文字、潛入、計數 00→30、11 項產品與五種篩選、思考三步驟、能力標籤跳轉、章節導覽）、1920×1080／1366×657／1024×768（釘選、首屏與資料段不超出畫面）、820×1180／390×844／360×640（一般捲動、無水平捲動、計數播放一次、手風琴）、減少動態、無 JavaScript。
-- **還沒驗證的**：Webflow 上的任何呈現（還沒寫進 Designer）；Collection List 的實際輸出；IX3 在 Webflow 的播放；`clamp()` 字級能否存進 Webflow 樣式；真機效能（預覽是軟體繪製）。
-- 預覽的限制：導覽列、頁尾、站上 CSS 與原頁四段取自已發布頁面的原始碼；兩個 Collection List 由種子資料模擬；IX3 由預覽內的模擬器播放。
+- 頁面順序：影片段（桌機釘住，五個場景：首屏 → 開場白逐字亮起 → 我們收集哪些資料 → 資料變成什麼 → 產出交給人員確認）→ 「實際有哪些產品」：官網的段落標題加玻璃面板裡的 CMS 產品目錄 → 原頁的 Jubo AI Suite、N-Copilot、「同樣是 AI，Jubo 特別在哪？」→ 最新進展（CMS）→ 原頁 CTA → Footer。內容順序與走讀版相同，視覺與動態全部換掉。
+- 視覺：置中、一屏一個訊息（Quiet 草稿的排版）；淡紫到淡藍的漸層天空（站上的 gradient 變數疊在白底上）；毛玻璃卡、標籤與步驟列；沒有深色區塊。字體、按鈕、標籤、漸層標題仍是官網的。
+- 思考球：採用 Blender 算好的影片，取 227 格轉成 WebP 影格序列（合計約 1.7 MB），畫在 2D canvas 上，捲動進度決定播到哪一格：待機 → 讀取（線條波紋）→ 思考（扭轉的環）→ 產出（迸發後收成品牌四芒星）。不捲動時球仍會自己流動。即時 WebGL 版 `orb.js` 這一版沒有用。
+- 手機、平板、減少動態、沒有 JavaScript：五個場景由上到下排開。手機與平板每個場景的球各自播放自己那一段影格；減少動態與沒有 JavaScript 時是靜態圖。
+- 內容：原頁四段直接沿用已發布的元素；影片段的文字取自原頁。`build.py` 檢查原頁文字沒有遺漏。沒有寫「自家訓練」。
+- 驗收（本機預覽，2026-12-15）：`tools/verify-jubo-ai-hub.js` 十項全過：1440×900（釘選、227 格全部載入、段落順序、原頁內容、五個場景一次只顯示一個且球落在位置上、開場白逐字亮起、計數 00→30、卡片與步驟列、11 項產品與篩選、思考過程、能力標籤連到目錄、原頁四段、無錯誤）；1920×1080、1366×680、1024×768、1280×720（釘選、五個場景都放得下）；820×1180、390×844、360×640（由上到下排開、無水平溢出、十張卡與完整開場白可見、每個場景的球各自播放、篩選與手風琴）；減少動態（不釘選、不載入影格、四張靜態圖、計數顯示 30、沒有動畫在跑）；沒有 JavaScript（內容都在標記裡）。
+- **還沒驗證的**：Webflow 上的任何呈現（還沒寫進 Designer）；Collection List 的實際輸出；IX3 在 Webflow 的播放；`clamp()` 字級與 `backdrop-filter` 能否存進 Webflow 樣式；影格在真實網路上的載入時間；真機與 Safari 的效能（預覽是在雲端的無頭 Chromium 上跑，軟體繪製）；2 倍螢幕上球的銳利度（影格是 960×720）。
+- 預覽的限制：導覽列、頁尾、站上 CSS 與原頁四段取自已發布頁面的原始碼；兩個 Collection List 由種子資料模擬；IX3 由預覽內的模擬器播放；影格從磁碟讀取。
 - 既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬手機上，Jubo AI Suite 段只有約 96px 高、分頁內容沒有顯示；新版沿用同一段，手機上也一樣。未動共用 class，已列入待辦。
-- **Terris 看過截圖後的新方向（2026-12-15）**：這一頁要跟以往的頁面不一樣；回到「Quiet」草稿（原型 v6）的質感，搭配玻璃與漸層；思考球的動畫要更雕琢；敘事參考 seasats.com/#heavyfish 與 varsity.vc 的影片式敘述；先研究它們的程式碼，並在 Mobbin 找更多 motion graphic。另附四張參考圖（磨砂玻璃卡疊在柔焦影像上、柔和光球「Analysing your insights…」、Verba AI 提示卡、三個狀態分頁的動態卡）。**研究進行中，下一版尚未開始製作；上面這一版的內容順序會沿用，視覺與動態會換。**
-- 待確認：各產品線確認 11 筆功能；「自家訓練」可對外說到哪；新版做好後再請 Terris 確認是否進 Designer。
+- 待 Terris 決定：這個方向對不對（整體淡紫色調、置中排版、球用捲動逐格播放）；影格放 Webflow Assets 還是 repo；確認後才進 Designer。
+- 其他待確認：各產品線確認 11 筆功能；「自家訓練」可對外說到哪。
 
 ## 標誌動畫與動畫技能（2026-12-15，只在 Git）
 
 - `custom-code/brand/jubo-ai/logo-motion.*`：把星芒標誌拆成上翼、下翼、負形星芒、四角星與字標逐字，做成進場、待機、思考、回答四個狀態。示範頁 `logo-motion.html`。字標暫用 N.Copilot。**沒有放進任何 Webflow 頁面。**
 - `.claude/skills/` 新增 5 個第三方動畫技能與自寫的 `motion-jubo-context`（見 `ATTRIBUTION.md`）。
 - Terris 不喜歡上面的平面向量標誌動畫。改用 Blender 算圖做出玻璃泡泡思考球（12 秒）與標誌收尾段（4 秒），來源 `custom-code/brand/jubo-ai/blender/`；另有可即時互動的 WebGL 版 `custom-code/jubo-ai-hub/orb.js`。兩者都只在本機，待 Terris 回饋。
-- 新版頁面（Quiet 質感＋玻璃與漸層＋思考球＋影片式敘事）：參考研究完成、思考球有兩個版本，**頁面的段落與版面尚未動工**；`custom-code/jubo-ai-hub/` 的 `sections.html`、`page.css`、`motion.js` 仍是走讀版。
+- 新版頁面（影片敘事版）已做成本機預覽，用的是 Blender 版的影格；見本頁最上方。
 
 ## 前一版：Jubo AI Hub（2026-12-14，已於 2026-12-15 由 Terris 退回；Draft 上仍是這一版）
 

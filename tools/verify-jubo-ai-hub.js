@@ -89,7 +89,7 @@ const stage = (page, bubble) => page.evaluate(B => {
     const dom = await page.evaluate(() => ({
       order: [...document.querySelectorAll('.all-sections-wrapper > *')].map(e => e.id || e.className.split(' ')[0]),
       text: document.querySelector('.all-sections-wrapper').textContent, h1: document.querySelectorAll('h1').length,
-      tags: [...document.querySelectorAll('.section_ai-hub-film [data-hub-scene]:not([data-hub-scene="hero"]) .section_tag')].map(e => e.textContent.trim()),
+      tags: [...document.querySelectorAll('.section_ai-hub-film [data-hub-scene]:not([data-hub-scene="hero"]) .section_tag, .section_ai-hub-products .section_tag')].map(e => e.textContent.trim()),
       scenes: [...document.querySelectorAll('[data-hub-scene]')].map(e => e.dataset.hubScene),
       products: document.querySelectorAll('.jubo-ai-hub_product').length,
       updates: [...document.querySelectorAll('.section_ai-hub-updates .w-dyn-item')].filter(e => e.offsetParent).length,
@@ -240,6 +240,9 @@ const stage = (page, bubble) => page.evaluate(B => {
     const { page, context, errors } = await open(browser, 1440, 900, { reduced: true });
     const s = await html(page);
     assert(s.mode === 'flow' && s.loaded === 0, `reduced motion should not pin or load frames (mode ${s.mode}, loaded ${s.loaded})`);
+    // The stills below the fold are lazy: bring each one into view before counting the loaded ones.
+    for (const el of await page.locator('.jubo-ai-hub_still').all()) { await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(250); }
+    await page.waitForFunction(() => [...document.querySelectorAll('.jubo-ai-hub_still')].every(e => e.complete), null, { timeout: 8000 }).catch(() => {});
     const st = await page.evaluate(() => ({
       live: document.querySelectorAll('[data-hub-live]').length, count: document.querySelector('[data-hub-count]').textContent.trim(),
       stills: [...document.querySelectorAll('.jubo-ai-hub_still')].filter(e => e.complete && e.naturalWidth > 0 && getComputedStyle(e).visibility === 'visible').length,

@@ -32,8 +32,8 @@ all-sections-wrapper
 │  ├ statement   原頁首屏的說明段落，逐字亮起；彙整／分析／提醒／追蹤四個標籤；球縮小上移
 │  ├ data        #ai-data       我們收集哪些資料：30 億筆計數＋五類資料的玻璃卡逐張出現；球「讀取」（線條波紋）
 │  ├ think       #ai-abilities  資料變成什麼：五種能力的玻璃卡逐張出現，各自標出對應的產品；球「思考」（扭轉的環）
-│  └ answer      實際有哪些產品：球迸發、收成品牌四芒星；讀取的資料 → 產出 → 人員確認
-├ section_ai-hub-products    新｜#ai-products   玻璃面板裡的 CMS 產品目錄：依產品線篩選；選一項看「讀取的資料 → 球 → 產出／人員確認」
+│  └ answer      產出：球迸發、收成品牌四芒星；一句話＋「讀取的資料 → 產出 → 人員確認」三個步驟
+├ section_ai-hub-products    新｜#ai-products   實際有哪些產品：官網的段落標題（做進產品裡的 Jubo AI）＋玻璃面板裡的 CMS 產品目錄，依產品線篩選；選一項看「讀取的資料 → 球 → 產出／人員確認」
 ├ section_tab                原｜#ai-suite      Jubo AI Suite
 ├ section_product-features   原｜#ai-copilot    N-Copilot
 ├ section_product-features   原｜#ai-why        同樣是 AI，Jubo 特別在哪？

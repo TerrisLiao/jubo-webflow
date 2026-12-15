@@ -19,8 +19,7 @@
 .jubo-ai-hub_sky.is-fade{-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
 .jubo-ai-hub_card-icon .icon-embed-large{width:100%;height:100%}
 .jubo-ai-hub_card-chips:empty{display:none}
-.jubo-ai-hub_foot-text,.jubo-ai-hub_statement,.jubo-ai-hub_side-lead{text-wrap:balance}
-.jubo-ai-hub_statement{text-wrap:pretty}
+.jubo-ai-hub_statement,.jubo-ai-hub_side-lead{text-wrap:balance}
 
 /* 天空上一層很淡的顆粒，讓大片的淡色漸層不會出現一圈一圈的色階。 */
 .jubo-ai-hub_sky::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
@@ -77,7 +76,8 @@
 [data-hub-mode="pin"] .jubo-ai-hub_tab{cursor:pointer}
 [data-hub-mode="pin"] .jubo-ai-hub_scene-mid{flex:1;min-height:0;grid-column-gap:clamp(1.5rem,3vw,4rem)}
 [data-hub-mode="pin"] .jubo-ai-hub_center{grid-row-gap:1rem}
-[data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="statement"]{justify-content:center;grid-row-gap:5vh}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="statement"],[data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="answer"]{justify-content:center;grid-row-gap:5vh}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="answer"] .jubo-ai-hub_slot{width:min(44vh,34vw);height:min(44vh,34vw)}
 [data-hub-mode="pin"] .jubo-ai-hub_statement{font-size:clamp(1.25rem,min(2.3vw,4.4vh),2.4rem)}
 [data-hub-mode="pin"] .jubo-ai-hub_counter-num{font-size:clamp(4.5rem,15vh,8.5rem)}
 /* 玻璃卡在釘住時疊成一張，捲到哪一步就換哪一張。 */
@@ -90,7 +90,6 @@
  [data-hub-mode="pin"] .jubo-ai-hub_card{padding:1.125rem}
  [data-hub-mode="pin"] .jubo-ai-hub_card-icon{width:2.75rem;height:2.75rem}
  [data-hub-mode="pin"] .jubo-ai-hub_side-lead{font-size:1.25rem}
- [data-hub-mode="pin"] .jubo-ai-hub_foot-text{font-size:1rem}
 }
 
 /* ---------- 產品目錄。沒有 JS：每個產品的說明直接排在名稱下方。有 JS（data-hub-enhanced）：桌機左側清單＋右側說明；平板以下點一下展開。 ---------- */
