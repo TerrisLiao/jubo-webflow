@@ -2,9 +2,9 @@
 
 | 優先級 | 工作 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|
-| P0 | Terris 審 v8.8 預約表單預覽：欄位分兩組（機構資訊、聯絡方式）、選項膠囊、7 個資安與隱私認證標章、桌機兩欄、手機單欄重排 | 回覆核可或修改意見 | 待審；2026-12-15 已依回饋拿掉第三組「想先了解什麼」、放上資安頁的認證標章；本機預覽 [preview/v8-preview.html](preview/v8-preview.html)，截圖已交付；Webflow 未改 |
-| P0 | 業務確認表單欄位：所在縣市必填、Email 選填、床數／人數選項、方便來電時段；以及頁面放代表號與 /contact 連結 | 業務回覆 | 待確認；欄位來源見 current-state「v8.8 預覽」 |
-| P1 | v8.8 套用到 Draft 頁：建立選項膠囊（Radio）、換上 7 個認證標章、補 placeholder（staging 現在是 Example Text）、覆寫舊樣式值、更新 head／footer | Terris 核可；發布 staging 另需授權 | 未開始 |
+| P0 | Terris 在 staging 審 v8.8 預約表單：欄位分兩組（機構資訊、聯絡方式）、選項膠囊、7 個資安與隱私認證標章、桌機兩欄、手機單欄重排 | 回覆核可或修改意見 | 待審；2026-12-15 依回饋拿掉第三組「想先了解什麼」、放上資安頁的認證標章、拿掉所在縣市；Designer 已套用，staging 已發布（02:20:09 UTC），連結與截圖已交付 |
+| P0 | 業務確認表單欄位：Email 選填、床數／人數選項、方便來電時段，提交資料多出的欄位與通知信；以及頁面放代表號與 /contact 連結 | 業務回覆 | 待確認；欄位來源見 current-state「v8.8：預約表單」 |
+| — | v8.8 套用到 Draft 頁並發布 staging：選項膠囊（Radio）、7 個認證標章、placeholder、覆寫舊樣式值、head／footer | Terris 授權 | 已完成（2026-12-15）：Terris 授權「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」。僅 webflow.io，頁面已恢復 Draft；第一次發布（02:18:11 UTC）後發現 5 個文字欄位 label 的 for 是空的，補上後同輪重發（02:20:09 UTC），curl 與 Playwright 讀回通過 |
 | P0 | Terris 審 v8.7（含 v8.5）：手機首屏文案在上、真實系統畫面卡片牆在下與三個數字；Jubo AI 方格動畫；IoT 卡（logo 方格、40+ 家、查看 IoT 設備列表按鈕）；App／安心寶通知小卡；機構類型官網切換鈕；手機數字卡與 02～04 間距 | 回覆核可或修改意見 | 待審；Designer 已套用、staging 已發布（2026-12-14 09:14:37 UTC）；staging 手機截圖已交付。2026-12-15 Terris 回饋表單內容不夠、手機表單不好看 → v8.8 預覽 |
 | — | 發布 v8.7 到 staging | Terris 明確授權 | 已完成（2026-12-14）：Terris 授權「okay go staging」。僅 webflow.io，頁面已恢復 Draft；第一次發布（09:10:04）後發現 IoT 按鈕空格不見，改成不換行空格後同輪重發（09:14:37），Playwright 讀回通過 |
 | P0 | 確認 IoT 卡露出 8 家合作廠商 logo 與「40+ 家」寫法 | 負責人確認廠商同意、家數正確 | 待確認；logo 取自官網 IoT 合作夥伴頁，清單見 current-state |

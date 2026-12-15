@@ -1,23 +1,23 @@
 # 現況
 
 - 文件更新日期：2026-12-15
-- 採用版本：v8.7（含 v8.5 的改動），已套用到 v6 建立的同一個 Draft 頁，2026-12-14 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`；套用時的小修正在本次 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
-- staging 是 v8.7（2026-12-14 09:14:37 UTC，Terris 授權：「okay go staging」；同輪先在 09:10:04 UTC 發布一次，修正按鈕空格後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。
-- v8.8 預覽（2026-12-15，只在本機預覽，未套用 Webflow、未發布）：重做 06 預約表單，欄位依官網表單補齊並分兩組（Terris 說「03 可以先不用製作」，第三組已拿掉），放上資安頁的 7 個認證標章，手機版重排。見下方「v8.8 預覽」。Designer 與 staging 仍是 v8.7。
+- 採用版本：v8.8（v8.7 加上重做的 06 預約表單），已套用到 v6 建立的同一個 Draft 頁，2026-12-15 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`，拿掉所在縣市與套用紀錄在其後的 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
+- staging 是 v8.8（2026-12-15 02:20:09 UTC，Terris 授權：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」，「放不到」視為「放到」的筆誤；同輪先在 02:18:11 UTC 發布一次，補上欄位標籤的 `for` 後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。前一次 staging 是 v8.7（2026-12-14 09:14:37 UTC，「okay go staging」）。
+- v8.8（2026-12-15）：重做 06 預約表單，欄位依官網表單補齊並分兩組（Terris 說「03 可以先不用製作」，第三組不做；「不需要填縣市」，所在縣市拿掉），放上資安頁的 7 個認證標章，手機版重排。見下方「v8.8：預約表單」。
 
 ## Webflow 頁面
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.7） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.7；production 未發布 |
+| 現行頁（v8.8） | `6b1a402d93e96b9d3e8d9012` | 「Google Ad 廣告 Landing Page」／`weconnectcare`；SEO title「草稿，請勿發布｜智齡科技 長照管理系統展示」 | draft:true；Designer 與 staging 都是 v8.8；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
 - 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。這次嘗試刪除，被工作環境的權限檢查擋下，沒有刪；待 Terris 同意後刪除，或在 Designer 的 Interactions 面板手動刪除。
 
-## v8.8 預覽：預約表單（2026-12-15，未套用）
+## v8.8：預約表單（2026-12-15，已套用並上 staging）
 
-Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不用製作」「各項資安認證都可以放上去」）：「最後的表單我覺得內容不夠豐富 幫我檢查一下contact 我們都是留什麼資訊 然後再重新調整 同時手機版的頁面這個表格設計不良 不太好看 請你重新過查」。只改本機預覽，Webflow 沒有動。
+Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不用製作」「各項資安認證都可以放上去」）：「最後的表單我覺得內容不夠豐富 幫我檢查一下contact 我們都是留什麼資訊 然後再重新調整 同時手機版的頁面這個表格設計不良 不太好看 請你重新過查」。先改本機預覽；Terris 再回「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」，拿掉所在縣市後套用到 Draft 頁並發布 staging。
 
 ### 官網現在收的資訊（2026-12-15 讀取）
 
@@ -35,7 +35,6 @@ Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不�
 |---|---|---|---|---|
 | 01 機構資訊 | 機構類型 | 4 個選項膠囊（radio），值沿用原本的住宿型機構／日間照顧中心／居家服務單位／其他，畫面顯示住宿型機構／日照中心／居服單位／其他 | 是 | 原有欄位；/contact 依機構類型分流 |
 | | 機構名稱 | 文字 | 是 | 原有欄位 |
-| | 所在縣市 | 下拉，22 縣市 | 是 | /contact 依區域分給客戶經理 |
 | | 機構規模（標示「床數／人數」） | 下拉：49 以下、50–99、100–199、200 以上、多據點／集團 | 否 | 業務評估規模 |
 | 02 聯絡方式 | 聯絡人 | 文字 | 是 | 原有欄位 |
 | | 職稱 | 文字 | 否 | 合作表單、三三分享會表單都有 |
@@ -44,13 +43,15 @@ Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不�
 | | 方便聯絡時段 | 3 個選項膠囊：平日上午、平日下午、都可以 | 否 | 顧問回電用 |
 | — | 個資同意 | 勾選 | 是 | 原有欄位；文字加上 `/privacy` 連結（新分頁） |
 
+- 所在縣市（下拉 22 縣市、必填，理由是 /contact 依區域分給客戶經理）曾放在預覽，依 Terris「不需要填縣市」拿掉。
+
 ### 版面
 
 - 「03 想先了解什麼」（8 個「想了解：…」勾選與「其他需求」文字框）曾做在預覽裡，Terris 說先不做，已整組拿掉，相關樣式也刪除。
 - 認證標章：改放 `/security` 認證區的 7 個標章（ISO 27001、27701、29191、13485、HIPAA、PDPA、PIPEDA，都是站上既有素材，與資安頁同一份檔案），標題「國際資安與隱私認證」，說明「資訊安全、個資管理與隱私法規，通過國際驗證與遵循」。資安頁另有 Bluetooth 標章，它是藍牙連線認證，不是資安認證，沒有放。
 - 桌機：左欄是標籤、標題、說明（「告訴我們機構的狀況…」）、三步驟（留下資料／顧問來電／系統展示，數字圓點加連接線）、照片、「展示時會帶你看」三點與「想直接聊聊？」（代表號與各區客戶經理連結）；右欄是白色表單卡，標題「預約資料」與「* 為必填，約 1 分鐘完成」，兩組欄位、同意、送出鈕、「送出後，顧問會先打電話確認你的需求與展示時間。」與認證標章。
 - 平板：單欄，介紹 → 表單（含標章）→ 照片與說明兩欄並排。
-- 手機：單欄，介紹與步驟（步驟放進半透明卡）→ 表單（含標章，iPhone 13 一列放得下 7 個，SE 分兩列）→ 照片 → 說明與聯絡。機構類型 2×2，時段 3 格；縣市／床數、聯絡人／職稱兩欄；電話與 Email 在 ≤479 改成單欄。輸入框字級 16px（iOS 不會放大）。v8.7 的照片疊卡片做法拿掉。
+- 手機：單欄，介紹與步驟（步驟放進半透明卡）→ 表單（含標章，iPhone 13 一列放得下 7 個，SE 分兩列）→ 照片 → 說明與聯絡。機構類型 2×2，時段 3 格；機構名稱／床數、聯絡人／職稱、電話／Email 成對兩欄，≤479 時只有聯絡人／職稱維持兩欄，其餘單欄。輸入框字級 16px（iOS 不會放大）。v8.7 的照片疊卡片做法拿掉。
 - 選項膠囊選取後變青綠框與淡底，機構類型有圓點；鍵盤可用方向鍵切換，有焦點框。下拉改自訂箭頭，未選時字色變淡。
 - 成功／失敗訊息加 `role="status"`／`role="alert"`（全站無障礙稽核列的問題，本頁先做）。
 
@@ -61,18 +62,33 @@ Terris 看 v8.7 staging 的表單後回饋（之後又補充「03 可以先不�
 - head 加約 1.9 KB（選項膠囊選取狀態與圓點、下拉箭頭、placeholder 顏色、取消 `.w-checkbox` 的 ::before／::after），版本註解改 v8.8。
 - footer：分頁按鈕帶入改成勾選機構類型的 radio（原本是設定下拉），版本註解改 v8.8。
 
-### 驗證（本機預覽，Playwright）
+### 驗證（本機預覽，Playwright，拿掉縣市後重測）
 
 - 1440、820、iPhone 13、iPhone SE：沒有橫向溢出，選項文字沒有被截。
-- iPhone 13 互動：點「預約日照系統展示」後機構類型勾在日間照顧中心；點選項膠囊可切換；空白送出時擋在機構名稱、所在縣市、聯絡人、聯絡電話、個資同意與機構類型；方向鍵可在機構類型間移動並有焦點框；表單可見時手機 sticky 隱藏。
+- iPhone 13 互動：點「預約日照系統展示」後機構類型勾在日間照顧中心；點選項膠囊可切換；空白送出時擋在機構名稱、聯絡人、聯絡電話、個資同意與機構類型；方向鍵可在機構類型間移動並有焦點框；表單可見時手機 sticky 隱藏。
 - 沒有測 Webflow 實際送出（預覽 `onsubmit="return false"`）。
 
-### 套用到 Webflow 前要處理
+### Webflow 套用（2026-12-15）
 
-- staging 現在的聯絡人、聯絡電話 placeholder 是 Webflow 預設的「Example Text」，機構名稱沒有 placeholder（`list_forms` 也讀到「Example Text」）；v8.8 套用時一併設定。
-- 選項膠囊需要 Webflow 的 Radio／Checkbox 表單元素；先確認 MCP 能建立並設定 name、value、required。做不到時機構類型退回下拉。
-- 新欄位會讓這份表單的提交資料多出欄位；通知信與後續處理名單要請業務確認。
-- 需要 Terris 確認後再套用；發布 staging 仍要另外授權。
+- Designer（同一個 Draft 頁 `6b1a402d93e96b9d3e8d9012`）：
+  - 用 WHTML 重建 06 的介紹、表單卡與右欄；表單沿用原本的 FormForm（id `ltc-demo-form`，表單名稱「通用落地頁｜預約系統展示」）。成功／失敗訊息保留 `.w-form-done`／`.w-form-fail`（站上 GA4 讀這兩個 class），加 `role="status"`（含 tabindex -1）／`role="alert"`。
+  - class 與 combo 依預覽 A 段設定各斷點。舊 class 留在 shared CSS 的舊值已移除並讀回確認：card 的 margin-left、background-image、backdrop-filter 與平板／手機 margin；step 的膠囊 padding、圓角、底色、間距；steps 的換行；form 的 grid；field、consent、submit 的 grid-column；trust 的上框線與換行。
+  - 新 combo：`ltc6-book_chips.is-type`、`ltc6-book_chips.is-time`、`ltc6-book_chip.is-plain`、`ltc6-book_field.is-tiny-full`、`ltc6-book_input.is-select`。`is-plain` 的 justify-content:center 與 `is-tiny-full` 在 main 的 min-width:0 沒有實際作用，是 combo 至少要有一個屬性才建得起來。
+  - 7 個標章都綁既有 asset，替代文字照預覽；照片的 `data-reveal` 拿掉（外層 aside 已有）。
+  - head（16,702 字元）、footer（3,627 字元）寫入；staging 讀到的內容與原文一字不差。原文就是預覽頁尾 B、C 附錄（head 不含「以下只用在本機預覽」那段）。
+- WHTML 轉換表單元素時試出來的行為：
+  - Radio 要寫成 `<label class="w-radio X"><input type="radio" class="w-radio-input Y"><span class="w-form-label Z">`，才會轉成 FormRadioWrapper／FormRadioInput／FormInlineLabel；少了 `w-radio` 會變成一般 label 加 span。name、value、required 都會保留；`w-*` 不會被建成自訂 class（查過沒有 `w-radio`、`w-checkbox`、`w-form-label` 樣式）。
+  - Checkbox 會多包一層 FormBlockLabel，並自動產生一個顯示 name（「個資同意」）的 FormInlineLabel。這個自動標籤刪不掉（remove_element 兩次回 internal error），所以把同意文字移進 FormCheckboxWrapper、拿掉外層 label，自動標籤設成隱藏，Navigator 名稱「隱藏：Webflow 自動標籤（不可刪）」；staging 不會輸出它。
+  - Select 的 name 會變成「Field」，用 set_settings 改成「機構規模」。發布後 `id`、`name` 是 `field`，`data-name` 是「機構規模」（Webflow 送出用 data-name），label 的 `for` 自動是 `field`。6 個選項與「請選擇」都有保留。
+  - 文字欄位：name、type、required、autocomplete、placeholder、maxlength 都保留；但 label 的 `for` 沒有保留，第一次發布輸出 `for=""`。設定裡沒有 for 可改，改用自訂屬性 `for` 補上 5 個 label，重發後輸出正確（只有一個 for）。
+  - 連結會多一個原始 `href` 自訂屬性，用 `attributes []` 清掉；`target="_blank"` 不會保留，隱私權政策連結改用 set_settings 的 link 設定開新分頁。
+  - 先試轉換時建出一個空 class `ltc6-book_req`，後來直接拿來當必填星號的樣式。
+
+### 驗證（staging，2026-12-15）
+
+- curl：200，`data-wf-domain` 是 `jubo-health.webflow.io`；沒有「所在縣市」「Example Text」；placeholder 是「例：○○護理之家」「你的稱呼」「例：主任」「手機或市話」「name@example.com」；select 6 個選項；機構類型 4 個、時段 3 個 radio 的 name 與 value 正確，機構類型第一個 required；6 個欄位 label 的 for 都對到 input；隱私權政策連 `/privacy` 開新分頁；done／fail 的 role 正確；7 個標章 img 與替代文字；自動標籤沒有輸出；head／footer 與原文一致。`https://www.jubo-health.com/weconnectcare` 回 404。
+- Playwright（1440、820、iPhone 13、iPhone SE，2x 截圖）：沒有橫向溢出，選項文字沒被截；點選項膠囊後變青綠框與淡底，機構類型的圓點填色，時段沒有圓點；點「聯絡電話」標籤會聚焦輸入框；下拉是自訂箭頭，未選時字色變淡；placeholder 顏色正確；必填檢查擋在機構名稱、聯絡人、聯絡電話、個資同意（機構類型已點選）；輸入框字級 16px 以上；最小點擊高度 44px；7 個標章都載入；表單可見時手機 sticky 隱藏。iPhone 13 在居服分頁點預約按鈕後，機構類型勾在「居家服務單位」。SE 寬度的標章分兩列。
+- 沒有送出測試資料。沙箱擋 Turnstile 與 Google Tag Manager 主機，實際送出與 GA4 事件沒有測。
 
 ## v8.5–v8.7 異動（2026-12-14）
 
@@ -244,8 +260,9 @@ main-wrapper 內依序為 Page Gradient BG，加上以下 9 個元素。Global S
   - head（v8 之前）：reduced-motion 判斷加 `is-motion`，加上 `<style>`。v7 新增 `ltc6Flow` 漸層流動、見證跑馬燈、N.Copilot SVG 尺寸、手機 bento 滑動對齊。v8 拿掉產品圓點的流動，加上首屏雙環進場放大（`ltc6Pop`）、Jubo AI 提問框流動（`ltc6Flow`）、三個游標錯開浮動（`ltc6Float`）。
   - footer（v8.2 以前，約 4.2 KB）：`<script>`，功能與 v6 相同，見證跑馬燈沿用 `[data-dup]` 複製。
 
-## Staging（2026-12-10、12-11、12-14）
+## Staging（2026-12-10、12-11、12-14、12-15）
 
+- v8.8 staging（2026-12-15，Terris 授權：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」）：程序同 v8.7。第一次發布 02:18:11 UTC（02:18:19 恢復 Draft），讀回發現 5 個文字欄位 label 輸出 `for=""`，補上 for 屬性後同輪重發 02:20:09 UTC（curl 讀到後 02:20:20 恢復 Draft）。兩次發布後兩個正式網域的 lastPublished 都仍是 2026-12-10 09:38:59 UTC。讀回細節見「v8.8：預約表單」的 staging 驗證。
 - 網址：`https://jubo-health.webflow.io/weconnectcare`。Terris 六次授權發布 staging：2026-12-10 06:41 UTC 是 v6，09:08 UTC 是 v7.1（兩次都錄影），10:58 UTC 是 v8；2026-12-11 06:09 UTC 是 v8.1；2026-12-14 07:34 UTC 是 v8.4，09:14 UTC 是 v8.7（v8 以後只給連結，沒有錄影）。都只發布 Webflow 子網域，兩個正式網域沒有動。每次授權只涵蓋那一輪。
 - v8.7 staging（2026-12-14，Terris 授權：「okay go staging」）：
   - 程序：頁面改 draft:false → 只發布 `jubo-health.webflow.io`（customDomains 空）→ curl 讀到新內容 → 恢復 Draft → get_site 確認兩個正式網域的 lastPublished 沒變。
@@ -351,9 +368,9 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
   - v8.1 在實機（有 GPU 的手機與電腦）的捲動手感：沙箱量測已無延遲，待 Terris 在 staging 實際操作確認。
   - v8.1、v8 與 v7 的 Designer 畫面與四個斷點：元素快照一直失敗（回傳 status false）。
   - production：沒有發布。
-  - select 的選項：API 讀不到也寫不了 option，需要在 Designer 確認。
-  - 輸入框 placeholder：聯絡人、聯絡電話仍顯示 Webflow 預設「Example Text」，API 不能改，需要在 Designer 處理。
-  - 表單實際送出：沒有送出測試資料。
+  - select 的選項：API 讀不到也寫不了 option；v8.8 在 staging 讀到 6 個選項（WHTML 建立時保留）。
+  - 輸入框 placeholder：v8.7 以前聯絡人、聯絡電話是 Webflow 預設「Example Text」；v8.8 用 WHTML 重建後 staging 已是正確文字。
+  - 表單實際送出：沒有送出測試資料（v8.8 也沒有）。
 - Designer 畫布不會執行頁面 head code，所以 `[data-reveal]` 的隱藏只在預覽與正式頁生效，畫布上會全部顯示。機構分頁在畫布上只顯示 pane 0。
 
 ## 待確認的內容
@@ -365,7 +382,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - 「真人專屬顧問」服務卡仍用 /contact 的顧問諮詢圖，看起來是 AI 生成，待 Terris 提供真實團隊照片後替換。
 - 每月線上講座卡用三三分享會 EP23 封面，上面印有日期，正式上線前換成不帶日期的主視覺。
 - 創辦人引言原句有逗號，改成兩行後的斷句需要確認。
-- 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（v8.7 文字中沒有連結；v8.8 預覽把「隱私權政策」連到 `/privacy`），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
+- 個資同意文案「我同意智齡科技依隱私權政策蒐集並使用以上資料，用於聯繫系統展示。」（v8.8 起「隱私權政策」連到 `/privacy`，開新分頁），以及頁尾的隱私權政策連結 `https://www.jubo-health.com/privacy`。
 - 見證（v8.3 起 3 則）只放機構與職稱，不放姓名與頭像；出處見 v8 預覽的審稿附註。要放頭像需要機構提供照片與同意。
 - v8.3「真人專屬顧問」照片：Terris 指定 /internship 戴耳機麥克風的顧問照，但素材檔名是「ChatGPT Image Jun 26, 2026…」，可能是 AI 生成（v7 時 Terris 說過 /contact 的 AI 顧問圖「是假的」）。需要確認這張是真人照片，或接受用在廣告頁。
 - v8.7 手機首屏卡片牆用的是官網既有的系統畫面與 UI Card（見 v8.5–v8.7 異動），裡面有示意的住民與數值；ProductPage-UI-01 是家屬 LINE 畫面。投放前需要確認這些畫面可以用在廣告頁，或換成較新的截圖。（v8.4 用的 2022-03-25 Hi 居服 APP 畫面已經拿掉。）
@@ -375,4 +392,4 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 - v8.2「Jubo AI」字樣：標誌（N.Copilot 幾何圖形）已依 Terris 指定；下方字樣目前用 Jubo 字標（青綠）加漸層「AI」。需要確認字樣寫法，例如改成 N.Copilot 直式標誌的 Jubo Grey（#373A36），或提供正式的 Jubo AI 直式標誌檔。
 - v8 01 的示意內容：Jubo AI 提問框文字、主卡游標名牌（護理師／社工／照服員）、v8.5 App 與安心寶的通知小卡文字都是示意，不是真實畫面。投放前需要確認可以這樣呈現。（v8 的 IoT 量測面板 v8.5 已經拿掉。）
 - 舊頁的三個 IX3（`i-c0aa029d`、`i-c30771ab`、`i-f20c49ed`）仍在，刪除被工作環境的權限檢查擋下，待 Terris 同意或在 Designer 手動刪除。
-- v8.8 表單欄位與必填（見「v8.8 預覽」）：所在縣市設必填、Email 選填、床數／人數選項、方便來電時段，需要業務確認；也要確認廣告頁放代表號 (02) 5568-6435 與 `/contact` 客戶經理連結（訪客可能離開本頁）。
+- v8.8 表單欄位與必填（見「v8.8：預約表單」）：Email 選填、床數／人數選項、方便來電時段，需要業務確認；提交資料多了職稱、機構規模、電子郵件、方便聯絡時段，通知信與後續處理名單也要業務確認；也要確認廣告頁放代表號 (02) 5568-6435 與 `/contact` 客戶經理連結（訪客可能離開本頁）。

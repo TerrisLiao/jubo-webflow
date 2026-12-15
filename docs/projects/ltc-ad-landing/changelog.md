@@ -104,3 +104,9 @@
   - 「各項資安認證都可以放上去」：標章從 3 個 ISO 改成 `/security` 認證區的 7 個（ISO 27001、27701、29191、13485、HIPAA、PDPA、PIPEDA，站上既有素材）；Bluetooth 不是資安認證，沒有放。標章卡移回表單卡底部，桌機左右欄高度接近。
   - 驗證：Playwright 本機預覽 1440、820、iPhone 13、SE 無溢出；分頁帶入、膠囊切換、必填檢查、鍵盤操作重測正常。
   - Git：預覽與文件在本次 commit，無 PR。
+- 2026-12-15：拿掉所在縣市，v8.8 套用到同一個 Draft 頁並發布 staging（Terris：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」）。production 沒有動。
+  - 預覽：拿掉所在縣市；機構名稱與床數／人數成對，≤479 單欄。
+  - Designer：WHTML 重建 06 的介紹、表單卡與右欄，沿用原 FormForm（id 與表單名稱不變）；機構類型與時段改成 Webflow Radio；select 改名「機構規模」；同意勾選重新組裝，刪不掉的自動標籤設成隱藏；7 個標章綁既有 asset；新 class 與 combo、舊值移除；head／footer v8.8。
+  - staging：02:18:11 UTC 發布後讀回，5 個文字欄位 label 的 for 是空的；用自訂屬性補上後同輪重發（02:20:09 UTC）。兩次都在 curl 讀到新內容後恢復 Draft；兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC。
+  - 驗證：curl 讀回欄位、選項、placeholder、label、連結、role、標章與 head／footer；Playwright 1440、820、iPhone 13、SE 無溢出，選項膠囊、標籤聚焦、必填檢查、分頁帶入正常。沒有送出測試資料。
+  - Git：預覽與文件在本次 commit，無 PR。
