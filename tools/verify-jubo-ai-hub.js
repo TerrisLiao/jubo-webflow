@@ -123,7 +123,10 @@ const shown = page => page.evaluate(() => [...document.querySelectorAll('.jubo-a
     const kept = await page.evaluate(() => ({ suite: document.querySelectorAll('#ai-suite .tab-content__item').length, copilot: document.querySelectorAll('#ai-copilot .solutions-basic-model_accordion').length, why: document.querySelectorAll('#ai-why .single-stats_wrapper').length, rows: document.querySelectorAll('#ai-why .why-us_items').length }));
     assert(kept.suite === 3 && kept.copilot === 5 && kept.why === 4 && kept.rows === 10, `kept sections ${JSON.stringify(kept)}`);
 
-    // Chapter rail.
+    // Chapter rail: shown only between the first and last chapter, so it is gone at the closing CTA.
+    assert(!(await page.locator('.jubo-ai-hub_rail-item').first().isVisible()), 'rail should be hidden at the closing CTA');
+    await go(page, (await box(page, '#ai-why')).top - 40);
+    assert(await page.locator('.jubo-ai-hub_rail-item').first().isVisible(), 'rail should be visible inside the chapters');
     await page.locator('.jubo-ai-hub_rail-item', { hasText: '資料' }).first().click(); await page.waitForTimeout(2500);
     const rail = await page.evaluate(() => Math.round(document.querySelector('#ai-data').getBoundingClientRect().top));
     assert(Math.abs(rail) < 8, `rail should scroll to the data section, off by ${rail}`);
