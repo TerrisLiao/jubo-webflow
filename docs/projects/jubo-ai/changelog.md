@@ -244,3 +244,4 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - Webflow Draft `/ai/jubo-ai-v2`：statement、比較、資料、運用、產出、人物六幕的元素寫入並讀回；N.Copilot 移到 Suite 之前；N.Copilot、Suite、CTA 的文字與 instance prop 改寫並讀回；SEO 讀回；頁面程式碼換成新的 head 與 jsDelivr `92cefd5` 的頁尾（詳見 [部署紀錄](deployment.md)）。
 - `tools/verify-jubo-ai-hub.js`：檢查新文案與不該再出現的舊文案；等 Lenis 與打字完成；鍵盤 focus 檢查改找第一個有寬度的導覽列連結。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有發布；Codex 稿第 7 段（最新應用）與第 11 段（資料保護）沒有新建；首屏的兩個按鈕、N.Copilot 與 CTA 的次要按鈕沒有加（原因見 [決策](decisions.md)）；畫布沒有目視。
+- 同日稍後：依 Terris 指示，一句話下方說明的「讓 Jubo AI 幫你先做一步」改為「讓 Jubo AI 先幫你規劃好」（repo `sections.html` 與 Draft 的 `9417a983-7637-171f-9387-f35821d8b803` 段落，讀回一致；中英之間沿用全頁的半形空格）。Codex 文案稿參考檔保留原文。未發布。
