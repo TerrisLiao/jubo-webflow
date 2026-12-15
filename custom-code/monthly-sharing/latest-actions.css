@@ -1,0 +1,11 @@
+/*
+ * 三三分享會最新消息卡：「下載簡報」與「加 LINE，開啟直播提醒」並排。
+ * 下載鈕在 Collection List 內、LINE 鈕在外，兩者父層不同；把 Collection List 的三層包裝設為 display:contents，
+ * 讓兩顆按鈕成為 .sansan-hero_content 的同層 flex 子元素。手機版寬度不夠時自動換行，按鈕間距縮為 .75rem。
+ * 部署位置：/resources/jubo-33-live-stream 的 Page Settings → Custom Code → Head（<style id="sansan-latest-actions">）。本檔是正本。
+ */
+.sansan-hero_content{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.75rem}
+.sansan-hero_next-slot,.sansan-hero_next-slot>.w-dyn-list,.sansan-hero_next-slot .w-dyn-items,.sansan-hero_next-slot .w-dyn-item{display:contents}
+.sansan-hero_next,.sansan-hero_next-slot .w-dyn-empty{width:100%}
+.sansan-hero_deck-gate{margin-top:0}
+@media (max-width:479px){.sansan-hero_content{row-gap:.75rem}.sansan-hero_next{margin-bottom:.75rem}}
