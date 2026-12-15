@@ -1,26 +1,30 @@
 # 現況
 
 - 文件更新：2026-12-15（Asia/Taipei）。
-- **現行：Jubo AI 頁影片敘事版（2026-12-15，本機預覽，待 Terris 確認）**。Terris 看過走讀版後要求換方向：這一頁要跟以往不一樣，回到「Quiet」草稿的質感，搭配玻璃與漸層、更雕琢的思考球，以及 seasats／varsity 那種影片式敘事。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- **現行：Jubo AI 頁影片敘事版，「Jubo 青」配色（2026-12-15 已寫入 Webflow Designer 的 Draft，未發布）**。Terris 看過預覽後同意這個方向，並要求三件事：Jubo AI 標誌不能當 eyebrow；球與動畫呈現的顏色改成 Jubo 的顏色，並給幾個配色選項；先做到 Webflow 上。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；影片敘事版的頁面原始碼、驗收腳本與文件已推送；未開 PR。影格與靜態圖是建置產物，不在 repo |
-| 本機預覽 | 完成；`tools/verify-jubo-ai-hub.js` 通過（見下） |
-| Webflow Designer | **未更新**。Draft `/ai/jubo-ai-v2` 仍是被退回的 Hub，頁尾仍載入 `motion.js@9593db8` |
+| Git | 分支 `claude/inspiring-cori-j63698`；頁面原始碼、配色腳本、Webflow Assets 清單、驗收腳本與文件已推送；未開 PR。影格與靜態圖是建置產物，不在 repo |
+| 本機預覽 | 完成；`tools/verify-jubo-ai-hub.js` 十項通過（影格由 Webflow CDN 提供、`motion.js` 由 jsDelivr 提供的版本） |
+| Webflow Assets | 234 個檔案（227 張影格＋7 張靜態圖，Jubo 青）已上傳到根目錄；全部抓回比對，MD5 與本機相同。沒有建資料夾 |
+| Webflow Designer | Draft `/ai/jubo-ai-v2` **已改為影片敘事版**：前一版 Hub 的元素已移除；三個新段落、兩個 Collection List 與綁定、head／footer 程式碼、三個 IX3 都已寫入並讀回。**畫布沒有人目視過** |
 | Webflow CMS | 未變更：「AI 功能」11 筆，全部 Draft |
 | staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
 
-- 頁面順序：影片段（桌機釘住，五個場景：首屏 → 開場白逐字亮起 → 我們收集哪些資料 → 資料變成什麼 → 產出交給人員確認）→ 「實際有哪些產品」：官網的段落標題加玻璃面板裡的 CMS 產品目錄 → 原頁的 Jubo AI Suite、N-Copilot、「同樣是 AI，Jubo 特別在哪？」→ 最新進展（CMS）→ 原頁 CTA → Footer。內容順序與走讀版相同，視覺與動態全部換掉。
-- 視覺：置中、一屏一個訊息（Quiet 草稿的排版）；淡紫到淡藍的漸層天空（站上的 gradient 變數疊在白底上）；毛玻璃卡、標籤與步驟列；沒有深色區塊。字體、按鈕、標籤、漸層標題仍是官網的。
-- 思考球：採用 Blender 算好的影片，取 227 格轉成 WebP 影格序列（合計約 1.7 MB），畫在 2D canvas 上，捲動進度決定播到哪一格：待機 → 讀取（線條波紋）→ 思考（扭轉的環）→ 產出（迸發後收成品牌四芒星）。不捲動時球仍會自己流動。即時 WebGL 版 `orb.js` 這一版沒有用。
-- 手機、平板、減少動態、沒有 JavaScript：五個場景由上到下排開。手機與平板每個場景的球各自播放自己那一段影格；減少動態與沒有 JavaScript 時是靜態圖。
-- 內容：原頁四段直接沿用已發布的元素；影片段的文字取自原頁。`build.py` 檢查原頁文字沒有遺漏。沒有寫「自家訓練」。
-- 驗收（本機預覽，2026-12-15）：`tools/verify-jubo-ai-hub.js` 十項全過：1440×900（釘選、227 格全部載入、段落順序、原頁內容、五個場景一次只顯示一個且球落在位置上、開場白逐字亮起、計數 00→30、卡片與步驟列、11 項產品與篩選、思考過程、能力標籤連到目錄、原頁四段、無錯誤）；1920×1080、1366×680、1024×768、1280×720（釘選、五個場景都放得下）；820×1180、390×844、360×640（由上到下排開、無水平溢出、十張卡與完整開場白可見、每個場景的球各自播放、篩選與手風琴）；減少動態（不釘選、不載入影格、四張靜態圖、計數顯示 30、沒有動畫在跑）；沒有 JavaScript（內容都在標記裡）。
-- **還沒驗證的**：Webflow 上的任何呈現（還沒寫進 Designer）；Collection List 的實際輸出；IX3 在 Webflow 的播放；`clamp()` 字級與 `backdrop-filter` 能否存進 Webflow 樣式；影格在真實網路上的載入時間；真機與 Safari 的效能（預覽是在雲端的無頭 Chromium 上跑，軟體繪製）；2 倍螢幕上球的銳利度（影格是 960×720）。
-- 預覽的限制：導覽列、頁尾、站上 CSS 與原頁四段取自已發布頁面的原始碼；兩個 Collection List 由種子資料模擬；IX3 由預覽內的模擬器播放；影格從磁碟讀取。
+- 頁面順序：影片段（桌機釘住，五個場景：首屏 → 開場白逐字亮起 → 我們收集哪些資料 → 資料變成什麼 → 產出交給人員確認）→ 「實際有哪些產品」（CMS 產品目錄）→ 原頁的 Jubo AI Suite、N-Copilot、「同樣是 AI，Jubo 特別在哪？」→ 最新進展（CMS）→ CTA → Footer。
+- 首屏最上面是文字標籤「Jubo AI」（站上的 `section_tag`），不再放標誌。
+- 配色：球的影格用 `grade.py` 把原本的淡紫重新對應成 Jubo 青；天空改用 `--primary--accent`、`--gradient--blue`、`--gradient--light-teal`。另外做了五組供選（官網青藍紫、青＋粉、珍珠白、晨光、原始淡紫），比較圖已交給 Terris；各組的天空設定記在資料夾 README「配色」。
+- 影格：放在 Webflow Assets。每個檔案的網址帶各自的 id，所以頁尾程式碼先放一份影格清單（`window.JUBO_AI_ORB`），`motion.js` 依清單載入；清單在 `custom-code/jubo-ai-hub/webflow-assets.json`。
+- Draft 的結構：`all-sections-wrapper` 內依序是影片段、產品段、`section_tab`（`#ai-suite`）、兩個 `section_product-features`（`#ai-copilot`、`#ai-why`）、最新進展、CTA Section、Footer。隱藏的 legacy archive 留著原首屏、原卡片段（十個圖示已搬到新的玻璃卡上）、只存在於 Draft 的 trust 段與外層 Footer。
+- 驗收（2026-12-15）：
+  - 本機預覽（影格來自 Webflow CDN、`motion.js` 來自 jsDelivr `947a260`＋SRI）：`tools/verify-jubo-ai-hub.js` 十項全過。第一次執行時有一項因第三方腳本（Finsweet Attributes）在本機檔案來源下被 CORS 擋下而出現 console 錯誤，重跑兩次都沒有再出現。
+  - Webflow 讀回：95 個樣式選擇器、730 條宣告與 `page.css` 比對，差異只有 Webflow 的等義改寫，以及漸層裡的 `var()` 被換成色碼（已在 head 程式碼用變數補回）；head、footer 與建置輸出逐字相同；三個 IX3 與 `ix3.json` 相同；段落順序、十個圖示、七張圖的 Asset、三個錨點 id 都讀回確認。
+- **還沒驗證的**：Designer 畫布與預覽的實際樣子；Collection List 在 Webflow 的實際輸出（CMS 項目是 Draft，發布前清單是空的）；IX3 在 Webflow 的播放；影格在一般網路與手機上的載入時間；真機與 Safari 的效能。
+- 預覽的限制：導覽列、頁尾、站上 CSS 與原頁四段取自已發布頁面的原始碼；兩個 Collection List 由種子資料模擬；IX3 由預覽內的模擬器播放。
 - 既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬手機上，Jubo AI Suite 段只有約 96px 高、分頁內容沒有顯示；新版沿用同一段，手機上也一樣。未動共用 class，已列入待辦。
-- 待 Terris 決定：這個方向對不對（整體淡紫色調、置中排版、球用捲動逐格播放）；影格放 Webflow Assets 還是 repo；確認後才進 Designer。
+- Draft 上留下的東西：前一版 Hub 的約 130 個 `jubo-ai-hub_*` 樣式已沒有元素使用（同名的 15 個已刪掉重建）；Assets 根目錄多了 234 個 `jubo-ai-orb-teal-*` 檔案。
+- 待 Terris 決定：選哪一組配色（選定後可用 Blender 以該配色重算，並重新上傳影格）；Assets 要不要建資料夾收納（資料夾建了不能用 API 刪）；在 Designer 預覽看過後是否發布到 staging。
 - 其他待確認：各產品線確認 11 筆功能；「自家訓練」可對外說到哪。
 
 ## 標誌動畫與動畫技能（2026-12-15，只在 Git）
@@ -28,9 +32,9 @@
 - `custom-code/brand/jubo-ai/logo-motion.*`：把星芒標誌拆成上翼、下翼、負形星芒、四角星與字標逐字，做成進場、待機、思考、回答四個狀態。示範頁 `logo-motion.html`。字標暫用 N.Copilot。**沒有放進任何 Webflow 頁面。**
 - `.claude/skills/` 新增 5 個第三方動畫技能與自寫的 `motion-jubo-context`（見 `ATTRIBUTION.md`）。
 - Terris 不喜歡上面的平面向量標誌動畫。改用 Blender 算圖做出玻璃泡泡思考球（12 秒）與標誌收尾段（4 秒），來源 `custom-code/brand/jubo-ai/blender/`；另有可即時互動的 WebGL 版 `custom-code/jubo-ai-hub/orb.js`。兩者都只在本機，待 Terris 回饋。
-- 新版頁面（影片敘事版）已做成本機預覽，用的是 Blender 版的影格；見本頁最上方。
+- 新版頁面（影片敘事版）用的是 Blender 版的影格，已寫入 Draft；見本頁最上方。
 
-## 前一版：Jubo AI Hub（2026-12-14，已於 2026-12-15 由 Terris 退回；Draft 上仍是這一版）
+## 前一版：Jubo AI Hub（2026-12-14，已於 2026-12-15 由 Terris 退回；同日已從 Draft 移除）
 
 - 2026-12-14 Terris 採用 Hub 架構，指定「Jubo AI」橫式標誌，授權新開 CMS 並覆蓋現有 Draft。以下是當時的狀態紀錄。
 

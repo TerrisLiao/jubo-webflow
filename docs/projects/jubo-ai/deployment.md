@@ -2,6 +2,16 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
+| Git（影片敘事版：文字 eyebrow、Jubo 青、Webflow Assets 清單） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR。`motion.js` 固定於 `947a260`（`947a260b5822fcc530f1518a54657dc4db5fa272`）；之後的提交只改 `build.py`、README 與文件 | 2026-12-15 | jsDelivr 上 `947a260` 的 `motion.js` 與 repo 逐位元組相同；SRI `sha384-i5M5QliR4DDen+/cVzBcgTykWzHz9ZW9K94hCPfsd7btV4UZGytTVFErpFlvNkN2` |
+| 本機瀏覽器（同上，影格來自 Webflow CDN） | `tools/verify-jubo-ai-hub.js` 十項全過（1440×900、1920×1080、1366×680、1024×768、1280×720 釘選；820×1180、390×844、360×640 一般捲動；減少動態；無 JavaScript） | 2026-12-15 | 建置參數 `--manifest webflow-assets.json --cdn 947a260`。第一次執行有一項因第三方腳本的 console 錯誤（本機檔案來源的 CORS）失敗，重跑兩次全過。IX3 與 Collection List 仍是預覽內的模擬 |
+| Webflow Assets | 上傳 234 個檔案到根目錄：`jubo-ai-orb-teal-0000…0226.webp`（影格）與 `jubo-ai-orb-teal-orb-{idle,read,think,answer,read-s,think-s,answer-s}.webp`（靜態圖）。沒有建資料夾、沒有刪除或壓縮任何既有 Asset | 2026-12-15 | 234 個檔案從 `cdn.prod.website-files.com` 抓回，MD5 全部與本機相同；id 與網址記在 `custom-code/jubo-ai-hub/webflow-assets.json` |
+| Webflow Designer（Draft `/ai/jubo-ai-v2`，Page `6a8e58aec01bc6cda7004324`） | **已改為影片敘事版，未 Publish。** 移除 Hub 根元素 `edb290b3-…3b9ae7` 與同名的 15 個舊樣式；`all-sections-wrapper`（`654c4527-…4cc9`）內依序：影片段 `a5835005-…ad5e`、產品段 `c2cfd64a-…e034`、`section_tab`（`#ai-suite`）、`section_product-features`×2（`#ai-copilot`、`#ai-why`）、最新進展 `723f0bd8-…d2e`、CTA Section、Footer。原首屏、原卡片段、Draft 專有的 trust 段、外層 Footer 在隱藏的 legacy archive `b81c4db8-…c0122` | 2026-12-15 | 段落順序、三個錨點 id、十個圖示的位置、圖的 Asset 讀回確認。**畫布未目視** |
+| Webflow 樣式（同上） | 82 個 `jubo-ai-hub_*`／`section_ai-hub-*` class 與 13 個 combo | 2026-12-15 | 讀回 95 個選擇器、730 條宣告（含 991／767／479 與 hover）與 `page.css` 比對：差異只有 `overflow:clip`、`flex:none` 的等義長寫法、`-webkit-backdrop-filter` 未存（Webflow 發布時自動補），以及 7 處漸層的 `var()` 被換成色碼（已由 head 程式碼以變數覆寫） |
+| Webflow Collection List 與綁定（同上） | 產品清單 `10e1b127-…e661`（排序 `order` 遞增）、最新進展 `e63a951b-…45a4`（`launch-date` 遞減），來源「AI 功能」，各 100 筆，沒有篩選；14 個文字／連結綁定、4 個產品線標籤的顯示條件 | 2026-12-15 | 每次寫入都回報成功；綁定沒有另外讀回。CMS 項目是 Draft，清單在發布前是空的（空清單文字已改中文） |
+| Webflow 頁面程式碼（同上） | head 12,996 字元、footer 6,284 字元（影格清單＋jsDelivr `947a260`＋SRI） | 2026-12-15 | 寫入的內容與 Webflow 回傳的儲存內容，都和 `build.py` 輸出逐字相同 |
+| Webflow IX3（同上） | `i-aaaf8f07` 首屏進場（第一步改對準 `[data-ix-intro="tag"]`、按鈕加上錯開）、`i-36b86400` 標題逐行、`i-266dec8e` 柔和浮現 | 2026-12-15 | 三個都讀回，與 `ix3.json` 相同。**在 Webflow 的實際播放未驗證** |
+| Webflow CMS（同上） | 未變更：「AI 功能」11 筆皆 Draft | 2026-12-15 | 沒有呼叫任何 CMS 寫入或發布 |
+| staging／production（同上） | **未發布** | — | 未呼叫 Publish；正式 `/ai/jubo-ai` 未動 |
 | Git（Jubo AI 頁影片敘事版） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR。影格與靜態圖是建置產物，不在 repo | 2026-12-15 | 遠端 head 以 push 後讀回為準 |
 | 本機瀏覽器（Jubo AI 頁影片敘事版） | `tools/verify-jubo-ai-hub.js` 十項全過：1440×900（釘選、227 格全部載入、段落順序、原頁內容、五個場景一次只顯示一個且球落在位置上、開場白逐字亮起、計數 00→30、卡片與步驟列、11 項產品與篩選、思考過程、能力標籤連到目錄、原頁四段、無錯誤）；1920×1080、1366×680、1024×768、1280×720（釘選、五個場景都放得下）；820×1180、390×844、360×640（由上到下排開、無水平溢出、十張卡與完整開場白可見、每個場景的球各自播放、篩選與手風琴）；減少動態（不釘選、不載入影格、四張靜態圖、計數顯示 30、沒有動畫在跑）；沒有 JavaScript（內容都在標記裡）。 | 2026-12-15 | 本機預覽：站上外殼與原頁四段為已發布頁面的原始碼；IX3 為模擬器、Collection List 為種子資料；影格從磁碟讀取；無頭 Chromium 軟體繪製，未做真機、Safari 與 Lighthouse |
 | Webflow（Jubo AI 頁影片敘事版） | **未操作**。Draft `/ai/jubo-ai-v2` 仍是 2026-12-14 的 Hub（頁尾 `motion.js@9593db8`）；CMS 未變更 | 2026-12-15 | 等 Terris 確認方向後才寫入；未 Publish |

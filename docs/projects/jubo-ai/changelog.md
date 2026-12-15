@@ -196,3 +196,15 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 過程中修正：影片段與產品區交界有一條色差接縫（站上固定的 `home-gradient-bg` 從產品區透出來，影片段的天空卻是不透明的），改成影片段的天空在底部收成單一底色、產品區的天空從同一個底色開始往下淡出；最後一個場景原本同時放標題、球、說明與步驟列，太擠，改成只留球與一句話，「實際有哪些產品」的標題移到產品目錄上方；影格輸出少了第 0 格（編號從 1 開始）；首屏的捲動提示被 IX3 留在畫面上；1366×680 時首屏超出 4px；不在畫面上的場景仍在做背景模糊，拖慢繪製，改為只有目前的場景與卡片才模糊。
 - 驗收：`tools/verify-jubo-ai-hub.js` 十項全過：1440×900（釘選、227 格全部載入、段落順序、原頁內容、五個場景一次只顯示一個且球落在位置上、開場白逐字亮起、計數 00→30、卡片與步驟列、11 項產品與篩選、思考過程、能力標籤連到目錄、原頁四段、無錯誤）；1920×1080、1366×680、1024×768、1280×720（釘選、五個場景都放得下）；820×1180、390×844、360×640（由上到下排開、無水平溢出、十張卡與完整開場白可見、每個場景的球各自播放、篩選與手風琴）；減少動態（不釘選、不載入影格、四張靜態圖、計數顯示 30、沒有動畫在跑）；沒有 JavaScript（內容都在標記裡）。
 - 另錄了一段逐格算好的示範影片（1440×900，約 45 秒，未進 repo）。**Webflow 未操作**；CMS、staging、production 都沒有變更。
+
+## 2026-12-15 — 影片敘事版寫入 Webflow Draft：文字 eyebrow、Jubo 青配色、六組配色選項
+
+- Terris 看過影片敘事版後同意方向，並要求：Jubo AI 標誌不能當 eyebrow；顏色改成 Jubo 的顏色或給幾個選項（之後補充：指的是球與動畫呈現的顏色）；先做到 Webflow 上。
+- 首屏的標誌鎖定組合改成文字的 `section_tag`「Jubo AI」；刪掉 lockup／spark 相關的 3 個 class（自訂 class 85 → 82）；IX3 首屏進場的第一步改對準 `[data-ix-intro="tag"]`。
+- 配色：新增 `grade.py`，把 Blender 影片的色相在 OKLab 裡重新對應，做出 Jubo 青、官網青藍紫、青＋粉、珍珠白、晨光五組，加上原始淡紫共六組；每組配一套只用站上變數的天空。做了六組並排的比較圖交給 Terris。repo 與 Draft 先採 Jubo 青。
+- 影格改放 Webflow Assets：上傳 227 張影格與 7 張靜態圖（Jubo 青）；`motion.js` 支援由清單（`window.JUBO_AI_ORB`）載入；`build.py` 新增 `--manifest`；新增 `webflow-assets.json`。234 個檔案從 CDN 抓回，MD5 全部與本機相同。
+- 寫入 Draft `/ai/jubo-ai-v2`（Designer，未 Publish）：移除前一版 Hub 的元素與同名的 15 個樣式；把 Page Gradient BG、`all-sections-wrapper` 與原頁四段移出 legacy archive；用 HTML 匯入寫入影片段（五個場景）、產品段、最新進展段與三個 Collection List 版型；兩個 Collection List 綁定「AI 功能」（排序、100 筆）；14 個文字／連結欄位與 4 個產品線標籤的顯示條件綁到 CMS；7 張圖指定 Asset；十個原頁圖示搬到玻璃卡；三個原段落設錨點 id；首屏按鈕連到 `#ai-products`；兩個空清單的文字改成中文。
+- 頁面程式碼：head 與 footer 換成影片敘事版（footer 是影格清單加 jsDelivr `947a260`＋SRI 的 `motion.js`），寫入後與建置輸出逐字比對相同。
+- 讀回樣式時發現 Webflow 把漸層裡的 `var()` 換成色碼（7 處）；`build.py` 改成把這些漸層再寫一份到 head 程式碼的最後，head 重新寫入並比對相同。`-webkit-backdrop-filter` 沒有存，但站上樣式表顯示 Webflow 發布時會成對補上。
+- 驗收：影格由 Webflow CDN、`motion.js` 由 jsDelivr 提供的本機預覽，`tools/verify-jubo-ai-hub.js` 十項全過（第一次執行有一項因第三方腳本在本機檔案來源下被 CORS 擋下而失敗，重跑兩次未再出現）。
+- **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 項目仍是 Draft；沒有看過 Designer 畫布；沒有建立 Assets 資料夾；沒有刪除任何 Asset；約 130 個未使用的舊 Hub 樣式沒有清。

@@ -1,10 +1,10 @@
 # Jubo AI：照護知識、資料與應用
 
-狀態：**2026-12-14 Terris 採用 Hub 架構並授權覆蓋 Draft：Webflow Draft `/ai/jubo-ai-v2` 已改為 Jubo AI Hub（滿版敘事＋星芒品牌動態＋CMS 功能目錄），新增 CMS Collection「AI 功能」（11 筆 Draft）。未 Publish，待 Terris 在 Designer 預覽目視。**
+狀態：**2026-12-15 Webflow Draft `/ai/jubo-ai-v2` 已改為影片敘事版（釘住的五個場景、Blender 算好的泡泡思考球、毛玻璃卡、CMS 產品目錄；「Jubo 青」配色）。未 Publish。待 Terris 選定配色並在 Designer 預覽目視。** 2026-12-14 的 Hub 已於 2026-12-15 退回並從 Draft 移除；CMS Collection「AI 功能」（11 筆 Draft）沿用。
 
 - 工作分支：v1–v6 在 `claude/jubo-ai-agentic-redesign`（[Draft PR #24](https://github.com/TerrisLiao/jubo-webflow/pull/24)）；v7 在平台指定分支 `claude/confident-ramanujan-fivatw`，以 PR #24 head `e6a6c0e` 為基底接續，未改寫原分支。
 - 2026-12-14 起的架構提案在平台指定分支 `claude/inspiring-cori-j63698`，以 `claude/confident-ramanujan-fivatw` head `e6bddc1` 快轉後接續，未改寫原分支。
-- **現行版本：Jubo AI Hub**，來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)（sections、page.css、head.html、motion.js、features.json、build.py）；品牌幾何 [`custom-code/brand/jubo-ai/`](../../../custom-code/brand/jubo-ai/README.md)；驗收 `tools/verify-jubo-ai-hub.js`。
+- **現行版本：影片敘事版**（資料夾名稱沿用 `jubo-ai-hub`），來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)（sections、page.css、head.html、motion.js、features.json、frames.py、grade.py、webflow-assets.json、build.py）；球的算圖來源 `custom-code/brand/jubo-ai/blender/`；品牌幾何 [`custom-code/brand/jubo-ai/`](../../../custom-code/brand/jubo-ai/README.md)；驗收 `tools/verify-jubo-ai-hub.js`。
 - 架構依據：[AI 功能目錄與統一標誌提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)（2026-12-14 採用）；提案階段原型 `custom-code/poc/jubo-ai-hub-v12.html`。
 - 前一版（已由 Hub 取代）：原生動態頁，來源 `custom-code/jubo-ai-film/`；[分鏡、Webflow 實作、驗收與限制](reference/原生動態頁_IX3與GSAP_2026-10-19.md)。驗收 `tools/verify-jubo-ai-film.js`。
 - 前一版原型 v11：`custom-code/poc/jubo-ai-agentic-v11.html`；[主視覺、技術圖與資安頁差異](reference/原型v11長虹玻璃思考光與技術圖_2026-10-19.md)。
@@ -12,11 +12,11 @@
 - v9（故事與文案來源）：`custom-code/poc/jubo-ai-agentic-v9.html`；[故事線、文案來源、互動與驗收](reference/原型v9沉浸式中文敘事與驗收_2026-10-19.md)。
 - v8（同日，英文捲動展示）：`custom-code/poc/jubo-ai-agentic-v8.html`；[場景、參考與驗收](reference/原型v8捲動體驗與驗收_2026-10-19.md)。
 - v7（同日稍早，Terris 看完後改方向）：`custom-code/poc/jubo-ai-agentic-v7.html`；[原規劃對照、章節與驗收](reference/原型v7依原規劃精修與驗收_2026-10-19.md)。
-- **Webflow Draft**：[`/ai/jubo-ai-v2` Designer](https://jubo-health.design.webflow.com/?pageId=6a8e58aec01bc6cda7004324) 已依 2026-12-14 授權覆蓋為 Jubo AI Hub，未發布。隔離預覽 `/jubo-ai-v3-preview` 仍為 v6 iframe，未動。正式 `/ai/jubo-ai` 未動。
+- **Webflow Draft**：[`/ai/jubo-ai-v2` Designer](https://jubo-health.design.webflow.com/?pageId=6a8e58aec01bc6cda7004324) 2026-12-15 已改為影片敘事版（前一版 Hub 的元素已移除），未發布；細節見 [部署紀錄](deployment.md)。隔離預覽 `/jubo-ai-v3-preview` 仍為 v6 iframe，未動。正式 `/ai/jubo-ai` 未動。
 - v6 紀錄：[架構、參考與驗收](reference/原型v6極簡質感與驗收_2026-10-15.md)。v2–v6 與品牌 SVG 保留未改；[v4 歷史驗收](reference/原型v4架構與驗收_2026-10-14.md)、[v3 原交接](reference/codex-v3-交接.md)、[原 Draft 承載紀錄](reference/Webflow原型預覽草稿_2026-10-14.md)。
 - 接手先讀 AGENTS.md → current-state → tasks → decisions。
 
-## Jubo AI Hub（2026-12-14，Draft 現行）
+## Jubo AI Hub（2026-12-14；2026-12-15 已退回並從 Draft 移除，以下為當時的紀錄）
 
 Terris 看完提案後指示：改成 Hub；標誌用「Jubo AI」橫式；可以開 CMS、蓋在現有的 Draft 上；視覺要高級、國際化並符合設計規範；增加敘述，像客戶見面會那樣的滿版設計，釘選或捲動；做一段完整的品牌動態。
 

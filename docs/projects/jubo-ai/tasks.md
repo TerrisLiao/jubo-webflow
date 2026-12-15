@@ -4,17 +4,22 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | 選定球與動畫的配色 | Terris | 六組擇一（A Jubo 青／B 官網青藍紫／C 青＋粉／D 珍珠白／E 晨光／F 淡紫），或指出要調的地方 | 待 Terris 決定；比較圖 2026-12-15 已交付；Draft 目前是 A。各組設定見資料夾 README「配色」 |
+| P0 | 配色定案後重算並換上正式影格 | Claude（Terris 選定後） | 用 Blender 以定案配色重算（約 1 小時）或沿用後製版；上傳影格、更新 `webflow-assets.json`、樣式與頁面程式碼；讀回 | 待配色定案。目前的影格是後製換色，不是重算 |
+| P0 | 在 Designer 預覽目視影片敘事版並測真機 | Terris | 釘住的五個場景、球的影格、玻璃卡、兩個 Collection List、IX3 進場；真機與 Safari 的流暢度 | 待辦；Claude 無法看 Designer 畫布，只做了讀回與本機預覽驗收 |
+| P1 | 決定 Webflow Assets 要不要建資料夾收納球的影格 | Terris | 建立資料夾並移入 234 個檔案，或維持在根目錄 | 待決定；資料夾建立後不能用 API 刪除，所以沒有先建 |
+| P1 | 清掉前一版 Hub 留下、已沒有元素使用的 `jubo-ai-hub_*` 樣式（約 130 個） | 未認領 | Style Manager 清除未使用樣式；先確認不影響其他頁 | 待辦；2026-12-15 只刪了與新版同名的 15 個 |
 | P0 | **依新參考研究製作工具並重做 Jubo AI 動畫（玻璃泡泡思考球＋標誌收尾段）** | Claude | 與參考並排對照；四個狀態；最後一格為未變形的正式標誌 | 完成第一版 2026-12-15：Blender 影片（`custom-code/brand/jubo-ai/blender/`）與即時 WebGL 版（`custom-code/jubo-ai-hub/orb.js`）；待 Terris 看過回饋 |
-| P0 | 決定思考球在頁面上的用法 | Terris | 三選一或混用：Blender 影片迴圈、捲動逐格播放、即時 WebGL 版 | Claude 先採「捲動逐格播放」做出預覽（2026-12-15）；待 Terris 看過後確認或改方向 |
-| P0 | 決定影格序列放哪裡（227 張 WebP，約 1.7 MB） | Terris | Webflow Assets，或同意放進 repo 由 jsDelivr 提供 | 待 Terris 決定；進 Designer 前必須定案 |
+| P0 | 決定思考球在頁面上的用法 | Terris | 三選一或混用：Blender 影片迴圈、捲動逐格播放、即時 WebGL 版 | 完成 2026-12-15：Terris 看過「捲動逐格播放」的預覽後同意，已照這個做法寫入 Draft |
+| P0 | 決定影格序列放哪裡（227 張 WebP，約 1.7 MB） | Claude | Webflow Assets，或同意放進 repo 由 jsDelivr 提供 | 完成 2026-12-15：放 Webflow Assets（不把素材放進 repo），由 `webflow-assets.json` 的清單載入；234 個檔案 MD5 比對相同 |
 | P1 | 實測 Rive 命令列工具（RML → `.riv`） | Claude（Terris 核准主機後） | 能在雲端環境編出 `.riv` 並算出截圖；做一版標誌的狀態機 | 待辦；需先開放 `releases.rive.app` |
 | P0 | **新版 Jubo AI 頁：Quiet 質感＋玻璃與漸層＋雕琢的思考球＋影片式敘事（本機預覽）** | Claude | 原頁內容與邏輯保留；思考球有待機、讀取、思考、回答四個狀態；桌機釘選、手機順向、減少動態、無 JavaScript 皆可讀；驗收腳本通過 | 本機預覽完成 2026-12-15（影片敘事版）；[`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)；驗收結果見 current-state。**待 Terris 看預覽與示範影片後回饋** |
 | P0 | **拆解 Jubo AI 標誌並製作標誌動畫** | Claude | 零件帶 `data-part`；進場、待機、思考、回答四個狀態；結束畫面為正式標誌；逐格檢查 | 完成 2026-12-15（本機）；`custom-code/brand/jubo-ai/logo-motion.*`；字標暫用 N.Copilot。**Terris 表示不喜歡這個平面版，方向改為 Blender 版** |
 | P0 | 提供 Jubo AI 字標的 `.ai`（已轉外框） | Terris | 收到後換進 `build_logo_motion.py` 重跑 | 待 Terris 提供 |
 | P1 | 修正 `custom-code/brand/n-copilot/n-copilot-horizontal.svg`（少了下翼、i 的點是純黑） | 未認領 | 以 `N-Copilot_Logo_final_op.ai` 重新轉出並與原稿比對 | 待 Terris 決定；2026-12-15 發現，既有問題 |
 | P0 | **重做 Jubo AI 頁：官網元件＋contentarchitecture.dev 的走讀敘事，原頁內容全部保留（本機預覽）** | Claude | class 與原頁文字檢查通過；桌機釘選、平板手機一般捲動、減少動態、無 JavaScript 驗收；不動 Webflow | 完成 2026-12-15，同日由影片敘事版取代（Terris 要求換方向）；走讀版原始碼在 commit `7a961a9` |
-| P0 | 確認影片敘事版的方向、Section Flow 與預覽 | Terris | 回覆可以進 Designer，或指出要改的地方（整體淡紫的色調、置中排版、球的用法） | 待辦；確認前 Draft 仍是被退回的 Hub |
-| P0 | 確認後把新版寫進 Draft `/ai/jubo-ai-v2` | Claude（Terris 確認後） | 依資料夾 README「確認後進 Webflow 的順序」；逐項讀回；未 Publish | 待 Terris 確認 |
+| P0 | 確認影片敘事版的方向、Section Flow 與預覽 | Terris | 回覆可以進 Designer，或指出要改的地方（整體淡紫的色調、置中排版、球的用法） | 完成 2026-12-15：同意方向；要求標誌不當 eyebrow、球與動畫改 Jubo 的顏色並給選項、先做到 Webflow |
+| P0 | **把影片敘事版寫進 Draft `/ai/jubo-ai-v2`（Jubo 青配色、文字 eyebrow）** | Claude | 逐項讀回；未 Publish | 完成 2026-12-15：見 [部署紀錄](deployment.md)；樣式、程式碼、IX3、綁定皆讀回；畫布未目視；未發布 |
 | P1 | 正式 `/ai/jubo-ai` 手機版 Jubo AI Suite 分頁內容沒有顯示 | 未認領 | 390 寬時 `section_tab` 只有約 96px 高；查明是樣式還是 Slater | 待辦；2026-12-15 量測發現，既有問題，未動共用 class |
 | P0 | **Jubo AI Hub：覆蓋 Draft `/ai/jubo-ai-v2`（滿版敘事、星芒品牌動態、CMS 功能目錄）** | Claude | 原生元素與 class 讀回一致；head／footer／IX3／Collection List 讀回；CDN 內容與 SRI 一致；八種情境驗收；未 Publish | 完成 2026-12-14；**2026-12-15 由 Terris 退回**（風格、顏色、元件不符官網規範，原頁內容未保留）。Draft 上仍是這一版，待新版確認後取代 |
 | P0 | **建立 CMS Collection「AI 功能」與 11 筆 Draft 項目** | Claude | 欄位、項目讀回；不發布 | 完成 2026-12-14；`6b1fa17798f199ab3627c5b7`；種子資料 `custom-code/jubo-ai-hub/features.json` |

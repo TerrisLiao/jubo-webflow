@@ -135,6 +135,15 @@ cms = [{'slug': it['slug'], 'name': it['name'], '一句話': it['summary'], '能
 
 # ---- head / footer ----
 head = (HERE / 'head.html').read_text()
+# Webflow keeps var() on plain properties but, on import, replaces var() inside a gradient with the colour it has that day.
+# So every gradient in page.css that uses a variable is repeated here, in the head, where var() survives; the published page follows the variables.
+media_re = r'@media[^{]+\{(?:[^{}]+\{[^{}]*\})+\}'
+assert not any('gradient(' in m and 'var(' in m for m in re.findall(media_re, css)), 'a variable gradient inside @media: extend the head override'
+bound = [f'{sel.strip()}{{{d.strip()}}}' for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(media_re, '', css))
+         for d in body.split(';') if 'gradient(' in d and 'var(' in d]
+assert bound and '</style>' in head
+head = head.replace('</style>', '\n/* 帶變數的漸層（由 build.py 從 page.css 產生，勿手改）：Webflow 匯入樣式時會把漸層裡的 var() 換成當下的色碼，這裡用變數再寫一次，發布後的顏色才會跟著變數走。 */\n'
+                    + '\n'.join(bound) + '\n</style>', 1)
 motion = (HERE / 'motion.js').read_text()
 footer = f'<script>\n{motion}</script>'
 if args.cdn:
