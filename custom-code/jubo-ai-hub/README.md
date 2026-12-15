@@ -9,9 +9,16 @@ Jubo AI 的總覽頁。2026-12-15 依 Terris 看過 Draft 後的回饋再改一�
 - 「同樣是 AI，Jubo 特別在哪？」從頁面下方搬進影片段，成為第三幕。
 - 產品目錄與最新進展先不顯示（等 CMS 內容補齊再開）。
 
-> **2026-12-15 已寫入 Webflow Designer 的 Draft `/ai/jubo-ai-v2`，沒有 Publish（staging、production 都沒有）。**
+同日第二輪（Terris 回饋＋Codex 文案稿，見 [Codex 文案稿](../../docs/projects/jubo-ai/reference/Codex文案稿_2026-12-15.md)）：
+
+- 導覽列在影片段全程隱藏（只有鍵盤 focus 時出現）；站上的平滑捲動恢復（影格等 `load` 之後才下載，Slater 的 Lenis 才能準時啟動）。
+- 影片段改成七幕：比較幕加光束與附 Jubo AI 標誌的卡片；資料與運用兩幕放慢、狀態字輪替；產出後交給四位照護人員；最後一幕「把時間留給需要你的人」。
+- 段落順序：影片段 → N.Copilot → Jubo AI Suite → CTA。
+- 全頁文案依 Codex 稿；CMS 新增「卡片標題」欄位（slug `qia-pian-biao-ti`）。
+
+> **2026-12-15 已寫入 Webflow Designer 的 Draft `/ai/jubo-ai-v2`，沒有 Publish（staging、production 都沒有）。** 頁尾固定在 commit `92cefd5`。
 > Designer 畫布與 Webflow 的 IX3 執行環境還沒有人看過；驗收是在本機預覽上做的。
-> 前一版（跟著捲動播放的影片敘事版）在 commit `3876628`。
+> 前一版（跟著捲動播放的影片敘事版）在 commit `3876628`；第一輪沉浸式循環版的頁尾是 `f50de48`。
 
 狀態、待辦與部署紀錄以 [`docs/projects/jubo-ai/`](../../docs/projects/jubo-ai/README.md) 為準，這裡只說明這個資料夾怎麼用。
 

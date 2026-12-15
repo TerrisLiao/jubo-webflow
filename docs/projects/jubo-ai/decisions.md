@@ -216,3 +216,27 @@ Terris 在 Designer 看過 Draft 後的回饋（語音輸入的英文，原文�
 | 回答幕開頭的光芒（`burst`）沿用前一版影片的第 172–215 格 | 實作決定（Claude） | 這 44 格已經是 Jubo 青，內容沒變。Webflow 以內容去重，上傳時直接回到原有的 44 個檔（網址檔名不變、面板顯示名稱變了） | 重算一段 |
 | 影格清單放進 repo 的 `orb-frames.js`，和 `motion.js` 一樣由 jsDelivr 以固定 commit＋SRI 提供；Webflow 頁尾只放兩個 `<script>` | 實作決定（Claude） | 四段循環加光芒段共 428 個 Asset id（約 11,000 字元）。手動貼進 Designer 容易出錯，也不好維護；清單進 repo 後有版本紀錄，重算影格只要改 repo、換 commit | 把 id 清單直接寫在 Webflow 的頁尾程式碼（前一版 227 個 id 的做法） |
 | **舞台蓋滿畫面時，讓站上的頁面背景（Page Gradient BG，`.home-gradient-bg`）休息**：只用這一頁 head 的 CSS 把它藏起來並暫停動畫，舞台離開畫面就恢復；不改共用元件 | 實作決定（Claude），待 Terris 確認 | 驗收的播放節奏那一步原本不過：1440×900 無頭 Chromium 每格 83–100 毫秒（約 10–12 格／秒）。逐項關掉來量：球本身畫圖 3 秒內合計約 1 毫秒；只把這一層藏起來，或只拿掉它的 50px 模糊，就回到每格 16.7 毫秒。這一層是固定滿版、漸層位置用 `@property` 持續變動，躲在舞台不透明的天空後面完全看不到，卻每一格都要重畫。把它塗成兩種顏色比對畫面四個角，確認舞台後面透不出來，藏起來不改變畫面。**量測環境是軟體繪製，真實裝置上能省多少沒有量過** | 不處理（掉格）；或修改共用元件（影響全站，不在這次授權內） |
+
+## 2026-12-15 — 第二輪回饋與 Codex 文案
+
+Terris 看過沉浸式循環版後的第二輪回饋（語音輸入的英文，「Drupal AI」是 Jubo AI、「Ant Copilot」是 N-Copilot），以及之後交來的 Codex 文案稿（14 段，「This is the wording revise from Codex. You can revise the mandarins accordingly.」）。
+
+| 決定 | 狀態 | 依據 | 取代的做法 |
+|---|---|---|---|
+| **導覽列在影片段全程隱藏**，捲回頂端也不出現；只有鍵盤 focus 到導覽列時顯示 | 採用（Terris） | 「if I scroll up in the hero section, I can find the headers. That should be hidden」 | 捲回頂端或滑鼠移到畫面上緣時出現 |
+| 一句話下面的四個標籤放大 | 採用（Terris） | 「that full text should be bigger」 | — |
+| 比較幕：Jubo AI 那一側放標誌；光束從左邊進球、球亮一下、從右邊出去，Jubo AI 的卡片接著彈出 | 採用（Terris） | 「put the Drupal AI logo on it… a beams connect to from left and go through the circles and maybe it glows and to the right. And then Drupal AI's UI card just pops up」 | 兩張卡同時出現 |
+| 資料、運用兩幕的卡片放慢；思考模式的狀態字在 4–7 個詞之間輪替 | 採用（Terris） | 「it can be a little bit slower」「4 to 7 different kind of wording… fetching, reasoning」 | 打完之後每 2.8 秒換一張卡、打到卡片名稱不停頓、狀態字固定（現在 3.6 秒、停 2.1 秒、狀態字每 1.9 秒換一個） |
+| 產出之後加一幕「把時間留給需要你的人」：光芒後把成果交回現場的人，暖色、以人為本 | 採用（Terris） | 「it all depends on the people who use it. So it's back on the user and you give a warmth and human-centric vibes」 | 影片段停在產出幕 |
+| **N.Copilot 段移到 Jubo AI Suite 之前** | 採用（Terris） | 「the Ant Copilot should be first, and then Drupal AI Suite」 | Suite 在前 |
+| **全頁文案改用 Codex 稿**（影片段、N.Copilot、Suite、CTA、SEO、CMS 卡片） | 採用（Terris） | Codex 文案稿；Codex 註記「30 億筆」的統計口徑與截止日期、各功能的正式名稱、適用系統與開放狀態需在定稿時核對 | 第一輪 Claude 寫的摘要式文案 |
+| 站上的平滑捲動（Slater 的 Lenis）恢復：球的影格等 `window.load` 之後（最多等 6 秒）才開始下載 | 實作決定（Claude） | Slater `60292.js` 在 `load` 之後、字型就緒時才啟動 Lenis；影格數百張，原本在 `load` 之前就開始抓，把 `load` 拖到 20 秒以上，看起來像平滑捲動消失。沒有改 Slater、沒有另外 `new Lenis()` | 影格在 DOMContentLoaded 就開始下載 |
+| **首屏沒有加 Codex 稿的兩個按鈕（探索 AI 應用、預約諮詢）** | 實作決定（Claude），待 Terris 確認 | 第一輪 Terris 明確要求首屏不放按鈕；站上的按鈕是共用的 Glass Button Component。兩個指示衝突，先照較早、較明確的那一個 | — |
+| Codex 稿的說明文字放在一句話下面（statement 幕），首屏仍只有標誌、標題與球 | 實作決定（Claude） | 首屏維持第一輪的沉浸式開場；說明需要一個能讀的位置 | — |
+| **Codex 稿第 7 段（最新應用）與第 11 段（資料保護與使用原則）沒有新建** | 實作決定（Claude），待 Terris 確認 | 第 7 段與目前隱藏的產品清單、最新進展重疊，Terris 先前要求收起；第 11 段是新段落，要不要加、放哪裡需要 Terris 決定。文案已記在本專案文件 | — |
+| N.Copilot 段的按鈕「洽談 N.Copilot 專案合作」與 CTA 的次要連結「洽談 AI 專案合作」沒有加 | 實作決定（Claude），待 Terris 確認 | 兩段原本沒有這個元素，CTA Section 是共用 Component、沒有次要連結的 prop；加按鈕要動元件結構 | — |
+| N.Copilot 段原本「它不是一般聊天機器人…」與「N-Copilot 目前以專案型應用為主…」兩段由 Codex 稿的專案導入說明取代；Suite 段標題「Jubo AI Suite」改為「日常照護工作，也有 AI 協助」 | 採用（Codex 稿），原文記在 [現況](current-state.md) | Codex 稿第 9、10 段 | 原頁文字 |
+| CMS「AI 功能」新增「卡片標題」欄位（slug `qia-pian-biao-ti`），「一句話」欄位改名「介紹」；`status` 選項（已上線／即將推出／專案導入）沒有改 | 實作決定（Claude） | Codex 稿的產品卡分成卡片標題與介紹；選項名稱 API 改不了，而且 Codex 註記開放狀態要定稿時核對，產品清單目前隱藏 | — |
+| 產品名稱維持「Amy 全人脈絡透鏡」，沒有照 Codex 稿改成「Amy 透鏡」 | 實作決定（Claude），待確認 | 站上與 repo 其他頁用的是全名；Codex 註記正式名稱待核對 | — |
+| 「把時間留給需要你的人」一幕用既有 Assets 裡的照護現場照片（住宿、日照、居服）與人物頭像 | 實作決定（Claude） | 設計權威分層：先用 Webflow 已核准的 Assets；沒有新生成任何照片 | — |
+| 每月／每季的 AI 更新：提議另開一個輕量的 Collection「AI 更新紀錄」（日期、系統、標題、一行摘要、選填連結），用一個清單呈現 | **提案**，待 Terris 確認系統選項名稱後才建立 | 「we don't have to necessarily make too many efforts to maintain… just maybe like a list」；Codex 稿第 12 段的文案可直接用 | 「最新進展」從「AI 功能」的上線日期產生 |

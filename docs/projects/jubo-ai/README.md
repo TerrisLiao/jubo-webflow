@@ -1,10 +1,10 @@
 # Jubo AI：照護知識、資料與應用
 
-狀態：**2026-12-15 Webflow Draft `/ai/jubo-ai-v2` 已改為沉浸式循環版（進頁隱藏導覽列；首屏只有 Jubo AI 標誌、標題與球；桌機釘住的六幕；Blender 算好的泡泡球依時間循環；「Jubo 青」配色定案；產品清單與最新進展先隱藏）。結構、樣式、頁面程式碼與球的影格都已寫入並讀回，本機驗收通過，見 [現況](current-state.md)。未 Publish。** 2026-12-14 的 Hub 已於 2026-12-15 退回並從 Draft 移除；CMS Collection「AI 功能」（11 筆 Draft）沿用。
+狀態：**2026-12-15 Webflow Draft `/ai/jubo-ai-v2` 已改為第二輪（七幕影片段、導覽列全程隱藏、N.Copilot 在 Jubo AI Suite 之前、全頁文案依 [Codex 文案稿](reference/Codex文案稿_2026-12-15.md)、CMS 卡片文案）。結構、樣式、頁面程式碼、SEO 與 CMS 都已寫入並讀回，本機驗收通過，見 [現況](current-state.md)。未 Publish，CMS 項目仍是 Draft。** 同日稍早的沉浸式循環版是這一版的基礎；2026-12-14 的 Hub 已於 2026-12-15 退回並從 Draft 移除。
 
 - 工作分支：v1–v6 在 `claude/jubo-ai-agentic-redesign`（[Draft PR #24](https://github.com/TerrisLiao/jubo-webflow/pull/24)）；v7 在平台指定分支 `claude/confident-ramanujan-fivatw`，以 PR #24 head `e6a6c0e` 為基底接續，未改寫原分支。
 - 2026-12-14 起的架構提案在平台指定分支 `claude/inspiring-cori-j63698`，以 `claude/confident-ramanujan-fivatw` head `e6bddc1` 快轉後接續，未改寫原分支。
-- **現行版本：沉浸式循環版**（影片敘事版的修訂；資料夾名稱沿用 `jubo-ai-hub`），來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)（sections、page.css、head.html、motion.js、features.json、frames.py、grade.py、webflow-assets.json、build.py）；球的算圖來源 `custom-code/brand/jubo-ai/blender/`；品牌幾何 [`custom-code/brand/jubo-ai/`](../../../custom-code/brand/jubo-ai/README.md)；驗收 `tools/verify-jubo-ai-hub.js`。
+- **現行版本：第二輪（沉浸式循環版的修訂）**（影片敘事版的修訂；資料夾名稱沿用 `jubo-ai-hub`），來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)（sections、page.css、head.html、motion.js、features.json、frames.py、grade.py、webflow-assets.json、build.py）；球的算圖來源 `custom-code/brand/jubo-ai/blender/`；品牌幾何 [`custom-code/brand/jubo-ai/`](../../../custom-code/brand/jubo-ai/README.md)；驗收 `tools/verify-jubo-ai-hub.js`。
 - 架構依據：[AI 功能目錄與統一標誌提案](reference/架構改版提案_AI功能目錄與統一標誌_2026-12-14.md)（2026-12-14 採用）；提案階段原型 `custom-code/poc/jubo-ai-hub-v12.html`。
 - 前一版（已由 Hub 取代）：原生動態頁，來源 `custom-code/jubo-ai-film/`；[分鏡、Webflow 實作、驗收與限制](reference/原生動態頁_IX3與GSAP_2026-10-19.md)。驗收 `tools/verify-jubo-ai-film.js`。
 - 前一版原型 v11：`custom-code/poc/jubo-ai-agentic-v11.html`；[主視覺、技術圖與資安頁差異](reference/原型v11長虹玻璃思考光與技術圖_2026-10-19.md)。
