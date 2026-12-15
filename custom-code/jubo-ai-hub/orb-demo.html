@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jubo AI Orb — 本機測試頁</title>
+<!--
+  orb.js 的本機測試頁（不進 Webflow）。
+  擷取用網址參數：
+    ?state=think&t=2.4&static=1   直接落在該狀態、用 renderAt 畫第 t 秒，不啟動 rAF
+                                  （state=answer 時 t 是觸發後的秒數，從安定的 think 觸發）
+    &tone=0.6   環境光場強度      &r=180   泡泡半徑（CSS px）
+    &ui=0       隱藏按鈕與玻璃卡  &reduced=1  強制減少動態
+-->
+<style>
+  :root { --paper: #fafaf8; --ink: #2a3340; --ink-soft: #5c6675; --teal: #00B2C0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif; }
+  #orb-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .demo_fallback { position: fixed; left: 50%; top: 46%; width: 360px; height: 360px; margin: -180px 0 0 -180px;
+    border-radius: 50%; display: none;
+    background: radial-gradient(circle at 38% 30%, #fff 0 18%, rgba(157,248,255,.55) 46%, rgba(201,184,255,.6) 78%, rgba(255,255,255,0) 100%); }
+  [data-webgl="off"] .demo_fallback { display: block; }
+  .demo_panel { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-wrap: wrap;
+    gap: 8px; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.55); border: 1px solid #fff;
+    -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3);
+    box-shadow: 0 10px 40px rgba(120,130,200,.12); z-index: 3; }
+  .demo_panel button { font: inherit; color: var(--ink); background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9);
+    border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .demo_panel button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .demo_panel label { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); padding-left: 6px; }
+  .demo_card { position: fixed; width: min(300px, 38vw); padding: 20px 22px; border-radius: 22px; z-index: 2;
+    background: rgba(255,255,255,.55); border: 1px solid #fff;
+    -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3);
+    box-shadow: 0 18px 50px rgba(120,130,200,.14); }
+  .demo_card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .demo_card p { margin: 0; color: var(--ink-soft); }
+  .demo_card.is-a { left: calc(50% - 470px); top: calc(46% - 40px); }
+  .demo_card.is-b { left: calc(50% + 150px); top: calc(46% + 70px); }
+  .demo_status { position: fixed; left: 50%; top: calc(46% + 215px); transform: translateX(-50%); color: var(--ink-soft);
+    letter-spacing: .01em; z-index: 2; }
+  [data-ui="off"] .demo_panel, [data-ui="off"] .demo_card, [data-ui="off"] .demo_status { display: none; }
+  @media (max-width: 900px) { .demo_card.is-a { left: 4vw; } .demo_card.is-b { left: auto; right: 4vw; } }
+</style>
+</head>
+<body>
+<canvas id="orb-canvas" aria-hidden="true"></canvas>
+<div class="demo_fallback" aria-hidden="true"></div>
+
+<div class="demo_card is-a">
+  <h2>照護紀錄摘要</h2>
+  <p>玻璃卡蓋在光場上：後面要真的有顏色，毛玻璃才看得出來。</p>
+</div>
+<div class="demo_card is-b">
+  <h2>Jubo AI 正在整理</h2>
+  <p>這張卡壓在泡泡邊緣，用來判斷玻璃疊在泡泡上的樣子。</p>
+</div>
+<p class="demo_status" data-status aria-live="polite"></p>
+
+<div class="demo_panel">
+  <button type="button" data-state="idle">idle</button>
+  <button type="button" data-state="read">read</button>
+  <button type="button" data-state="think">think</button>
+  <button type="button" data-state="answer">answer</button>
+  <button type="button" data-pulse>pulse</button>
+  <label>tone <input type="range" min="0" max="1" step="0.01" value="0.6" data-tone></label>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+<script src="orb.js"></script>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var isStatic = q.get('static') === '1';
+  var startState = q.get('state') || 'idle';
+  var t = parseFloat(q.get('t') || '0') || 0;
+  var toneValue = q.has('tone') ? parseFloat(q.get('tone')) : 0.6;
+  var radius = q.has('r') ? parseFloat(q.get('r')) : 0;
+  var root = document.documentElement;
+  if (q.get('ui') === '0') root.setAttribute('data-ui', 'off');
+
+  var canvas = document.getElementById('orb-canvas');
+  var labels = { idle: '待命中', read: '正在讀取資料…', think: '思考中…', answer: '整理好了' };
+  var status = document.querySelector('[data-status]');
+  var buttons = [].slice.call(document.querySelectorAll('[data-state]'));
+  var toneInput = document.querySelector('[data-tone]');
+  toneInput.value = toneValue;
+
+  if (!window.JuboAIOrb) { root.setAttribute('data-webgl', 'off'); return; }
+  var opts = { tone: toneValue, autoStart: !isStatic,
+    // answer 的靜態擷取：從安定的 think 觸發，t 是觸發後的秒數
+    state: isStatic && startState === 'answer' ? 'think' : (isStatic ? startState : 'idle') };
+  if (q.get('reduced') === '1') opts.reducedMotion = true;
+  if (q.get('preserve') === '1') opts.preserveDrawingBuffer = true;
+  var orb = window.JuboAIOrb.create(canvas, window.THREE, opts);
+  window.__orb = orb;
+  root.setAttribute('data-webgl', orb.supported === false ? 'off' : 'on');
+
+  function layout(immediate) {
+    var w = window.innerWidth, h = window.innerHeight;
+    var r = radius || Math.min(180, Math.min(w, h) * 0.3);
+    orb.resize();
+    orb.place({ x: w / 2, y: h * 0.46, r: r }, immediate);
+  }
+  layout(true);
+  window.addEventListener('resize', function () { layout(false); });
+
+  orb.onState(function (s, name) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-state') === name)); });
+    status.textContent = labels[name] || name;
+  });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { orb.setState(b.getAttribute('data-state')); }); });
+  document.querySelector('[data-pulse]').addEventListener('click', function () { orb.pulse(); });
+  toneInput.addEventListener('input', function () { orb.setTone(parseFloat(toneInput.value)); });
+  canvas.addEventListener('pointerdown', function (e) {
+    var w = window.innerWidth, h = window.innerHeight, r = radius || Math.min(180, Math.min(w, h) * 0.3);
+    if (Math.hypot(e.clientX - w / 2, e.clientY - h * 0.46) < r * 1.1) orb.pulse();
+  });
+
+  if (isStatic) {
+    if (startState === 'answer') orb.setState('answer');
+    orb.renderAt(t);
+  } else if (startState !== 'idle') {
+    orb.setState(startState);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

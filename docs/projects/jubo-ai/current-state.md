@@ -25,7 +25,8 @@
 
 - `custom-code/brand/jubo-ai/logo-motion.*`：把星芒標誌拆成上翼、下翼、負形星芒、四角星與字標逐字，做成進場、待機、思考、回答四個狀態。示範頁 `logo-motion.html`。字標暫用 N.Copilot。**沒有放進任何 Webflow 頁面。**
 - `.claude/skills/` 新增 5 個第三方動畫技能與自寫的 `motion-jubo-context`（見 `ATTRIBUTION.md`）。
-- 新版頁面（Quiet 質感＋玻璃與漸層＋思考球＋影片式敘事）製作中，尚無預覽。
+- Terris 不喜歡上面的平面向量標誌動畫。改用 Blender 算圖做出玻璃泡泡思考球（12 秒）與標誌收尾段（4 秒），來源 `custom-code/brand/jubo-ai/blender/`；另有可即時互動的 WebGL 版 `custom-code/jubo-ai-hub/orb.js`。兩者都只在本機，待 Terris 回饋。
+- 新版頁面（Quiet 質感＋玻璃與漸層＋思考球＋影片式敘事）：參考研究完成、思考球有兩個版本，**頁面的段落與版面尚未動工**；`custom-code/jubo-ai-hub/` 的 `sections.html`、`page.css`、`motion.js` 仍是走讀版。
 
 ## 前一版：Jubo AI Hub（2026-12-14，已於 2026-12-15 由 Terris 退回；Draft 上仍是這一版）
 

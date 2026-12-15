@@ -184,4 +184,10 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 發現既有素材問題：`custom-code/brand/n-copilot/n-copilot-horizontal.svg` 只有上翼、少了下翼，i 的點是純黑。未修正，已回報 Terris。
 - 審查 iart-ai 的三個技能 repo（186 個檔案）：22 個技能裡裝 5 個（`glassmorphism`、`60fps-animation`、`accessible-animation`、`gsap-web`、`shader-glsl`），原樣複製到 `.claude/skills/`，另寫 `motion-jubo-context` 約束層；`motion-skills`（影片製作）整包不裝。沒有使用它的安裝指令。紀錄在 `docs/standards/外部AI資源評估與採用紀錄.md` 與 `.claude/skills/ATTRIBUTION.md`。
 - 參考研究結果：Quiet 草稿 v6／v7 的球其實沒有「思考」狀態（只有待機、指標、點擊脈衝），對話進行時球幾乎看不見；v6 的玻璃底下沒有顏色，所以只像白卡，v7 有光才像玻璃。Mobbin 找到 20 個動態與質感參考（ElevenLabs、Tiimo、Bevel、SchoolAI、Runner、Amigo 等）與 Lassie 的 7 個區塊。Instagram 貼文在這個環境打不開。
+- Terris 看過平面向量的標誌動畫後表示不喜歡，給了兩個 Pinterest 參考（玻璃泡泡球裡依狀態變成細線波浪、扭轉環帶、放射光芒；IBM Quantum 品牌影片的失焦漸層球體），要求多研究並找新的製作工具。
+- 研究並實測製作工具：在雲端環境裝起 Blender 5.3.1（Python 模組），用 Cycles 算出玻璃泡泡思考球的 12 秒主影片（待機 → 讀取 → 思考 → 回答，光芒收成四角星）與 4 秒標誌收尾段（四角星展開成正式標誌）。960×720、平均每格 14.8 秒、合計約 96 分鐘。來源 `custom-code/brand/jubo-ai/blender/orb_scene.py`；影片檔不進 repo，已交給 Terris。
+- 同時做了可即時互動的 WebGL 版 `custom-code/jubo-ai-hub/orb.js`（兩個 shader 平面、最多 2 個 draw call、四個狀態、減少動態時放慢不凍結、無 WebGL 時回報不支援）與示範頁 `orb-demo.html`。外觀對齊 Blender 版，但較平，沒有真正的折射與景深；尚未接進頁面。
+- 查到 Rive 已有官方命令列工具，可用文字格式（RML）產生 `.riv`，Webflow 也已支援 Rive；這推翻了「Rive 是二進位、agent 做不出來」的舊前提。安裝程式所在的主機尚未開放，**還沒有實測**。其餘工具（LottieFiles Creator MCP、After Effects MCP、Remotion 等）只記錄。評估寫在 `docs/standards/外部AI資源評估與採用紀錄.md`。
+- 雲端環境允許清單新增（皆經 Terris 核准）：Pinterest 的七個主機（讀兩個參考）與 `rive.app`（讀官方文件）。
+- 過程中工作階段曾因使用量上限中斷；Blender 的影格已全部算完，重啟後補上影片編碼與檢查。新版頁面（任務 13）的段落與版面尚未動工。
 

@@ -18,6 +18,11 @@ Jubo AI 的統一標誌沿用 N.Copilot 的星芒（star flare）。標誌與字
 `frame.path`、`star.path`、`flare.path` 可以直接放進 SVG 的 `d`。
 `rho16` 是邊界半徑隨角度的取樣（512 點，θk = −π + 2π(k+0.5)/512，值為半徑÷最大半徑，16-bit little-endian base64），給 WebGL 用。
 
+## 玻璃泡泡思考球與標誌收尾段（`blender/`）
+
+2026-12-15 Terris 看過下方的平面向量版後表示不喜歡，改以 Blender 算圖重做，見 [`blender/README.md`](blender/README.md)。
+下方的 `logo-motion.*` 保留作為拆解零件的依據，**不是目前採用的動畫方向**。
+
 ## 標誌拆解與動畫（`logo-motion.*`）
 
 2026-12-15 Terris 指示：要能把 Jubo AI 標誌拆開來做動畫。標誌原稿 `N-Copilot_Logo_final_op.ai` 同日提供，

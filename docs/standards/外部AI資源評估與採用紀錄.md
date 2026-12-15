@@ -21,6 +21,7 @@
 | [視覺參考：Aeline／Legend／Twingate／Jasper／Bento Grids](#四視覺參考網站與模板--只參考不引入) | 👀 **只參考，不引入任何程式或素材** |
 | [Mobbin MCP](#mobbin-mcp--採用限定為版面研究) | ✅ **採用**（限定為版面研究） |
 | [iart-ai 動畫技能庫（motion-skills 等三個 repo）](#iart-ai-動畫技能庫--部分採用22-個裡裝-5-個) | 🟡 **部分採用**（22 個技能裡裝 5 個） |
+| [動畫製作工具：Blender、Rive CLI、Lottie／影片工具](#動畫製作工具--blender-採用rive-cli-待實測其餘只記錄) | ✅ Blender **採用**（離線算圖）｜🟡 Rive CLI **待實測**｜其餘只記錄 |
 
 ---
 
@@ -289,6 +290,7 @@ Jubo 的鐵律是（`CLAUDE.md` 核心原則、`00` §5 檢查清單、站上規
 | 2026-08-27 | 建立。評估 SML skill（不採用）與 Webflow MCP Starter Kit（機制採用、skill 不裝） |
 | 2026-10-05 | 新增 Lucide（採用）與第六輪視覺參考（只參考） |
 | 2026-12-15 | 新增 iart-ai 動畫技能庫（部分採用：5 個技能，另寫 `motion-jubo-context` 約束層）；目錄補上 Mobbin MCP |
+| 2026-12-15 | 新增動畫製作工具評估：Blender（採用）、Rive CLI（待實測）、其餘工具只記錄 |
 
 
 # Mobbin MCP — 採用（限定為版面研究）
@@ -399,3 +401,46 @@ Mobbin **不寫入 Webflow、不產生 class、不引入第二套設計系統**�
 1. **不用 `npx skills add`、`/plugin marketplace add`、`npx iart-motion`，也不接它的 MCP 端點。** 這些會安裝未審過、且會自動更新的內容。
 2. 使用前先讀 `.claude/skills/motion-jubo-context/SKILL.md`；細節見 `.claude/skills/ATTRIBUTION.md`。
 3. 要更新或加裝其他技能時，重新走一次本節的檢查，並更新 commit 與日期。
+
+
+# 動畫製作工具 — Blender 採用，Rive CLI 待實測，其餘只記錄
+
+2026-12-15，Terris 提供兩個 Pinterest 參考（玻璃泡泡球的 AI 狀態動畫、IBM Quantum 品牌影片），要求研究能做出這種質感的新工具。
+以下是當天查到並實測的結果。**這一節講的是「製作素材的工具」，不是放進 repo 的 skill。**
+
+## Blender（Python 模組 `bpy`）— ✅ 採用，用於離線算圖
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | PyPI `bpy` 5.3.1（Blender 官方發布的 Python 模組） |
+| 取得日期 | 2026-12-15 |
+| 授權 | GPL。算出來的圖與影片不受 GPL 限制；呼叫其 API 的腳本若對外散布需相容 GPL |
+| 安裝位置 | repo 以外的虛擬環境（約 1 GB），**不提交** |
+| 實測 | 無顯示卡的 4 核心雲端環境可用 Cycles 算圖；960×720 平均每格 14.8 秒，388 格約 96 分鐘 |
+| 產出 | 玻璃泡泡思考球 12 秒主影片與 4 秒標誌收尾段，來源 `custom-code/brand/jubo-ai/blender/orb_scene.py` |
+
+採用理由：參考畫面的玻璃折射、薄膜虹彩、景深與柔光是 3D 算圖的質感，平面向量（SVG＋GSAP）與 Lottie 做不出來；Blender 可以完全用腳本操作，agent 能自己算圖、看圖、修改。
+使用前必讀：算圖很慢，長片要分段並可續算；一次只跑一個算圖程序；影片檔不進 repo；它產出的是預先算好的影片，不能即時互動。
+
+## Rive CLI（RML 文字格式）— 🟡 待實測
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | <https://rive.app/docs/cli/overview>（官方文件，2026-12-15 讀取） |
+| 重點 | 官方命令列工具可把 RML（XML 文字格式）、Luau 腳本與 WGSL shader 編成 `.riv`；可不開視窗算出截圖；本機製作不需要帳號 |
+| 與本站的關係 | Webflow 已支援 Rive 檔，2026-04 起可用 Interactions 控制 Rive |
+| 狀態 | 安裝程式在 `releases.rive.app`，尚未加入雲端環境的允許清單，**還沒有安裝或實測** |
+
+這項發現推翻了 `.claude/skills/threejs-jubo-context/SKILL.md` §5 與 GSAP 規範 §10-0-1 的前提（「`.riv` 是二進位，Agent 無法產生或修改」）。
+在實測通過並由 Terris 決定之前，那兩處的結論**先不改**；實測後再更新。Rive 適合需要狀態機、可即時互動的向量動畫（例如標誌的待機／思考／回答）。
+
+## 只記錄、沒有採用的工具
+
+| 工具 | 是什麼 | 沒有採用的原因 |
+|---|---|---|
+| LottieFiles Creator MCP | 官方託管的 MCP，可由 agent 製作並輸出 Lottie／dotLottie／MP4 | 需要 Terris 在自己的帳號連接；Lottie 做不出玻璃折射 |
+| After Effects 的 MCP（多個社群專案） | 讓 agent 操作設計師電腦上的 After Effects | 需要本機安裝 After Effects；社群專案品質不一，未審 |
+| Blender 的 MCP（多個社群專案） | 讓 agent 操作 Blender | 直接用 `bpy` 模組就能做到，不需要多一層 |
+| Remotion、HyperFrames、Motion Canvas | 用程式產生影片 | 做的是剪輯與圖文動態，不是 3D 質感；Remotion 超過 3 人的公司需付費授權 |
+| GSAP 的 MorphSVG、DrawSVG 等外掛 | 2025 年起全部免費，Webflow 直接提供 | 可用，但屬於平面向量，達不到這次參考的質感；一般頁面動態仍適用 |
+| 社群的 `rive-mcp-server` 等 | 不經官方編輯器產生 `.riv` | 非官方、未審；官方 CLI 已能做到同樣的事 |
