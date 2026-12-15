@@ -445,3 +445,5 @@
 - 未發布。
 - **發布（使用者 2026-12-15 同意「發布 EP23」）**：只發布 CMS 項目 EP23，lastPublished 2026-12-15T09:47:35.307Z。正式站 `/monthly-sharing/ep23` HTTP 200、`noindex,follow`、含 EP23 PDF 連結；專區兩個入口 `slug=ep23`、`mode=自動`，現在隱藏、`?sansan-gate=open` 顯示且 href＝`/monthly-sharing/ep23`，無 JS 錯誤。
 - **發現問題**：正式站 `data-sansan-start` 現在輸出「十二月 16, 2026」（11 月時為 `November 18, 2026`，網站日期語系已改中文）。`new Date('十二月 16, 2026')` 為 Invalid Date，自動模式會一直隱藏。已修 Git 正本 `sansan-latest-deck.js`：先把「一月…十二月」換成數字月份再解析；node 測中英文與 ISO 七組皆正確。Webflow 專區 footer 的 `sansan-latest-deck` 尚未更新（需整站發布）。
+- **改立即顯示（使用者 2026-12-15 指示「現在就讓 EP23 顯示」）**：未整站發布（正式站自 12/10 後尚有首頁、Amy、客戶成功案例等他人改動與共用 CSS 待發布）。EP23「下載入口」改「立即顯示」，只發布該筆 CMS。正式站讀回：專區最新消息卡與釘選條兩顆「下載簡報」皆顯示、`mode=立即顯示`、href `/monthly-sharing/ep23`，無 JS 錯誤。
+- 後續：下次整站發布時把修正後的 `sansan-latest-deck.js` 更新到專區 footer；之後各集即可回到「自動」。
