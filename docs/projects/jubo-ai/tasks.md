@@ -4,6 +4,10 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | **第三輪：光束精修、標題去逗號、產出幕改標題、首頁 hero 意見** | Claude | 光束與球緣光換成 Blender 光影；可見標題沒有全形逗號；產出幕新標題；首頁提案附模擬；Draft 讀回；未 Publish | 完成 2026-12-15：Git `bee7f6e`（程式）＋後續文件提交；代管建置驗收 6／6 通過；見 [部署紀錄](deployment.md) |
+| P0 | 選定產出幕標題 | Terris | 現行「AI 是你的得力助理／專業判斷交給你」，或備選「AI 是你的得力助理／陪你把工作做好」、「AI 先準備好／由你做決定」，或另給文字 | 待 Terris；原因見 [決策](decisions.md)「第三輪」 |
+| P0 | 決定首頁 hero 要不要改用球（日出版） | Terris | 看過模擬影片與截圖後決定；同意後先在首頁的 Draft 副本做，不動正式首頁、不 Publish；照片移到下面段落的位置也要一起決定 | 待 Terris；模擬 `tools/mock-homepage-orb-hero.js rise`（只在本機） |
+| P0 | 在 Designer 預覽目視第三輪光束並測真機 | Terris | 比較幕光進球、沿球緣繞到右邊、送出後 Jubo AI 卡片彈出；產出幕兩側光；Safari 與手機 | 待 Terris |
 | P0 | **第二輪回饋＋Codex 文案：改 Draft `/ai/jubo-ai-v2`** | Claude | 導覽列全程隱藏、標籤放大、比較幕光束與 Jubo AI 卡片、卡片放慢與狀態字輪替、以人為本的結尾、平滑捲動恢復、N.Copilot 在 Suite 之前；全頁文案依 Codex 稿；CMS 卡片文案；逐項讀回；未 Publish | 完成 2026-12-15：見 [現況](current-state.md)、[部署紀錄](deployment.md)；畫布未目視；未發布 |
 | P0 | 確認第二輪裡 Claude 自己做的判斷 | Terris | 首屏要不要加 Codex 稿的兩個按鈕（第一輪要求首屏不放按鈕）；Codex 稿第 7 段「最新應用」與第 11 段「資料保護與使用原則」要不要做、放哪裡；N.Copilot 段與 CTA 的次要按鈕要不要加（要動元件結構）；N.Copilot 段原本「它不是一般聊天機器人…」整段由 Codex 稿取代；Suite 標題不再顯示「Jubo AI Suite」；產品名稱用「Amy 全人脈絡透鏡」還是「Amy 透鏡」 | 待 Terris 回覆；理由見 [決策](decisions.md)「第二輪回饋與 Codex 文案」 |
 | P0 | 核對 Codex 註記的事實 | Terris／產品線 | 「30 億筆照護資料」的統計口徑與截止日期；各功能正式名稱、適用系統與開放狀態（CMS `status` 目前仍有「已上線」選項，產品清單隱藏中） | 待辦；頁面上已寫「30 億筆」，發布前必須確認 |

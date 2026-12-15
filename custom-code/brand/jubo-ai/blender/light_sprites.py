@@ -1,7 +1,7 @@
 """Light sprites for the Jubo AI page's beams and the bubble's rim glow (Blender Cycles, transparent film).
 
   <blender python> light_sprites.py <outdir> [--only comet,thread,corona] [--samples 96] [--threads 3]   render *-raw.png
-  python3 light_sprites.py <outdir> --post [--only …]                                              diffusion, bloom, grade → *.png
+  python3 light_sprites.py <outdir> --post [--only …] [--webp <dir>]                               diffusion, bloom, grade → *.png (+ WebP)
 
 The page animates these with transform and opacity only, so the light keeps the orb's rendered look
 without costing a frame sequence:
@@ -15,7 +15,7 @@ without costing a frame sequence:
 
 Colours use the orb's source palette (orb_scene.py) and are re-coloured with the same grade as the orb frames
 (../../jubo-ai-hub/grade.py teal), so the light and the bubble always match. Output is straight-alpha RGBA PNG at
-the render size; ../../jubo-ai-hub/build.py's sprite step scales and encodes them to WebP.
+the render size; --post --webp <dir> also scales and encodes jubo-ai-light-<name>.webp, the files uploaded to Webflow Assets.
 """
 import argparse, json, math, os, sys, time
 from pathlib import Path

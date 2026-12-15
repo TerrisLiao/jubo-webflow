@@ -240,3 +240,16 @@ Terris 看過沉浸式循環版後的第二輪回饋（語音輸入的英文，�
 | 產品名稱維持「Amy 全人脈絡透鏡」，沒有照 Codex 稿改成「Amy 透鏡」 | 實作決定（Claude），待確認 | 站上與 repo 其他頁用的是全名；Codex 註記正式名稱待核對 | — |
 | 「把時間留給需要你的人」一幕用既有 Assets 裡的照護現場照片（住宿、日照、居服）與人物頭像 | 實作決定（Claude） | 設計權威分層：先用 Webflow 已核准的 Assets；沒有新生成任何照片 | — |
 | 每月／每季的 AI 更新：提議另開一個輕量的 Collection「AI 更新紀錄」（日期、系統、標題、一行摘要、選填連結），用一個清單呈現 | **提案**，待 Terris 確認系統選項名稱後才建立 | 「we don't have to necessarily make too many efforts to maintain… just maybe like a list」；Codex 稿第 12 段的文案可直接用 | 「最新進展」從「AI 功能」的上線日期產生 |
+
+## 2026-12-15 — 第三輪：光束精修、標題去逗號、首頁 hero 提案
+
+Terris 第三輪回饋（語音輸入）：「the glowing animations and the beams, it's perfect. But can you also be a little bit polished? … make it more smooth and elegant, just like a circle itself」；「不用逗號 在標題裡面 可以刪除」；「AI先整理由照護人員確認 標題改成 AI 作為你最好的助理 幫助你完成工作 I think need a little bit twist」；「Maybe we can put [this circle] into the front page website's hero section. The now hero section is a card that it's too elderly… Or what do you think?」
+
+| 決定 | 狀態 | 依據 | 取代的做法 |
+|---|---|---|---|
+| **光束與球緣光改用 Blender 算出的透明光影**（`custom-code/brand/jubo-ai/blender/light_sprites.py`：彗星光、細光線、球緣光暈），和球用同一套材質、景深與 Jubo 青調色；CSS 只移動 transform 與 opacity | 採用（Terris 要求更平順、優雅，像球本身） | 「make it more smooth and elegant, just like a circle itself」；動畫只用 transform／opacity（motion-jubo-context） | 2px 漸層光點＋硬邊青色光圈（clip-path） |
+| 比較幕時間：1.5 秒光進球、約 2.3 秒抵達球緣、光暈沿上緣繞到右邊、3 秒送出、3.6 秒 Jubo AI 卡片彈出；每 6 秒一輪 | 實作決定（Claude） | 讓「進球 → 球裡處理 → 送出」看得出順序；光頭抵達時收尾巴再淡出 | 2.05 秒抵達、2.75 秒卡片、每 5.5 秒 |
+| **可見標題去掉全形逗號**（比較、運用、產出三幕；Suite 小標；CMS 10 筆卡片標題改用空格或直接相連）；頓號「、」保留；隱藏封存區的舊標題不動 | 採用（Terris） | 「不用逗號 在標題裡面 可以刪除」；封存區是 `aria-hidden` 的原頁內容紀錄 | 標題帶「，」 |
+| **產出幕標題改為「AI 是你的得力助理／專業判斷交給你」** | 實作決定（Claude），待 Terris 選定 | 依 Terris「AI 作為你最好的助理 幫助你完成工作」加一點轉折：上句是助理、下句把判斷交回人，保留原標題「由照護人員確認」的意思；避開「最好的」這種絕對最高級的說法。備選：「AI 是你的得力助理／陪你把工作做好」、「AI 先準備好／由你做決定」 | 「AI 先整理／由照護人員確認」 |
+| 比較列的中文只在標點處換行（`word-break:keep-all`，放不下才任意換行） | 實作決定（Claude） | 平衡換行把「紀錄」「照顧」拆成兩行；Terris 要求更精緻 | 只有 `text-wrap:balance` |
+| **首頁 hero 改用球：建議做「日出」版** — 進頁時球放大、低低地從標題下方升起，只有上緣一道慢慢呼吸的光；往下捲時球升起、縮小，停在既有四張產品畫面卡片中間，四張卡片的紀錄輪流化成光流進球。照片從 hero 移到下面的段落，人仍然在首頁 | **提案**，只有本機模擬，待 Terris 決定 | 首頁標題「重塑照護場域／為團隊打造新一代工作方式」：日出對應「新一代」；球在首頁代表整個照護平台（紀錄匯進來），在 Jubo AI 頁代表 AI 思考（讀取、思考、產出），同一顆球、兩種角色，不會讓首頁變成 AI 產品頁。首頁是全站流量最高的頁，實作時球用靜態圖當首屏、`load` 之後才播影格，減少動態時只留靜態圖 | 年長者照片＋產品畫面卡片 |

@@ -60,7 +60,7 @@
 .jubo-ai-hub_versus.is-jubo{border-color:var(--neutral--white);background-color:var(--neutral--white-50);box-shadow:0 1.5rem 4rem rgba(31,36,44,.06);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);}
 .jubo-ai-hub_versus-title{margin-bottom:.5rem;color:var(--primary--tag-text);font-family:Poppins;font-size:.875rem;line-height:1.5;letter-spacing:.06em;}
 .jubo-ai-hub_versus-title.is-jubo{color:var(--primary--accent);}
-.jubo-ai-hub_versus-row{width:100%;padding-top:.75rem;padding-bottom:.75rem;border-top:1px solid var(--neutral--line);color:var(--neutral--black-60);font-size:1.125rem;line-height:1.5;}
+.jubo-ai-hub_versus-row{width:100%;padding-top:.75rem;padding-bottom:.75rem;border-top:1px solid var(--neutral--line);color:var(--neutral--black-60);font-size:1.125rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
 .jubo-ai-hub_versus-row.is-jubo{color:var(--neutral--black);}
 .jubo-ai-hub_versus-key{margin-bottom:.125rem;color:var(--primary--tag-text);font-size:.875rem;line-height:1.5;letter-spacing:.04em;}
 .jubo-ai-hub_logo.is-card{justify-content:flex-start;grid-column-gap:.625rem;margin-bottom:.75rem;}

@@ -245,3 +245,16 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - `tools/verify-jubo-ai-hub.js`：檢查新文案與不該再出現的舊文案；等 Lenis 與打字完成；鍵盤 focus 檢查改找第一個有寬度的導覽列連結。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有發布；Codex 稿第 7 段（最新應用）與第 11 段（資料保護）沒有新建；首屏的兩個按鈕、N.Copilot 與 CTA 的次要按鈕沒有加（原因見 [決策](decisions.md)）；畫布沒有目視。
 - 同日稍後：依 Terris 指示，一句話下方說明的「讓 Jubo AI 幫你先做一步」改為「讓 Jubo AI 先幫你規劃好」（repo `sections.html` 與 Draft 的 `9417a983-7637-171f-9387-f35821d8b803` 段落，讀回一致；中英之間沿用全頁的半形空格）。Codex 文案稿參考檔保留原文。未發布。
+
+## 2026-12-15 — 第三輪：光束精修、標題去逗號、首頁 hero 提案
+
+- 光束與球緣光：Terris 覺得「很好，但可以再精緻，像球本身一樣平順優雅」。新增 `custom-code/brand/jubo-ai/blender/light_sprites.py`，用 Cycles 算出三張透明光影（彗星光、細光線、球緣光暈），柔焦、泛光與 Jubo 青調色在 `--post` 步驟完成。`head.html` 把 2px 光點與硬邊青色光圈換成這三張圖，只動 transform 與 opacity。
+- 比較幕新時間軸：1.5 秒光進球、約 2.3 秒抵達球緣、光暈沿上緣繞到右邊、約 3 秒細光線送出、3.6 秒 Jubo AI 卡片彈出、右欄逐列出現（約 5.05 秒最後一列）、5.2 秒球回到待機；每 6 秒一輪。產出幕：球緣兩側亮起再分送到左右卡片。
+- 標題去掉全形逗號：比較「為照護工作設計／從日常需求出發」、運用「從查找紀錄／到掌握工作重點」、Suite 小標、CMS 10 筆卡片標題。頓號保留；隱藏的封存區沒動。
+- 產出幕標題改為「AI 是你的得力助理／專業判斷交給你」（取代「AI 先整理／由照護人員確認」）；避開「最好的」，備選兩個寫在 [決策](decisions.md)。
+- 比較列：中文只在標點處換行（`word-break:keep-all`＋`overflow-wrap:anywhere`），`page.css` 與 Webflow class 同步。
+- Webflow Draft `/ai/jubo-ai-v2`（未 Publish）：標題字串、head（27,328 字元）、footer（jsDelivr `bee7f6e`＋SRI）、三張光影 Assets、class 讀回；CMS 10 筆仍是 Draft。
+- 驗收：第一次代管驗收步驟 3 不過（列在新時間軸下約 5.05 秒才出齊，腳本只等 3.6 秒），等待改為 4.4 秒；步驟 4、6 不過（腳本還在找舊標題），必看文案改成新標題。之後代管建置六步全過。
+- 首頁 hero 提案：Terris 問要不要把球放到首頁 hero（現在的照片「太老年」）。做了本機模擬 `tools/mock-homepage-orb-hero.js`（core、horizon、rise 三種），建議「日出」版：進頁時球放大、從標題下方升起，只露出上緣一道呼吸的光；往下捲時球升到四張產品畫面卡片中間，卡片的紀錄化成光流進球。首頁沒有動。
+- **沒有做的**：沒有 Publish（staging、production 都沒有）；CMS 沒有發布；首頁沒有任何修改；沒有刪除 Assets 或樣式。
+

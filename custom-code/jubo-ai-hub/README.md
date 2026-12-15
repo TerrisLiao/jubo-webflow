@@ -222,6 +222,9 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 - `--cdn <已推送的 commit>` 產出 Webflow 頁尾用的載入碼：jsDelivr 固定在該 commit，並附 SRI（有 `--manifest` 時是 `orb-frames.js` 與 `motion.js` 兩個）。
 - `--manifest webflow-assets.json --frames-js` 重新產生 `orb-frames.js`。影格重傳後的順序：更新 `webflow-assets.json` → `--frames-js` → commit、push → 用新的 commit 跑 `--cdn` → 把 `footer.html` 貼到 Draft。`--cdn` 會檢查該 commit 裡的 `orb-frames.js` 和清單一致，不一致就停下來。
 - `--manifest webflow-assets.json` 產出「影格在 Webflow Assets」的版本。Draft 上貼的就是 `--manifest webflow-assets.json --cdn <commit>` 的 `head.html` 與 `footer.html`。
+- 光束與球緣光是 Blender 算的三張透明光影（`../brand/jubo-ai/blender/light_sprites.py`），`head.html` 裡寫成 `{{LIGHT:comet}}`、`{{LIGHT:thread}}`、`{{LIGHT:corona}}`。本機建置換成 `--media` 裡的 `jubo-ai-light-*.webp`；`--manifest` 版本換成 `webflow-assets.json` 的 `light` 網址，網址不在 Webflow Assets 上就停下來。
+- 比較幕的時間軸（`motion.js`）：1.5 秒光進球、2.2 秒球進入讀取、3.6 秒 Jubo AI 卡片彈出、5.2 秒球回到待機，每 6 秒一輪；右欄每列在卡片之後 0.35 秒起每 0.2 秒出現一列。
+- 比較列 `jubo-ai-hub_versus-row` 用 `word-break:keep-all`＋`overflow-wrap:anywhere`：中文只在標點處換行，放不下才任意換行（避免「紀／錄」「照／顧」）。
 - `head.html` 的最後一段「帶變數的漸層」是 `build.py` 從 `page.css` 產生的（原因見下一節），不要手改；要改就改 `page.css`。
 - 驗收腳本自己開一個本機 HTTP 伺服器來開預覽（要讀回 canvas 的像素），分六項：桌機六幕與球位、照時間播放（循環 4 秒後回到同一張圖、畫面更新間隔、
   在同一幕裡捲動不改變畫面）、每一幕的時間軸、內容與導覽列與其他桌機尺寸、平板與手機、減少動態與沒有 JS。`STEPS=3,4` 可以只跑其中幾項。

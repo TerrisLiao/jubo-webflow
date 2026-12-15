@@ -1,16 +1,20 @@
 # 現況
 
 - 文件更新：2026-12-15（Asia/Taipei）。
-- **現行：Jubo AI 頁第二輪（七幕影片段＋Codex 文案），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。依 Terris 第二輪回饋與 Codex 文案稿修改（決策見 [decisions.md](decisions.md)「第二輪回饋與 Codex 文案」）。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- **現行：Jubo AI 頁第三輪（Blender 光束與球緣光、標題去逗號、產出幕改標題），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。依 Terris 第三輪回饋修改（決策見 [decisions.md](decisions.md)「第三輪：光束精修、標題去逗號、首頁 hero 提案」）。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；程式最後一個提交 `92cefd5`（Webflow 頁尾固定在這裡）；之後只有文件；未開 PR |
-| 本機預覽 | `tools/verify-jubo-ai-hub.js` 六個步驟在代管建置（影格來自 Webflow CDN、程式來自 jsDelivr `92cefd5`，即 Draft 上的版本）全部通過：七幕與球的位置；播放節奏每格中位數 16.7 毫秒、第 95 百分位 16.7 毫秒、沒有超過 50 毫秒的格；各幕時間表（打字、狀態字輪替、標籤依序跳出）；段落順序（影片段 → N.Copilot → Suite → CTA → Footer）、新文案、舊文案不再出現、導覽列全程隱藏、Lenis 在 `load`（約 1.3 秒）後啟動；1920×1080、1366×680、1280×720、1024×768 都放得下；820×1180、390×844、360×640 每一幕各自播放；減少動態與無 JavaScript 是完整的靜態頁。循環接縫因影格跨來源讀不到，以本機建置的結果為準（本輪前段本機建置通過） |
-| Webflow Designer | Draft `/ai/jubo-ai-v2`：影片段七幕（statement、比較、資料、運用、產出、人物六幕本輪重寫並讀回）；N.Copilot（`#ai-copilot`）移到 Jubo AI Suite（`#ai-suite`）之前；N.Copilot、Suite、CTA 的文字與 instance prop 依 Codex 稿改寫並讀回；SEO 標題與描述讀回。head 23,801 字元、footer 665 字元（jsDelivr `92cefd5`＋SRI）。**畫布沒有人目視過** |
-| Webflow CMS | 「AI 功能」新增「卡片標題」欄位（slug `qia-pian-biao-ti`）、「一句話」改名「介紹」；11 筆寫入卡片標題、介紹與部分人員確認用字，讀回一致；**全部仍是 Draft、未發布** |
+| Git | 分支 `claude/inspiring-cori-j63698`；程式最後一個提交 `bee7f6e`（Webflow 頁尾固定在這裡）；之後的提交只有 `page.css`（與 Webflow class 同步）、驗收腳本的文案、首頁模擬腳本與文件；未開 PR |
+| 本機預覽 | `tools/verify-jubo-ai-hub.js` 六個步驟在代管建置（影格與三張光影來自 Webflow CDN、程式來自 jsDelivr `bee7f6e`＋SRI，即 Draft 上的版本）全部通過：播放節奏每格中位數 16.7 毫秒、沒有超過 50 毫秒的格；比較幕的列與 Jubo AI 卡片在新光束之後出現；新標題在、舊標題不在；1920×1080、1366×680、1280×720、1024×768 放得下；平板與手機每一幕各自播放；減少動態與無 JavaScript 是完整的靜態頁。本機建置步驟 1、2、3、5 通過（循環接縫 0，超過 50 毫秒的格 1 格／178 格）；步驟 4、6 當時因驗收腳本仍在找舊標題而失敗，改腳本後只在代管建置重跑（通過）。比較列改為只在標點換行後，步驟 4、6 在代管建置再重跑一次，通過 |
+| Webflow Designer | Draft `/ai/jubo-ai-v2`：比較、運用、產出三幕標題與 Suite 小標的字串改寫並讀回（`<br>` 與漸層字保留）；head 27,328 字元、footer 665 字元（jsDelivr `bee7f6e`＋SRI），兩者以寫入回應和建置檔逐字比對一致；class `jubo-ai-hub_versus-row` 加 `word-break:keep-all`、`overflow-wrap:anywhere` 並讀回。Assets 根目錄新增三張光影：`jubo-ai-light-comet.webp` `6b2172232dc53396aa0d8244`、`…-thread.webp` `6b21722339cbebf44a129483`、`…-corona.webp` `6b2172233dc1b71a3753b597`（CDN 取回與原檔逐位元組相同）。**畫布沒有人目視過** |
+| Webflow CMS | 「AI 功能」10 筆的卡片標題去掉全形逗號（另一筆本來就沒有），讀回一致；**全部仍是 Draft、未發布** |
 | staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
+| 首頁 hero 提案 | **只有本機模擬**：[`tools/mock-homepage-orb-hero.js`](../../../tools/mock-homepage-orb-hero.js) 用 Playwright 載入正式首頁，在瀏覽器裡把 hero 照片換成球與光影（建議的「日出」版是 `rise`）。Webflow 首頁沒有動，等 Terris 決定 |
 
+- 光束（第三輪）：原本 2px 的光點與硬邊青色光圈，換成 Blender 算出來的三張透明光影（[`light_sprites.py`](../../../custom-code/brand/jubo-ai/blender/light_sprites.py)）：射進球的彗星光（光頭、漸淡尾巴、兩條細絲）、從球送出的細光線、貼著泡泡邊緣的光暈。比較幕：1.5 秒光從左射進球 → 約 2.3 秒抵達球緣、球緣亮起 → 光暈沿上緣繞到右邊 → 3 秒從右邊送出 → 3.6 秒 Jubo AI 卡片彈出，每 6 秒一輪。產出幕：送光那一側的球緣亮起，再分送左右卡片。只動 transform 與 opacity。
+- 標題：可見標題都沒有全形逗號了（比較「為照護工作設計／從日常需求出發」、運用「從查找紀錄／到掌握工作重點」、產出改為「AI 是你的得力助理／專業判斷交給你」）。N.Copilot 標題的頓號「、」保留。隱藏的舊頁內容封存區（`aria-hidden`）裡兩個有逗號的舊標題沒動。
+- 比較列換行：中文只在標點處換行，「紀錄」「照顧」不再被拆成兩行；1024 寬時第三列會在「進行／核對」換行。
 - 頁面順序：影片段（桌機釘住，七幕）→ N.Copilot → Jubo AI Suite → CTA → Footer。產品清單與最新進展仍設為隱藏。
 - 七幕：首屏（Jubo AI 標誌、「讓 AI 真正理解照護工作」、球；沒有按鈕）→ 一句話「把時間花在真正重要的事情上」＋說明＋四個放大的標籤（彙整／分析／提醒／追蹤）→ 比較（左「自行使用 AI 工具」四列；光束從左穿過球、球發光、從右射出，右邊附 Jubo AI 標誌的卡片彈出）→ 照護資料（30 億筆、五種資料）→ 資料的運用（五種能力）→ 產出（光芒後四張交接卡飛向四位照護人員，「整理完成，請確認內容」與補充說明）→ 把時間留給需要你的人（暖光、住宿／日照／居服三張照片）。
 - 思考模式：打到卡片名稱時停 2.1 秒、打完後每 3.6 秒換一張；狀態字在六個詞之間每 1.9 秒輪替。
@@ -22,6 +26,10 @@
 - 待核對的事實：「30 億筆照護資料」的統計口徑與截止日期；各功能正式名稱、適用系統與開放狀態（Codex 註記）。
 - 既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬手機上，Jubo AI Suite 段的分頁內容沒有顯示；新版沿用同一段。
 - Draft 上留下的東西：前幾版留下、已沒有元素使用的樣式約 140 個；Assets 根目錄裡前一版的 190 個影格檔已不使用。刪除與整理都等 Terris 決定。
+
+### 前一版：第二輪（七幕影片段＋Codex 文案，2026-12-15 稍早）
+
+- 頁尾固定在 `92cefd5`，head 23,801 字元；代管建置六步通過。比較幕是 2px 光點與硬邊青色光圈；標題帶全形逗號；產出幕標題「AI 先整理／由照護人員確認」。經過見 [變更歷程](changelog.md)。
 
 ### 前一版：沉浸式循環版（2026-12-15 稍早）
 

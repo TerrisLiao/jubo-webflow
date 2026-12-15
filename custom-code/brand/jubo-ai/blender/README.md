@@ -65,6 +65,31 @@ ffmpeg -framerate 24 -i out/film/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 
 - 整段循環用同一個雜訊種子，顆粒固定不動，不會像逐格換種子那樣沸騰。
 - 算完之後的調色（`../../jubo-ai-hub/grade.py teal`）、轉檔與上傳步驟，見 `../../jubo-ai-hub/README.md`。
 
+## 光束與球緣光（`light_sprites.py`，2026-12-15 第三輪）
+
+Terris 第三輪覺得光束與發光「很好，但可以再精緻、像球本身一樣平順優雅」。比較幕與產出幕原本的 2px 漸層光點和硬邊青色光圈，
+改成用同一套 Blender 場景算出的三張透明光影，網頁只移動、淡入淡出它們（transform、opacity），不必再多一組影格：
+
+| 光影 | 用途 | 輸出 |
+|---|---|---|
+| comet 彗星光 | 從左邊進到球裡：亮頭、往後景失焦的尾巴、兩條收進光頭的細絲（呼應球裡的細線） | `jubo-ai-light-comet.webp`（約 10 KB） |
+| thread 細光線 | 從球的右緣送出去的一條乾淨細光 | `jubo-ai-light-thread.webp`（約 8 KB） |
+| corona 球緣光 | 球緣被光照亮：9 點鐘方向最亮、沿著球緣淡出；構圖讓球佔圖的 1／1.75，頁面以 175% 疊在球的位置上 | `jubo-ai-light-corona.webp`（約 95 KB） |
+
+顏色取自 `orb_scene.py` 的原始配色，再套和影格相同的 `grade.py teal`，光和球永遠同色。
+
+```bash
+~/blender-venv/bin/python custom-code/brand/jubo-ai/blender/light_sprites.py out/light --samples 96 --threads 3
+```
+
+```bash
+python3 custom-code/brand/jubo-ai/blender/light_sprites.py out/light --post --webp out/light/webp
+```
+
+- 第一步在 Blender 的 Python 裡算出 `*-raw.png`（透明底）；第二步用一般的 Python（numpy、Pillow）做柔焦、泛光與調色，輸出 PNG，`--webp` 另外縮好尺寸轉成要上傳的 WebP。
+- WebP 上傳到 Webflow Assets 之後，網址與 id 記在 `../../jubo-ai-hub/webflow-assets.json` 的 `light`；`head.html` 用 `{{LIGHT:comet}}` 這類記號引用，由 `build.py` 換成網址。
+- 算圖與輸出的檔案都不進 repo。
+
 ## 實測數字（4 核心 CPU，無顯示卡）
 
 - 960×720、24 fps：主影片 288 格＋收尾段 96 格（含測試共 388 格），平均每格 14.8 秒，合計約 96 分鐘。
