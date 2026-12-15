@@ -27,6 +27,12 @@
       var iso = Date.parse(raw);
       return isNaN(iso) ? null : iso;
     }
+    // 網站語系改中文後 Webflow 輸出「十二月 16, 2026」，Date 無法解析，先換成數字月份
+    var zh = raw.match(/^(十[一二]?|[一二三四五六七八九])月\s*(\d{1,2}),?\s*(\d{4})(.*)$/);
+    if (zh) {
+      var mm = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '十一': 11, '十二': 12 }[zh[1]];
+      raw = zh[3] + '/' + mm + '/' + zh[2] + zh[4];
+    }
     var d = new Date(raw);
     if (isNaN(d.getTime())) return null;
     var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();

@@ -443,3 +443,5 @@
 - Webflow asset `6b210c329b0ba9b97ff1daa8`（顯示名稱「三三分享會簡報_EP23_長照機構之安寧療護.pdf」），CDN `…/6b210c329b0ba9b97ff1daa8_jubo-33-ep23-slides.pdf` HTTP 200、application/pdf、2,869,185 bytes，MD5 `7cd72267a4da849827370571f51f8795` 與本機一致。
 - CMS EP23（`6af2c86454a66655c555262b`）：簡報下載連結＝上述 CDN、開放簡報＝開、下載入口＝自動，讀回一致（staged，lastUpdated 2026-12-15T09:45:48Z）。發布後 `/monthly-sharing/ep23` 問卷頁即可開啟（noindex）；專區最新消息卡與釘選條的「下載簡報」依自動模式在 2026-12-16 台北 12:00 出現。
 - 未發布。
+- **發布（使用者 2026-12-15 同意「發布 EP23」）**：只發布 CMS 項目 EP23，lastPublished 2026-12-15T09:47:35.307Z。正式站 `/monthly-sharing/ep23` HTTP 200、`noindex,follow`、含 EP23 PDF 連結；專區兩個入口 `slug=ep23`、`mode=自動`，現在隱藏、`?sansan-gate=open` 顯示且 href＝`/monthly-sharing/ep23`，無 JS 錯誤。
+- **發現問題**：正式站 `data-sansan-start` 現在輸出「十二月 16, 2026」（11 月時為 `November 18, 2026`，網站日期語系已改中文）。`new Date('十二月 16, 2026')` 為 Invalid Date，自動模式會一直隱藏。已修 Git 正本 `sansan-latest-deck.js`：先把「一月…十二月」換成數字月份再解析；node 測中英文與 ISO 七組皆正確。Webflow 專區 footer 的 `sansan-latest-deck` 尚未更新（需整站發布）。
