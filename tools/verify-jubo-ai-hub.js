@@ -120,8 +120,8 @@ const shown = page => page.evaluate(() => [...document.querySelectorAll('.jubo-a
 
     // Kept original sections still work (Webflow tabs and the N-Copilot accordion come from the published page).
     for (const [i, sel] of ['#ai-suite', '#ai-copilot', '#ai-why', '#ai-updates', '.section_cta'].entries()) { const b = await box(page, sel); await go(page, b.top - 40); await shot(page, `desktop-07-section-${i}`); }
-    const kept = await page.evaluate(() => ({ suite: document.querySelectorAll('#ai-suite .w-tab-link, #ai-suite [data-w-tab]').length, copilot: document.querySelectorAll('#ai-copilot .solutions-basic-model_list > *').length, why: document.querySelectorAll('#ai-why .jubo-ai_item, #ai-why [class*="card"]').length }));
-    assert(kept.suite > 0 && kept.copilot > 0 && kept.why > 0, `kept sections ${JSON.stringify(kept)}`);
+    const kept = await page.evaluate(() => ({ suite: document.querySelectorAll('#ai-suite .tab-content__item').length, copilot: document.querySelectorAll('#ai-copilot .solutions-basic-model_accordion').length, why: document.querySelectorAll('#ai-why .single-stats_wrapper').length, rows: document.querySelectorAll('#ai-why .why-us_items').length }));
+    assert(kept.suite === 3 && kept.copilot === 5 && kept.why === 4 && kept.rows === 10, `kept sections ${JSON.stringify(kept)}`);
 
     // Chapter rail.
     await page.locator('.jubo-ai-hub_rail-item', { hasText: '資料' }).first().click(); await page.waitForTimeout(2500);
