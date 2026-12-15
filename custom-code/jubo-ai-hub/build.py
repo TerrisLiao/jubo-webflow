@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Jubo AI page (walk-through version) from this folder.
+"""Build the Jubo AI page (film version) from this folder.
 
 The page keeps every section of the published /ai/jubo-ai page and adds the new ones in sections.html.
 Page order is FLOW below: 'new:<name>' comes from sections.html, 'keep:<n>' is the n-th section of the published page.
 
 Outputs (default dist/ under this folder, not committed):
   preview.html  local preview: the published page shell with the new flow; the two Collection Lists are rendered from features.json
+  media/        with --media: the orb frame sequence and stills (output of frames.py), copied next to the preview
   head.html     page custom code, Inside <head>
   footer.html   page custom code, Before </body>: inline motion.js, or with --cdn the jsDelivr loader pinned to a commit
   ix3.json      IX3 interaction payloads (the three page-scoped interactions already on the Draft use the same hooks)
@@ -15,9 +16,9 @@ Checks it runs: page.css only uses selectors and breakpoints Webflow styles can 
 defined in page.css or present in the site stylesheet; no element stacks more than 4 classes; and every sentence of the
 published page is still on the new page (nothing of the original content is lost).
 
-Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--cdn <pushed commit>] [--out dir]
+Usage: python3 build.py --shell published-jubo-ai.html --site-css site.css [--media <frames.py output>] [--media-url <base url>] [--cdn <pushed commit>] [--out dir]
 """
-import argparse, html as htmllib, json, math, re
+import argparse, html as htmllib, json, re, shutil
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -26,14 +27,16 @@ REPO = HERE.parent.parent
 PAGE_ID = '6a8e58aec01bc6cda7004324'  # /ai/jubo-ai-v2 Draft
 P = 'jubo-ai-hub_'
 # Published /ai/jubo-ai sections, in their order there: 0 hero, 1 N-Copilot, 2 「同樣是 AI」, 3 30 億筆資料, 4 Jubo AI Suite, 5 CTA.
-# 0 and 3 are rebuilt as new:hero and new:data + new:abilities with the same copy; the rest move as they are.
-FLOW = ['new:hero', 'new:data', 'new:abilities', 'new:products', 'keep:4', 'keep:1', 'keep:2', 'new:updates', 'keep:5']
-KEPT = {4: ('ai-suite', 'Suite'), 1: ('ai-copilot', 'N-Copilot'), 2: ('ai-why', '特色')}  # id and chapter label added to kept sections
-TEMPLATES = ['product', 'update', 'rail']
+# 0 and 3 are rebuilt as the scenes of new:film with the same copy; the rest move as they are.
+FLOW = ['new:film', 'new:products', 'keep:4', 'keep:1', 'keep:2', 'new:updates', 'keep:5']
+KEPT = {4: 'ai-suite', 1: 'ai-copilot', 2: 'ai-why'}  # id added to kept sections
+TEMPLATES = ['product', 'update']
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--shell', required=True, help='HTML of the published /ai/jubo-ai page')
 ap.add_argument('--site-css', help='published site stylesheet; checks that reused site classes exist')
+ap.add_argument('--media', help='output folder of frames.py (frames/, orb-*.webp, frames.json); copied to <out>/media')
+ap.add_argument('--media-url', default='media/', help='base URL of the orb media in the markup (default: media/, next to the preview)')
 ap.add_argument('--cdn', help='pushed commit SHA; footer.html loads motion.js from jsDelivr at that commit with SRI')
 ap.add_argument('--out', default=str(HERE / 'dist'))
 args = ap.parse_args()
@@ -72,35 +75,14 @@ def spark():
     svg = (REPO / 'custom-code/brand/n-copilot/n-copilot-mark.svg').read_text()
     svg = re.sub(r'\s*xmlns="[^"]*"', '', svg).replace(' role="img"', f' class="{P}spark" aria-hidden="true" focusable="false"')
     return re.sub(r'>\s+<', '><', re.sub(r'fill="#[0-9A-Fa-f]{6}"', 'fill="currentColor"', svg).strip())
-# Data rings: the vocabulary of the published page, from the abilities (inside) to the raw records (outside).
-# r and size are px on desktop, where the centre disc is 16rem wide; tone 1 is the accent colour; alpha is the resting opacity. motion.js reads these attributes.
-RINGS = [
-    (172, 13, 1, .70, 'JUBO AI · 彙整 · 分析 · 提醒 · 追蹤 · '),
-    (222, 16, 0, .46, '快速查詢 · 自動摘要 · 異常提醒 · 內容生成 · 管理洞察 · '),
-    (286, 20, 0, .30, '照護紀錄 · 生命徵象 · 交班紀錄 · 家訪紀錄 · 家屬訊息 · '),
-    (368, 26, 1, .32, '護理評估 · 照護計畫 · 日常服務紀錄 · '),
-    (474, 34, 0, .16, '血壓 · 脈搏 · 體溫 · 血糖 · 體重 · '),
-    (610, 44, 0, .12, '交班內容 · 異常狀況 · 待追蹤事項 · '),
-    (786, 57, 1, .16, '個案近況 · 過去紀錄 · 追蹤重點 · '),
-    (1010, 73, 0, .08, '活動回報 · 健康更新 · 日常溝通 · '),
-]
-def em(text):
-    return sum(1.12 if ord(c) > 0x2E7F else (.42 if c in ' ·' else .78) for c in text)
-def rings_svg():
-    defs, texts = [], []
-    for i, (r, size, tone, alpha, phrase) in enumerate(RINGS):
-        n = max(1, round(2 * math.pi * r / (em(phrase) * size)))
-        defs.append(f'<path id="jah-ring-{i}" d="M0,-{r}a{r},{r} 0 1,1 -0.01,0z"></path>')
-        texts.append(f'<text data-ring="" data-r="{r}" data-size="{size}" data-tone="{tone}" data-alpha="{alpha}" font-size="{size}" fill-opacity="{alpha}">'
-                     f'<textPath href="#jah-ring-{i}" textLength="{2 * math.pi * r * .995:.0f}" lengthAdjust="spacing">{phrase * n}</textPath></text>')
-    return (f'<svg class="{P}rings-art" viewBox="-1200 -1200 2400 2400" aria-hidden="true" focusable="false"><defs>' + ''.join(defs) + '</defs>' + ''.join(texts) + '</svg>')
 icons = re.findall(r'<div class="icon-embed-large w-embed">.*?</svg></div>', old[3], re.S)
 assert len(icons) == 10, len(icons)
 
 # ---- new sections ----
 src = (HERE / 'sections.html').read_text()
-src = src[src.index('<!-- section:hero -->'):]
-src = src.replace('{{SPARK}}', spark()).replace('{{RINGS}}', rings_svg())
+src = src[src.index('<!-- section:film -->'):]
+media = json.loads((Path(args.media) / 'frames.json').read_text()) if args.media else {'count': 0}
+src = src.replace('{{SPARK}}', spark()).replace('{{MEDIA}}', args.media_url).replace('{{FRAMES}}', str(media['count']))
 src = re.sub(r'\{\{ICON:(\d)\}\}', lambda m: icons[int(m.group(1))], src)
 sections = re.findall(r'<!-- section:([a-z]+) -->\s*(.*?)\s*<!-- /section -->', src, re.S)
 sections = {n: re.sub(r'>\s+<', '><', re.sub(r'\n\s*', '\n', h)).replace('\n', '') for n, h in sections}
@@ -121,7 +103,7 @@ for m in re.finditer(r'@media([^{]+)\{((?:[^{}]*\{[^}]*\})*)\s*\}|([^{}@]+)\{([^
         defined.add(f.group(1))
         if f.group(2): combos.add((f.group(1), f.group(2)[1:]))
 site_css = Path(args.site_css).read_text() if args.site_css else None
-JS_CLASSES = {P + 'chip', P + 'rail-item', P + 'rail-label', P + 'rail-dot', P + 'products', P + 'product', P + 'updates-list'}  # set by motion.js or on the Collection List
+JS_CLASSES = {P + 'products', P + 'product', P + 'updates-list'}  # on the Collection Lists
 used_all, site_used = set(JS_CLASSES), set()
 for name, h in sections.items():
     for attr in re.findall(r'class="([^"]+)"', h):
@@ -216,9 +198,9 @@ LISTS = {'products': dyn(P + 'products', P + 'product', sections['product'], by_
 def kept(n):
     h = old[n]
     if n in KEPT:
-        i, label = KEPT[n]; first = h[:h.index('>')]
+        first = h[:h.index('>')]
         assert ' id="' not in first, f'kept section {n} already has an id'
-        h = first + f' id="{i}" data-hub-chapter="{label}"' + h[len(first):]
+        h = first + f' id="{KEPT[n]}"' + h[len(first):]
     return h
 body = ''.join(kept(int(f[5:])) if f.startswith('keep:') else re.sub(r'\{\{LIST:([a-z]+)\}\}', lambda m: LISTS[m.group(1)], sections[f[4:]]) for f in FLOW)
 
@@ -254,9 +236,11 @@ window.__ix3=[];for(const it of P){const skip=red&&(it.conditionalPlayback||[]).
  if(tr.extensionKey==='wf:load'){const tl=build(it);window.__ix3.push(tl);skip?tl.progress(1):tl.play();}
  else document.querySelectorAll(sel(tr.target)).forEach(el=>{const tl=build(it,el);window.__ix3.push(tl);if(skip)return tl.progress(1);const c=tr.config.scrollTriggerConfig;ScrollTrigger.create({trigger:el,start:c.start,end:c.end,once:true,onEnter:()=>tl.play()});});}}});
 </script>'''
-page = shell[:wrap_at] + '<div class="all-sections-wrapper">' + body + FOOTER + '</div>' + sections['rail'] + shell[wrap_end + len('</div>'):]
+page = shell[:wrap_at] + '<div class="all-sections-wrapper">' + body + FOOTER + '</div>' + shell[wrap_end + len('</div>'):]
 page = page.replace('</head>', f'<style>{css_src}</style>{head}</head>', 1)
 tail = ('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>' + footer + EMU.replace('__IX3__', json.dumps(ix3, ensure_ascii=False)))
 i = page.rindex('</body>'); page = page[:i] + tail + page[i:]
 (OUT / 'preview.html').write_text(page)
-print(json.dumps({'flow': FLOW, 'new': {n: len(h) for n, h in sections.items()}, 'site_classes': sorted(site_used), 'own_classes': len(defined), 'head': len(head), 'footer': len(footer), 'cms': len(cms)}, ensure_ascii=False))
+if args.media:
+    shutil.copytree(args.media, OUT / 'media', dirs_exist_ok=True)
+print(json.dumps({'flow': FLOW, 'new': {n: len(h) for n, h in sections.items()}, 'site_classes': sorted(site_used), 'own_classes': len(defined), 'head': len(head), 'footer': len(footer), 'cms': len(cms), 'frames': media['count']}, ensure_ascii=False))

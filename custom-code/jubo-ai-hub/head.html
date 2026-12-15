@@ -1,66 +1,99 @@
-<!-- Jubo AI 頁（走讀版）head（Page settings → Inside <head>）。來源：repo custom-code/jubo-ai-hub/head.html；修改時先改 repo。 -->
+<!-- Jubo AI 頁（影片敘事版）head（Page settings → Inside <head>）。來源：repo custom-code/jubo-ai-hub/head.html；修改時先改 repo。 -->
 <style id="jubo-ai-hub-head">
-/* 只放 Webflow class 樣式做不到的：motion.js 設定的狀態屬性、keyframes、桌機釘住的版面、Collection List 的保險與減少動態。
-   版面與顏色在 Webflow 樣式（custom-code/jubo-ai-hub/page.css）。沒有 JS 時這裡大多不生效，頁面是完整的靜態版面。 */
-.section_ai-hub-hero,.section_ai-hub-data,.section_ai-hub-abilities,.section_ai-hub-products,.section_ai-hub-updates{-webkit-font-smoothing:antialiased}
-[data-hub] a:focus-visible,[data-hub] [role="button"]:focus-visible,.jubo-ai-hub_rail a:focus-visible{outline:2px solid var(--primary--accent);outline-offset:3px;border-radius:.5rem}
-.jah-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 只放 Webflow class 樣式做不到的：遮罩、motion.js 設定的狀態屬性、keyframes、桌機釘住的舞台、Collection List 的保險與減少動態。
+   一般捲動的版面與顏色在 Webflow 樣式（custom-code/jubo-ai-hub/page.css）。沒有 JS 時這裡大多不生效，頁面是完整的靜態版面。 */
+.section_ai-hub-film,.section_ai-hub-products,.section_ai-hub-updates{-webkit-font-smoothing:antialiased}
+[data-hub] a:focus-visible,[data-hub] [role="button"]:focus-visible{outline:2px solid var(--primary--accent);outline-offset:3px;border-radius:.5rem}
 
-/* 首屏滑到導覽列底下，第一屏剛好是一個視窗高。motion.js 量導覽列高度寫進 --jah-nav。 */
-.section_ai-hub-hero{margin-top:calc(-1*var(--jah-nav,0px))}
-.jubo-ai-hub_hero-stage{padding-top:var(--jah-nav,0px)}
-@media (max-width:991px){.jubo-ai-hub_hero-stage{padding-top:calc(var(--jah-nav,0px) + 2rem)}}
+/* 舞台滑到導覽列底下；motion.js 量導覽列高度寫進 --jah-nav。 */
+.section_ai-hub-film{margin-top:calc(-1*var(--jah-nav,0px))}
+.jubo-ai-hub_scene[data-hub-scene="hero"]{padding-top:calc(var(--jah-nav,0px) + 3rem)}
 
-/* 資料環：motion.js 建立的 2D canvas；底下的靜態 SVG 是沒有 JS 時的樣子。 */
-.jah-canvas{position:absolute;top:0;left:0;display:block;width:100%;height:100%}
-[data-hub-canvas="on"] .jubo-ai-hub_rings-art{visibility:hidden}
-.jubo-ai-hub_rings-art text{font-family:Poppins,"Noto Sans TC",sans-serif;font-weight:300;fill:var(--neutral--black)}
-.jubo-ai-hub_rings-art text[data-tone="1"]{fill:var(--primary--accent)}
-.jubo-ai-hub_hint-line{transform-origin:0 50%;animation:jah-hint 2.4s cubic-bezier(.65,0,.35,1) infinite}
+/* 泡泡球：影格與靜態圖都帶著算圖時的淡紫底色，用圓形遮罩讓邊緣融進天空。 */
+.jubo-ai-hub_still,.jubo-ai-hub_pipe-still,.jah-canvas{-webkit-mask-image:radial-gradient(circle closest-side,#000 68%,transparent 98%);mask-image:radial-gradient(circle closest-side,#000 68%,transparent 98%)}
+.jubo-ai-hub_orb{-webkit-mask-image:radial-gradient(circle closest-side,#000 64%,transparent 93%);mask-image:radial-gradient(circle closest-side,#000 64%,transparent 93%)}
+.jubo-ai-hub_orb canvas{display:block;width:100%;height:100%}
+.jah-canvas{position:absolute;top:-30%;left:-29.4%;display:block;width:158.8%;height:158.8%;opacity:0;transition:opacity .6s}
+[data-hub-live]>.jah-canvas{opacity:1}
+[data-hub-live]>.jubo-ai-hub_still{visibility:hidden}
+.jubo-ai-hub_sky.is-fade{-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.jubo-ai-hub_card-icon .icon-embed-large{width:100%;height:100%}
+.jubo-ai-hub_card-chips:empty{display:none}
+.jubo-ai-hub_foot-text,.jubo-ai-hub_statement,.jubo-ai-hub_side-lead{text-wrap:balance}
+.jubo-ai-hub_statement{text-wrap:pretty}
+
+/* 天空上一層很淡的顆粒，讓大片的淡色漸層不會出現一圈一圈的色階。 */
+.jubo-ai-hub_sky::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+/* 天空：每個場景換一種光。 */
+.jubo-ai-hub_sky-blob{transition:opacity 1.4s ease}
+[data-hub-at="statement"] .jubo-ai-hub_sky-blob.is-c{opacity:.28}
+[data-hub-at="data"] .jubo-ai-hub_sky-blob.is-d{opacity:.38}
+[data-hub-at="data"] .jubo-ai-hub_sky-blob.is-b{opacity:.16}
+[data-hub-at="think"] .jubo-ai-hub_sky-blob.is-b{opacity:.44}
+[data-hub-at="think"] .jubo-ai-hub_sky-blob.is-c{opacity:.32}
+[data-hub-at="answer"] .jubo-ai-hub_sky-blob.is-d{opacity:.22}
+[data-hub-at="answer"] .jubo-ai-hub_sky-blob.is-c{opacity:.26}
+@keyframes jah-drift-a{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+@keyframes jah-drift-b{from{transform:translate3d(3%,2%,0) scale(1.06)}to{transform:translate3d(-4%,-3%,0) scale(1)}}
+@keyframes jah-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.55}}
 @keyframes jah-hint{0%{transform:scaleX(0)}45%,60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-
-/* 桌機釘住的版面。motion.js 在寬 ≥992、高 ≥620、未要求減少動態時設 data-hub-mode="pin"，其餘是 "flow"。 */
-[data-hub-mode="pin"] .section_ai-hub-hero{height:230vh}
-[data-hub-mode="pin"] .jubo-ai-hub_hero-stage{position:sticky;top:0;height:100vh;min-height:0}
-/* 釘住時，資料環面板改以整個首屏為範圍，用 clip-path 開一個窗；窗的位置由 motion.js 依右欄的原位寫入，捲動時展開成滿版。 */
-[data-hub-mode="pin"] .jubo-ai-hub_rings-slot{position:static}
-[data-hub-mode="pin"] .jubo-ai-hub_rings{border-radius:0;will-change:clip-path}
-[data-hub-mode="pin"] .jubo-ai-hub_core{top:0;left:0;will-change:transform}
-[data-hub-mode="pin"] .section_ai-hub-data{height:300vh}
-[data-hub-mode="pin"] .jubo-ai-hub_veil{display:block}
-[data-hub-mode="pin"] .jubo-ai-hub_pin{position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;height:100vh}
-[data-hub-mode="pin"] .jubo-ai-hub_pin>.padding-global{padding-top:0;padding-bottom:0}
-@media (max-height:860px){
- [data-hub-mode="pin"] .jubo-ai-hub_ledger{padding-top:1rem;padding-bottom:.5rem}
- [data-hub-mode="pin"] .jubo-ai-hub_ledger .icon-embed-large{width:3.5rem;height:3.5rem}
- [data-hub-mode="pin"] .jubo-ai-hub_ledger-row{padding-top:.375rem;padding-bottom:.375rem}
- [data-hub-mode="pin"] .jubo-ai-hub_counter-num{font-size:9rem}
-}
-@media (max-height:719px){
- [data-hub-mode="pin"] .jubo-ai-hub_hero-copy,[data-hub-mode="pin"] .jubo-ai-hub_split-copy{grid-row-gap:1rem}
- [data-hub-mode="pin"] .jubo-ai-hub_hero-title{font-size:clamp(3rem,4.6vw,4.25rem)}
- [data-hub-mode="pin"] .jubo-ai-hub_counter-num{font-size:6.5rem}
- [data-hub-mode="pin"] .jubo-ai-hub_counter-unit{font-size:2rem}
- [data-hub-mode="pin"] .jubo-ai-hub_ledger .icon-embed-large{width:3rem;height:3rem}
- [data-hub-mode="pin"] .jubo-ai-hub_ledger-row{padding-top:.25rem;padding-bottom:.25rem}
+@keyframes jah-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2.5%,0)}}
+.jubo-ai-hub_hint-line{transform-origin:0 50%;animation:jah-hint 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.jubo-ai-hub_pill-dot{animation:jah-pulse 1.6s ease-in-out infinite}
+.jubo-ai-hub_meter-fill{transform:scaleX(var(--f,0))}
+@media (prefers-reduced-motion:no-preference){
+ .jubo-ai-hub_sky-blob.is-b,.jubo-ai-hub_sky-blob.is-d{animation:jah-drift-a 19s ease-in-out infinite alternate}
+ .jubo-ai-hub_sky-blob.is-c{animation:jah-drift-b 23s ease-in-out infinite alternate}
+ [data-hub-mode="flow"] .jubo-ai-hub_slot{animation:jah-float 7s ease-in-out infinite}
 }
 
-/* 資料清單逐列印出；計數由 motion.js 寫入。 */
-.jubo-ai-hub_ledger-row{transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-.jubo-ai-hub_ledger-no{transition:color .3s}
-[data-hub-live] [data-hub-row]:not([data-on]){opacity:.18;transform:translateY(8px)}
-[data-hub-live] [data-hub-row][data-current] .jubo-ai-hub_ledger-no{color:var(--primary--accent)}
-.jubo-ai-hub_ledger-row:last-child{border-bottom-style:none}
-.jubo-ai-hub_counter-num{background-image:linear-gradient(90deg,var(--primary--accent),var(--gradient--announce-bar-purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* 開場白逐字亮起：motion.js 把每個字包成 span（--i 是第幾個字），捲動時寫入 --lit。沒有 --lit 時全亮。 */
+[data-hub-words] span{opacity:clamp(.14,calc((var(--lit,9999) - var(--i))*.22 + .14),1)}
 
-/* 能力清單：捲到的那一項較清楚。 */
-.jubo-ai-hub_ability{transition:opacity .5s ease}
-[data-hub-live] .jubo-ai-hub_ability:not([data-on]){opacity:.4}
-.jubo-ai-hub_ability:last-child{border-bottom:1px solid var(--neutral--line)}
-.jubo-ai-hub_ability-products:empty{display:none}
+/* ---------- 桌機釘住的舞台。motion.js 在寬 ≥992、高 ≥660、未要求減少動態時設 data-hub-mode="pin"，其餘是 "flow"。 ---------- */
+[data-hub-mode="pin"] .section_ai-hub-film{height:820vh}
+[data-hub-mode="pin"] .jubo-ai-hub_stage{position:sticky;top:0;display:block;height:100vh}
+[data-hub-mode="pin"] .jubo-ai-hub_orb{display:block;width:133.334vh;height:100vh;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity .8s ease}
+[data-hub-mode="pin"][data-hub-film="on"] .jubo-ai-hub_orb{opacity:1}
+[data-hub-mode="pin"][data-hub-film="on"] .jubo-ai-hub_still{visibility:hidden}
+[data-hub-mode="pin"] .jah-canvas{display:none}
+[data-hub-mode="pin"] .jubo-ai-hub_scene{position:absolute;top:0;right:0;bottom:0;left:0;justify-content:space-between;grid-row-gap:2vh;padding:calc(var(--jah-nav,0px) + 2.5vh) var(--desktop-spacer--medium) 3.5vh;pointer-events:none}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-on]{pointer-events:auto}
+[data-hub-mode="pin"] .jubo-ai-hub_scene>*{opacity:0;transform:translate3d(0,1.25rem,0);transition:opacity .4s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-on]>*{opacity:1;transform:none;transition:opacity .8s ease .12s,transform 1s cubic-bezier(.22,1,.36,1) .12s}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-on]>*:nth-child(2){transition-delay:.22s}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-on]>*:nth-child(3){transition-delay:.32s}
+[data-hub-measure] .jubo-ai-hub_scene>*{transform:none!important;transition:none!important}
+/* 不在畫面上的場景與卡片不做背景模糊（省掉看不見的合成成本）；內容仍留在無障礙樹裡。 */
+[data-hub-mode="pin"] .jubo-ai-hub_scene:not([data-on]) *,[data-hub-mode="pin"] .jubo-ai-hub_card:not([data-current]){-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-hub-mode="pin"] .jubo-ai-hub_scene-head{grid-row-gap:1rem}
+[data-hub-mode="pin"] .jubo-ai-hub_title{font-size:clamp(2.5rem,min(5.6vw,8.5vh),5.25rem)}
+[data-hub-mode="pin"] .jubo-ai-hub_scene-title{font-size:clamp(1.75rem,min(3.4vw,5.6vh),3.4rem)}
+[data-hub-mode="pin"] .jubo-ai-hub_slot{width:min(38vh,28vw);height:min(38vh,28vw)}
+[data-hub-mode="pin"] .jubo-ai-hub_slot.is-large{width:min(46vh,36vw);height:min(46vh,36vw)}
+[data-hub-mode="pin"] .jubo-ai-hub_slot.is-small{display:block;width:17vh;height:17vh}
+[data-hub-mode="pin"] .jubo-ai-hub_hint{display:flex}
+[data-hub-mode="pin"] .jubo-ai-hub_foot{display:flex}
+[data-hub-mode="pin"] .jubo-ai-hub_tab{cursor:pointer}
+[data-hub-mode="pin"] .jubo-ai-hub_scene-mid{flex:1;min-height:0;grid-column-gap:clamp(1.5rem,3vw,4rem)}
+[data-hub-mode="pin"] .jubo-ai-hub_center{grid-row-gap:1rem}
+[data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="statement"]{justify-content:center;grid-row-gap:5vh}
+[data-hub-mode="pin"] .jubo-ai-hub_statement{font-size:clamp(1.25rem,min(2.3vw,4.4vh),2.4rem)}
+[data-hub-mode="pin"] .jubo-ai-hub_counter-num{font-size:clamp(4.5rem,15vh,8.5rem)}
+/* 玻璃卡在釘住時疊成一張，捲到哪一步就換哪一張。 */
+[data-hub-mode="pin"] .jubo-ai-hub_cards{grid-template-areas:"stack"}
+[data-hub-mode="pin"] .jubo-ai-hub_card{grid-area:stack;align-self:center;opacity:0;transform:translate3d(0,1.5rem,0) scale(.97);transition:opacity .4s ease,transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+[data-hub-mode="pin"] .jubo-ai-hub_card[data-past]{transform:translate3d(0,-1.5rem,0) scale(.97)}
+[data-hub-mode="pin"] .jubo-ai-hub_card[data-current]{opacity:1;transform:none;pointer-events:auto}
+@media (max-height:760px){
+ [data-hub-mode="pin"] .jubo-ai-hub_slot.is-large{width:min(43vh,36vw);height:min(43vh,36vw)}
+ [data-hub-mode="pin"] .jubo-ai-hub_card{padding:1.125rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_card-icon{width:2.75rem;height:2.75rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_side-lead{font-size:1.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_foot-text{font-size:1rem}
+}
 
-/* 產品目錄。沒有 JS：每個產品的說明直接排在名稱下方（Webflow 樣式就是這個單欄版面）。
-   有 JS（data-hub-enhanced）：桌機左側清單＋右側說明；平板以下點一下展開。 */
+/* ---------- 產品目錄。沒有 JS：每個產品的說明直接排在名稱下方。有 JS（data-hub-enhanced）：桌機左側清單＋右側說明；平板以下點一下展開。 ---------- */
 @media (min-width:992px){
  [data-hub-enhanced] .jubo-ai-hub_explorer-body{grid-template-columns:22rem 1fr}
  [data-hub-enhanced] .jubo-ai-hub_explorer-panel{display:block}
@@ -71,7 +104,7 @@
 [data-hub-enhanced] .jubo-ai-hub_product[data-current]>.jubo-ai-hub_product-row{background-color:var(--neutral--white);box-shadow:0 0 8px rgba(8,72,78,.08)}
 [data-hub-enhanced] .jubo-ai-hub_product[data-current] .jubo-ai-hub_product-name{color:var(--primary--accent)}
 .jubo-ai-hub_product[hidden]{display:none}
-.jubo-ai-hub_explorer{scroll-margin-top:2rem}
+.jubo-ai-hub_explorer{scroll-margin-top:6rem}
 .jubo-ai-hub_products{align-content:start}
 .jubo-ai-hub_product-link[href="#"],.jubo-ai-hub_product-link:not([href]){display:none}
 .jubo-ai-hub_product-link:hover .jubo-ai-hub_arrow{transform:translateX(4px)}
@@ -79,22 +112,23 @@
 .jubo-ai-hub_status[data-status="即將推出"]{border-style:dashed;color:var(--primary--tag-text)}
 .jubo-ai-hub_status[data-status="已上線"]{background-color:var(--primary--accent);color:var(--neutral--white)}
 
-/* 點一下 → AI 讀資料、思考 → 產出。data-hub-think：1 讀取、2 思考、3 完成（沒有這個屬性時就是完成的樣子）。 */
-.jubo-ai-hub_pipe-mark path{transform-box:fill-box;transform-origin:50% 50%}
+/* 點一下 → 球讀資料、思考 → 產出。data-hub-think：1 讀取、2 思考、3 完成（沒有這個屬性時就是完成的樣子）。 */
+.jubo-ai-hub_pipe-still{opacity:0;transition:opacity .5s ease}
+.jubo-ai-hub_pipe-still[data-hub-still="answer"]{opacity:1}
+[data-hub-think="1"] .jubo-ai-hub_pipe-still[data-hub-still="answer"],[data-hub-think="2"] .jubo-ai-hub_pipe-still[data-hub-still="answer"]{opacity:0}
+[data-hub-think="1"] .jubo-ai-hub_pipe-still[data-hub-still="read"],[data-hub-think="2"] .jubo-ai-hub_pipe-still[data-hub-still="think"]{opacity:1}
+[data-hub-think="1"] .jubo-ai-hub_pipe-orb,[data-hub-think="2"] .jubo-ai-hub_pipe-orb{animation:jah-breathe 1.1s ease-in-out infinite}
+[data-hub-think="3"] .jubo-ai-hub_pipe-orb{animation:jah-settle .7s cubic-bezier(.34,1.56,.64,1) 1}
 [data-hub-think="1"] .jubo-ai-hub_pipe-step .jubo-ai-hub_chip{animation:jah-pop .45s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*70ms)}
-[data-hub-think="1"] .jubo-ai-hub_pipe-step.is-out,[data-hub-think="2"] .jubo-ai-hub_pipe-step.is-out{opacity:.35}
+[data-hub-think="1"] .jubo-ai-hub_pipe-step.is-out,[data-hub-think="2"] .jubo-ai-hub_pipe-step.is-out{opacity:.4}
 [data-hub-think="1"] .jubo-ai-hub_pipe-step.is-out>*,[data-hub-think="2"] .jubo-ai-hub_pipe-step.is-out>*{opacity:0}
 .jubo-ai-hub_pipe-step.is-out,.jubo-ai-hub_pipe-step.is-out>*{transition:opacity .5s ease}
 [data-hub-think="2"] .jubo-ai-hub_pipe-step.is-out{background-image:linear-gradient(100deg,rgba(0,178,192,0) 30%,rgba(0,178,192,.14) 50%,rgba(0,178,192,0) 70%);background-size:220% 100%;animation:jah-shimmer 1.3s linear infinite}
-[data-hub-think="2"] .jubo-ai-hub_pipe-mark path{animation:jah-think-a 1.1s cubic-bezier(.45,0,.55,1) infinite}
-[data-hub-think="2"] .jubo-ai-hub_pipe-mark path:nth-of-type(2){animation-name:jah-think-b}
-[data-hub-think="3"] .jubo-ai-hub_pipe-mark{animation:jah-settle .6s cubic-bezier(.34,1.56,.64,1) 1}
 [data-hub-think="3"] .jubo-ai-hub_pipe-step.is-out>*:nth-child(n+3){transition-delay:.12s}
 @keyframes jah-pop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes jah-shimmer{0%{background-position:120% 0}100%{background-position:-100% 0}}
-@keyframes jah-think-a{0%,100%{transform:translate(0,0)}50%{transform:translate(-8%,6%)}}
-@keyframes jah-think-b{0%,100%{transform:translate(0,0)}50%{transform:translate(8%,-6%)}}
-@keyframes jah-settle{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes jah-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes jah-settle{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 
 /* 最近更新：Collection List 只排序、不篩選，所以由這兩條規則決定顯示哪幾列（不靠 JS）：
    只列有上線日期的項目（Webflow 會替空欄位加 w-dyn-bind-empty），最多 5 筆。 */
@@ -102,15 +136,7 @@
 .jubo-ai-hub_updates-list>.w-dyn-item:nth-child(n+6 of :not(:has(.jubo-ai-hub_update-date.w-dyn-bind-empty))){display:none}
 .jubo-ai-hub_updates-list>.w-dyn-item:last-child .jubo-ai-hub_update-row{border-bottom:1px solid var(--neutral--line)}
 
-/* 章節指示：桌機、進入內容後才出現。 */
-@media (min-width:992px){
- .jubo-ai-hub_rail[data-on]{display:flex;transform:translateY(-50%)}
- .jubo-ai-hub_rail-item:hover .jubo-ai-hub_rail-label,.jubo-ai-hub_rail-item[aria-current="true"] .jubo-ai-hub_rail-label{opacity:1}
- .jubo-ai-hub_rail-item[aria-current="true"] .jubo-ai-hub_rail-dot{background-color:var(--primary--accent);opacity:1;transform:scale(1.5)}
- .jubo-ai-hub_rail-item[aria-current="true"]{color:var(--neutral--black)}
-}
-
 @media (prefers-reduced-motion:reduce){
- [data-hub] *,[data-hub] *::before,[data-hub] *::after,.jubo-ai-hub_ability,.jubo-ai-hub_rail *{animation:none!important;transition:none!important}
+ [data-hub] *,[data-hub] *::before,[data-hub] *::after{animation:none!important;transition:none!important}
 }
 </style>

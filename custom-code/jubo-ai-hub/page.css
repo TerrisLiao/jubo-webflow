@@ -1,65 +1,81 @@
-/* Jubo AI 頁（走讀版）— 新增的 Webflow class 樣式。
-   原則：版面骨架、標題、標籤、按鈕、卡片先用官網既有 class（見 sections.html 檔頭）；這裡只放官網沒有的部分。
-   build.py 檢查：只允許 `.class`、`.class:hover`、`.class.is-combo` 選擇器與 991／767／479 三個斷點；
-   顏色與間距綁 Jubo Variables。卡片的圓角、邊框、陰影沿用 jubo-ai_cards_content-item／section_tag 的同一組數值。
-   Webflow class 做不到的（狀態屬性、keyframes、釘住的桌機版面）放在 head.html。 */
+/* Jubo AI 頁（影片敘事版）— 新增的 Webflow class 樣式。
+   這份檔案就是「一般捲動」的版面（手機、平板、減少動態、沒有 JS 時看到的樣子）：五個場景由上到下排開，每個場景一張靜態的球。
+   桌機釘住的舞台、狀態屬性、keyframes、遮罩放在 head.html。
+   build.py 檢查：只允許 `.class`、`.class:hover`、`.class.is-combo` 選擇器與 991／767／479 三個斷點。
+   顏色與間距綁 Jubo Variables；玻璃＝半透明白底＋白色細邊＋背景模糊，後面一定要有顏色（天空的漸層或泡泡球）才看得出來。 */
 
-/* ---------- 首屏：左文右環 ---------- */
-.section_ai-hub-hero{position:relative;}
-.jubo-ai-hub_hero-stage{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding-bottom:var(--desktop-spacer--regular);overflow:clip;}
-.jubo-ai-hub_hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);}
-.jubo-ai-hub_hero-copy{position:relative;z-index:5;display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:var(--desktop-spacer--small);}
-.jubo-ai-hub_hero-title{font-size:clamp(3.25rem,5.3vw,5rem);}
-.jubo-ai-hub_hero-tags{display:flex;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;}
-.jubo-ai-hub_hero-actions{display:flex;flex-wrap:wrap;align-items:center;grid-column-gap:var(--desktop-spacer--regular);grid-row-gap:var(--desktop-spacer--xsmall);margin-top:.5rem;}
-.jubo-ai-hub_hero-cta{display:flex;flex:none;}
-.jubo-ai-hub_hint{display:flex;align-items:center;grid-column-gap:.75rem;color:var(--neutral--black-60);}
+/* ---------- 影片段：舞台與天空 ---------- */
+.section_ai-hub-film{position:relative;}
+.section_ai-hub-products{position:relative;padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--large);}
+.section_ai-hub-updates{position:relative;}
+.jubo-ai-hub_stage{position:relative;display:flex;flex-direction:column;overflow:clip;}
+.jubo-ai-hub_sky{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background-color:var(--neutral--white);overflow:clip;pointer-events:none;}
+.jubo-ai-hub_sky.is-fade{background-color:transparent;}
+.jubo-ai-hub_sky-wash{position:absolute;top:0;right:0;bottom:0;left:0;background-color:var(--gradient--purple);background-image:linear-gradient(var(--gradient--blue),var(--gradient--blue));opacity:.17;}
+.jubo-ai-hub_sky-blob{position:absolute;border-radius:50%;}
+.jubo-ai-hub_sky-blob.is-a{top:-22rem;left:15%;width:70%;height:52rem;background-image:radial-gradient(closest-side,var(--neutral--white),rgba(255,255,255,0));}
+.jubo-ai-hub_sky-blob.is-b{bottom:-20rem;left:-16rem;width:56rem;height:56rem;background-image:radial-gradient(closest-side,var(--gradient--purple),transparent);opacity:.26;}
+.jubo-ai-hub_sky-blob.is-c{top:4rem;right:-20rem;width:58rem;height:58rem;background-image:radial-gradient(closest-side,var(--gradient--blue),transparent);opacity:.2;}
+.jubo-ai-hub_sky-blob.is-d{top:24%;left:18%;width:64%;height:44rem;background-image:radial-gradient(closest-side,var(--gradient--light-teal),transparent);opacity:0;}
+.jubo-ai-hub_orb{position:absolute;top:0;left:0;z-index:1;display:none;pointer-events:none;}
+
+/* ---------- 場景：一屏一個訊息 ---------- */
+.jubo-ai-hub_scene{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;grid-row-gap:var(--desktop-spacer--medium);padding:var(--desktop-spacer--large) var(--desktop-spacer--medium);text-align:center;}
+.jubo-ai-hub_scene-head{display:flex;flex-direction:column;align-items:center;grid-row-gap:var(--desktop-spacer--small);max-width:64rem;}
+.jubo-ai-hub_title{margin-top:0;margin-bottom:0;font-size:clamp(3rem,5.6vw,5.25rem);font-weight:300;line-height:1.15;letter-spacing:-.02em;}
+.jubo-ai-hub_scene-title{font-size:clamp(2.25rem,3.4vw,3.4rem);letter-spacing:-.01em;}
+.jubo-ai-hub_actions{display:flex;justify-content:center;align-items:center;}
+.jubo-ai-hub_hint{display:none;align-items:center;grid-column-gap:.75rem;color:var(--neutral--black-60);}
 .jubo-ai-hub_hint-line{width:2.5rem;height:1px;background-color:var(--primary--accent);}
-.jubo-ai-hub_rings-slot{position:relative;height:42rem;min-height:24rem;max-height:74vh;}
-.jubo-ai-hub_rings{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;border-radius:var(--desktop-spacer--regular);background-color:var(--neutral--white-50);overflow:clip;pointer-events:none;}
-.jubo-ai-hub_rings-art{position:absolute;top:50%;left:50%;width:150rem;height:150rem;margin-top:-75rem;margin-left:-75rem;}
-.jubo-ai-hub_core{position:absolute;top:50%;left:50%;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;grid-row-gap:.375rem;width:16rem;height:16rem;margin-top:-8rem;margin-left:-8rem;border-radius:50%;background-color:var(--neutral--white);box-shadow:0 0 4rem rgba(0,178,192,.16);pointer-events:none;}
-.jubo-ai-hub_core-mark{display:flex;width:4.5rem;color:var(--primary--accent);}
-.jubo-ai-hub_core-name{font-family:Poppins;font-size:1.25rem;font-weight:500;line-height:1.4;}
-.jubo-ai-hub_spark{display:block;width:100%;height:auto;}
 .jubo-ai-hub_lockup{display:flex;align-items:center;grid-column-gap:.5rem;}
 .jubo-ai-hub_lockup-mark{display:flex;width:1.5rem;color:var(--primary--accent);}
-
-/* ---------- 共用：左右分欄與釘住的左欄 ---------- */
-.jubo-ai-hub_split{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:5rem;grid-row-gap:var(--desktop-spacer--medium);align-items:center;}
-.jubo-ai-hub_split.is-top{grid-template-columns:.8fr 1fr;align-items:start;}
-.jubo-ai-hub_split-title{font-size:clamp(2.5rem,4.1vw,3.8rem);}
-.jubo-ai-hub_split-copy{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:var(--desktop-spacer--small);}
-.jubo-ai-hub_sticky{position:sticky;top:7rem;display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:var(--desktop-spacer--small);}
-
-/* ---------- 資料：30 億計數與資料清單 ---------- */
-.section_ai-hub-data{position:relative;}
-.section_ai-hub-abilities{position:relative;}
-.section_ai-hub-products{position:relative;}
-.section_ai-hub-updates{position:relative;}
-.jubo-ai-hub_veil{display:none;position:absolute;top:0;right:0;left:0;z-index:0;height:60vh;background-image:linear-gradient(180deg,#fff,rgba(255,255,255,0));pointer-events:none;}
-.jubo-ai-hub_pin{position:relative;z-index:1;}
-.jubo-ai-hub_counter{display:flex;align-items:baseline;grid-column-gap:.75rem;margin-top:.5rem;}
-.jubo-ai-hub_counter-num{font-family:Poppins;font-size:12rem;font-weight:300;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
-.jubo-ai-hub_counter-unit{font-size:3rem;font-weight:300;line-height:1;}
-.jubo-ai-hub_counter-label{color:var(--neutral--black-60);}
-.jubo-ai-hub_ledger{display:flex;flex-direction:column;padding:var(--desktop-spacer--regular) var(--desktop-spacer--medium);border:1px solid var(--neutral--white);border-radius:var(--desktop-spacer--regular);background-color:var(--neutral--white);box-shadow:0 0 10px rgba(31,36,44,.02);}
-.jubo-ai-hub_ledger-head{display:flex;justify-content:space-between;padding-bottom:1rem;border-bottom:1px dashed var(--neutral--line);color:var(--primary--tag-text);}
-.jubo-ai-hub_ledger-row{display:grid;grid-template-columns:2.5rem 1fr;align-items:center;grid-column-gap:.5rem;padding-top:.75rem;padding-bottom:.75rem;border-bottom:1px dashed var(--neutral--line);}
-.jubo-ai-hub_ledger-no{color:var(--primary--tag-text);font-family:Poppins;font-size:.875rem;font-variant-numeric:tabular-nums;}
-
-/* ---------- 能力：編號清單 ---------- */
-.jubo-ai-hub_abilities{display:flex;flex-direction:column;}
-.jubo-ai-hub_ability{display:grid;grid-template-columns:5rem 1fr;grid-column-gap:1.5rem;padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--regular);border-top:1px solid var(--neutral--line);}
-.jubo-ai-hub_ability-no{padding-top:.75rem;color:var(--primary--tag-text);font-family:Poppins;font-size:.875rem;letter-spacing:.08em;}
-.jubo-ai-hub_ability-body{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:.75rem;}
-.jubo-ai-hub_ability-products{display:flex;flex-wrap:wrap;grid-column-gap:.5rem;grid-row-gap:.5rem;}
-.jubo-ai-hub_chip{display:flex;align-items:center;padding:6px 1.125rem;border-radius:25px;background-color:var(--neutral--white);box-shadow:0 0 8px rgba(8,72,78,.08);color:var(--neutral--black);font-size:.875rem;line-height:1.5;text-decoration:none;transition:box-shadow .3s,color .3s;}
+.jubo-ai-hub_spark{display:block;width:100%;height:auto;}
+.jubo-ai-hub_slot{position:relative;flex:none;width:20rem;height:20rem;}
+.jubo-ai-hub_slot.is-large{width:26rem;height:26rem;}
+.jubo-ai-hub_slot.is-small{display:none;}
+.jubo-ai-hub_still{position:absolute;top:-30%;left:-29.4%;display:block;width:158.8%;max-width:none;height:158.8%;}
+.jubo-ai-hub_statement{max-width:24em;margin-bottom:0;font-size:clamp(1.5rem,2.4vw,2.4rem);font-weight:300;line-height:1.55;}
+.jubo-ai-hub_chips{display:flex;flex-wrap:wrap;justify-content:center;grid-column-gap:.5rem;grid-row-gap:.5rem;}
+.jubo-ai-hub_chip{display:flex;align-items:center;padding:6px 1.125rem;border:1px solid var(--neutral--white);border-radius:50px;background-color:var(--neutral--white-50);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);color:var(--neutral--black);font-size:.875rem;line-height:1.5;text-decoration:none;transition:background-color .3s,color .3s;}
 .jubo-ai-hub_chip.is-link{cursor:pointer;}
-.jubo-ai-hub_chip.is-link:hover{box-shadow:0 4px 16px rgba(0,178,192,.18);color:var(--primary--accent);}
+.jubo-ai-hub_chip.is-link:hover{background-color:var(--neutral--white);color:var(--primary--accent);}
 
-/* ---------- 產品：可瀏覽的目錄 ---------- */
-.jubo-ai-hub_explorer{position:relative;border:1px solid var(--neutral--white);border-radius:var(--desktop-spacer--regular);background-color:var(--neutral--white-50);box-shadow:0 0 10px rgba(31,36,44,.04);overflow:clip;}
+/* ---------- 場景中段：左欄｜球｜右欄 ---------- */
+.jubo-ai-hub_scene-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;grid-column-gap:var(--desktop-spacer--medium);grid-row-gap:var(--desktop-spacer--medium);width:100%;max-width:82rem;}
+.jubo-ai-hub_side{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:var(--desktop-spacer--xsmall);min-width:0;text-align:left;}
+.jubo-ai-hub_side.is-left{align-items:flex-end;}
+.jubo-ai-hub_side-text{width:100%;max-width:22rem;margin-bottom:0;color:var(--neutral--black-60);font-size:1rem;line-height:1.7;}
+.jubo-ai-hub_side-lead{width:100%;max-width:21rem;margin-bottom:0;font-size:1.5rem;font-weight:300;line-height:1.6;}
+.jubo-ai-hub_center{display:flex;flex-direction:column;align-items:center;grid-row-gap:var(--desktop-spacer--small);}
+.jubo-ai-hub_pill{position:relative;z-index:1;display:flex;align-items:center;grid-column-gap:.5rem;padding:.375rem 1rem;border:1px solid var(--neutral--white);border-radius:50px;background-color:var(--neutral--white-50);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);color:var(--neutral--black-60);font-size:.875rem;line-height:1.5;white-space:nowrap;}
+.jubo-ai-hub_pill-dot{flex:none;width:.5rem;height:.5rem;border-radius:50%;background-image:linear-gradient(90deg,var(--primary--accent),var(--gradient--announce-bar-purple));}
+.jubo-ai-hub_counter{display:flex;align-items:baseline;grid-column-gap:.5rem;width:100%;max-width:22rem;}
+.jubo-ai-hub_counter-num{font-family:Poppins;font-size:8rem;font-weight:300;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+.jubo-ai-hub_counter-unit{font-size:2.25rem;font-weight:300;line-height:1;}
+.jubo-ai-hub_counter-label{width:100%;max-width:22rem;font-size:1.125rem;line-height:1.5;}
+
+/* ---------- 玻璃卡：資料來源與能力 ---------- */
+.jubo-ai-hub_cards{display:grid;grid-template-columns:1fr;grid-row-gap:var(--desktop-spacer--xsmall);width:100%;max-width:22rem;}
+.jubo-ai-hub_card{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:.5rem;padding:var(--desktop-spacer--small);border:1px solid var(--neutral--white);border-radius:1.75rem;background-color:var(--neutral--white-50);box-shadow:0 1.5rem 4rem rgba(31,36,44,.06);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);text-align:left;}
+.jubo-ai-hub_card-top{display:flex;justify-content:space-between;align-items:flex-start;width:100%;margin-bottom:.25rem;}
+.jubo-ai-hub_card-icon{display:flex;width:3.5rem;height:3.5rem;}
+.jubo-ai-hub_card-no{color:var(--primary--tag-text);font-family:Poppins;font-size:.75rem;line-height:1.5;letter-spacing:.08em;}
+.jubo-ai-hub_card-title{margin-top:0;margin-bottom:0;font-size:1.5rem;font-weight:400;line-height:1.4;}
+.jubo-ai-hub_card-text{color:var(--neutral--black-60);font-size:1rem;line-height:1.6;}
+.jubo-ai-hub_card-chips{display:flex;flex-wrap:wrap;grid-column-gap:.375rem;grid-row-gap:.375rem;margin-top:.25rem;}
+
+/* ---------- 場景底部：步驟列 ---------- */
+.jubo-ai-hub_foot{display:none;flex-direction:column;align-items:center;grid-row-gap:.75rem;}
+.jubo-ai-hub_foot.is-open{display:flex;grid-row-gap:var(--desktop-spacer--xsmall);}
+.jubo-ai-hub_foot-text{max-width:36rem;margin-bottom:0;color:var(--neutral--black-60);font-size:1.125rem;line-height:1.6;}
+.jubo-ai-hub_tabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;grid-column-gap:.25rem;grid-row-gap:.25rem;padding:.25rem;border:1px solid var(--neutral--white);border-radius:50px;background-color:var(--neutral--white-30);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);}
+.jubo-ai-hub_tab{padding:.375rem 1rem;border-radius:50px;color:var(--neutral--black-60);font-size:.875rem;line-height:1.5;white-space:nowrap;transition:background-color .4s,color .4s,box-shadow .4s;}
+.jubo-ai-hub_tab.is-current{background-color:var(--neutral--white);box-shadow:0 0 8px rgba(8,72,78,.08);color:var(--neutral--black);}
+.jubo-ai-hub_meter{width:12rem;height:2px;border-radius:2px;background-color:var(--neutral--line);overflow:clip;}
+.jubo-ai-hub_meter-fill{width:100%;height:100%;background-image:linear-gradient(90deg,var(--primary--accent),var(--gradient--announce-bar-purple));transform-origin:0 50%;}
+
+/* ---------- 產品：玻璃面板裡的目錄 ---------- */
+.jubo-ai-hub_explorer{position:relative;z-index:1;border:1px solid var(--neutral--white);border-radius:var(--desktop-spacer--regular);background-color:var(--neutral--white-50);box-shadow:0 2rem 5rem rgba(31,36,44,.06);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);overflow:clip;}
 .jubo-ai-hub_explorer-bar{display:flex;justify-content:space-between;align-items:center;grid-column-gap:1rem;grid-row-gap:.75rem;padding:1rem var(--desktop-spacer--regular);border-bottom:1px solid var(--neutral--line);}
 .jubo-ai-hub_filters{display:flex;flex-wrap:wrap;align-items:center;grid-column-gap:.25rem;grid-row-gap:.25rem;padding:.25rem;border:1px solid var(--neutral--white);border-radius:50px;background-color:var(--neutral--white-30);}
 .jubo-ai-hub_filter{padding:.5rem 1.25rem;border-radius:50px;font-size:1rem;line-height:1.5;cursor:pointer;transition:background-color .3s,color .3s;}
@@ -70,21 +86,22 @@
 .jubo-ai-hub_products{display:flex;flex-direction:column;grid-row-gap:.125rem;height:100%;padding:.75rem;}
 .jubo-ai-hub_product{display:flex;flex-direction:column;}
 .jubo-ai-hub_product-row{display:flex;justify-content:space-between;align-items:center;grid-column-gap:1rem;padding:.875rem 1rem;border-radius:1rem;cursor:pointer;transition:background-color .3s,box-shadow .3s;}
-.jubo-ai-hub_product-row:hover{background-color:var(--neutral--white);}
+.jubo-ai-hub_product-row:hover{background-color:var(--neutral--white-50);}
 .jubo-ai-hub_product-name{font-size:1.125rem;line-height:1.5;}
 .jubo-ai-hub_product-type{flex:none;color:var(--primary--tag-text);font-size:.75rem;line-height:1.5;}
 .jubo-ai-hub_product-detail{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:1rem;padding:var(--desktop-spacer--regular);}
 .jubo-ai-hub_explorer-panel{position:sticky;top:6rem;display:none;align-self:start;}
 .jubo-ai-hub_product-tags{display:flex;flex-wrap:wrap;align-items:center;grid-column-gap:.5rem;grid-row-gap:.5rem;}
 .jubo-ai-hub_status{display:flex;padding:6px 18px;border:1px solid var(--primary--accent);border-radius:var(--desktop-spacer--regular);font-size:.75rem;line-height:150%;}
-.jubo-ai-hub_product-title{margin-top:0;margin-bottom:0;}
+.jubo-ai-hub_product-title{margin-top:0;margin-bottom:0;font-weight:400;}
 .jubo-ai-hub_pipe{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;grid-column-gap:1rem;grid-row-gap:1rem;width:100%;margin-top:.5rem;}
-.jubo-ai-hub_pipe-step{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:.5rem;padding:1.25rem;border:1px solid var(--neutral--line);border-radius:var(--desktop-spacer--small);background-color:var(--neutral--white);}
-.jubo-ai-hub_pipe-step.is-out{border-color:var(--primary--accent);}
+.jubo-ai-hub_pipe-step{display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:.5rem;padding:1.25rem;border:1px solid var(--neutral--white);border-radius:var(--desktop-spacer--small);background-color:var(--neutral--white-50);}
+.jubo-ai-hub_pipe-step.is-out{background-color:var(--neutral--white);}
 .jubo-ai-hub_pipe-label{color:var(--primary--tag-text);font-size:.75rem;letter-spacing:.06em;line-height:1.5;}
 .jubo-ai-hub_pipe-text{display:flex;flex-wrap:wrap;grid-column-gap:.375rem;grid-row-gap:.375rem;font-size:1rem;line-height:1.6;}
-.jubo-ai-hub_pipe-node{display:flex;flex-direction:column;justify-content:center;align-items:center;grid-row-gap:.5rem;min-width:6.5rem;}
-.jubo-ai-hub_pipe-mark{display:flex;width:3rem;color:var(--primary--accent);}
+.jubo-ai-hub_pipe-node{display:flex;flex-direction:column;justify-content:center;align-items:center;grid-row-gap:.75rem;min-width:7rem;}
+.jubo-ai-hub_pipe-orb{position:relative;width:4.5rem;height:4.5rem;}
+.jubo-ai-hub_pipe-still{position:absolute;top:-30%;left:-29.4%;display:block;width:158.8%;max-width:none;height:158.8%;}
 .jubo-ai-hub_pipe-state{color:var(--primary--tag-text);font-size:.75rem;line-height:1.5;white-space:nowrap;}
 .jubo-ai-hub_product-foot{display:flex;justify-content:space-between;align-items:center;grid-column-gap:1rem;width:100%;min-height:1.5rem;}
 .jubo-ai-hub_product-link{display:flex;align-items:center;grid-column-gap:.5rem;color:var(--primary--accent);font-weight:500;text-decoration:none;}
@@ -92,6 +109,8 @@
 .jubo-ai-hub_product-date{display:flex;grid-column-gap:.5rem;margin-left:auto;color:var(--primary--tag-text);font-family:Poppins;font-size:.875rem;}
 
 /* ---------- 最近更新 ---------- */
+.jubo-ai-hub_split{display:grid;grid-template-columns:.8fr 1fr;align-items:start;grid-column-gap:5rem;grid-row-gap:var(--desktop-spacer--medium);}
+.jubo-ai-hub_sticky{position:sticky;top:7rem;display:flex;flex-direction:column;align-items:flex-start;grid-row-gap:var(--desktop-spacer--small);}
 .jubo-ai-hub_updates{display:flex;flex-direction:column;}
 .jubo-ai-hub_updates-list{display:flex;flex-direction:column;}
 .jubo-ai-hub_update-row{display:grid;grid-template-columns:6rem 1fr auto;align-items:center;grid-column-gap:1.5rem;padding-top:var(--desktop-spacer--regular);padding-bottom:var(--desktop-spacer--regular);border-top:1px solid var(--neutral--line);}
@@ -100,52 +119,51 @@
 .jubo-ai-hub_update-name{font-size:1.5rem;line-height:1.4;}
 .jubo-ai-hub_update-summary{color:var(--neutral--black-60);font-size:.875rem;line-height:1.6;}
 
-/* ---------- 章節指示（桌機） ---------- */
-.jubo-ai-hub_rail{position:fixed;top:50%;right:1.25rem;z-index:20;display:none;flex-direction:column;align-items:flex-end;grid-row-gap:.25rem;}
-.jubo-ai-hub_rail-item{display:flex;align-items:center;grid-column-gap:.5rem;padding:.25rem;color:var(--primary--tag-text);font-size:.75rem;line-height:1.5;text-decoration:none;}
-.jubo-ai-hub_rail-label{opacity:0;transition:opacity .3s;}
-.jubo-ai-hub_rail-dot{width:.375rem;height:.375rem;border-radius:50%;background-color:var(--primary--tag-text);opacity:.4;transition:opacity .3s,background-color .3s,transform .3s;}
-
 @media screen and (max-width:991px){
-  .jubo-ai-hub_hero-stage{min-height:0;padding-top:var(--tablet-spacer--medium);padding-bottom:var(--tablet-spacer--medium);}
-  .jubo-ai-hub_hero-grid{grid-template-columns:1fr;}
-  .jubo-ai-hub_hero-title{font-size:3.75rem;}
-  .jubo-ai-hub_hint{display:none;}
-  .jubo-ai-hub_rings-slot{height:30rem;max-height:none;}
-  .jubo-ai-hub_split{grid-template-columns:1fr;grid-row-gap:var(--tablet-spacer--medium);}
-  .jubo-ai-hub_split-title{font-size:3rem;}
-  .jubo-ai-hub_split.is-top{grid-template-columns:1fr;}
+  .section_ai-hub-products{padding-bottom:var(--tablet-spacer--large);}
+  .jubo-ai-hub_scene{grid-row-gap:var(--tablet-spacer--medium);padding:var(--tablet-spacer--large) var(--tablet-spacer--small);}
+  .jubo-ai-hub_title{font-size:3.75rem;}
+  .jubo-ai-hub_scene-title{font-size:2.75rem;}
+  .jubo-ai-hub_slot{width:17rem;height:17rem;}
+  .jubo-ai-hub_slot.is-large{width:21rem;height:21rem;}
+  .jubo-ai-hub_scene-mid{grid-template-columns:1fr;justify-items:center;}
+  .jubo-ai-hub_center{order:-1;}
+  .jubo-ai-hub_side{align-items:center;width:100%;}
+  .jubo-ai-hub_side.is-left{align-items:center;}
+  .jubo-ai-hub_side-text{max-width:32rem;text-align:center;}
+  .jubo-ai-hub_side-lead{max-width:32rem;text-align:center;}
+  .jubo-ai-hub_counter{justify-content:center;max-width:none;}
+  .jubo-ai-hub_counter-label{max-width:none;text-align:center;}
+  .jubo-ai-hub_cards{max-width:32rem;}
+  .jubo-ai-hub_split{grid-template-columns:1fr;}
   .jubo-ai-hub_sticky{position:static;}
-  .jubo-ai-hub_counter-num{font-size:9rem;}
   .jubo-ai-hub_product-detail{padding:.5rem 1rem 1.5rem;}
 }
 @media screen and (max-width:767px){
-  .jubo-ai-hub_hero-stage{padding-top:var(--mobile-spacer--medium);padding-bottom:var(--mobile-spacer--medium);}
-  .jubo-ai-hub_hero-title{font-size:3.5rem;}
-  .jubo-ai-hub_rings-slot{height:22rem;}
-  .jubo-ai-hub_rings{border-radius:var(--mobile-spacer--regular);}
-  .jubo-ai-hub_rings-art{width:96rem;height:96rem;margin-top:-48rem;margin-left:-48rem;}
-  .jubo-ai-hub_core{width:10.25rem;height:10.25rem;margin-top:-5.125rem;margin-left:-5.125rem;}
-  .jubo-ai-hub_core-mark{width:3rem;}
-  .jubo-ai-hub_core-name{font-size:.875rem;}
-  .jubo-ai-hub_split-title{font-size:2.75rem;}
-  .jubo-ai-hub_counter-num{font-size:7rem;}
-  .jubo-ai-hub_counter-unit{font-size:2rem;}
-  .jubo-ai-hub_ledger{padding:var(--mobile-spacer--regular);border-radius:var(--mobile-spacer--regular);}
-  .jubo-ai-hub_ability{grid-template-columns:3rem 1fr;grid-column-gap:.75rem;padding-top:var(--mobile-spacer--medium);padding-bottom:var(--mobile-spacer--medium);}
+  .jubo-ai-hub_scene{grid-row-gap:var(--mobile-spacer--medium);padding:var(--mobile-spacer--large) var(--mobile-spacer--small);}
+  .jubo-ai-hub_title{font-size:3rem;}
+  .jubo-ai-hub_scene-title{font-size:2.25rem;}
+  .jubo-ai-hub_statement{font-size:1.375rem;}
+  .jubo-ai-hub_slot{width:14rem;height:14rem;}
+  .jubo-ai-hub_slot.is-large{width:17rem;height:17rem;}
+  .jubo-ai-hub_counter-num{font-size:6rem;}
+  .jubo-ai-hub_counter-unit{font-size:1.75rem;}
+  .jubo-ai-hub_card{border-radius:1.25rem;}
+  .jubo-ai-hub_foot-text{font-size:1rem;}
   .jubo-ai-hub_explorer{border-radius:var(--mobile-spacer--regular);}
   .jubo-ai-hub_explorer-bar{flex-direction:column;align-items:flex-start;padding:.75rem;}
   .jubo-ai-hub_filter{padding:.375rem .875rem;font-size:.875rem;}
   .jubo-ai-hub_pipe{grid-template-columns:1fr;}
-  .jubo-ai-hub_pipe-node{flex-direction:row;justify-content:flex-start;min-width:0;}
-  .jubo-ai-hub_pipe-mark{width:2rem;}
+  .jubo-ai-hub_pipe-node{flex-direction:row;justify-content:flex-start;grid-column-gap:1rem;min-width:0;}
+  .jubo-ai-hub_pipe-orb{width:3rem;height:3rem;}
   .jubo-ai-hub_update-row{grid-template-columns:4.5rem 1fr;grid-row-gap:.5rem;padding-top:var(--mobile-spacer--medium);padding-bottom:var(--mobile-spacer--medium);}
   .jubo-ai-hub_update-name{font-size:1.25rem;}
 }
 @media screen and (max-width:479px){
-  .jubo-ai-hub_split-title{font-size:2rem;}
-  .jubo-ai-hub_hero-title{font-size:10vw;}
-  .jubo-ai-hub_counter-num{font-size:5.5rem;}
-  .jubo-ai-hub_ledger-row{grid-template-columns:1.75rem 1fr;}
+  .jubo-ai-hub_title{font-size:10.5vw;}
+  .jubo-ai-hub_scene-title{font-size:1.875rem;}
+  .jubo-ai-hub_statement{font-size:1.25rem;}
+  .jubo-ai-hub_counter-num{font-size:5rem;}
+  .jubo-ai-hub_tab{padding:.25rem .75rem;}
   .jubo-ai-hub_filters{border-radius:1.25rem;}
 }

@@ -1,17 +1,19 @@
-/*! Jubo AI 頁（走讀版）動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
- * 不載入任何函式庫、不碰 Lenis 與 Slater：捲動進度直接由區段位置算出，只在區段看得到時才跑 requestAnimationFrame。
- * 沒有 JS、不支援 canvas 或使用者要求減少動態時，頁面是完整的靜態版面（靜態資料環、30 億、全部清單與產品說明）。
- * 狀態集中在下方的 state；DOM 只透過 data-hub-* 屬性與少數 inline transform 反映狀態。 */
+/*! Jubo AI 頁（影片敘事版）動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
+ * 泡泡球是預先算好的影格序列（Blender，見 custom-code/brand/jubo-ai/blender/），畫在 2D canvas 上：
+ *   桌機（data-hub-mode="pin"）：整段釘住，捲動進度決定場景、球的位置與影格（待機 → 讀取 → 思考 → 產出）。
+ *   其餘（"flow"）：一般捲動的版面，每個場景的球在看得到時各自播放自己那一段；減少動態時只有靜態圖。
+ * 不載入任何函式庫、不碰 Lenis 與 Slater：捲動進度直接由區段位置算出，只在看得到時才跑 requestAnimationFrame。
+ * 沒有 JS 或影格載入失敗時，頁面是完整的靜態版面（每個場景一張靜態的球、全部清單與產品說明）。
+ * 狀態集中在下方的 state；DOM 只透過 data-hub-* 屬性、少數 CSS 變數與 inline transform 反映狀態。 */
 (function () {
   'use strict';
   var doc = document, html = doc.documentElement;
-  var hero = doc.querySelector('[data-hub="dive"]');
-  if (!hero || html.hasAttribute('data-hub-ready')) return;
+  var film = doc.querySelector('[data-hub="film"]');
+  if (!film || html.hasAttribute('data-hub-ready')) return;
   html.setAttribute('data-hub-ready', '');
 
   var mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var PIN_QUERY = '(min-width: 992px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
-  var mqPin = window.matchMedia(PIN_QUERY);
+  var mqPin = window.matchMedia('(min-width: 992px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
 
   function $(s, el) { return (el || doc).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
@@ -19,6 +21,8 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function smooth(t, a, b) { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   function onChange(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+  function flag(el, name, on) { if (on) el.setAttribute(name, ''); else el.removeAttribute(name); }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
   function press(el, fn) {
     el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', fn);
@@ -28,158 +32,250 @@
   var state = {
     mode: 'flow',                 // 'pin'（桌機釘住）或 'flow'（一般捲動）
     reduced: mqReduced.matches,
-    dive: 0,                      // 首屏潛入進度 0–1
-    ledger: -1,                   // 資料清單進度 0–1（-1：尚未開始）
+    p: 0,                         // 影片段的捲動進度 0–1
+    scene: 'hero',                // 目前的場景
+    frame: -1,                    // 畫面上的影格
+    loaded: 0,                    // 已載入的影格數
     filter: 'all',
     current: null                 // 目前選取的產品項目
   };
 
   /* ------------------------------------------------------------------ *
-   * 版面模式與導覽列高度
+   * 影片的時間表。進度 p 是整段釘住區的 0–1。
+   *   TL    每個場景出現的區間
+   *   KEYS  進度 → 影格（影片：0–36 待機，37–97 讀取，100–167 思考，169–200 迸發，200–226 收成品牌星芒）
+   *   SEG   一般捲動時，每個場景各自播放的影格區間
    * ------------------------------------------------------------------ */
-  var nav = $('.section_nav');
+  var TL = { hero: [0, 0.085], statement: [0.115, 0.255], data: [0.285, 0.525], think: [0.555, 0.785], answer: [0.815, 1.01] };
+  var KEYS = [[0, 0], [0.255, 36], [0.30, 60], [0.50, 94], [0.57, 122], [0.77, 164], [0.815, 172], [0.86, 190], [0.91, 212], [1, 224]];
+  var SEG = { hero: [0, 36], data: [62, 94], think: [122, 164], answer: [172, 224] };
+  var BUBBLE = { cy: 0.5056, r: 0.296 };   // 球心與半徑，佔影格高度的比例（算圖量出來的）
+  var CROP = 0.94;                         // 靜態圖與小畫布取影格中央的正方形，邊長佔影格高度的比例
+
+  var stage = $('[data-hub-stage]', film), host = $('[data-hub-orb]', film), nav = $('.section_nav');
+  var scenes = $$('[data-hub-scene]', film).map(function (el) {
+    var name = el.getAttribute('data-hub-scene'), t = TL[name] || [0, 0];
+    return { el: el, name: name, a: t[0], b: t[1], on: false, step: -2, o: null,
+      slot: $('[data-hub-slot]', el), steps: $$('[data-hub-step]', el), tabs: $$('[data-hub-tab]', el),
+      fill: $('[data-hub-fill]', el), pill: $('[data-hub-pill]', el), words: $('[data-hub-words]', el), count: $('[data-hub-count]', el), chars: 0 };
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 影格：依需要排隊載入，畫的時候取最近一張已載入的
+   * ------------------------------------------------------------------ */
+  var BASE = film.getAttribute('data-hub-frames') || '', COUNT = parseInt(film.getAttribute('data-hub-frame-count'), 10) || 0;
+  var frames = new Array(COUNT), ok = new Uint8Array(COUNT), asked = new Uint8Array(COUNT), queue = [], inflight = 0, dirty = false;
+  function load(i) {
+    var im = new Image(); inflight++;
+    im.onload = function () { frames[i] = im; ok[i] = 1; state.loaded++; inflight--; dirty = true; pump(); kick(); };
+    im.onerror = function () { inflight--; pump(); };
+    im.src = BASE + ('000' + i).slice(-4) + '.webp';
+  }
+  function pump() { while (inflight < 6 && queue.length) load(queue.shift()); }
+  function want(a, b, stride) { for (var i = a; i <= b && i < COUNT; i += stride || 1) if (!asked[i]) { asked[i] = 1; queue.push(i); } pump(); }
+  function nearest(i) {
+    if (ok[i]) return i;
+    for (var d = 1; d < COUNT; d++) { if (i - d >= 0 && ok[i - d]) return i - d; if (i + d < COUNT && ok[i + d]) return i + d; }
+    return -1;
+  }
+  function wantAll() { want(0, 36, 2); want(37, COUNT - 1, 6); want(0, COUNT - 1, 3); want(0, COUNT - 1, 1); }
+
+  /* ------------------------------------------------------------------ *
+   * 版面模式、導覽列高度、每個場景裡球的位置
+   * ------------------------------------------------------------------ */
+  var canvas = null, ctx = null, vw = 0, vh = 0;
   function measure() {
     html.style.setProperty('--jah-nav', (nav ? nav.offsetHeight : 0) + 'px');
-    state.mode = mqPin.matches ? 'pin' : 'flow';
+    state.mode = mqPin.matches && COUNT > 0 ? 'pin' : 'flow';
     state.reduced = mqReduced.matches;
     html.setAttribute('data-hub-mode', state.mode);
+    vw = window.innerWidth; vh = window.innerHeight;
+    if (state.mode !== 'pin') return;
+    html.setAttribute('data-hub-measure', '');          // 量位置時先拿掉場景進出場的位移
+    var s = stage.getBoundingClientRect();
+    scenes.forEach(function (sc) {
+      if (!sc.slot) return;
+      var r = sc.slot.getBoundingClientRect();
+      sc.o = { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, d: r.width };
+    });
+    html.removeAttribute('data-hub-measure');
   }
-  measure();
+  function setupCanvas() {
+    if (canvas || !host) return;
+    canvas = doc.createElement('canvas'); canvas.width = 960; canvas.height = 720;
+    ctx = canvas.getContext('2d');
+    if (!ctx) { canvas = null; return; }
+    host.appendChild(canvas);
+  }
 
   /* ------------------------------------------------------------------ *
-   * 資料環：把靜態 SVG 裡的每一圈文字畫到 2D canvas，沿圓周慢慢轉。
-   * 桌機釘住時（pin）：右側面板隨捲動展開成滿版，資料環朝圓心放大，白色圓心最後蓋滿畫面，接到下一段。
+   * 釘住的舞台：場景、步驟、球的位置與影格都由進度算出
    * ------------------------------------------------------------------ */
-  var stage = $('[data-hub-stage]', hero), slot = $('[data-hub-slot]', hero), ringsBox = $('[data-hub-rings]', hero), core = $('[data-hub-core]', hero);
-  var copy = $('[data-hub-copy]', hero), hint = $('[data-hub-hint]', hero);
-  var rings = $$('[data-ring]', ringsBox).map(function (t, i) {
-    return { text: t.textContent, r: +t.getAttribute('data-r'), size: +t.getAttribute('data-size'), tone: t.getAttribute('data-tone') === '1',
-             alpha: +t.getAttribute('data-alpha'), speed: (i % 2 ? -1 : 1) * (0.012 + 0.006 * ((i * 7) % 5)), glyphs: null };
-  });
-  var FONT = 'Poppins, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif', CORE_BASE = 128;   // 圓心在桌機的半徑（16rem 的一半）
-  var canvas = null, ctx = null, dpr = 1, W = 0, H = 0, K = 1, coreR = CORE_BASE, colours = null, heroVisible = true, raf = 0, spin = 0, lastT = 0, clipWas = null;
-  var rest = { l: 0, t: 0, r: 0, b: 0, cx: 0, cy: 0 };   // 面板在首屏裡的原位（距離四邊）與圓心
-
-  function setupCanvas() {
-    if (!ringsBox || !slot || !rings.length) return;
-    canvas = doc.createElement('canvas'); canvas.className = 'jah-canvas';
-    ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx) { canvas = null; return; }
-    ringsBox.insertBefore(canvas, ringsBox.firstChild);
-    html.setAttribute('data-hub-canvas', 'on');
+  function setSteps(sc, k) {
+    if (k === sc.step) return;
+    sc.step = k;
+    sc.steps.forEach(function (el, i) { flag(el, 'data-current', i === k); flag(el, 'data-past', k >= 0 && i < k); });
+    sc.tabs.forEach(function (el, i) { el.classList.toggle('is-current', i === k); });
+    if (sc.pill && sc.steps.length) { var base = sc.pill.getAttribute('data-hub-pill'); sc.pill.textContent = k >= 0 ? base + ' · ' + sc.steps[k].getAttribute('data-hub-step') : base; }
   }
-  function sizeCanvas() {
-    if (!canvas) return;
-    var st = stage.getBoundingClientRect(), s = slot.getBoundingClientRect();
-    if (state.mode === 'pin') { rest.l = s.left - st.left; rest.t = s.top - st.top; rest.r = st.right - s.right; rest.b = st.bottom - s.bottom; W = Math.round(st.width); H = Math.round(st.height); }
-    else { rest.l = rest.t = rest.r = rest.b = 0; W = Math.round(s.width); H = Math.round(s.height); }
-    rest.cx = rest.l + s.width / 2; rest.cy = rest.t + s.height / 2;
-    dpr = Math.min(window.devicePixelRatio || 1, W > 1600 ? 1.5 : 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    coreR = core && core.offsetWidth ? core.offsetWidth / 2 : CORE_BASE; K = coreR / CORE_BASE;
-    var cs = getComputedStyle(html);
-    colours = { ink: (cs.getPropertyValue('--neutral--black') || '#151717').trim(), accent: (cs.getPropertyValue('--primary--accent') || '#00b2c0').trim() };
-    // 每一圈的字距（以圓心角表示），與字級成正比，所以放大時不必重算。
-    rings.forEach(function (g) {
-      ctx.font = '300 100px ' + FONT;
-      var chars = Array.from(g.text), widths = chars.map(function (c) { return ctx.measureText(c).width / 100; });
-      var total = widths.reduce(function (a, b) { return a + b; }, 0), acc = 0;
-      g.glyphs = chars.map(function (c, i) { var a = (acc + widths[i] / 2) / total * Math.PI * 2; acc += widths[i]; return { c: c, a: a }; });
+  function setScenes(p) {
+    var at = state.scene;
+    scenes.forEach(function (sc) {
+      var on = p >= sc.a && p < sc.b;
+      if (on !== sc.on) { sc.on = on; flag(sc.el, 'data-on', on); }
+      if (!on) return;
+      at = sc.name;
+      var q = (p - sc.a) / (sc.b - sc.a), n = sc.steps.length || sc.tabs.length;
+      if (sc.steps.length) setSteps(sc, clamp(Math.floor((q - 0.06) / 0.88 * n), 0, n - 1));
+      else if (n) setSteps(sc, clamp(Math.floor((q - 0.3) / 0.5 * n), -1, n - 1));   // 產出場景：迸發之後才依序亮起三步
+      if (sc.fill) sc.fill.style.setProperty('--f', clamp((q - 0.06) / 0.88, 0, 1).toFixed(3));
+      if (sc.words) sc.words.style.setProperty('--lit', Math.round((sc.chars + 5) * clamp((q - 0.04) / 0.72, 0, 1)));
+      if (sc.count) { var v = pad(Math.round((parseInt(sc.count.getAttribute('data-hub-count'), 10) || 0) * smooth(q, 0.02, 0.55))); if (sc.count.textContent !== v) sc.count.textContent = v; }
     });
+    if (at !== state.scene || !stage.hasAttribute('data-hub-at')) { state.scene = at; stage.setAttribute('data-hub-at', at); }
   }
-  function drawRings() {
-    if (!ctx) return;
-    var pin = state.mode === 'pin', p = pin ? state.dive : 0;
-    var open = smooth(p, 0.04, 0.42);                       // 面板展開成滿版
-    var wl = rest.l * (1 - open), wt = rest.t * (1 - open), wr = W - rest.r * (1 - open), wb = H - rest.b * (1 - open);
-    var cx = lerp(rest.cx, W / 2, open), cy = lerp(rest.cy, H / 2, open);
-    var zEnd = Math.hypot(W / 2, H / 2) / coreR * 1.06;     // 圓心蓋滿畫面所需的倍率
-    var zoom = 1 + (zEnd - 1) * Math.pow(clamp((p - 0.1) / 0.86, 0, 1), 2.6);
-    var fadeAll = 1 - smooth(p, 0.78, 0.95), lift = 1 + 1.4 * smooth(p, 0.06, 0.45);
-    if (pin) {
-      var clip = 'inset(' + wt.toFixed(1) + 'px ' + (W - wr).toFixed(1) + 'px ' + (H - wb).toFixed(1) + 'px ' + wl.toFixed(1) + 'px round ' + (32 * (1 - open)).toFixed(1) + 'px)';
-      if (clip !== clipWas) { ringsBox.style.clipPath = clip; ringsBox.style.webkitClipPath = clip; clipWas = clip; }
-    } else if (clipWas !== null) { ringsBox.style.clipPath = ''; ringsBox.style.webkitClipPath = ''; clipWas = null; }
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var far = Math.hypot(Math.max(cx - wl, wr - cx), Math.max(cy - wt, wb - cy));
-    for (var k = 0; k < rings.length && fadeAll > 0.01; k++) {
-      var g = rings[k], R = g.r * K * zoom, f = g.size * K * zoom;
-      if (R - f > far || f < 4) continue;
-      var alpha = clamp(g.alpha * lift, 0, 0.9) * fadeAll;
-      if (alpha < 0.01) continue;
-      ctx.font = '300 ' + (f * dpr).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = g.tone ? colours.accent : colours.ink; ctx.globalAlpha = alpha;
-      var rot = spin * g.speed, m = f * 0.8;
-      for (var i = 0; i < g.glyphs.length; i++) {
-        var gl = g.glyphs[i], a = gl.a + rot, sn = Math.sin(a), cs2 = Math.cos(a), x = cx + R * sn, y = cy - R * cs2;
-        if (x < wl - m || x > wr + m || y < wt - m || y > wb + m) continue;
-        ctx.setTransform(cs2 * dpr, sn * dpr, -sn * dpr, cs2 * dpr, x * dpr, y * dpr);
-        ctx.fillText(gl.c, 0, 0);
+  function orbAt(p) {
+    var list = scenes.filter(function (sc) { return sc.o; });
+    for (var i = 0; i < list.length; i++) {
+      var sc = list[i], next = list[i + 1];
+      if (!next || p < next.a + 0.02) {
+        var push = 1 + 0.05 * clamp((p - sc.a) / (sc.b - sc.a), 0, 1);               // 場景內緩慢推近
+        if (!next || p <= sc.b - 0.012) return { x: sc.o.x, y: sc.o.y, d: sc.o.d * push };
+        var t = smooth(p, sc.b - 0.012, next.a + 0.02);
+        return { x: lerp(sc.o.x, next.o.x, t), y: lerp(sc.o.y, next.o.y, t), d: lerp(sc.o.d * push, next.o.d, t) };
       }
     }
-    ctx.globalAlpha = 1;
-    // 圓心（白色圓盤）跟著同一個中心點與倍率；裡面的標誌先淡出，圓盤最後蓋滿畫面。
-    if (core) {
-      core.style.transform = pin ? 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) scale(' + zoom.toFixed(4) + ')' : '';
-      var inner = (1 - smooth(p, 0.16, 0.36)).toFixed(3);
-      for (var n = 0; n < core.children.length; n++) core.children[n].style.opacity = inner;
-    }
-    if (copy) { var out = smooth(p, 0.02, 0.2); copy.style.opacity = (1 - out).toFixed(3); copy.style.transform = out ? 'translate3d(' + (-48 * out).toFixed(1) + 'px,0,0)' : ''; copy.style.pointerEvents = out > 0.6 ? 'none' : ''; }
-    if (hint) hint.style.visibility = p > 0.04 ? 'hidden' : '';
+    return null;
   }
-  function heroProgress() {
-    if (state.mode !== 'pin') return 0;
-    var r = hero.getBoundingClientRect(), span = r.height - window.innerHeight;
+  var lastTransform = '';
+  function place(p) {
+    var o = orbAt(p); if (!o || !host) return;
+    var hostW = vh * 4 / 3, scale = o.d / (2 * BUBBLE.r * vh);
+    var tr = 'translate3d(' + (o.x - scale * hostW / 2).toFixed(1) + 'px,' + (o.y - scale * vh * BUBBLE.cy).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+    if (tr !== lastTransform) { host.style.transform = tr; lastTransform = tr; }
+  }
+  function scrub(p) {
+    for (var i = 1; i < KEYS.length; i++) if (p <= KEYS[i][0]) return lerp(KEYS[i - 1][1], KEYS[i][1], (p - KEYS[i - 1][0]) / (KEYS[i][0] - KEYS[i - 1][0]));
+    return KEYS[KEYS.length - 1][1];
+  }
+  function hold(p, a, b) { return smooth(p, a - 0.03, a) * (1 - smooth(p, b, b + 0.03)); }
+  function frameAt(p, t) {
+    var idle = 18 - 18 * Math.cos(t * 2 * Math.PI / 5.2);                             // 待機：0–36 來回呼吸
+    var f = lerp(idle, scrub(p), smooth(p, 0.215, 0.255));
+    f += 4 * Math.sin(t * 1.3) * hold(p, 0.33, 0.48) + 7 * Math.sin(t * 0.9) * hold(p, 0.60, 0.74) + 3 * Math.sin(t * 1.6) * smooth(p, 0.93, 0.98);   // 停在場景裡時仍微微流動
+    return clamp(f, 0, COUNT - 1);
+  }
+  var cur = 0;
+  function draw(i) {
+    var k = nearest(clamp(Math.round(i), 0, COUNT - 1));
+    if (k < 0 || !ctx || (k === state.frame && !dirty)) return;
+    ctx.drawImage(frames[k], 0, 0, canvas.width, canvas.height);
+    state.frame = k; dirty = false;
+    if (!html.hasAttribute('data-hub-film')) html.setAttribute('data-hub-film', 'on');
+  }
+  function progress() {
+    var r = film.getBoundingClientRect(), span = r.height - vh;
     return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
   }
-  function frame(now) {
-    raf = 0;
-    if (!heroVisible || doc.hidden) return;
-    if (!state.reduced) { spin += Math.min(64, now - (lastT || now)) / 1000; }
-    lastT = now;
-    state.dive = heroProgress();
-    drawRings();
-    if (!state.reduced) raf = requestAnimationFrame(frame);
+  function seek(sc, q) {                                                               // 捲到某個場景的某個位置（q：場景內 0–1）
+    var r = film.getBoundingClientRect(), span = r.height - vh, top = window.pageYOffset + r.top + span * (sc.a + (Math.min(sc.b, 1) - sc.a) * q);
+    if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(top); else window.scrollTo({ top: top, behavior: 'smooth' });
   }
-  function kick() { if (!raf && ctx) { lastT = 0; raf = requestAnimationFrame(frame); } }
 
   /* ------------------------------------------------------------------ *
-   * 資料：捲動時從 00 數到 30，資料清單逐列印出（釘住時跟著捲動，其餘情況進場時播一次）
+   * 一般捲動：每個場景的球各自播放自己那一段
    * ------------------------------------------------------------------ */
-  var ledger = $('[data-hub="ledger"]'), countEl = ledger && $('[data-hub-count]', ledger), rows = ledger ? $$('[data-hub-row]', ledger) : [];
-  var target = countEl ? parseInt(countEl.getAttribute('data-hub-count'), 10) || 0 : 0, ledgerVisible = false, ledgerRaf = 0, played = false;
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function renderLedger(q) {
-    if (!ledger) return;
-    state.ledger = q;
-    if (countEl) countEl.textContent = pad(Math.round(target * smooth(q, 0.02, 0.82)));
-    var last = -1;
-    rows.forEach(function (row, i) {
-      var on = q >= 0.05 + i * 0.165;
-      if (on) { row.setAttribute('data-on', ''); last = i; } else row.removeAttribute('data-on');
+  var players = [];
+  function setupPlayers() {
+    if (players.length || !('IntersectionObserver' in window)) return;
+    scenes.forEach(function (sc) {
+      var seg = SEG[sc.name]; if (!seg || !sc.slot) return;
+      var c = doc.createElement('canvas'); c.className = 'jah-canvas'; c.width = c.height = 540;
+      var x = c.getContext('2d'); if (!x) return;
+      sc.slot.appendChild(c);
+      var pl = { sc: sc, seg: seg, ctx: x, vis: false, t0: 0, last: -1 };
+      players.push(pl);
+      new IntersectionObserver(function (es) {
+        pl.vis = es[0].isIntersecting;
+        if (pl.vis && state.mode === 'flow' && !state.reduced) { want(seg[0], seg[1], 2); want(seg[0], seg[1], 1); if (!pl.t0) pl.t0 = performance.now(); kick(); }
+      }, { rootMargin: '25% 0px' }).observe(sc.slot);
     });
-    rows.forEach(function (row, i) { if (i === last && q < 0.94) row.setAttribute('data-current', ''); else row.removeAttribute('data-current'); });
   }
-  function ledgerFrame() {
-    ledgerRaf = 0;
-    if (!ledgerVisible || state.mode !== 'pin') return;
-    var r = ledger.getBoundingClientRect(), span = r.height - window.innerHeight;
-    renderLedger(span > 0 ? clamp(-r.top / span, 0, 1) : 1);
-    ledgerRaf = requestAnimationFrame(ledgerFrame);
+  function playFrame(pl, now) {
+    var a = pl.seg[0], b = pl.seg[1], t = (now - pl.t0) / 1000, f;
+    if (pl.sc.name === 'answer') f = t < 2.6 ? lerp(a, b - 8, smooth(t, 0, 2.6)) : b - 8 + 4 * Math.sin((t - 2.6) * 1.5);   // 迸發一次，停在星芒
+    else f = (a + b) / 2 - (b - a) / 2 * Math.cos(t * 2 * Math.PI / (pl.sc.name === 'think' ? 6.5 : 5.2));
+    var k = nearest(clamp(Math.round(f), a, b));
+    if (k < a || k > b || k === pl.last) return;
+    var im = frames[k], side = im.naturalHeight * CROP;
+    pl.ctx.drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, 540, 540);
+    pl.last = k; flag(pl.sc.slot, 'data-hub-live', true);
   }
-  function playLedgerOnce() {           // flow 模式：進場時播一次
-    if (played) return; played = true;
-    if (state.reduced) { renderLedger(1); return; }
-    var start = performance.now();
-    (function step(now) { var q = clamp((now - start) / 2200, 0, 1); renderLedger(q); if (q < 1) requestAnimationFrame(step); })(start);
+
+  /* ------------------------------------------------------------------ *
+   * 迴圈：只在影片段看得到、分頁在前景時才跑
+   * ------------------------------------------------------------------ */
+  var raf = 0, filmVisible = true;
+  function tick(now) {
+    raf = 0;
+    if (doc.hidden) return;
+    if (state.mode === 'pin') {
+      if (!filmVisible) return;
+      var p = state.p = progress();
+      setScenes(p); place(p);
+      cur += (frameAt(p, now / 1000) - cur) * 0.22;
+      draw(cur);
+      raf = requestAnimationFrame(tick);
+    } else if (!state.reduced) {
+      var any = false;
+      players.forEach(function (pl) { if (pl.vis) { any = true; playFrame(pl, now); } });
+      if (any) raf = requestAnimationFrame(tick);
+    }
   }
-  function setupLedger() {
-    if (!ledger) return;
-    if (state.reduced) { ledger.removeAttribute('data-hub-live'); renderLedger(1); return; }
-    ledger.setAttribute('data-hub-live', '');
-    renderLedger(state.mode === 'pin' ? 0 : (played ? 1 : 0));
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  function resetFlow() {                                                               // 離開釘住模式：所有場景、卡片、文字回到靜態版面
+    scenes.forEach(function (sc) {
+      sc.on = false; sc.step = -2; sc.el.removeAttribute('data-on');
+      sc.steps.forEach(function (el) { el.removeAttribute('data-current'); el.removeAttribute('data-past'); });
+      sc.tabs.forEach(function (el) { el.classList.remove('is-current'); });
+      if (sc.pill) sc.pill.textContent = sc.pill.getAttribute('data-hub-pill');
+      if (sc.words) sc.words.style.removeProperty('--lit');
+      if (sc.count) sc.count.textContent = sc.count.getAttribute('data-hub-count');
+      if (sc.slot && state.reduced) sc.slot.removeAttribute('data-hub-live');
+    });
+    stage.removeAttribute('data-hub-at'); if (host) host.style.transform = ''; lastTransform = '';
   }
+  function layout() {
+    measure();
+    if (state.mode === 'pin') {
+      setupCanvas(); wantAll(); dirty = true;
+      scenes.forEach(function (sc) { if (sc.slot) sc.slot.removeAttribute('data-hub-live'); });
+      state.p = progress(); setScenes(state.p); place(state.p);
+    } else {
+      resetFlow();
+      if (!state.reduced && COUNT > 0) { setupPlayers(); players.forEach(function (pl) { pl.last = -1; }); }
+    }
+    kick();
+  }
+
+  // 開場白：把每個字包成 span，釘住時逐字亮起
+  scenes.forEach(function (sc) {
+    if (!sc.words) return;
+    var text = sc.words.textContent, frag = doc.createDocumentFragment(), n = 0;
+    sc.words.setAttribute('aria-label', text);
+    Array.prototype.forEach.call(text, function (ch) {
+      var s = doc.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', n++); frag.appendChild(s);
+    });
+    sc.chars = n; sc.words.textContent = ''; sc.words.appendChild(frag);
+  });
+  // 底部的步驟列：點一下捲到那一步
+  scenes.forEach(function (sc) {
+    var n = sc.tabs.length;
+    sc.tabs.forEach(function (el, i) { el.addEventListener('click', function () { if (state.mode === 'pin') seek(sc, sc.steps.length ? 0.06 + 0.88 * (i + 0.5) / n : 0.3 + 0.5 * (i + 0.5) / n); }); });
+    // 鍵盤走到不在畫面上的場景時，把那個場景捲出來
+    sc.el.addEventListener('focusin', function () { if (state.mode === 'pin' && !sc.on) seek(sc, 0.3); });
+  });
 
   /* ------------------------------------------------------------------ *
    * 產品目錄：篩選、選取、「讀資料 → 思考 → 產出」
@@ -214,8 +310,8 @@
     if (!pipe) return;
     if (state.reduced) { pipe.removeAttribute('data-hub-think'); if (label) label.textContent = 'Jubo AI'; return; }
     pipe.setAttribute('data-hub-think', '1'); if (label) label.textContent = '讀取資料';
-    thinkTimers.push(setTimeout(function () { pipe.setAttribute('data-hub-think', '2'); if (label) label.textContent = 'AI 正在思考'; }, 620));
-    thinkTimers.push(setTimeout(function () { pipe.setAttribute('data-hub-think', '3'); if (label) label.textContent = 'Jubo AI'; }, 1750));
+    thinkTimers.push(setTimeout(function () { pipe.setAttribute('data-hub-think', '2'); if (label) label.textContent = 'AI 正在思考'; }, 700));
+    thinkTimers.push(setTimeout(function () { pipe.setAttribute('data-hub-think', '3'); if (label) label.textContent = 'Jubo AI'; }, 1900));
   }
   function select(p, opts) {
     if (!p) return;
@@ -253,75 +349,39 @@
     applyFilter('all');
     if (window.innerWidth > 991) select(products[0], { quiet: true });
   }
-
-  /* ------------------------------------------------------------------ *
-   * 能力清單：依 CMS 的「能力類型」把對應的產品列在每一項底下（產品只維護在 CMS 一處）
-   * ------------------------------------------------------------------ */
+  // 能力卡：依 CMS 的「能力類型」把對應的產品列在每張卡底下（產品只維護在 CMS 一處）
   function setupAbilities() {
-    var items = $$('[data-hub-ability]'), explorerBox = explorer && $('.jubo-ai-hub_explorer', explorer);
-    items.forEach(function (el) {
-      var type = el.getAttribute('data-hub-ability'), box = $('[data-hub-ability-products]', el);
-      if (!type || !box) return;
+    var box = explorer && $('.jubo-ai-hub_explorer', explorer);
+    $$('[data-hub-ability]').forEach(function (el) {
+      var type = el.getAttribute('data-hub-ability'), slot = $('[data-hub-ability-products]', el);
+      if (!type || !slot) return;
       products.filter(function (p) { return p.type === type; }).forEach(function (p) {
-        var a = doc.createElement('a'); a.className = 'jubo-ai-hub_chip is-link'; a.href = '#' + (explorerBox && explorerBox.id ? explorerBox.id : 'ai-products'); a.textContent = p.name;
+        var a = doc.createElement('a'); a.className = 'jubo-ai-hub_chip is-link'; a.href = '#' + (box && box.id ? box.id : 'ai-products'); a.textContent = p.name;
         a.addEventListener('click', function () { applyFilter('all'); select(p, { keep: true }); });
-        box.appendChild(a);
+        slot.appendChild(a);
       });
     });
-    if (!items.length || state.reduced || !('IntersectionObserver' in window)) return;
-    var wrap = items[0].parentElement; wrap.setAttribute('data-hub-live', '');
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.setAttribute('data-on', ''); else e.target.removeAttribute('data-on'); }); }, { rootMargin: '-30% 0px -30% 0px' });
-    items.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ------------------------------------------------------------------ *
-   * 章節指示（桌機）
-   * ------------------------------------------------------------------ */
-  function setupRail() {
-    var rail = $('[data-hub-rail]'), chapters = $$('[data-hub-chapter]').filter(function (s) { return s.id; });
-    if (!rail || chapters.length < 2 || !('IntersectionObserver' in window)) return;
-    var links = chapters.map(function (s) {
-      var a = doc.createElement('a'); a.className = 'jubo-ai-hub_rail-item'; a.href = '#' + s.id;
-      var l = doc.createElement('span'); l.className = 'jubo-ai-hub_rail-label'; l.textContent = s.getAttribute('data-hub-chapter');
-      var d = doc.createElement('span'); d.className = 'jubo-ai-hub_rail-dot';
-      a.appendChild(l); a.appendChild(d); rail.appendChild(a); return a;
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { var i = chapters.indexOf(e.target); links.forEach(function (a, j) { if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); } });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    chapters.forEach(function (s) { io.observe(s); });
-    var first = chapters[0], last = chapters[chapters.length - 1];
-    function toggle() { var a = first.getBoundingClientRect().top < window.innerHeight * 0.5, b = last.getBoundingClientRect().bottom > window.innerHeight * 0.4; if (a && b) rail.setAttribute('data-on', ''); else rail.removeAttribute('data-on'); }
-    window.addEventListener('scroll', toggle, { passive: true }); toggle();
   }
 
   /* ------------------------------------------------------------------ *
    * 啟動
    * ------------------------------------------------------------------ */
-  setupCanvas(); sizeCanvas();
-  setupExplorer(); setupAbilities(); formatDates(doc); setupLedger(); setupRail();
-  if (ctx) drawRings();
+  setupExplorer(); setupAbilities(); formatDates(doc);
+  layout();
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; if (heroVisible) kick(); }).observe(hero);
-    if (ledger) new IntersectionObserver(function (es) {
-      ledgerVisible = es[0].isIntersecting;
-      if (!ledgerVisible) return;
-      if (state.mode === 'pin') { if (!ledgerRaf) ledgerRaf = requestAnimationFrame(ledgerFrame); } else playLedgerOnce();
-    }, { threshold: [0, 0.35] }).observe(state.mode === 'pin' ? ledger : ($('.jubo-ai-hub_ledger', ledger) || ledger));
+    new IntersectionObserver(function (es) { filmVisible = es[0].isIntersecting; if (filmVisible) kick(); }).observe(film);
     if (explorer && panel) {
       var seen = false;
-      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !seen) { seen = true; if (state.current) { think(panel); } } }, { threshold: 0.35 }).observe(panel);
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !seen) { seen = true; if (state.current) think(panel); } }, { threshold: 0.35 }).observe(panel);
     }
-  } else { renderLedger(1); }
-  kick();
-
+  }
   var resizeT = 0;
-  function relayout() { measure(); sizeCanvas(); setupLedger(); if (ctx) { state.dive = heroProgress(); drawRings(); } kick(); if (ledgerVisible && state.mode === 'pin' && !ledgerRaf) ledgerRaf = requestAnimationFrame(ledgerFrame); }
-  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(relayout, 150); });
-  onChange(mqReduced, relayout); onChange(mqPin, relayout);
+  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(layout, 150); });
+  onChange(mqReduced, layout); onChange(mqPin, layout);
   doc.addEventListener('visibilitychange', function () { if (!doc.hidden) kick(); });
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { sizeCanvas(); if (ctx) drawRings(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { if (state.mode === 'pin') { measure(); place(state.p); } });
+  window.addEventListener('load', function () { if (state.mode === 'pin') { measure(); place(state.p); } });
 
   window.__jahState = state;       // 驗收腳本讀取用
 })();
