@@ -83,7 +83,7 @@ python3 custom-code/jubo-ai-hub/frames.py <png 資料夾> <media 資料夾>
 `cta-button`（含 `cta-button_bg`、`btn-animate-chars__text` 與 `data-button-animate` 屬性）、`text-size-*`、`icon-embed-large`（原頁的十個圖示）。
 沒有任何深色滿版區塊。
 
-自訂 class 一律 `jubo-ai-hub_*`（86 個），變體用 `is-` combo。顏色與間距綁站上變數：天空的淡紫是
+自訂 class 一律 `jubo-ai-hub_*`（85 個，含三個 `section_ai-hub-*`），變體用 `is-` combo。顏色與間距綁站上變數：天空的淡紫是
 `--gradient--purple`、`--gradient--blue`、`--gradient--light-teal` 疊在白底上調低不透明度；玻璃是 `--neutral--white-50`／`--neutral--white-30`
 加白色細邊與 `backdrop-filter`。例外是陰影的透明色（`rgba(8,72,78,.08)`、`rgba(31,36,44,.06)`），站上沒有對應的透明度變數。
 
