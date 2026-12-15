@@ -127,3 +127,8 @@
   - 預覽：同步換成正式 logo，審稿附註寫明來源。
   - 驗證：MCP 讀回元素、asset、alt、樣式；本機預覽 1440 與 iPhone 13 截圖，無橫向溢出。Designer 快照失敗，四個斷點沒有在 Designer 目視。
   - Git：預覽與文件在本次 commit，無 PR。
+- 2026-12-15：v8.10 發布到 staging（Terris：「用卓越教育中心 go staging and give me links」），僅 webflow.io，09:12:12 UTC，09:12:21 恢復 Draft；兩個正式網域的 lastPublished 沒變，正式網址仍 404。
+  - 名稱：查證 www.potec.tw 只用「卓越教育中心」，官網教育資源頁兩者混用；Terris 確認用「卓越教育中心」（Draft 頁本來就是這個字樣）。
+  - 文案：發布後比對 v8.9 與 v8.10 staging，發現 93 段文字與 meta／OG description 已改寫；Terris 說明是用 ChatGPT 在 Designer 改的。結構與 class 沒變。預覽依差異同步，頁面本體文字和 staging 一致。
+  - 驗證：curl 讀回 logo 區塊、無「教育平台」與佔位、6 個 required、footer 一致；Playwright 四種寬度 logo 48px、無溢出，表單與追蹤測試（utm、必填、`demo_form_start`／`generate_lead`、無個資、utm 沿用、分頁帶入）全部通過。沒有送出測試資料。
+  - Git：預覽與文件在本次 commit，無 PR。

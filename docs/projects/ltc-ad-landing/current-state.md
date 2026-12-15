@@ -3,7 +3,7 @@
 - 文件更新日期：2026-12-15
 - 採用版本：v8.9（v8.8 加上必填 Email、拿掉直接聯絡區塊、Google Ads 名單追蹤、上線用的頁面名稱／slug／meta），已套用到 v6 建立的同一個 Draft 頁，2026-12-15 發布到 staging（僅 webflow.io），頁面已恢復 Draft。依據 [preview/v8-preview.html](preview/v8-preview.html)（v8 版本在 commit `26f39f7`，v8.1 在 `896903e`，v8.2 在 `2a195df`，v8.3 在 `ad28cf7`，v8.4 在 `e52cdb3`，v8.5 最後一版在 `5144e4b`，v8.6 在 `1d80b27`（被取代，沒有套用），v8.7 在 `94e2bc2`，v8.8 表單在 `df83384`、`6674ac1`，拿掉所在縣市與套用紀錄在 `e78eb20`，v8.9 在 `f553dad`、`e967f6e`，v8.10 在其後的 commit）；v7 預覽是 v7.1 的依據。Section Flow 與定義見 [README](README.md)。
 - staging 是 v8.9（2026-12-15 08:52:32 UTC，Terris 授權：「go staging and give me links」；同輪先在 08:48:59、08:49:56 UTC 各發布一次，修分享圖格式與追蹤碼）。網址 `https://jubo-health.webflow.io/ltc-system`。前一次是 v8.8（2026-12-15 02:20:09 UTC，Terris 授權：「不需要填縣市 現在這一版差不多了 放不到staging 然後給我連接我檢查」，「放不到」視為「放到」的筆誤；同輪先在 02:18:11 UTC 發布一次，補上欄位標籤的 `for` 後重發）。頁面是 Draft。production 沒有發布（兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC）。前一次 staging 是 v8.7（2026-12-14 09:14:37 UTC，「okay go staging」）。
-- v8.10（2026-12-15）：05 卓越教育平台的 logo 佔位換成正式 logo（卓越教育中心官網的 logo，去背上傳成 asset），只改 Designer，沒有發布；staging 仍是 v8.9。見下方「v8.10：教育平台 logo」。
+- v8.10（2026-12-15）：05 卓越教育平台的 logo 佔位換成正式 logo（卓越教育中心官網的 logo，去背上傳成 asset），名稱定為「卓越教育中心」；加上 Terris 用 ChatGPT 在 Designer 改寫的全頁文案（93 段文字、meta／OG description）。2026-12-15 09:12:12 UTC 發布到 staging（僅 webflow.io），頁面已恢復 Draft。預覽已同步成 Webflow 文案。見下方「v8.10：教育平台 logo 與文案改寫」。
 - v8.9（2026-12-15）：電子郵件改必填；拿掉「想直接聊聊？」（電話與 /contact 連結），名單都走表單；footer 加 UTM 隱藏欄位與 `generate_lead` 事件；頁面名稱、slug `ltc-system`、SEO 與 OG 更新；舊頁的三個 IX3 刪除。見下方「v8.9：上線準備」。
 - v8.8（2026-12-15）：重做 06 預約表單，欄位依官網表單補齊並分兩組（Terris 說「03 可以先不用製作」，第三組不做；「不需要填縣市」，所在縣市拿掉），放上資安頁的 7 個認證標章，手機版重排。見下方「v8.8：預約表單」。
 
@@ -11,22 +11,36 @@
 
 | 頁面 | Page ID | 標題／slug | 狀態 |
 |---|---|---|---|
-| 現行頁（v8.9） | `6b1a402d93e96b9d3e8d9012` | 「長照管理系統｜Google Ads 落地頁」／`ltc-system`；SEO title「長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技」（v8.8 以前是「Google Ad 廣告 Landing Page」／`weconnectcare`） | draft:true；Designer 是 v8.10（v8.9 加教育平台 logo），staging 是 v8.9（網址 `/ltc-system`）；production 未發布 |
+| 現行頁（v8.9） | `6b1a402d93e96b9d3e8d9012` | 「長照管理系統｜Google Ads 落地頁」／`ltc-system`；SEO title「長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技」（v8.8 以前是「Google Ad 廣告 Landing Page」／`weconnectcare`） | draft:true；Designer 與 staging 都是 v8.10（教育平台 logo、Terris 用 ChatGPT 改寫的文案；staging 網址 `/ltc-system`）；production 未發布 |
 | v4（已刪除） | `6b175d6e6a9881cbf650f486` | 「【待刪除】Google Ad 廣告 Landing Page（v4 舊版）」／`weconnectcare-v4-old` | 2026-12-14 已不在頁面列表（list_pages 共 69 頁，get_page_metadata 回 404），應是 Terris 手動刪除；未曾發布 |
 
 - slug 異動：本 session 開始前，舊頁已被改名為「Google Ad 廣告 Landing Page」，slug 改為 `weconnectcare`。文件原本寫的 `ltc-system-demo` 已過時。v6 建好後，舊頁改成上表名稱，原標題與 slug 移給新頁。
 - 舊頁刪除：2026-12-14 確認舊頁已不在。舊頁專用的三個 IX3（`i-c0aa029d` Hero 進場、`i-c30771ab` 柔和浮現、`i-f20c49ed` Flow 流動背景）讀回都還在，範圍設定包含舊頁與現行頁。它們的目標是舊頁元素、`[data-ix-rise]`、`ltc-hero_blob-a～d`、`ltc-flow_a～d`、`ltc-demo_ribbon`；現行頁沒有任何元素符合（查過屬性與 class，唯一含 `ltc-` 的是 `is-ltc-on` combo）。2026-12-14 嘗試刪除被工作環境的權限檢查擋下；2026-12-15 Terris 說「舊的可以刪除」後已刪除，三個都回 deleted:true。
 
-## v8.10：教育平台 logo（2026-12-15，已套用，未發布）
+## v8.10：教育平台 logo 與文案改寫（2026-12-15，已套用並上 staging）
 
-Terris 2026-12-15：「你好像還沒找到卓越平台的logo」。
+Terris 2026-12-15：「你好像還沒找到卓越平台的logo」；名稱確認：「用卓越教育中心 go staging and give me links」。
 
 - 來源：官網 `/resources/education` 的「前往卓越教育中心」連到 `https://www.potec.tw`。該站 header 是 `/imgs/logo.jpg`（500×499，藍色漸層圓形加白色「p」）加文字「卓越教育中心」。沒有 SVG、透明 PNG 或 touch icon（都是 404），favicon 只有 16px。
 - 網路：沙箱原本擋 `www.potec.tw`，本輪在 personal 環境 `jubo_webflow` 的允許清單加上這個 host（經 Terris 環境核准畫面）。
 - 處理：把圓形外的白底去掉、圓形內保留，縮成 192×192 透明 PNG（顯示 48px，2 倍以上解析度），上傳為 asset `6b21029fa2a4688de9ae60ea`（`potec-education-center-mark.png`），CDN 讀回 200、MD5 一致。原圖與處理檔留在 scratchpad，不進 repo。
 - Designer：`ltc6-service_edu-logo`（`04592967-bb9a-5325-d963-9c62399d83dd`）拿掉佔位子元素與 `role`／`aria-label`，放入 Image（`69722a34-9d3a-7b48-e085-eb37aff31028`，綁 asset、alt 設為裝飾）與文字「卓越教育中心」（`2f19e064-7e4f-a880-43e3-16251548950a`）。字樣照對方官網 header 寫法，圖示設為裝飾，讀屏只念一次名稱。
 - class：新建 `ltc6-service_edu-logo-mark`（3rem 見方、不縮）、`ltc6-service_edu-logo-name`（1.125rem、500、顏色用 Variable 黑）；`ltc6-service_edu-logo` 加 column-gap .75rem。`ltc6-service_edu-logo-ph` 確認本頁沒有元素使用後刪除（v8.3 只為本頁建立，head／footer、Slater、IX3 都沒有引用）。
-- 驗證：MCP 讀回元素樹、asset 綁定、alt、樣式一致；本機預覽 1440 與 iPhone 13 截圖，圖載入 192px、顯示 48px、無橫向溢出。Designer 快照失敗，四個斷點沒有在 Designer 目視；未發布，staging 沒有看過。
+- 驗證：MCP 讀回元素樹、asset 綁定、alt、樣式一致；本機預覽 1440 與 iPhone 13 截圖，圖載入 192px、顯示 48px、無橫向溢出。Designer 快照失敗，四個斷點沒有在 Designer 目視。
+- 名稱：www.potec.tw 的 title 與 header 都是「卓越教育中心」，全站沒有「教育平台」；官網 /resources/education 兩者混用。Terris 確認用「卓越教育中心」。官網教育資源頁是全站共用頁，沒有改。
+
+### 文案改寫（Terris 用 ChatGPT，直接在 Designer 改）
+
+- 時間：v8.9 staging（08:52:32 UTC）之後、這次發布之前。發布後比對兩次 staging 才發現；Terris 確認：「這是我叫Cｈａｔｇｐｔ modify」。
+- 範圍：只有文字，元素結構與 class 沒變。93 段文字，涵蓋首屏、01 產品、成效、02 機構類型（「市佔」改「使用」、「使用智齡」改「使用 Jubo」）、03 認識智齡（拿掉「史丹佛博士、前台大副教務長」）、04 顧問、05 服務（教育平台標題改「支持團隊進修／持續累積照護專業」）、06 預約（標題、說明、時段標籤、成功／失敗訊息、標章標題、展示內容清單）。語氣改成「您」，較少口語與絕對說法。
+- 頁面設定：meta description 改成「Jubo 智齡科技依住宿型機構、日照中心與居服單位的需求，提供專屬照護系統，整合照護紀錄與營運流程，減少重複作業。預約系統展示，由顧問協助了解適用功能與導入方式。」；OG description 改成「為住宿型機構、日照中心與居服單位提供專屬照護系統，整合日常紀錄與營運作業，讓照護更輕省。預約系統展示，了解適合機構的功能與導入方式。」；SEO title、OG title、OG image 沒變。
+- 預覽同步：依兩次 staging 的差異把 93 段文字寫回 `preview/v8-preview.html`，頁面本體文字與 staging 完全一致（只差全站 Cookie 橫幅）。審稿附註沒有逐條改寫，附註裡引用的舊句以 Webflow 為準。
+
+### staging（v8.10）
+
+- 發布：Terris 授權「用卓越教育中心 go staging and give me links」。09:12:12 UTC 發布，僅 `jubo-health.webflow.io`；curl 讀到新內容後 09:12:21 UTC 恢復 Draft。兩個正式網域的 lastPublished 仍是 2026-12-10 09:38:59 UTC；`https://www.jubo-health.com/ltc-system` 仍是 404。
+- curl：logo 區塊是 asset 圖（alt 空）加「卓越教育中心」；沒有「教育平台」「待提供」與佔位 class；電子郵件等 6 個 required；footer 與 v8.9 完全一致。
+- Playwright：1440、820、iPhone 13、SE 的 logo 都是 48px、文字黑色、間距 12px、無溢出；表單測試同 v8.9（utm 隱藏欄位、6 個必填、`demo_form_start`／`generate_lead`（home_care、100_199）、無個資、utm 沿用、分頁帶入）全部通過。沒有送出測試資料，GTM 與 Turnstile 被沙箱擋住沒有測。
 
 ## v8.9：上線準備（2026-12-15，已套用並上 staging）
 
@@ -67,9 +81,9 @@ Terris 2026-12-15：「email一定要有，然後都請他蠻填單 我想要刻
 | Webflow 頁面名稱 | Google Ad 廣告 Landing Page | 長照管理系統｜Google Ads 落地頁 |
 | slug | `weconnectcare` | `ltc-system` |
 | SEO title | 草稿，請勿發布｜智齡科技 長照管理系統展示 | 長照管理系統｜住宿、日照、居服系統展示｜Jubo 智齡科技 |
-| meta description | 智齡科技 Jubo 長照管理系統：住宿、日照、居服三套系統，整合 AI 與 IoT，從紀錄、交班、核銷到評鑑一次串起。預約系統展示。 | Jubo 長照管理系統整合住宿、日照、居服三種機構，AI 交班與 IoT 量測自動上傳，從紀錄、交班、核銷到評鑑一次串起。留下資料，顧問依機構類型安排系統展示。 |
+| meta description | 智齡科技 Jubo 長照管理系統：住宿、日照、居服三套系統，整合 AI 與 IoT，從紀錄、交班、核銷到評鑑一次串起。預約系統展示。 | （v8.10 Terris 用 ChatGPT 改寫，見「v8.10：教育平台 logo 與文案改寫」）v8.9：Jubo 長照管理系統整合住宿、日照、居服三種機構，AI 交班與 IoT 量測自動上傳，從紀錄、交班、核銷到評鑑一次串起。留下資料，顧問依機構類型安排系統展示。 |
 | OG title | 空 | Jubo 長照管理系統｜預約住宿、日照、居服系統展示 |
-| OG description | 空 | 整合住宿、日照、居服的長照管理系統：AI 交班、IoT 量測自動上傳，紀錄到評鑑一次串起。留下資料，顧問依機構類型安排展示。 |
+| OG description | 空 | （v8.10 改寫，同上）v8.9：整合住宿、日照、居服的長照管理系統：AI 交班、IoT 量測自動上傳，紀錄到評鑑一次串起。留下資料，顧問依機構類型安排展示。 |
 | OG image | 空 | 全站預設分享圖 png 網址（asset `6a82c57be33c51d36b51d332`，其他頁也用這張）。用 imageUrl 設定，不用 imageAssetId：後者發布後輸出 `.avif` |
 
 - SEO title 依站上「X｜Y｜Jubo 智齡科技」格式。
@@ -457,7 +471,7 @@ Terris 看 v8 staging 反映「scroll 會有嚴重 delay」。在 staging 用 Pl
 
 - 機構數：頁面用 2,800+（正式站首頁），v4 用 2,700（Playbook），需要統一。
 - 「交班 +50%」「改善報告 −90%」：投放廣告前需要 PM 提供量測依據。
-- 市佔註腳「使用比例與機構數依智齡 2026 年統計，數字四捨五入」的寫法。
+- 市佔註腳的寫法：v8.10 改成「＊機構數與使用比例依智齡科技 2026 年統計，數字經四捨五入。」
 - 顧問照片 IMG_5168（/internship 既有照片）用在廣告頁，需要確認照片中的顧問同意。
 - 「真人專屬顧問」服務卡仍用 /contact 的顧問諮詢圖，看起來是 AI 生成，待 Terris 提供真實團隊照片後替換。
 - 每月線上講座卡用三三分享會 EP23 封面，上面印有日期，正式上線前換成不帶日期的主視覺。

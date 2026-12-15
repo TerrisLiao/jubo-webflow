@@ -91,5 +91,6 @@
 | 2026-12-15 | v8.9：Google Ads 名單追蹤放在本頁 footer：utm_* 隱藏欄位、`demo_form_start`、`generate_lead`（只送代碼，不收 gclid） | 採用（GTM 設定待做） | 全站 analytics 只追蹤合作表單，本頁送出原本沒有事件；不改全站 head；依全站規則不送個資與自由文字 | 改全站 analytics 的 allowedEvents；不追蹤 |
 | 2026-12-15 | v8.9：slug `ltc-system`；頁面名稱「長照管理系統｜Google Ads 落地頁」；SEO／OG 依站上格式，OG 圖用全站預設分享圖 | 採用 | Terris：「幫我更新這個頁面的slug meta 等等資訊 還有名稱」；slug 不能含 demo／app／login／smc（全站 pageType 會歸成 login_demo） | `weconnectcare`、草稿用 SEO title |
 | 2026-12-15 | v8.10：05 教育平台 logo 用卓越教育中心官網（www.potec.tw）header 的 logo，去背成透明 PNG 上傳；旁邊字樣照對方官網寫「卓越教育中心」；圖示 alt 設為裝飾 | 採用（名稱是否改回「卓越教育平台」、有無更高解析度檔待確認） | Terris：「你好像還沒找到卓越平台的logo」；官網 /resources/education 的「前往卓越教育中心」連到 www.potec.tw | v8.3 起的虛線佔位「卓越教育平台 logo（待提供）」 |
+| 2026-12-15 | v8.10：全頁文案採用 Terris 用 ChatGPT 在 Designer 改寫的版本；預覽改成跟 Webflow 一致，不再以預覽的舊文案為準 | 採用 | Terris：「這是我叫Cｈａｔｇｐｔ modify」 | v6–v8.9 預覽裡的口語文案（「你」、「市佔」、「使用智齡」等） |
 | 2026-12-15 | v8.9：刪除舊頁的三個 IX3；同樣把本頁列入範圍的 11 個 Community Hero IX3 不動 | 採用 | Terris：「舊的可以刪除」；Community Hero 是社群頁在用的 | 保留 |
 | 2026-12-15 | 同意勾選框的 Webflow 自動標籤設成隱藏 | 採用 | 刪不掉（remove_element 回 internal error）；隱藏後不輸出 | 讓它顯示「個資同意」 |
