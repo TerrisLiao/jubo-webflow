@@ -1,0 +1,81 @@
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="arrow-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="39%" stop-color="#00B2C0"/>
+      <stop offset="100%" stop-color="#3B58FF" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+(function () {
+  function generateFAQSchema() {
+    const faqItems = document.querySelectorAll(".solutions-basic-model_accordion");
+
+    const mainEntity = Array.from(faqItems)
+      .map(function (item) {
+        const questionElement = item.querySelector("[data-faq-question]");
+        const answerElement = item.querySelector("[data-faq-answer]");
+
+        if (!questionElement || !answerElement) {
+          return null;
+        }
+
+        const question = questionElement.textContent.trim();
+        const answer = answerElement.textContent.trim();
+
+        if (!question || !answer) {
+          return null;
+        }
+
+        return {
+          "@type": "Question",
+          "name": question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": answer
+          }
+        };
+      })
+      .filter(Boolean);
+
+    if (!mainEntity.length) {
+      return;
+    }
+
+    const existingSchema = document.getElementById("faq-page-schema");
+
+    if (existingSchema) {
+      existingSchema.remove();
+    }
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": mainEntity
+    };
+
+    const json = JSON.stringify(schema);
+
+    try {
+      JSON.parse(json);
+    } catch (error) {
+      console.error("FAQ schema could not be generated:", error);
+      return;
+    }
+
+    const schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.id = "faq-page-schema";
+    schemaScript.appendChild(document.createTextNode(json));
+
+    document.head.appendChild(schemaScript);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", generateFAQSchema);
+  } else {
+    generateFAQSchema();
+  }
+})();
+</script>

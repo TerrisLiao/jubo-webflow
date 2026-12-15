@@ -1,0 +1,34 @@
+<!-- 首頁 hero 的球（日出版，測試）：只用在 Webflow Draft 頁 home-orb-hero-draft，正式首頁沒有這段。來源 repo custom-code/home-orb-hero/。
+     有 JavaScript 時才把 hero 照片藏起來，改由 home-orb.js 在 .section_hero 裡放球；沒有 JavaScript 或程式載入失敗時照片照常顯示。 -->
+<script>document.documentElement.setAttribute('data-home-orb','')</script>
+<style>
+html[data-home-orb] .hero_main-img-wrapper .img-parallax-wrapper{visibility:hidden}
+.home-orb_layer{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;overflow:clip;pointer-events:none;z-index:0}
+.home-orb_beams{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;overflow:clip;pointer-events:none;z-index:3}
+.home-orb{position:absolute;transform-origin:50% 50%;will-change:transform}
+.home-orb_body{position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:50% 50%}
+.home-orb_canvas,.home-orb_still{position:absolute;display:block;-webkit-mask-image:radial-gradient(circle closest-side,#000 62%,transparent 94%);mask-image:radial-gradient(circle closest-side,#000 62%,transparent 94%)}
+.home-orb_still{background:url("{{STILL:orb-idle.webp}}") 0 0/100% 100% no-repeat}
+.home-orb_canvas{opacity:0;transition:opacity .8s ease}
+html[data-home-orb="live"] .home-orb_canvas{opacity:1}
+.home-orb_dawn,.home-orb_rim{position:absolute;left:-37.5%;top:-37.5%;width:175%;height:175%}
+.home-orb_dawn{transform:rotate(90deg)}
+.home-orb_dawn::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url("{{LIGHT:corona}}") 0 0/100% 100% no-repeat;animation:home-orb-breathe 4.8s ease-in-out infinite}
+.home-orb_rim{background:url("{{LIGHT:corona}}") 0 0/100% 100% no-repeat;opacity:0}
+.home-orb_rim[data-run="a"]{animation:home-orb-flash-a 1.8s linear both}
+.home-orb_rim[data-run="b"]{animation:home-orb-flash-b 1.8s linear both}
+.home-orb_body[data-run="a"]{animation:home-orb-gulp-a 1.8s linear both}
+.home-orb_body[data-run="b"]{animation:home-orb-gulp-b 1.8s linear both}
+.home-orb_beam{position:absolute;height:16rem;margin-top:-8rem;transform-origin:0 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);-webkit-mask-size:calc(100% + 4rem) 100%;mask-size:calc(100% + 4rem) 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.home-orb_beam::after{content:"";position:absolute;top:50%;right:-3.2rem;width:16rem;height:6rem;background:url("{{LIGHT:comet}}") 0 0/100% 100% no-repeat;opacity:0;transform:translate3d(calc(-1 * var(--run,3rem)),-50%,0);transform-origin:80% 50%}
+.home-orb_beam[data-run="a"]::after{animation:home-orb-dart-a 1s linear both}
+.home-orb_beam[data-run="b"]::after{animation:home-orb-dart-b 1s linear both}
+@keyframes home-orb-breathe{0%,100%{opacity:.62;transform:scale(.995)}50%{opacity:1;transform:scale(1.012)}}
+@keyframes home-orb-dart-a{0%{opacity:0;transform:translate3d(calc(-1 * var(--run,3rem)),-50%,0) scaleX(.5);animation-timing-function:cubic-bezier(.5,0,.8,.6)}14%{opacity:1}72%{opacity:1;transform:translate3d(0,-50%,0) scaleX(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}86%{opacity:0}100%{opacity:0;transform:translate3d(0,-50%,0) scaleX(.15)}}
+@keyframes home-orb-dart-b{0%{opacity:0;transform:translate3d(calc(-1 * var(--run,3rem)),-50%,0) scaleX(.5);animation-timing-function:cubic-bezier(.5,0,.8,.6)}14%{opacity:1}72%{opacity:1;transform:translate3d(0,-50%,0) scaleX(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}86%{opacity:0}100%{opacity:0;transform:translate3d(0,-50%,0) scaleX(.15)}}
+@keyframes home-orb-flash-a{0%,37%{opacity:0;transform:rotate(var(--r,0deg)) scale(.99)}41%{opacity:1;transform:rotate(var(--r,0deg)) scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{opacity:1;transform:rotate(var(--r,0deg)) scale(1.05)}100%{opacity:0;transform:rotate(var(--r,0deg)) scale(1.01)}}
+@keyframes home-orb-flash-b{0%,37%{opacity:0;transform:rotate(var(--r,0deg)) scale(.99)}41%{opacity:1;transform:rotate(var(--r,0deg)) scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}50%{opacity:1;transform:rotate(var(--r,0deg)) scale(1.05)}100%{opacity:0;transform:rotate(var(--r,0deg)) scale(1.01)}}
+@keyframes home-orb-gulp-a{0%,38%{transform:scale(1);animation-timing-function:cubic-bezier(.2,.7,.35,1)}49%{transform:scale(1.05);animation-timing-function:cubic-bezier(.45,0,.4,1)}64%{transform:scale(.988)}75%{transform:scale(1.005)}87%,100%{transform:scale(1)}}
+@keyframes home-orb-gulp-b{0%,38%{transform:scale(1);animation-timing-function:cubic-bezier(.2,.7,.35,1)}49%{transform:scale(1.05);animation-timing-function:cubic-bezier(.45,0,.4,1)}64%{transform:scale(.988)}75%{transform:scale(1.005)}87%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.home-orb_dawn,.home-orb_beam{display:none}.home-orb_canvas{transition:none}}
+</style>
