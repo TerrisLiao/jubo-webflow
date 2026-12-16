@@ -4,13 +4,16 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | 修 Announce Bar 連結（別的 session 的修改，隨這次整站發布上線） | Terris 同意後 Claude／該 session | Announce Bar 元件的連結元素 `20d93577-d073-9a6b-3dd2-f4124623b6e9` 的 link 綁到元件的 Link prop `eb225352-8c8d-92c3-dc2b-c1241175aeb2`（目前寫死舊的客戶見面會網址），再整站發布；讀回首頁跑馬燈連到 `/news/icare-ai-update-webinar-2026-12` | 待 Terris：改共用元件被權限擋下。目前 33 頁跑馬燈顯示說明會文字但連到舊文章 |
+| P0 | 上線後用手機實機看 `/ai/jubo-ai` | Terris | iPhone Safari 與 Android Chrome：一顆球、網址列收合時內容不跳、比較幕光往下送進卡片、產出幕四道光；一般網路下影格載入時間 | 待 Terris |
+| P2 | 舊頁 `jubo-ai-legacy` 的去留 | Terris | 新版穩定後決定刪除舊頁，或繼續留著當 Draft 備份（回退用） | 待辦；目前是 Draft、不會發布 |
 | P0 | **手機版改成釘住影片段：一顆球在七幕間移動（取代每幕一顆靜態球）** | Claude | 直向手機與平板釘住舞台、同一顆球滑到每一幕；11 種尺寸放得下、沒有橫向溢出；比較幕與產出幕的光在手機上改直向；橫向手機與減少動態維持一般捲動；Draft 讀回；未 Publish | 完成 2026-12-16：Git `6a9d3e6`；head 45,645／footer 665 字元逐字讀回一致；驗收見[部署紀錄](deployment.md) |
 | P0 | 用手機實機看 Draft 的影片段 | Terris | iPhone Safari 與 Android Chrome：捲動時只有一顆球、網址列收合時內容不跳、比較幕光往下送進卡片、產出幕四道光 | 待 Terris（Designer 預覽可切手機寬度，但實機的網址列與效能要用真機看） |
-| P0 | 上線前：網址交換與站內連結 | Terris 決定，Claude 執行 | 新頁 slug 改為 `jubo-ai`，舊頁改名（例如 `jubo-ai-legacy`）並設為 Draft；不用 `-v2` 上線。**站內連結記的是頁面 id**（首頁三個分頁連結已確認指向舊頁 `6a0d6565a5b081c97a4822d0`；導覽列、頁尾在共用元件裡），改名後會跟著舊頁跑，所以要把連結改指新頁（動到首頁與共用元件，需另外同意），或加 301 從舊頁新網址轉到 `/ai/jubo-ai` | 待 Terris 同意 |
-| P0 | 上線前：整站發布會帶上別人的修改 | Terris 決定 | 正式網域上次發布 2026-12-10；之後有多頁被修改（含 2026-12-16 02:09–02:14 一批，不是這個專案）。發布前確認那些修改都可以上線，或確認方案能否只發布單頁 | 待 Terris |
+| P0 | 上線前：網址交換與站內連結 | Terris 決定，Claude 執行 | 新頁 slug 改為 `jubo-ai`，舊頁改名（例如 `jubo-ai-legacy`）並設為 Draft；不用 `-v2` 上線。**站內連結記的是頁面 id**（首頁三個分頁連結已確認指向舊頁 `6a0d6565a5b081c97a4822d0`；導覽列、頁尾在共用元件裡），改名後會跟著舊頁跑，所以要把連結改指新頁（動到首頁與共用元件，需另外同意），或加 301 從舊頁新網址轉到 `/ai/jubo-ai` | 完成 2026-12-16：Terris 同意；舊頁改 `jubo-ai-legacy`＋Draft、新頁改 `jubo-ai`；Navbar、Footer、首頁三個分頁、三個解決方案頁按鈕共 9 個頁面連結改指新頁，見[部署紀錄](deployment.md) |
+| P0 | 上線前：整站發布會帶上別人的修改 | Terris 決定 | 正式網域上次發布 2026-12-10；之後有多頁被修改（含 2026-12-16 02:09–02:14 一批，不是這個專案）。發布前確認那些修改都可以上線，或確認方案能否只發布單頁 | 完成 2026-12-16：單頁發布不可用（非 Enterprise）；依另一個 session 的盤點（`claude/focused-franklin-llfexc` `21c3985`）確認那批修改是要上線的，先發 staging 檢查，再整站發布 02:57:37Z |
 | P0 | 上線前：JSON-LD | Claude | 沿用正式頁的 `SoftwareApplication` 並更新：`description` 換新文案；`featureList` 改名（訪談錄音轉文字、照顧計畫草擬、輸出格式設定）；`hasPart` 用 N.Copilot；加 BreadcrumbList | 完成 2026-12-16（Draft）：網址寫 `https://www.jubo-health.com/ai/jubo-ai`；讀回一致；拿掉沒有價格的 `offers` |
-| P0 | 上線前：隱藏的舊頁封存區 | Terris 決定 | 封存區（`aria-hidden`、display:none）仍會出現在 HTML：舊 H1、「減少幻覺設計」「個資合規」等舊說法、第二組導覽列與頁尾。刪除，或在 Designer 設為 Visibility: Hidden（不輸出） | 待 Terris；刪除屬破壞性操作 |
-| P1 | 上線前：導覽列 | Terris 決定 | 目前整頁隱藏（沒有選單、預約諮詢、登入）。維持、只在手機顯示，或捲過影片段後出現 | 待 Terris（當初是 Terris 的決定） |
+| P0 | 上線前：隱藏的舊頁封存區 | Terris 決定 | 封存區（`aria-hidden`、display:none）仍會出現在 HTML：舊 H1、「減少幻覺設計」「個資合規」等舊說法、第二組導覽列與頁尾。刪除，或在 Designer 設為 Visibility: Hidden（不輸出） | 完成 2026-12-16：Terris 選隱藏；封存區 Visibility 設為 Hidden（沒有刪），production HTML 已沒有 |
+| P1 | 上線前：導覽列 | Terris 決定 | 目前整頁隱藏（沒有選單、預約諮詢、登入）。維持、只在手機顯示，或捲過影片段後出現 | 完成 2026-12-16：Terris 選維持整頁隱藏 |
 | P1 | 上線前：SEO 與分享圖 | Claude | 標題、描述或一個 H2 加回「長照」（正式頁 4 次、新頁 0 次）；OG 圖沿用正式頁 1200×630 的圖；Suite 標題改 H2 | OG 圖完成 2026-12-16（Draft，讀回一致）；「長照」與 H2 待 Terris 同意 |
 | P1 | 上線前：程式固定在 master 或 tag | Claude | 頁尾目前固定在功能分支的 commit；合併時不要 squash，或合併後改指 master／tag 的 commit 並更新 SRI | 合併時處理 |
 | P1 | 上線前：事實與用詞核對 | Terris／產品 | 「30 億筆」口徑；「累積對照護工作的理解」「讓 AI 真正理解照護工作」是否暗示用客戶資料訓練；五種能力的開放狀態；「異常提醒」的醫療器材用語風險；「重視資料保護」連到 /security；「讓 Jubo AI 先幫你規劃好」是否說太滿；三張照護照片的來源與授權；N.Copilot／N-Copilot 統一 | 待 Terris |

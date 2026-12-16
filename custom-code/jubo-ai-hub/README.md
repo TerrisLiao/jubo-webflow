@@ -271,6 +271,7 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 
 ## 發布前要一起處理的事
 
+- **2026-12-16 已上線**：新版在 production `/ai/jubo-ai`（整站發布 02:57:37Z）。下面「取代正式頁」「整站發布」「JSON-LD／OG」「封存區」幾項已處理，做法見 `docs/projects/jubo-ai/deployment.md`；其餘仍是待辦。
 - Designer 畫布與 Webflow 的 IX3 還沒有人實際看過；Publish 到 staging 前先在 Designer 預覽走一遍。
 - 影格在真實網路上的載入時間還沒量過；四段循環共約 430 個小檔案，上線前要在 staging 用一般網路與手機實測，並看 Safari 的流暢度。
 - 「Jubo AI」字標是暫代的文字，要換成原稿。

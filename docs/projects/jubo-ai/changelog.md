@@ -289,3 +289,12 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - head 一度到 49,430 字元，太接近 Webflow 50,000 的上限；`build.py` 改成去掉 CSS 註解與行尾空白，現在 45,645 字元。
 - 本機建置 6／6 通過；11 種尺寸都放得下；錄影確認 390×664 比較幕與產出幕的光。代管建置（`6a9d3e6`）寫入 Draft，head、footer 逐字讀回一致，頁面仍是 Draft、未發布。
 - 上線前檢查（另一個 agent 平行做，Claude 彙整）：網址交換、JSON-LD、隱藏的舊頁封存區是上線前一定要處理的；導覽列、「長照」關鍵字、OG 圖、程式固定位置、事實核對列入[待辦](tasks.md)。
+
+## 2026-12-16 — 新版上線，取代 `/ai/jubo-ai`
+
+- Terris 同意切換（導覽列維持隱藏、舊頁封存區隱藏、其餘由 Claude 判斷），並授權整站發布。
+- 查到單頁發布不可用（網站不是 Enterprise）；讀另一個 session 的整站發布盤點（`claude/focused-franklin-llfexc`），確認 12-10 之後的修改是要上線的，customer-event 開放索引是刻意的。
+- 爬正式站 179 個網址，找出所有連到舊頁的頁面連結：Navbar 兩個、Footer 一個、首頁三個分頁、三個解決方案頁的「了解 Jubo AI」按鈕，全部改指新頁。
+- 新頁封存區設為 Hidden；舊頁改 `jubo-ai-legacy` 並設為 Draft；新頁改 `jubo-ai`、名稱「Jubo AI」、取消 Draft。
+- 先發 staging 檢查（桌機、手機、連結、404、canonical、JSON-LD），再整站發布 production（2026-12-16T02:57:37Z），發布後同樣檢查一次，都通過。
+- staging 檢查時發現 Announce Bar 元件的連結寫死舊的客戶見面會網址，別的 session 設的說明會連結沒有作用；改共用元件被權限擋下，列入待辦等 Terris 同意。
