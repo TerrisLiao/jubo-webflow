@@ -2,9 +2,11 @@
  * 泡泡球是預先算好的循環影格（Blender，見 custom-code/brand/jubo-ai/blender/）：四個狀態各一段 4 秒的無縫循環，四段同相位，
  * 另有一段只播一次的「迸發」。畫在 2D canvas 上，一律照時間播放，不跟著捲動走：
  *   桌機與直向的手機、平板（data-hub-mode="pin"）：整段釘住，捲動只決定「現在是哪一幕」。換幕時球滑到新位置、溶接到那一幕的循環，文字照時間出場。
+ *     一次捲動（滾輪一格、觸控板一滑、手指一滑、方向鍵／PageDown／空白鍵）只換一幕，見下方「一次捲動換一幕」。
  *     手機與桌機是同一套時間表，只有版面不同（head.html 寬 ≤991 的區塊）：每一幕上下排、只有一顆球。
  *   其餘（"flow"：橫向的手機、矮的視窗、減少動態）：一般捲動的版面，每個場景的球在看得到時播放自己的循環，文字在捲到時出場一次；減少動態時只有靜態圖、文字直接顯示。
- * 不載入任何函式庫、不碰 Lenis 與 Slater：只讀區段位置決定哪一幕，只在看得到時才跑 requestAnimationFrame。
+ * 不載入任何函式庫、不改 Lenis 與 Slater 的設定：只讀區段位置決定哪一幕，只在看得到時才跑 requestAnimationFrame；
+ * 釘住時的滾輪由這裡先接住（Lenis 收不到），換幕用站上那一個 Lenis 的 scrollTo 跳過去，沒有 Lenis 時用原生捲動。
  * 沒有 JS 或影格載入失敗時，頁面是完整的靜態版面（每個場景一張靜態的球、全部文字）。
  * 狀態集中在下方的 state；DOM 只透過 data-hub-* 屬性、少數 CSS 變數與 inline transform 反映狀態。 */
 (function () {
@@ -471,12 +473,121 @@
     if (pin) { pin.burst = burst; pin.target = sc.orb; if (burst) pin.going = ''; }
     if (scenes[i + 1]) want(scenes[i + 1].orb);
   }
-  function seek(sc) {                            // 捲到某一幕
-    var r = film.getBoundingClientRect(), span = r.height - vh, top = window.pageYOffset + r.top + span * (sc.i + 0.4) / scenes.length;
-    if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(top); else window.scrollTo({ top: top, behavior: 'smooth' });
+  /* ------------------------------------------------------------------ *
+   * 一次捲動換一幕（Terris 2026-12-16：要往下滑好幾次才換，改成只要有捲動的動作就換）
+   * 釘住時，滾輪、觸控板、手指一滑、方向鍵／PageDown／空白鍵都只換一幕：直接跳到那一幕在影片段裡的位置。
+   * 舞台是 sticky，跳過去畫面不會動，只有換幕的動畫。觸控板放手後的慣性在同一個手勢裡，不會再換第二幕。
+   * 最後一幕再往下：平滑捲到下一個區塊；從下面往上捲回來：停在最後一幕。第一幕往上、影片段外面都照原本的捲動。
+   * 滾輪在 window 的捕獲階段攔下，站上的 Lenis（Slater 建立）收不到這次捲動；Lenis 停止時（Cookie 設定開著）不處理。
+   * ------------------------------------------------------------------ */
+  var LOCK = 700;          // 換幕後多久才接受下一次捲動（毫秒）；球滑過去要 1.15 秒，這時已經看得出換到哪
+  var KEY_LOCK = 400;      // 按鍵可以快一點
+  var GAP = 220;           // 滾輪事件間隔超過這個，就算新的一次捲動
+  var SWIPE = 28;          // 手指滑多少像素算一次
+  var gest = { at: -1e9, lock: 0, last: 0, prev: 0, hold: false, out: false, input: -1e9 };   // input：使用者最後一次滾輪、按鍵或觸控的時間
+  function lenisOK() { var l = window.lenis; return l && l.scrollTo ? l : null; }
+  function filmTop() { return window.pageYOffset + film.getBoundingClientRect().top; }
+  function spot(i) {                             // 第 i 幕在影片段裡的捲動位置（那一段的正中間；第一幕是影片段開頭）
+    var span = film.offsetHeight - vh;
+    return Math.round(filmTop() + (i > 0 ? span * (i + 0.5) / scenes.length : 0));
   }
-  // 鍵盤走到不在畫面上的場景時，把那一幕捲出來
-  scenes.forEach(function (sc) { sc.el.addEventListener('focusin', function () { if (state.mode === 'pin' && !sc.on) seek(sc); }); });
+  function jump(y) {                             // 瞬間跳到 y（舞台釘住，看不出捲動）
+    var l = lenisOK();
+    if (l) l.scrollTo(y, { immediate: true, force: true });
+    else { try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } }
+    wasIn = inFilm(); lastY = window.pageYOffset;   // 自己跳的不算「從外面捲進來」
+    kick();
+  }
+  function inFilm() {                            // 舞台正釘在畫面上
+    if (state.mode !== 'pin' || state.idx < 0) return false;
+    var r = film.getBoundingClientRect();
+    return r.top <= 1 && r.bottom >= vh - 1;
+  }
+  function busy(now, min) { return now - gest.at < (gest.out ? gest.lock : Math.min(gest.lock, min)); }
+  function step(dir, now) {                      // dir：+1 下一幕、-1 上一幕。回傳 false 表示交給原本的捲動
+    var i = state.idx + dir;
+    if (i < 0) return false;
+    gest.at = now; gest.hold = true; gest.out = false; gest.lock = LOCK;
+    if (i < scenes.length) { jump(spot(i)); return true; }
+    var y = filmTop() + film.offsetHeight, l = lenisOK();   // 最後一幕之後：平滑捲到下一個區塊
+    gest.out = true; gest.lock = 1300;
+    if (l) l.scrollTo(y, { duration: 1.2, lock: true, force: true });
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+    return true;
+  }
+  function wheel(e) {
+    if (e.ctrlKey || state.mode !== 'pin' || (window.lenis && window.lenis.isStopped)) return;
+    gest.input = performance.now();
+    var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? vh : 1);
+    if (!dy || Math.abs(e.deltaX) > Math.abs(dy)) return;          // 左右滑（上一頁手勢）不攔
+    if (e.target && e.target.closest && e.target.closest('[data-lenis-prevent]')) return;
+    entry();                                     // 捲進影片段的那一格還沒發 scroll 事件時，先接住
+    var now = performance.now(), a = Math.abs(dy);
+    var fresh = now - gest.last > GAP || (a > 24 && a > 2 * gest.prev);   // 停了一下，或是力道突然變大（慣性還沒停又滑了一次）
+    gest.last = now; gest.prev = a;
+    if (fresh && !busy(now, LOCK)) gest.hold = false;
+    if (gest.hold) { e.preventDefault(); e.stopPropagation(); return; }   // 同一次捲動的後續（含慣性）一律吞掉
+    if (!inFilm() || (state.idx === 0 && dy < 0)) return;
+    if (step(dy > 0 ? 1 : -1, now)) { e.preventDefault(); e.stopPropagation(); }
+  }
+  function typing(el) { return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)); }
+  function key(e) {
+    if (state.mode !== 'pin' || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key, t = e.target, dir = 0;
+    if (k === 'ArrowDown' || k === 'PageDown') dir = 1;
+    else if (k === 'ArrowUp' || k === 'PageUp') dir = -1;
+    else if (k === ' ' || k === 'Spacebar') dir = e.shiftKey ? -1 : 1;
+    if (!dir || typing(t)) return;                 // Home、End 等照原本的走
+    gest.input = performance.now(); entry();
+    if (e.defaultPrevented || (window.lenis && window.lenis.isStopped) || !inFilm()) return;
+    if (dir && (k === ' ' || k === 'Spacebar') && t && t.closest && t.closest('a,button,[role="button"],summary,label')) return;
+    var now = performance.now();
+    if (busy(now, KEY_LOCK)) { e.preventDefault(); return; }
+    if (state.idx === 0 && dir < 0) return;
+    if (step(dir, now)) e.preventDefault();
+  }
+  var touch = null;
+  function touchStart(e) { var p = e.touches[0]; touch = e.touches.length === 1 && p ? { x: p.clientX, y: p.clientY, mode: '' } : null; }
+  function touchMove(e) {
+    if (!touch || state.mode !== 'pin' || (window.lenis && window.lenis.isStopped)) return;
+    var p = e.touches[0], dx = p.clientX - touch.x, dy = p.clientY - touch.y;   // dy > 0：手指往下拉＝往上捲
+    gest.input = performance.now();
+    if (!touch.mode) {
+      entry();
+      if (touch.mode) { if (e.cancelable) e.preventDefault(); return; }
+      if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { if (inFilm() && e.cancelable) e.preventDefault(); return; }
+      touch.mode = !inFilm() || (state.idx === 0 && dy > 0 && Math.abs(dy) >= Math.abs(dx)) || gest.out ? 'native' : 'step';
+    }
+    if (touch.mode !== 'step') return;
+    if (e.cancelable) e.preventDefault();
+    if (touch.done || Math.abs(dy) < SWIPE || Math.abs(dy) < Math.abs(dx)) return;
+    var now = performance.now();
+    if (busy(now, LOCK)) return;
+    touch.done = true;
+    step(dy < 0 ? 1 : -1, now);
+  }
+  // 從影片段外面捲進來（Lenis 的平滑捲動或手機的慣性還在走）：停在最靠近的那一端，不會一口氣滑過好幾幕
+  var wasIn = false, lastY = 0, lifted = -1e9;
+  function brake() {                             // 手指或慣性還在捲：根元素暫時不能捲，瀏覽器就停下這次捲動
+    var was = html.style.overflow;
+    html.style.overflow = 'hidden';
+    setTimeout(function () { html.style.overflow = was; }, 160);
+  }
+  function entry() {
+    var y = window.pageYOffset, on = inFilm(), now = performance.now();
+    if (gest.out && now - gest.at > gest.lock) gest.out = false;   // 平滑捲出去的那一段結束了
+    // 只在使用者自己捲進來時（1.2 秒內有滾輪、按鍵或觸控）才接住；程式捲動（回到頂端、錨點連結）照原本的走
+    var user = now - gest.input < 1200 || !!touch || now - lifted < 1500;
+    if (on && !wasIn && !gest.out && user && y !== lastY) {     // Lenis 收尾時每格移動不到 1px，也要接得住
+      var t = spot(y < lastY ? scenes.length - 1 : 0);
+      gest.at = now; gest.lock = 400; gest.hold = true;
+      if (touch || now - lifted < 1500) { brake(); if (touch) { touch.mode = 'step'; touch.done = true; } }
+      if (Math.abs(t - y) > 2) { jump(t); return; }
+    }
+    wasIn = on; lastY = y;
+  }
+  // 鍵盤走到不在畫面上的場景時，跳到那一幕
+  scenes.forEach(function (sc) { sc.el.addEventListener('focusin', function () { if (state.mode === 'pin' && !sc.on) jump(spot(sc.i)); }); });
 
   /* ------------------------------------------------------------------ *
    * 一般捲動：每個場景的球各自播放，文字捲到時出場一次
@@ -571,7 +682,7 @@
     var r = stage.getBoundingClientRect(), on = r.top < 1 && r.bottom > window.innerHeight - 1;
     if (on !== covered) { covered = on; flag(html, 'data-hub-cover', on); }
   }
-  window.addEventListener('scroll', cover, { passive: true });
+  window.addEventListener('scroll', function () { cover(); entry(); }, { passive: true });
 
   /* ------------------------------------------------------------------ *
    * 產品目錄：篩選、選取、「讀資料 → 思考 → 產出」
@@ -664,6 +775,13 @@
    * ------------------------------------------------------------------ */
   setupExplorer(); setupAbilities(); formatDates(doc);
   layout();
+  wasIn = inFilm(); lastY = window.pageYOffset;
+  window.addEventListener('wheel', wheel, { passive: false, capture: true });
+  window.addEventListener('keydown', key);
+  window.addEventListener('touchstart', touchStart, { passive: true });
+  window.addEventListener('touchmove', touchMove, { passive: false });
+  window.addEventListener('touchend', function () { touch = null; lifted = performance.now(); }, { passive: true });
+  window.addEventListener('touchcancel', function () { touch = null; lifted = performance.now(); }, { passive: true });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { filmVisible = es[0].isIntersecting; if (filmVisible) kick(); }).observe(film);
