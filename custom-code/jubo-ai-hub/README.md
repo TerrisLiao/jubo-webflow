@@ -274,8 +274,9 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 - Designer 畫布與 Webflow 的 IX3 還沒有人實際看過；Publish 到 staging 前先在 Designer 預覽走一遍。
 - 影格在真實網路上的載入時間還沒量過；四段循環共約 430 個小檔案，上線前要在 staging 用一般網路與手機實測，並看 Safari 的流暢度。
 - 「Jubo AI」字標是暫代的文字，要換成原稿。
-- 取代正式 `/ai/jubo-ai` 時：不要用 `-v2` 上線。舊頁改名（保持 Draft 或 noindex），新頁 slug 改為 `jubo-ai`，站內連結（首頁、`/ai/amy`、導覽列、頁尾）就會指向新頁。
-- 正式頁有 `SoftwareApplication` JSON-LD，新頁沒有；上線前要帶過來並更新功能名稱與說明，另加 BreadcrumbList。OG 圖目前是空的。
+- 取代正式 `/ai/jubo-ai` 時：不要用 `-v2` 上線。站內連結是「頁面連結」（記的是頁面 id `6a0d6565a5b081c97a4822d0`，不是網址；首頁三個分頁連結已確認，導覽列與頁尾在共用元件裡），所以只把舊頁改名的話，這些連結會跟著舊頁跑到新網址。要嘛把連結改指新頁（會動到首頁與共用元件），要嘛舊頁改名並設為 Draft、再加 301 從舊頁新網址轉到 `/ai/jubo-ai`。
+- Webflow 是整站發布：正式網域上次發布是 2026-12-10，之後別人改過的頁面（含 2026-12-16 02:09–02:14 一批）會一起上線。發布前要確認那些修改都可以上線，或確認方案能不能只發布單頁。
+- JSON-LD 與 OG 圖：2026-12-16 已在 Draft 更新（網址寫正式的 `/ai/jubo-ai`、新說明、新功能名稱、N.Copilot、BreadcrumbList；OG 沿用正式頁 1200×630 的圖）。
 - 隱藏的舊頁封存區（`aria-hidden`、display:none）仍會輸出到 HTML，含舊 H1 與舊說法；上線前刪掉或在 Designer 設為 Visibility: Hidden。
 - 頁尾的 jsDelivr 網址固定在功能分支的 commit；合併時不要 squash，或合併後改指 master 上的 commit 並重算 SRI。
 - 手機影片段要用實機（iPhone Safari、Android Chrome）看一次：網址列收合時內容不跳、只有一顆球、比較幕的光往下送進卡片。

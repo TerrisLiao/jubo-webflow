@@ -2,6 +2,7 @@
 
 | 層次 | 狀態 | 日期／版本 | 證據 |
 |---|---|---|---|
+| Webflow 頁面設定（上線準備，Draft `/ai/jubo-ai-v2`） | **已寫入，未 Publish；仍是 Draft。** JSON-LD 改為 `@graph`：`SoftwareApplication`（網址 `https://www.jubo-health.com/ai/jubo-ai`、新說明、十項功能、`hasPart` N.Copilot 用 Draft 上的介紹、provider 指向 `#organization`）＋ BreadcrumbList（首頁 → Jubo AI）；OG 圖沿用正式頁的 `6a82c57be33c51d36b51d332_未命名設計 (40).png` | 2026-12-16 | `query_pages_schema_markup` 與 `get_page_metadata` 讀回一致；`lastUpdated 02:40:16Z`、`draft:true`。另查（只讀）：首頁三個分頁連結以頁面 id 指向舊頁；正式網域上次發布 2026-12-10T09:38Z，webflow.io 上次發布 2026-12-16T01:15Z |
 | Git（手機釘住影片段） | 提交並推送至 `claude/inspiring-cori-j63698`；未開 PR。`6a9d3e6`（`6a9d3e6f270730c86531bdc7e70df4a17941e1f4`：`motion.js`、`head.html`、`build.py`、驗收腳本、README；Webflow 頁尾固定在這裡）；之後的提交是 `build.py` 去掉行尾空白與文件 | 2026-12-16 | jsDelivr 上 `motion.js`、`orb-frames.js` 與 repo 逐位元組相同；SRI `motion.js` `sha384-SwqyZXXEa9eoLK/Y0rcS75pl3ad3VjFKJyf1dta/XCD1iXuFlmi6ibw6MM4sE0tT`、`orb-frames.js` `sha384-EkKhdnS+tnF4yKgfQr458yjZc9s4/YwRqYfjZf9L+TlrXDrrjhAUWKL0zv9Rlm22` |
 | Webflow 頁面程式碼（手機釘住影片段，Draft `/ai/jubo-ai-v2`） | **已寫入，未 Publish；頁面仍是 Draft（`draft:true`）。** head 45,645 字元（md5 `6d7b3b7b1d18736cf907d0c2f1180375`，建置時去掉註解；上限 50,000）；footer 665 字元（md5 `4de09adc493ccb3e371535dbe25cf1bc`）：jsDelivr `6a9d3e6` 的 `orb-frames.js` 與 `motion.js`，附 SRI | 2026-12-16 | 寫入前讀回確認是第五輪版本（沒有別人改過頁面程式碼）；寫入後 `get_page_freeform_code` 讀回與建置檔逐字相同；`get_page_metadata` `lastUpdated 2026-12-16T02:28:20Z`、`draft:true` |
 | Webflow 元素／樣式／CMS／Assets（手機釘住影片段） | **沒有修改** | — | 這一輪只改頁面程式碼。頁面在 2026-12-16T02:10Z 有其他人的修改（元素或 Designer），沒有動到 |
