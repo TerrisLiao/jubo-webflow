@@ -482,7 +482,8 @@
    * ------------------------------------------------------------------ */
   var LOCK = 700;          // 換幕後多久才接受下一次捲動（毫秒）；球滑過去要 1.15 秒，這時已經看得出換到哪
   var KEY_LOCK = 400;      // 按鍵可以快一點
-  var GAP = 220;           // 滾輪事件間隔超過這個，就算新的一次捲動
+  var GAP = 220;           // 滾輪事件間隔超過這個（而且力道沒有在減弱），就算新的一次捲動
+  var SLOW = 500;          // 間隔超過這個，不管力道都算新的一次（慣性中頁面卡住不到半秒，不會誤判）
   var SWIPE = 28;          // 手指滑多少像素算一次
   var gest = { at: -1e9, lock: 0, last: 0, prev: 0, hold: false, out: false, input: -1e9 };   // input：使用者最後一次滾輪、按鍵或觸控的時間
   function lenisOK() { var l = window.lenis; return l && l.scrollTo ? l : null; }
@@ -523,8 +524,12 @@
     if (e.target && e.target.closest && e.target.closest('[data-lenis-prevent]')) return;
     entry();                                     // 捲進影片段的那一格還沒發 scroll 事件時，先接住
     var now = performance.now(), a = Math.abs(dy);
-    var fresh = now - gest.last > GAP || (a > 24 && a > 2 * gest.prev);   // 停了一下，或是力道突然變大（慣性還沒停又滑了一次）
-    gest.last = now; gest.prev = a;
+    var t = e.timeStamp > 0 && Math.abs(e.timeStamp - now) < 1000 ? e.timeStamp : now;   // 用事件發生的時間量間隔：頁面忙一下時不會誤判成新的一次
+    var gap = t - gest.last;
+    // 新的一次捲動：停了比較久；或停了一下而且力道沒有在減弱（滑鼠一格一格）；或力道突然加倍（慣性還沒停又滑了一次）。
+    // 力道在減弱的就是慣性的尾巴，中間卡了一下也不算新的一次
+    var fresh = gap > SLOW || (gap > GAP && a >= gest.prev && a >= 4) || (a > 24 && a > 2 * gest.prev);
+    gest.last = t; gest.prev = a;
     if (fresh && !busy(now, LOCK)) gest.hold = false;
     if (gest.hold) { e.preventDefault(); e.stopPropagation(); return; }   // 同一次捲動的後續（含慣性）一律吞掉
     if (!inFilm() || (state.idx === 0 && dy < 0)) return;
