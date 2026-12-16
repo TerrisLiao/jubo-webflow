@@ -1,6 +1,7 @@
 # 現況
 
-- 文件更新：2026-12-16（Asia/Taipei），新版上線（取代 `/ai/jubo-ai`）。
+- 文件更新：2026-12-16（Asia/Taipei），Jubo AI Suite 恢復標題、手機可見（03:23Z 整站發布）。
+- **Jubo AI Suite（2026-12-16 03:23Z 上線）**：Terris 說 Suite「不見了」。實際上段落一直在 N.Copilot 下面，但標題被 Codex 稿改成「日常照護工作也有 AI 協助」，而且在 767 以下整段是空白（站上 `.tab_component` 在 small 斷點 `display:none`，這頁沒有 `is-mobile` 版本）。現在標題改回「Jubo AI Suite」、說明維持 Codex 稿，並加 page 專用 combo `.tab_component.is-ai-suite` 讓手機顯示同一個分頁區。首頁與三個解決方案頁的分頁區在手機上也是空白，沒有動，見[待辦](tasks.md)。
 - **現行：新版 Jubo AI 頁已在 production `/ai/jubo-ai`（2026-12-16T02:57:37Z 整站發布）**。新頁 page `6a8e58aec01bc6cda7004324` 由 `jubo-ai-v2` 改為 `jubo-ai`；舊頁 `6a0d6565a5b081c97a4822d0` 改為 Draft `/ai/jubo-ai-legacy`（保留可回退）。導覽列、頁尾、首頁三個分頁、三個解決方案頁的「了解 Jubo AI」都改指新頁；舊頁封存區設為 Hidden（不輸出）；導覽列維持整頁隱藏。細節與回退方式見[部署紀錄](deployment.md)。已知問題：同一次整站發布帶上的 Announce Bar（別的 session 的修改）連結仍指向舊的客戶見面會文章，見[待辦](tasks.md)。
 - **最後一幕**：Draft `/ai/jubo-ai-v2` 使用「把更多時間留給照護」，說明 AI 協助整理紀錄、草擬文書，並更新三個照護場景的卡片文案、照片與替代文字。圖片採白底、自然光與簡潔構圖。來源是 [`sections.html`](../../../custom-code/jubo-ai-hub/sections.html)，驗證見[部署紀錄](deployment.md)。
 - 手機版改成跟桌機一樣的釘住影片段（一顆球在七幕間移動），2026-12-16 隨新版上線。Terris 問「手機版本的部分沒有辦法像電腦版有那種體驗嗎 我看都是好幾顆球」：原本手機是一般捲動、每幕一顆靜態球。現在直向手機與平板（寬 991 以下、高 480 以上、直向、未要求減少動態）也釘住舞台，同一顆球滑到每一幕的位置並播放該幕循環；橫向手機與很矮的視窗仍用一般捲動。桌機的比較幕（第五輪）與產出幕（第四輪）不變。決策見 [decisions.md](decisions.md)「手機釘住影片段」。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
@@ -10,9 +11,9 @@
 |---|---|
 | Git | 分支 `claude/inspiring-cori-j63698`；Jubo AI 頁的 Webflow 頁尾固定於 `6a9d3e6`（手機釘住影片段），首頁副本的頁尾固定於 `880b154`。最後一幕的文案與照片來源在 `sections.html` |
 | 本機預覽 | Jubo AI 頁：本機建置 `tools/verify-jubo-ai-hub.js` 六個步驟全部通過（循環接縫 0.1、每格中位數 16.7 毫秒、p95 33.4 毫秒、沒有超過 50 毫秒的格）；11 種尺寸（1920×1080 到 360×640）都是釘住模式、每一幕都放得下；手機 390×664 比較幕卡片交換與產出幕四道光的角度通過；橫向手機（844×390、667×375）與 960×600 用一般捲動；減少動態與無 JavaScript 通過。代管建置（jsDelivr `6a9d3e6`＋SRI，即 Draft 上的版本）結果見[部署紀錄](deployment.md)。另以截圖與錄影確認 390×664、375×548、360×640、430×740、768×1024 七幕都沒有橫向溢出。首頁副本：用 Playwright 載入正式首頁、注入同一份 head 與 footer 模擬（Draft 頁未發布，無法直接開） |
-| Webflow Designer | 2026-12-16 上線切換：新頁改為 `jubo-ai`、非 Draft；舊頁改為 `jubo-ai-legacy`、Draft；Navbar、Footer 元件與首頁、三個解決方案頁共 9 個連結改指新頁；新頁封存區 Visibility Hidden。之前：Draft `/ai/jubo-ai-v2`：手機這一輪只改頁面程式碼：head 45,645 字元（上限 50,000；建置時去掉註解）、footer 665 字元（jsDelivr `6a9d3e6`＋SRI），兩者寫入後讀回與建置檔逐字相同；元素、樣式、CMS、Assets 都沒有動。首頁副本 `home-orb-hero-draft`：head 7,201 字元、footer 765 字元（jsDelivr `880b154`＋SRI）；頁面仍是 Draft。第四輪三張光影 Assets 兩頁共用。**兩頁的畫布與手機實機都沒有人目視過** |
+| Webflow Designer | 2026-12-16 03:20Z：Suite h3 改回「Jubo AI Suite」，分頁區加 combo `is-ai-suite`（只在 767 以下 `display:block`）。2026-12-16 上線切換：新頁改為 `jubo-ai`、非 Draft；舊頁改為 `jubo-ai-legacy`、Draft；Navbar、Footer 元件與首頁、三個解決方案頁共 9 個連結改指新頁；新頁封存區 Visibility Hidden。之前：Draft `/ai/jubo-ai-v2`：手機這一輪只改頁面程式碼：head 45,645 字元（上限 50,000；建置時去掉註解）、footer 665 字元（jsDelivr `6a9d3e6`＋SRI），兩者寫入後讀回與建置檔逐字相同；元素、樣式、CMS、Assets 都沒有動。首頁副本 `home-orb-hero-draft`：head 7,201 字元、footer 765 字元（jsDelivr `880b154`＋SRI）；頁面仍是 Draft。第四輪三張光影 Assets 兩頁共用。**兩頁的畫布與手機實機都沒有人目視過** |
 | Webflow CMS | 「AI 功能」10 筆的卡片標題去掉全形逗號（另一筆本來就沒有），讀回一致；**全部仍是 Draft、未發布** |
-| staging／production | **已發布（整站）2026-12-16T02:57:37Z**：新版在 `/ai/jubo-ai`；舊頁改為 Draft `/ai/jubo-ai-legacy`（正式站 404）；發布前後的讀回見[部署紀錄](deployment.md) |
+| staging／production | **已發布（整站）2026-12-16T03:23:33Z**（Suite 標題與手機顯示；staging 03:21:43Z 先檢查）。前一次 2026-12-16T02:57:37Z：新版在 `/ai/jubo-ai`；舊頁改為 Draft `/ai/jubo-ai-legacy`（正式站 404）；發布前後的讀回見[部署紀錄](deployment.md) |
 | 首頁 hero 測試 | Draft 頁 `home-orb-hero-draft`（「首頁（球形 hero 測試草稿）」，id `6b2178265aaa149127c2ac96`，以首頁複製元素；SEO 標題註明「請勿發布」）：頁面 head 是首頁原本的 head（漸層 SVG、FAQ schema）加球的樣式，footer 載入 `orb-frames.js` 與 `home-orb.js`。進頁時球放大停在標題下方（日出）→ 捲動時升起、縮小，停在四張產品畫面卡片中間 → 卡片輪流送光進球、碰到球緣時亮起、球脹縮。照片只在有 JavaScript 時藏起來；元素、class、元件都沒有改。正式首頁（`69ec2b03daa2e79f1da8772e`）與 `home-notes-draft` 沒有動 |
 
 - 手機影片段：舞台高度用 100vh（大視窗高度），內容排在 100svh（工具列展開時的可見高度）以內，所以網址列收合或展開都不會把內容推出畫面；球的圖層約是畫面高的 70%，捲動時只換位置與縮放。比較幕在手機上改成直向：光從畫面左緣射向球、停在球心亮起、從球的下緣往下送進卡片，「自行使用 AI 工具」卡片淡出、Jubo AI 卡片接手；這一幕在手機上多停 1.2 秒。產出幕把左邊兩位放在球的上方、右邊兩位放在下方，四道光斜向送到卡片。很矮的手機（每一幕可用高度 560 以下）會把交接卡的補充說明與比較幕的標籤收起來（仍在無障礙樹裡）。
@@ -27,11 +28,11 @@
 - 思考模式：打到卡片名稱時停 2.1 秒、打完後每 3.6 秒換一張；狀態字在六個詞之間每 1.9 秒輪替。
 - 導覽列：影片段全程隱藏，只有鍵盤 focus 到導覽列時顯示；只用這一頁的 head，Navbar Component 沒有改。
 - 平滑捲動：Slater 的 Lenis 在 `load` 之後才啟動；球的影格改成等 `load`（最多 6 秒）才下載，`load` 不再被拖慢。本機量測 `load` 約 1 秒、Lenis 隨即啟動。
-- 被 Codex 稿取代的原頁文字（記錄用）：N.Copilot 標題「專為照護工作打造的 AI 智慧助理」；介紹「N-Copilot 是 Jubo AI 的旗艦應用之一，從 A 個管與照護計畫撰寫情境出發…」；「它不是一般聊天機器人，而是建立在照護資料、專業流程與實際工作情境上的 AI 助理。透過檔案上傳、語音轉文字、Prompt 管理與個人化模板設定…」與「N-Copilot 目前以專案型應用為主，會依據組織資料、系統環境、使用流程與資安需求進行規劃，並非標準化單一產品。若有相關需求可與智齡團隊洽詢專案合作。」；Suite 標題「Jubo AI Suite」與說明「以照護場域資料與既有產品為基礎…」；CTA「想了解更多 Jubo AI？」／「聯繫我們」。原頁 `/ai/jubo-ai` 沒有動，全文仍在那裡。
+- 被 Codex 稿取代的原頁文字（記錄用）：N.Copilot 標題「專為照護工作打造的 AI 智慧助理」；介紹「N-Copilot 是 Jubo AI 的旗艦應用之一，從 A 個管與照護計畫撰寫情境出發…」；「它不是一般聊天機器人，而是建立在照護資料、專業流程與實際工作情境上的 AI 助理。透過檔案上傳、語音轉文字、Prompt 管理與個人化模板設定…」與「N-Copilot 目前以專案型應用為主，會依據組織資料、系統環境、使用流程與資安需求進行規劃，並非標準化單一產品。若有相關需求可與智齡團隊洽詢專案合作。」；Suite 標題「Jubo AI Suite」（2026-12-16 已改回）與說明「以照護場域資料與既有產品為基礎…」；CTA「想了解更多 Jubo AI？」／「聯繫我們」。原頁 `/ai/jubo-ai` 沒有動，全文仍在那裡。
 - Codex 稿沒有做的部分（待 Terris 決定）：首屏兩個按鈕；第 7 段「最新應用」；第 11 段「資料保護與使用原則」；N.Copilot 段「洽談 N.Copilot 專案合作」按鈕；CTA 次要連結「洽談 AI 專案合作」。產品清單與最新進展的版型文字只改在 repo（Webflow 上這兩段隱藏，元素文字仍是前一版）。
 - **還沒驗證的**：第四輪的光與迸發在 Designer 預覽裡的實際樣子；Designer 畫布與預覽的實際樣子；IX3 在 Webflow 的播放；真機與 Safari 的流暢度；影格在一般網路與手機上的載入時間；導覽列隱藏與 Slater 並存時的實際表現。Designer 的預覽模式會執行頁面程式碼，不必發布就能看動畫。
 - 待核對的事實：「30 億筆照護資料」的統計口徑與截止日期；各功能正式名稱、適用系統與開放狀態（Codex 註記）。
-- 既有問題（不是這次造成的）：正式 `/ai/jubo-ai` 在 390 寬手機上，Jubo AI Suite 段的分頁內容沒有顯示；新版沿用同一段。
+- 已修（2026-12-16）：`/ai/jubo-ai` 在手機上 Jubo AI Suite 段空白。原因是共用 `.tab_component` 在 767 以下 `display:none`，站上的做法是另做 `tab_component is-mobile`（只有 `/company` 有）。這頁改用 combo `is-ai-suite` 在 767 以下顯示原本的分頁區。首頁、`/products/day-care`、`/products/home-care`、`/products/residential-care` 的分頁區手機上同樣只有 96px 空白，未處理。
 - Draft 上留下的東西：前幾版留下、已沒有元素使用的樣式約 140 個；Assets 根目錄裡前一版的 190 個影格檔已不使用。刪除與整理都等 Terris 決定。
 
 ### 前一版：第二輪（七幕影片段＋Codex 文案，2026-12-15 稍早）

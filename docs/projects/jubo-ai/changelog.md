@@ -298,3 +298,13 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 新頁封存區設為 Hidden；舊頁改 `jubo-ai-legacy` 並設為 Draft；新頁改 `jubo-ai`、名稱「Jubo AI」、取消 Draft。
 - 先發 staging 檢查（桌機、手機、連結、404、canonical、JSON-LD），再整站發布 production（2026-12-16T02:57:37Z），發布後同樣檢查一次，都通過。
 - staging 檢查時發現 Announce Bar 元件的連結寫死舊的客戶見面會網址，別的 session 設的說明會連結沒有作用；改共用元件被權限擋下，列入待辦等 Terris 同意。
+
+## 2026-12-16 — Jubo AI Suite 加回 N.Copilot 下面
+
+- Terris：「Jubo AI頁面的Jubo AI Suite 不見了 幫我加回來 放再N-copilot底下」。
+- 查到段落沒有被刪，一直在 N.Copilot 之後；但標題被 Codex 稿改成「日常照護工作也有 AI 協助」，而且手機（767 以下）整段空白，分頁圖 0×0。
+- 原因：共用 `.tab_component` 在 small 斷點 `display:none`，站上另用 `tab_component is-mobile` 做手機版（只有 `/company` 有）；舊頁與新頁都沒有，所以一直是空白。
+- 先在正式頁注入樣式模擬：讓原本的分頁區在手機顯示，390 與 375 寬版面完整、沒有橫向捲動、分頁可以切換，因此不另做手機版元素。
+- Designer：h3 改回「Jubo AI Suite」（說明維持 Codex 稿）；新增 combo `.tab_component.is-ai-suite`（只在 767 以下 `display:block`）並套用。共用 class 與元件沒有動。
+- 先發 staging 檢查四個尺寸，再整站發布 production（03:23:33Z），讀回相同。另一個 session 03:16 的 Announce Bar 修正一起保留。
+- 發現首頁與三個解決方案頁的分頁區手機上也空白（同一個原因），列入[待辦](tasks.md)，沒有動。

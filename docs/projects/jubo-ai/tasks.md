@@ -4,7 +4,7 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
-| P0 | 修 Announce Bar 連結（別的 session 的修改，隨這次整站發布上線） | Terris 同意後 Claude／該 session | Announce Bar 元件的連結元素 `20d93577-d073-9a6b-3dd2-f4124623b6e9` 的 link 綁到元件的 Link prop `eb225352-8c8d-92c3-dc2b-c1241175aeb2`（目前寫死舊的客戶見面會網址），再整站發布；讀回首頁跑馬燈連到 `/news/icare-ai-update-webinar-2026-12` | 待 Terris：改共用元件被權限擋下。目前 33 頁跑馬燈顯示說明會文字但連到舊文章 |
+| P0 | 修 Announce Bar 連結（別的 session 的修改，隨這次整站發布上線） | Terris 同意後 Claude／該 session | Announce Bar 元件的連結元素 `20d93577-d073-9a6b-3dd2-f4124623b6e9` 的 link 綁到元件的 Link prop `eb225352-8c8d-92c3-dc2b-c1241175aeb2`（目前寫死舊的客戶見面會網址），再整站發布；讀回首頁跑馬燈連到 `/news/icare-ai-update-webinar-2026-12` | 由另一個 session 處理，2026-12-16T03:16:00Z 整站發布；Claude 03:21 讀回 production 首頁、`/ai/amy` 連到 `/news/icare-ai-update-webinar-2026-12`，`/company`、`/products/day-care`、`/security` 不再輸出 Announce Bar（該 session 的紀錄為準） |
 | P0 | 上線後用手機實機看 `/ai/jubo-ai` | Terris | iPhone Safari 與 Android Chrome：一顆球、網址列收合時內容不跳、比較幕光往下送進卡片、產出幕四道光；一般網路下影格載入時間 | 待 Terris |
 | P2 | 舊頁 `jubo-ai-legacy` 的去留 | Terris | 新版穩定後決定刪除舊頁，或繼續留著當 Draft 備份（回退用） | 待辦；目前是 Draft、不會發布 |
 | P0 | **手機版改成釘住影片段：一顆球在七幕間移動（取代每幕一顆靜態球）** | Claude | 直向手機與平板釘住舞台、同一顆球滑到每一幕；11 種尺寸放得下、沒有橫向溢出；比較幕與產出幕的光在手機上改直向；橫向手機與減少動態維持一般捲動；Draft 讀回；未 Publish | 完成 2026-12-16：Git `6a9d3e6`；head 45,645／footer 665 字元逐字讀回一致；驗收見[部署紀錄](deployment.md) |
@@ -52,7 +52,8 @@
 | P0 | **重做 Jubo AI 頁：官網元件＋contentarchitecture.dev 的走讀敘事，原頁內容全部保留（本機預覽）** | Claude | class 與原頁文字檢查通過；桌機釘選、平板手機一般捲動、減少動態、無 JavaScript 驗收；不動 Webflow | 完成 2026-12-15，同日由影片敘事版取代（Terris 要求換方向）；走讀版原始碼在 commit `7a961a9` |
 | P0 | 確認影片敘事版的方向、Section Flow 與預覽 | Terris | 回覆可以進 Designer，或指出要改的地方（整體淡紫的色調、置中排版、球的用法） | 完成 2026-12-15：同意方向；要求標誌不當 eyebrow、球與動畫改 Jubo 的顏色並給選項、先做到 Webflow |
 | P0 | **把影片敘事版寫進 Draft `/ai/jubo-ai-v2`（Jubo 青配色、文字 eyebrow）** | Claude | 逐項讀回；未 Publish | 完成 2026-12-15：見 [部署紀錄](deployment.md)；樣式、程式碼、IX3、綁定皆讀回；畫布未目視；未發布 |
-| P1 | 正式 `/ai/jubo-ai` 手機版 Jubo AI Suite 分頁內容沒有顯示 | 未認領 | 390 寬時 `section_tab` 只有約 96px 高；查明是樣式還是 Slater | 待辦；2026-12-15 量測發現，既有問題，未動共用 class |
+| P1 | 正式 `/ai/jubo-ai` 手機版 Jubo AI Suite 分頁內容沒有顯示 | Claude | 390 寬時 `section_tab` 只有約 96px 高；查明是樣式還是 Slater | 完成 2026-12-16：樣式（共用 `.tab_component` 767 以下 `display:none`）。加 combo `is-ai-suite`，標題改回「Jubo AI Suite」，03:23:33Z 整站發布；390／375／820／1440 讀回見[部署紀錄](deployment.md) |
+| P1 | 首頁與三個解決方案頁的分頁區手機上空白 | Terris 決定 | `/`、`/products/day-care`、`/products/home-care`、`/products/residential-care` 的 `section_tab` 在 iPhone 13 只有 96px、`.tab_component` `display:none`（同一個原因）；可比照 Jubo AI 頁各加一個 combo，或做 `is-mobile` 版本 | 待 Terris；2026-12-16 量測，不是這個專案的頁，未動 |
 | P0 | **Jubo AI Hub：覆蓋 Draft `/ai/jubo-ai-v2`（滿版敘事、星芒品牌動態、CMS 功能目錄）** | Claude | 原生元素與 class 讀回一致；head／footer／IX3／Collection List 讀回；CDN 內容與 SRI 一致；八種情境驗收；未 Publish | 完成 2026-12-14；**2026-12-15 由 Terris 退回**（風格、顏色、元件不符官網規範，原頁內容未保留）。Draft 上仍是這一版，待新版確認後取代 |
 | P0 | **建立 CMS Collection「AI 功能」與 11 筆 Draft 項目** | Claude | 欄位、項目讀回；不發布 | 完成 2026-12-14；`6b1fa17798f199ab3627c5b7`；種子資料 `custom-code/jubo-ai-hub/features.json` |
 | P0 | 在 Designer 預覽目視 Hub 並測真機 | Terris | 首屏星芒、釘選敘事、示意操作、兩個 Collection List、IX3 進場；真機 FPS 與捲動 | 取消：Hub 已退回（2026-12-15） |

@@ -306,3 +306,9 @@ Terris 第五輪回饋（附比較幕截圖）：「when the dots connect to the
 - 導覽列維持整頁隱藏（Terris 的決定）。
 - 發布：單頁發布需要 Enterprise，不可用；整站發布前先發 webflow.io 檢查，並讀另一個 session 的整站發布盤點確認一起上線的修改。
 - 取代的做法：只改名（連結會跟著舊頁跑）、加 301（要另外維護轉址）、用 `-v2` 網址上線（網址不好看，外部連結與搜尋排名都在 `/ai/jubo-ai`）。
+
+## 2026-12-16 — Jubo AI Suite 標題與手機顯示
+
+- 標題改回「Jubo AI Suite」（Terris：「Jubo AI Suite 不見了 幫我加回來」）；說明段維持 Codex 稿「將 AI 運用在交班整理、家屬溝通與家訪紀錄…」，因為它直接說明下面三個分頁。取代先前「Suite 段標題改為『日常照護工作，也有 AI 協助』」。
+- 手機顯示：用 page 專用 combo `.tab_component.is-ai-suite`，只在 767 以下設 `display:block`，沿用原本的分頁區與 Slater 分頁切換。
+- 取代的做法：比照 `/company` 另做 `tab_component is-mobile` 一份元素（內容要維護兩份，圖片 class 要另加樣式）；直接改共用 `.tab_component`（會影響首頁與解決方案頁，AGENTS.md 不允許）。
