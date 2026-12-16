@@ -375,6 +375,17 @@
  [data-hub-mode="pin"] .jubo-ai-hub_person-line{font-size:clamp(.8125rem,min(3.5vw,calc(var(--jah-h) * .021)),1.0625rem);line-height:1.45}
 }
 @supports (height:100svh){@media (max-width:991px){[data-hub-mode="pin"] .jubo-ai-hub_stage{--jah-h:100svh}}}
+/* 開頭的 Jubo AI 標誌放大（Terris 2026-12-16：「logo 放大」）。--jah-logo 是星芒的寬度；字與間距照原本的比例跟著放大
+ * （字 2.125rem／星芒 4.75rem = .447，間距 .875rem／4.75rem = .184），標誌不變形。比較幕卡片裡的小標誌（is-card）不受影響。
+ * 1440×900 星芒 76px → 130px、字 34px → 58px；iPhone 13 星芒 56px → 86px。星芒是 SVG，放大不會糊。 */
+[data-hub-scene="hero"] .jubo-ai-hub_logo{--jah-logo:clamp(6rem,9vw,8rem);grid-column-gap:calc(var(--jah-logo) * .184);margin-bottom:calc(var(--jah-logo) * .12)}
+[data-hub-scene="hero"] .jubo-ai-hub_logo-mark{width:var(--jah-logo)}
+[data-hub-scene="hero"] .jubo-ai-hub_logo-word{font-size:calc(var(--jah-logo) * .447)}
+[data-hub-mode="pin"] [data-hub-scene="hero"] .jubo-ai-hub_logo{--jah-logo:clamp(6rem,min(9vw,14.5vh),9.5rem)}
+@media (max-width:991px){
+ [data-hub-scene="hero"] .jubo-ai-hub_logo{--jah-logo:clamp(4.5rem,22vw,6.5rem)}
+ [data-hub-mode="pin"] [data-hub-scene="hero"] .jubo-ai-hub_logo{--jah-logo:clamp(4rem,min(22vw,calc(var(--jah-h) * .13)),6.5rem)}
+}
 /* 比較矮的手機：說明文字視覺隱藏（仍留在無障礙樹裡），版面才放得下 */
 @container (max-height:560px){
  [data-hub-mode="pin"] .jubo-ai-hub_hand-text,[data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_chips{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

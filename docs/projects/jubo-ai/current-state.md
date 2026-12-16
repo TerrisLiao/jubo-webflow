@@ -1,6 +1,7 @@
 # 現況
 
-- 文件更新：2026-12-16（Asia/Taipei），最後一幕照片改為一般淡入（已上 staging，production 等 Terris 決定）。
+- 文件更新：2026-12-16（Asia/Taipei），開頭 Jubo AI 標誌放大、最後一幕照片改為一般淡入（都已上 staging，production 等 Terris 決定）。
+- **開頭標誌放大（2026-12-16，staging 04:16Z；production 未發布）**：Terris：「logo 放大」。星芒與「Jubo AI」字照原本比例一起放大（星芒寬度用 `--jah-logo`，字是它的 .447、間距 .184，不變形、不改色），桌機約 1.7 倍（1440×900 星芒 76→130px）、手機約 1.5 倍（iPhone 13 56→86px），矮螢幕自動縮小；標誌下方多一點空間。只改頁面 head；比較幕卡片裡的小標誌不變。
 - **最後一幕照片（2026-12-16，staging 03:49Z；production 未發布）**：Terris 截圖「動畫明顯跑版 圖片出現的時候會有問題 改成正常的fade in就好」。原因：三張照片是 lazy 載入、照片框沒有預留高度，影格（400 多張）在 `load` 後下載，照片常在這一幕出現後約 3 秒才到；照片一到整幕往上推 157px（1440×900），球的位置是進場時量好的，所以球跑到標題後面。修正：照片框先保留照片比例（1160×1016），照片改 eager 載入；拿掉掃光、淡白遮罩、照片縮放與輪流強調，三張卡片只做 0.9 秒淡入、依序出現。`motion.js` 沒有改（仍會設 `data-current`／`data-hub-run`，已沒有樣式）。staging 帶著別人未發布的「企業帳號」段落，所以沒有發 production，見[部署紀錄](deployment.md)。
 - **Jubo AI Suite（2026-12-16 03:23Z 上線）**：Terris 說 Suite「不見了」。實際上段落一直在 N.Copilot 下面，但標題被 Codex 稿改成「日常照護工作也有 AI 協助」，而且在 767 以下整段是空白（站上 `.tab_component` 在 small 斷點 `display:none`，這頁沒有 `is-mobile` 版本）。現在標題改回「Jubo AI Suite」、說明維持 Codex 稿，並加 page 專用 combo `.tab_component.is-ai-suite` 讓手機顯示同一個分頁區。首頁與三個解決方案頁的分頁區在手機上也是空白，沒有動，見[待辦](tasks.md)。
 - **現行：新版 Jubo AI 頁已在 production `/ai/jubo-ai`（2026-12-16T02:57:37Z 整站發布）**。新頁 page `6a8e58aec01bc6cda7004324` 由 `jubo-ai-v2` 改為 `jubo-ai`；舊頁 `6a0d6565a5b081c97a4822d0` 改為 Draft `/ai/jubo-ai-legacy`（保留可回退）。導覽列、頁尾、首頁三個分頁、三個解決方案頁的「了解 Jubo AI」都改指新頁；舊頁封存區設為 Hidden（不輸出）；導覽列維持整頁隱藏。細節與回退方式見[部署紀錄](deployment.md)。已知問題：同一次整站發布帶上的 Announce Bar（別的 session 的修改）連結仍指向舊的客戶見面會文章，見[待辦](tasks.md)。

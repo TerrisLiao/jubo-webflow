@@ -318,3 +318,10 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 先用 Playwright 在正式頁注入同一份 head 模擬，再發 staging 實測：三種釘住尺寸七幕位移都是 0；照片延後 9 秒也不跳。
 - 沒有發 production：staging 比對發現別人未發布的 `/resources/education`「企業帳號」段落與共用 CSS 新增 39 條規則，03:53Z 仍有人在 Designer 修改。等 Terris 決定。
 
+## 2026-12-16 — 開頭 Jubo AI 標誌放大
+
+- Terris：「然後hero section的 jubo ai logo放到」，補充「logo 放大」。
+- `head.html`：開頭的標誌用 `--jah-logo` 控制星芒寬度，字與間距照原本比例跟著變；桌機釘住模式 `clamp(6rem,min(9vw,14.5vh),9.5rem)`，一般捲動 `clamp(6rem,9vw,8rem)`，991 以下 `clamp(4.5rem,22vw,6.5rem)`（釘住時再受螢幕高度限制）；標誌下方加 `--jah-logo × .12` 的間距。
+- 先在 staging 頁面換入同一份 head 模擬八個尺寸，再寫入 Webflow（45,068 字元，逐字讀回）並發 staging 實測，結果一致；球的位置跟修改前一樣。
+- 沒有發 production（同上一筆的原因）。
+
