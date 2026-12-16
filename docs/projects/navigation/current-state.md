@@ -4,4 +4,4 @@
 
 來源 PR #13 已包含在 master，記錄 Navbar 主導覽「客戶」改為「新聞」並已 Publish。這是來源紀錄，本輪未重新讀回 Designer／production，不從 Git 合併推定現在連結與文案。
 
-2026-12-16：Announce Bar 元件（`20d93577-d073-9a6b-3dd2-f4124623b6e4`）依使用者要求改為 i照護 說明會跑馬燈：33 個 instance 的 Text「i照護 AI 新功能說明會｜12/22、12/23 YouTube 線上直播」、Link `/news/icare-ai-update-webinar-2026-12`、Visibility true，元件預設值同步更新；`/ai/amy` 新增一個 instance（Navbar 之前，走預設值）。Navbar mega menu 四張選單圖的 `sizes` 在 12/10 後也有變更（非本 session 所改）。以上 **production 尚未發布**，範圍見 [全站發布紀錄](../../workflows/全站發布紀錄.md)。
+2026-12-16：Announce Bar 元件（`20d93577-d073-9a6b-3dd2-f4124623b6e4`）依使用者要求改為 i照護 說明會跑馬燈：Text「i照護居服系統 AI 新功能說明會｜12/22、12/23 YouTube 線上直播」、Link `/news/icare-ai-update-webinar-2026-12`，只在首頁、`/products/home-care`、`/solutions/home-care`、HI居服 APP、`/ai/amy`（新增 instance，Navbar 之前）顯示；其他 instance Visibility false。元件預設 Text 同新字、Visibility 改為 false，新頁放 instance 預設不顯示。Navbar mega menu 四張選單圖的 `sizes` 在 12/10 後也有變更（非本 session 所改）。以上 **production 尚未發布**，範圍見 [全站發布紀錄](../../workflows/全站發布紀錄.md)。

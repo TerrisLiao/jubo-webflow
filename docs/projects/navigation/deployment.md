@@ -2,7 +2,8 @@
 
 ## 2026-12-16 Announce Bar 改為 i照護 說明會
 
-- Designer：元件 `20d93577-d073-9a6b-3dd2-f4124623b6e4` 的 33 個 instance 改 Text／Link／Visibility，元件三個 prop 預設值同步；`/ai/amy` 在 `main-wrapper` 最前面新增 instance `b7608383-b5f2-9ec0-5305-f359ba87aca9`。33 次寫入回傳正確，5 頁另行讀回。
+- 第二版（同日）：改名並縮小範圍，只在首頁、`/products/home-care`、`/solutions/home-care`、HI居服 APP、`/ai/amy` 顯示；其他 instance Visibility false；元件預設 Visibility 改 false。逐頁寫入並讀回。
+- 第一版 Designer：元件 `20d93577-d073-9a6b-3dd2-f4124623b6e4` 的 33 個 instance 改 Text／Link／Visibility，元件三個 prop 預設值同步；`/ai/amy` 在 `main-wrapper` 最前面新增 instance `b7608383-b5f2-9ec0-5305-f359ba87aca9`。33 次寫入回傳正確，5 頁另行讀回。
 - staging／production：均未包含（staging 最後發布 01:15 UTC，早於修改）；由使用者整站 Publish。
 - 回退與舊值：見 [全站發布紀錄](../../workflows/全站發布紀錄.md)。
 
