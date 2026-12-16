@@ -9,6 +9,7 @@
 | 工作 | 入口 |
 |---|---|
 | 分支／提交／PR／延續舊工作 | [Git 流程](workflows/git-workflow.md)、[分支盤點](workflows/branch-inventory.md) |
+| 整站 Publish 範圍／發布前盤點 | [全站發布紀錄](workflows/全站發布紀錄.md) |
 | 新頁面／版面／class | [規範](standards/README.md)、[快照](inventories/README.md)、[Slater](../custom-code/slater-selectors.md) |
 | 日本／資安／社群／聯絡／產品頁 | [專案](projects/README.md) |
 | CMS 文章／模板 | [CMS 專案](projects/cms-article/README.md)、[程式](../custom-code/cms-article/README.md) |

@@ -1,5 +1,18 @@
 # 部署紀錄
 
+## 2026-12-16 i照護 AI 新功能說明會文章
+
+| 層次 | 狀態 | 日期／版本 | 證據 |
+|---|---|---|---|
+| Git | 本紀錄 | 分支 `claude/focused-franklin-llfexc` | 本次只記錄，無程式 |
+| CMS／Designer | 已修改：`isDraft` false、`publish-date` 2026-12-16 | 2026-12-16 01:57 UTC | API 讀回；item `6b1f7e1a6c940064f67bd86a` |
+| staging | 未包含此修改 | staging 最後發布 01:15 UTC | — |
+| production | 尚未發布 | — | 由使用者整站 Publish |
+
+回退：改回草稿或 `unpublish_collection_items`。整站範圍見 [全站發布紀錄](../../workflows/全站發布紀錄.md)。
+
+## 文件整理時的基準狀態（PR #20）
+
 | 層次 | 本輪狀態 | 證據與限制 |
 |---|---|---|
 | Git | 已匯入／分類並合併至 master（PR #20，2026-10-13） | [匯入清單](../../workflows/import-manifest.json) 記錄固定來源 SHA |
