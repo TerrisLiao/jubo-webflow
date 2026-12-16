@@ -325,3 +325,9 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 先在 staging 頁面換入同一份 head 模擬八個尺寸，再寫入 Webflow（45,068 字元，逐字讀回）並發 staging 實測，結果一致；球的位置跟修改前一樣。
 - 沒有發 production（同上一筆的原因）。
 
+## 2026-12-16 — 整站發布（最後一幕淡入、開頭標誌放大）
+
+- Terris 看過整站發布會帶上別人的企業帳號段落後，回覆「go publish」。發布前確認 staging 之後沒有新修改（`lastUpdated 04:16:44Z`）。
+- 04:35:13Z 發布兩個正式網域與 webflow.io。讀回：`/ai/jubo-ai` 兩項修改都在、三種釘住尺寸七幕位移 0、沒有 pageerror；全站 182 頁 production 與 staging 相同。
+- 一起上線的別人修改：`/resources/education` 企業帳號段落與它的 CSS（03:49 之後又調整 5 條版面規則）、`/resources/care-facility-matching-platform` 圖片 `sizes`。
+
