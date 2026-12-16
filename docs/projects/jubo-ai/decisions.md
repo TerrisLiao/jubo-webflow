@@ -312,3 +312,10 @@ Terris 第五輪回饋（附比較幕截圖）：「when the dots connect to the
 - 標題改回「Jubo AI Suite」（Terris：「Jubo AI Suite 不見了 幫我加回來」）；說明段維持 Codex 稿「將 AI 運用在交班整理、家屬溝通與家訪紀錄…」，因為它直接說明下面三個分頁。取代先前「Suite 段標題改為『日常照護工作，也有 AI 協助』」。
 - 手機顯示：用 page 專用 combo `.tab_component.is-ai-suite`，只在 767 以下設 `display:block`，沿用原本的分頁區與 Slater 分頁切換。
 - 取代的做法：比照 `/company` 另做 `tab_component is-mobile` 一份元素（內容要維護兩份，圖片 class 要另加樣式）；直接改共用 `.tab_component`（會影響首頁與解決方案頁，AGENTS.md 不允許）。
+
+## 2026-12-16 — 最後一幕只用一般淡入；別人的修改在 staging 時先不發 production
+
+- 最後一幕的照片只做淡入（Terris：「改成正常的fade in就好」）。掃光、淡白遮罩、照片放大與輪流強調都拿掉，`motion.js` 不改（頁尾仍固定 `6a9d3e6`），只改 head 樣式，避免重新固定 jsDelivr 與 SRI。
+- 照片框用 `aspect-ratio` 預留高度，而不是等照片載入後重新量球的位置：版面一開始就固定，球、標題都不會動；照片改 eager 讓它早點到。
+- Terris 授權過整站發布（「you can publish the whole site if you do let me know」），但這次 staging 上有別人尚未說明的修改：`/resources/education` 對外的優惠與表單，而且 03:53Z 還有人在改。對外優惠是否可以上線不是這個專案能判斷的，所以停在 staging，請 Terris 決定。
+

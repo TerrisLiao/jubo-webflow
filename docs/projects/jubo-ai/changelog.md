@@ -308,3 +308,13 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - Designer：h3 改回「Jubo AI Suite」（說明維持 Codex 稿）；新增 combo `.tab_component.is-ai-suite`（只在 767 以下 `display:block`）並套用。共用 class 與元件沒有動。
 - 先發 staging 檢查四個尺寸，再整站發布 production（03:23:33Z），讀回相同。另一個 session 03:16 的 Announce Bar 修正一起保留。
 - 發現首頁與三個解決方案頁的分頁區手機上也空白（同一個原因），列入[待辦](tasks.md)，沒有動。
+
+## 2026-12-16 — 最後一幕照片改為一般淡入
+
+- Terris：「動畫明顯跑版 圖片出現的時候會有問題 改成正常的fade in就好 這部分嚴重有問題 請修正」。
+- 錄影量測 1440×900：進場時球放在 slot（top 300），約 3.2 秒照片才載入，整幕往上 157px（slot top 143、h2 278），球留在原地，落在標題後面，跟 Terris 的截圖一樣。
+- `head.html`：拿掉掃光、淡白遮罩、照片放大與輪流強調；加 `.jubo-ai-hub_person-media{aspect-ratio:1160/1016}`、`.jubo-ai-hub_person-img{height:100%}`、卡片 0.9 秒淡入。
+- Designer：三張照片 Loading 改 eager。head 寫入並逐字讀回（44,398 字元）。
+- 先用 Playwright 在正式頁注入同一份 head 模擬，再發 staging 實測：三種釘住尺寸七幕位移都是 0；照片延後 9 秒也不跳。
+- 沒有發 production：staging 比對發現別人未發布的 `/resources/education`「企業帳號」段落與共用 CSS 新增 39 條規則，03:53Z 仍有人在 Designer 修改。等 Terris 決定。
+

@@ -250,21 +250,13 @@
 [data-hub-hand] .jubo-ai-hub_hand-to{transition:color .6s ease .5s}
 [data-hub-hand][data-current] .jubo-ai-hub_hand-to{color:var(--primary--accent)}
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="answer"] .jubo-ai-hub_trace-text{font-size:clamp(1rem,2.2vh,1.25rem)}
-/* 結尾：回到人。掃光經過時照片從淡白裡浮現，之後輪流強調其中一張 */
-[data-hub-person] .jubo-ai-hub_person-veil{transition:opacity 1.2s ease}
-[data-hub-person][data-hub-wait] .jubo-ai-hub_person-veil{opacity:.82}
-[data-hub-person] .jubo-ai-hub_person-img{transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
-[data-hub-person][data-hub-wait] .jubo-ai-hub_person-img{transform:scale(1.06)}
-[data-hub-person][data-current] .jubo-ai-hub_person-img{transform:scale(1.035)}
-[data-hub-person] .jubo-ai-hub_person-text{transition:opacity .8s ease .2s,transform .9s cubic-bezier(.22,1,.36,1) .2s}
-[data-hub-person][data-hub-wait] .jubo-ai-hub_person-text{opacity:0;transform:translate3d(0,.75rem,0)}
-[data-hub-person] .jubo-ai-hub_person-label{transition:color .6s ease}
-[data-hub-person][data-current] .jubo-ai-hub_person-label{color:var(--primary--accent)}
-[data-hub-mode="pin"] .jubo-ai-hub_sweep{display:block;background-image:linear-gradient(90deg,transparent,var(--neutral--white),transparent);mix-blend-mode:screen;opacity:0}
-@keyframes jah-sweep-a{0%{opacity:0;transform:translate3d(-100%,0,0)}20%,80%{opacity:.75}100%{opacity:0;transform:translate3d(455%,0,0)}}
-@keyframes jah-sweep-b{0%{opacity:0;transform:translate3d(-100%,0,0)}20%,80%{opacity:.75}100%{opacity:0;transform:translate3d(455%,0,0)}}
-[data-hub-run="a"]>.jubo-ai-hub_sweep{animation:jah-sweep-a 1.8s cubic-bezier(.45,0,.25,1) both}
-[data-hub-run="b"]>.jubo-ai-hub_sweep{animation:jah-sweep-b 1.8s cubic-bezier(.45,0,.25,1) both}
+/* 結尾：回到人。三張照片只做一般的淡入，依序出現（Terris 2026-12-16：「動畫明顯跑版 圖片出現的時候會有問題 改成正常的fade in就好」）。
+ * 原本的掃光、淡白遮罩、照片縮放與輪流強調都拿掉；motion.js 仍會設 data-current／data-hub-run，這裡不再給它們樣式。
+ * 照片框先保留照片的比例（1160×1016）：照片晚到時不會把整幕往上推 157px，球也不會跑到標題後面（球的位置是進場時量的）。 */
+.jubo-ai-hub_person-media{aspect-ratio:1160/1016}
+.jubo-ai-hub_person-img{height:100%}
+[data-hub-person]{transition:opacity .9s ease}
+[data-hub-person][data-hub-wait]{opacity:0}
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"]{justify-content:center;grid-row-gap:3vh}
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"] .jubo-ai-hub_slot.is-small{width:12vh;height:12vh}
 [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"] .jubo-ai-hub_scene-head{grid-row-gap:1.5vh}

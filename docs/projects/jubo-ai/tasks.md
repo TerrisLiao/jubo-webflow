@@ -4,6 +4,8 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | **最後一幕照片跑版：改為一般淡入** | Claude | 照片出現時版面不跳、球不跑到標題後面；三張照片只做淡入；staging 檢查；production 發布 | Designer 與頁面程式碼完成、staging 03:49Z 檢查通過；**production 等 Terris**：整站發布會帶上別人在 `/resources/education` 做的「企業帳號」段落（5,000 點優惠、表單），03:53Z 仍有人在改 |
+| P1 | hero 的 Jubo AI 標誌位置 | Terris 決定 | Terris：「然後hero section的 jubo ai logo放到」（訊息沒打完） | 待 Terris 補完要放哪裡 |
 | P0 | 修 Announce Bar 連結（別的 session 的修改，隨這次整站發布上線） | Terris 同意後 Claude／該 session | Announce Bar 元件的連結元素 `20d93577-d073-9a6b-3dd2-f4124623b6e9` 的 link 綁到元件的 Link prop `eb225352-8c8d-92c3-dc2b-c1241175aeb2`（目前寫死舊的客戶見面會網址），再整站發布；讀回首頁跑馬燈連到 `/news/icare-ai-update-webinar-2026-12` | 由另一個 session 處理，2026-12-16T03:16:00Z 整站發布；Claude 03:21 讀回 production 首頁、`/ai/amy` 連到 `/news/icare-ai-update-webinar-2026-12`，`/company`、`/products/day-care`、`/security` 不再輸出 Announce Bar（該 session 的紀錄為準） |
 | P0 | 上線後用手機實機看 `/ai/jubo-ai` | Terris | iPhone Safari 與 Android Chrome：一顆球、網址列收合時內容不跳、比較幕光往下送進卡片、產出幕四道光；一般網路下影格載入時間 | 待 Terris |
 | P2 | 舊頁 `jubo-ai-legacy` 的去留 | Terris | 新版穩定後決定刪除舊頁，或繼續留著當 Draft 備份（回退用） | 待辦；目前是 Draft、不會發布 |
