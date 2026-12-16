@@ -1,12 +1,13 @@
 # 現況
 
-- 文件更新：2026-12-15（Asia/Taipei）。
+- 文件更新：2026-12-16（Asia/Taipei）。
+- **最後一幕**：Draft `/ai/jubo-ai-v2` 使用「把更多時間留給照護」，說明 AI 協助整理紀錄、草擬文書，並更新三個照護場景的卡片文案、照片與替代文字。圖片採白底、自然光與簡潔構圖。來源是 [`sections.html`](../../../custom-code/jubo-ai-hub/sections.html)，驗證見[部署紀錄](deployment.md)。
 - **現行：Jubo AI 頁第五輪（比較幕的光從左到右穿過球心、球心亮起、放慢，再交給 Jubo AI 卡片），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。產出幕維持第四輪（閃光→蓄力→迸發→送給四個人）。決策見 [decisions.md](decisions.md)「第五輪」。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
 - 首頁 hero 測試：Terris 同意「copy a front page and test it there」。日出球已寫入首頁的 Draft 副本 `home-orb-hero-draft`（id `6b2178265aaa149127c2ac96`）的頁面程式碼；正式首頁沒有動，沒有發布。來源 [`custom-code/home-orb-hero/`](../../../custom-code/home-orb-hero/README.md)。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；Jubo AI 頁程式最後一個提交 `0f43560`（該頁 Webflow 頁尾固定在這裡）；首頁球 `880b154`（首頁副本的頁尾固定在這裡）；之後的提交只有文件；未開 PR |
+| Git | 分支 `claude/inspiring-cori-j63698`；Jubo AI 頁的 Webflow 頁尾固定於 `0f43560`，首頁副本的頁尾固定於 `880b154`。最後一幕的文案與照片來源在 `sections.html` |
 | 本機預覽 | Jubo AI 頁：`tools/verify-jubo-ai-hub.js` 六個步驟在本機建置通過（循環接縫 0、每格中位數 16.7 毫秒、沒有超過 50 毫秒的格；比較幕的 Jubo AI 卡片在光穿過球之後出現、穿過球心的兩個裝飾元素在、卡片交接；1920×1080、1366×680、1280×720、1024×768 放得下；平板與手機；減少動態與無 JavaScript），代管建置（jsDelivr `0f43560`＋SRI，即 Draft 上的版本）6／6 通過。另以截圖確認比較幕兩輪：左緣接觸 → 穿過球心亮起 → 右緣 → 送出 → 卡片外框亮起。首頁副本：用 Playwright 載入正式首頁、注入同一份 head 與 footer 模擬（Draft 頁未發布，無法直接開），六種尺寸、減少動態、無 JavaScript 都檢查過 |
 | Webflow Designer | Draft `/ai/jubo-ai-v2`：第五輪只改頁面程式碼：head 37,709 字元、footer 665 字元（jsDelivr `0f43560`＋SRI），兩者以寫入回應和建置檔逐字比對一致；元素、樣式、CMS、Assets 第五輪都沒有動。首頁副本 `home-orb-hero-draft`：head 7,201 字元（首頁原本的 head＋球的樣式）、footer 765 字元（jsDelivr `880b154`＋SRI），逐字讀回一致；頁面仍是 Draft。第四輪三張光影 Assets（`6b217f6c006a046c7ed82db5`、`6b217f6ce3ae8620817c7d51`、`6b217f6ce3ae8620817c7d5f`）兩頁共用；第三輪的三張已不使用、沒有刪。**兩頁的畫布都沒有人目視過** |
 | Webflow CMS | 「AI 功能」10 筆的卡片標題去掉全形逗號（另一筆本來就沒有），讀回一致；**全部仍是 Draft、未發布** |

@@ -1,5 +1,7 @@
 # Jubo AI：照護知識、資料與應用
 
+2026-12-16 更新：Webflow Draft `/ai/jubo-ai-v2` 的最後一幕改為「把更多時間留給照護」，並換上住宿型機構、日照中心與居家服務的三張新照片。詳見[現況](current-state.md)。
+
 狀態：**2026-12-15 Webflow Draft `/ai/jubo-ai-v2` 已改為第二輪（七幕影片段、導覽列全程隱藏、N.Copilot 在 Jubo AI Suite 之前、全頁文案依 [Codex 文案稿](reference/Codex文案稿_2026-12-15.md)、CMS 卡片文案）。結構、樣式、頁面程式碼、SEO 與 CMS 都已寫入並讀回，本機驗收通過，見 [現況](current-state.md)。未 Publish，CMS 項目仍是 Draft。** 同日稍早的沉浸式循環版是這一版的基礎；2026-12-14 的 Hub 已於 2026-12-15 退回並從 Draft 移除。
 
 - 工作分支：v1–v6 在 `claude/jubo-ai-agentic-redesign`（[Draft PR #24](https://github.com/TerrisLiao/jubo-webflow/pull/24)）；v7 在平台指定分支 `claude/confident-ramanujan-fivatw`，以 PR #24 head `e6a6c0e` 為基底接續，未改寫原分支。

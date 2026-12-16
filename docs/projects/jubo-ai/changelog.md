@@ -276,3 +276,8 @@ Terris 回覆「有看到 v3」，確認新 Draft 的首屏與對話框可見。
 - 本機模擬首頁（Playwright 載入正式首頁、注入同一份 head 與 footer）：1440×900、1920×1080、1280×720、1024×768、768×1024、390×844 沒有橫向捲動、影格 96 格播放、卡片送光；減少動態是靜態球；沒有 JavaScript 時照片照常顯示。
 - **沒有做的**：沒有 Publish（staging、production 都沒有）；正式首頁、`home-notes-draft`、共用 class 與元件都沒有動；沒有新增或刪除 Assets。
 
+## 2026-12-16 — 更新最後一幕
+
+- Webflow Draft `/ai/jubo-ai-v2` 更新最後一幕標題、說明和三張卡片文案，並換上簡潔明亮的住宿、日照及居服照片。逐張確認 Asset ID 和替代文字，Draft 未發布。
+- `sections.html` 同步文案與照片，驗收腳本改用新文案。以 Chromium 檢查桌機三欄與手機單欄版面。
+
