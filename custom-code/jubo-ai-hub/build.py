@@ -160,8 +160,16 @@ assert not any('gradient(' in m and 'var(' in m for m in re.findall(media_re, cs
 bound = [f'{sel.strip()}{{{d.strip()}}}' for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(media_re, '', css))
          for d in body.split(';') if 'gradient(' in d and 'var(' in d]
 assert bound and '</style>' in head
-head = head.replace('</style>', '\n/* 帶變數的漸層（由 build.py 從 page.css 產生，勿手改）：Webflow 匯入樣式時會把漸層裡的 var() 換成當下的色碼，這裡用變數再寫一次，發布後的顏色才會跟著變數走。 */\n'
+head = head.replace('</style>', '\n/* 帶變數的漸層（由 build.py 從 page.css 產生）：Webflow 匯入樣式時會把漸層裡的 var() 換成色碼，這裡用變數再寫一次。 */\n'
                     + '\n'.join(bound) + '\n</style>', 1)
+# Webflow caps page custom code at 50,000 characters. The CSS comments in head.html are the documentation and stay in the repo;
+# the page gets the rules only (the first comment, inside <style>, points back to the repo source).
+lead, sep, rest = head.partition('<style id="jubo-ai-hub-head">')
+assert sep, 'head.html: <style id="jubo-ai-hub-head"> missing'
+style, sep2, tail = rest.partition('</style>')
+style = '\n/* 來源與說明：repo custom-code/jubo-ai-hub/head.html（含每條規則的註解）。修改時先改 repo。 */\n' + re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', style, flags=re.S)).strip() + '\n'
+head = lead + sep + style + sep2 + tail
+assert len(head) < 46000, f'head is {len(head)} characters; Webflow allows 50,000 per page custom code field'
 motion = (HERE / 'motion.js').read_text()
 footer = f'<script>\n{motion}</script>'
 # The frame list as its own small script (orb-frames.js). It is generated here from the manifest, committed, and served from jsDelivr next to motion.js,

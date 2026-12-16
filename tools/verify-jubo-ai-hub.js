@@ -328,25 +328,43 @@ async function step(name, fn) {
     assert(!errors.length, `console errors: ${errors.slice(0, 3).join(' | ')}`);
     await context.close();
     const fit = [];
-    for (const [w, h] of [[1920, 1080], [1366, 680], [1280, 720], [1024, 768]]) {
+    // Desktop, then portrait tablets and phones (pinned too since 2026-12-16: one orb, scenes stacked top to bottom; 375×548 is an iPhone SE with Safari's bars showing)
+    for (const [w, h] of [[1920, 1080], [1366, 680], [1280, 720], [1024, 768], [820, 1180], [768, 1024], [430, 740], [390, 844], [390, 664], [375, 548], [360, 640]]) {
       const v = await open(browser, w, h);
-      assert((await st(v.page)).mode === 'pin', `${w}×${h} is not pinned`);
+      const m = await st(v.page);
+      assert(m.mode === 'pin' && (w < 992) === (await v.page.evaluate(() => window.__jahState.phone)), `${w}×${h} is not pinned: ${JSON.stringify(m)}`);
       for (let i = 0; i < SCENES.length; i++) {
         await toScene(v.page, i, 0.5, 2300);
         const g = await stage(v.page);
         assert(g.off <= 4 && !g.hits.length && !g.out.length, `${w}×${h} scene ${SCENES[i][0]}: off ${g.off}px, covers ${g.hits}, outside ${g.out}`);
-        if (i === 0 || i === 2 || i === 3) await shot(v.page, `4-${w}x${h}-${SCENES[i][0]}`);
+        if (w < 992 ? w === 390 && h === 664 || i === 2 : i === 0 || i === 2 || i === 3) await shot(v.page, `4-${w}x${h}-${SCENES[i][0]}`);
       }
       assert(await overflow(v.page) <= 0, `${w}×${h}: horizontal overflow`);
       fit.push(`${w}×${h}`);
       await v.context.close();
     }
-    return { order: info.order, smoothScroll: lenis, fit };
+    // Phone: the two comparison cards share one place, so the light swaps the generic card for Jubo AI; the answer's rays go up and down to the cards above and below the orb
+    const ph = await open(browser, 390, 664);
+    await ph.page.waitForFunction(() => window.__jahState.ready.idle && window.__jahState.ready.answer, null, { timeout: 60000 });
+    await toScene(ph.page, 2, 0.5, 2500);
+    const before = await ph.page.evaluate(() => { const sc = document.querySelector('[data-hub-scene="compare"]');
+      return { revealed: sc.hasAttribute('data-hub-revealed'), generic: +getComputedStyle(sc.querySelector('.jubo-ai-hub_side.is-left')).opacity, jubo: +getComputedStyle(sc.querySelector('[data-hub-reveal]')).opacity }; });
+    await ph.page.waitForTimeout(5200);
+    const after = await ph.page.evaluate(() => { const sc = document.querySelector('[data-hub-scene="compare"]');
+      return { revealed: sc.hasAttribute('data-hub-revealed'), generic: +getComputedStyle(sc.querySelector('.jubo-ai-hub_side.is-left')).opacity, jubo: +getComputedStyle(sc.querySelector('[data-hub-reveal]')).opacity }; });
+    assert(!before.revealed && before.generic > 0.99 && before.jubo < 0.01 && after.revealed && after.generic < 0.01 && after.jubo > 0.99, `phone comparison swap: ${JSON.stringify({ before, after })}`);
+    await toScene(ph.page, 5, 0.5, 4500);
+    const rays = await ph.page.evaluate(() => [...document.querySelectorAll('[data-hub-scene="answer"] .jah-ray')].map(r => +(/rotate\(([-\d.]+)rad\)/.exec(r.style.transform) || [0, 0])[1]));
+    assert(rays.length === 4 && rays.every(a => Math.abs(Math.sin(a)) > 0.4), `phone answer rays should point up and down at the cards: ${rays}`);
+    await shot(ph.page, '4-390x664-answer-rays');
+    assert(!ph.errors.length, `phone console errors: ${ph.errors.slice(0, 3).join(' | ')}`);
+    await ph.context.close();
+    return { order: info.order, smoothScroll: lenis, fit, phoneSwap: after, phoneRays: rays.map(a => +(a * 180 / Math.PI).toFixed(0)) };
   });
 
-  if (STEPS.includes('5')) await step('5 tablet and phones: normal scroll, each scene plays its own loop and its text once', async () => {
+  if (STEPS.includes('5')) await step('5 landscape phones and short windows: normal scroll, each scene plays its own loop and its text once', async () => {
     const out = [];
-    for (const [w, h] of [[820, 1180], [390, 844], [360, 640]]) {
+    for (const [w, h] of [[844, 390], [667, 375], [960, 600]]) {
       const { page, context, errors } = await open(browser, w, h);
       const s = await st(page);
       assert(s.mode === 'flow' && s.nav === 'hide', `${w}×${h}: ${JSON.stringify(s)}`);
@@ -361,7 +379,7 @@ async function step(name, fn) {
         // reading and thinking pause on every card name now (slower on request), so wait for their typing to finish
         if (name === 'data' || name === 'think') await page.waitForFunction(n => { const t = document.querySelector(`[data-hub-scene="${n}"] [data-hub-type]`);
           return !t || +getComputedStyle(t).getPropertyValue('--typed') >= t.querySelectorAll('span').length; }, name, { timeout: 20000 }).catch(() => {});
-        if (w === 390 || name === 'hero') await shot(page, `5-${w}-${name}`);
+        if (w === 844 || name === 'hero') await shot(page, `5-${w}-${name}`);
       }
       const end = await page.evaluate(() => ({
         hidden: [...[...document.querySelectorAll('[data-hub-type] span, [data-hub-words] span, [data-hub-row], [data-hub-pop] > *')].filter(e => +getComputedStyle(e).opacity < 0.99),

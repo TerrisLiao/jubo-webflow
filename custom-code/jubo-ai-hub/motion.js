@@ -1,8 +1,9 @@
 /*! Jubo AI 頁（沉浸式影片敘事版）動態。來源：repo custom-code/jubo-ai-hub/motion.js（修改時先改 repo，再更新 Webflow 頁尾的 commit 與 integrity）。
  * 泡泡球是預先算好的循環影格（Blender，見 custom-code/brand/jubo-ai/blender/）：四個狀態各一段 4 秒的無縫循環，四段同相位，
  * 另有一段只播一次的「迸發」。畫在 2D canvas 上，一律照時間播放，不跟著捲動走：
- *   桌機（data-hub-mode="pin"）：整段釘住，捲動只決定「現在是哪一幕」。換幕時球滑到新位置、溶接到那一幕的循環，文字照時間出場。
- *   其餘（"flow"）：一般捲動的版面，每個場景的球在看得到時播放自己的循環，文字在捲到時出場一次；減少動態時只有靜態圖、文字直接顯示。
+ *   桌機與直向的手機、平板（data-hub-mode="pin"）：整段釘住，捲動只決定「現在是哪一幕」。換幕時球滑到新位置、溶接到那一幕的循環，文字照時間出場。
+ *     手機與桌機是同一套時間表，只有版面不同（head.html 寬 ≤991 的區塊）：每一幕上下排、只有一顆球。
+ *   其餘（"flow"：橫向的手機、矮的視窗、減少動態）：一般捲動的版面，每個場景的球在看得到時播放自己的循環，文字在捲到時出場一次；減少動態時只有靜態圖、文字直接顯示。
  * 不載入任何函式庫、不碰 Lenis 與 Slater：只讀區段位置決定哪一幕，只在看得到時才跑 requestAnimationFrame。
  * 沒有 JS 或影格載入失敗時，頁面是完整的靜態版面（每個場景一張靜態的球、全部文字）。
  * 狀態集中在下方的 state；DOM 只透過 data-hub-* 屬性、少數 CSS 變數與 inline transform 反映狀態。 */
@@ -15,6 +16,8 @@
 
   var mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mqPin = window.matchMedia('(min-width: 992px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
+  // 直向的手機、平板也釘住（Terris 2026-12-16：手機也要像電腦版那樣只有一顆球）；橫向的手機太矮，維持一般捲動
+  var mqPhone = window.matchMedia('(max-width: 991px) and (min-height: 480px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)');
 
   function $(s, el) { return (el || doc).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
@@ -31,7 +34,8 @@
   }
 
   var state = {
-    mode: 'flow',                 // 'pin'（桌機釘住）或 'flow'（一般捲動）
+    mode: 'flow',                 // 'pin'（釘住）或 'flow'（一般捲動）
+    phone: false,                 // 釘住、而且是手機的直向版面（寬 ≤991）
     reduced: mqReduced.matches,
     idx: -1,                      // 釘住時目前是第幾幕
     scene: '',                    // 目前的場景名稱
@@ -198,7 +202,7 @@
     // 比較（head.html 的光束；第五輪）：1.5 秒光射向球、2.5 秒光頭碰到左緣（同一刻左緣亮起、球脹大）→ 光從左到右穿過球心、球心亮起 →
     // 3.36 秒到右緣、右緣亮起 → 3.4 秒從右邊送出、4.34 秒抵達，Jubo AI 卡片同時彈出（之後每一輪卡片外框亮起）；每 7.5 秒一輪
     if (sc.name === 'compare') {
-      sc.run = { el: sc.beams, first: 1.5, every: 7.5 }; sc.orbAt = [[2.5, 'read'], [6.6, 'idle']]; sc.revealAt = 4.35;
+      sc.run = { el: sc.beams, first: 1.5, every: 7.5 }; sc.orbAt = [[2.5, 'read'], [6.6, 'idle']]; sc.revealAt = 4.35;   // 手機另外延後（retime）
       if (sc.slot) ['jah-pass', 'jah-core'].forEach(function (c) { var d = doc.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); sc.slot.appendChild(d); });
     }
     if (sc.hands.length) sc.run = { el: sc.beams, first: 0.3, every: 2.6 };   // 一般捲動（手機、平板）：輪流強調一張卡
@@ -267,6 +271,16 @@
     });
   });
 
+  // 比較：手機上兩張卡疊在同一個位置，光把「自行使用 AI 工具」換成 Jubo AI，所以第一張卡多留 d 秒讓人看完再換
+  function retime(sc, d) {
+    if (!sc.revealAt) return;
+    var half = sc.rows.length / 2;
+    sc.run.first = 1.5 + d; sc.orbAt = [[2.5 + d, 'read'], [6.6 + d, 'idle']]; sc.revealAt = 4.35 + d;
+    sc.rows.forEach(function (r, j) { if (j >= half) r.at = sc.revealAt + 0.35 + (j - half) * 0.2; });
+    sc.popAt = sc.revealAt + 0.35 + half * 0.2 + 0.45;
+  }
+  var PHONE_HOLD = 1.2;
+
   function setSteps(sc, k) {
     if (k === sc.step) return;
     sc.step = k;
@@ -300,11 +314,12 @@
     sc.el.setAttribute('data-hub-pulse', ab);      // 產出：四張卡同時收到；比較：Jubo AI 卡片外框亮起
     if (sc.rays && pin) pin.replay = performance.now() + REPLAY_AT;
   }
-  function aim(sc) {                             // 四道光：從球緣（RIM）指向每張卡朝向球的那一邊的中點
+  function aim(sc) {                             // 四道光：從球緣（RIM）指向每張卡朝向球的那一邊的中點（桌機卡片在左右兩側；手機在上下）
     var b = sc.beams.getBoundingClientRect(), s = sc.slot.getBoundingClientRect();
     var cx = s.left + s.width / 2, cy = s.top + s.height / 2, R = s.width / 2 * RIM;
     sc.rays.forEach(function (ray, i) {
-      var h = sc.hands[i].getBoundingClientRect(), tx = h.left > cx ? h.left : h.right, ty = h.top + h.height / 2;
+      var h = sc.hands[i].getBoundingClientRect();
+      var tx = state.phone ? h.left + h.width / 2 : h.left > cx ? h.left : h.right, ty = state.phone ? (h.top > cy ? h.top : h.bottom) : h.top + h.height / 2;
       var dx = tx - cx, dy = ty - cy, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx);
       ray.style.left = (cx - b.left + R * Math.cos(a)).toFixed(1) + 'px';
       ray.style.top = (cy - b.top + R * Math.sin(a)).toFixed(1) + 'px';
@@ -315,7 +330,7 @@
   }
   function settleParts(sc, wait) {               // 比較的 Jubo AI 卡、交給人員確認、照片：wait 是進場前，否則直接顯示
     setVerb(sc, -1); setRun(sc, -1); sc.orbK = 0; sc.lit = -2;
-    if (sc.reveal) flag(sc.reveal, 'data-hub-wait', wait);
+    if (sc.reveal) { flag(sc.reveal, 'data-hub-wait', wait); flag(sc.el, 'data-hub-revealed', !wait); }   // 手機：卡片換成 Jubo AI 之後，第一張卡淡出
     sc.hands.concat(sc.persons).forEach(function (el) { flag(el, 'data-hub-wait', wait); el.removeAttribute('data-current'); });
   }
   // 進場前的樣子：文字還沒出現、標籤還沒跳出來、數字從 00 開始
@@ -365,7 +380,7 @@
     }
     if (sc.verbs) setVerb(sc, sc.trace && sc.trace.hasAttribute('data-hub-thinking') ? Math.floor(Math.max(0, e) / VERB) % sc.verbs.length : -1);
     // 比較：Jubo AI 的卡片在光束穿過球之後彈出；球在光束進來時換成「讀取」，卡片出現後回到待機
-    if (sc.reveal && e >= sc.revealAt && sc.reveal.hasAttribute('data-hub-wait')) sc.reveal.removeAttribute('data-hub-wait');
+    if (sc.reveal && e >= sc.revealAt && sc.reveal.hasAttribute('data-hub-wait')) { sc.reveal.removeAttribute('data-hub-wait'); sc.el.setAttribute('data-hub-revealed', ''); }
     if (sc.orbAt && pin && state.mode === 'pin' && sc.orbK < sc.orbAt.length && e >= sc.orbAt[sc.orbK][0]) { pin.target = sc.orbAt[sc.orbK][1]; want(pin.target, true); sc.orbK++; }
     // 交給人員確認：星芒迸發後四張卡依序彈出，之後光束輪流送往其中一張
     for (i = 0; i < sc.hands.length; i++) { var h = sc.hands[HAND_ORDER[i]]; if (h && e >= sc.handAt + i * 0.25 && h.hasAttribute('data-hub-wait')) h.removeAttribute('data-hub-wait'); }
@@ -396,13 +411,18 @@
   /* ------------------------------------------------------------------ *
    * 版面模式、導覽列高度、每個場景裡球的位置
    * ------------------------------------------------------------------ */
-  var pin = null, vw = 0, vh = 0;
+  var pin = null, vw = 0, vh = 0, hw = 0, hh = 0;
   function measure() {
     html.style.setProperty('--jah-nav', (nav ? nav.offsetHeight : 0) + 'px');
-    state.mode = mqPin.matches ? 'pin' : 'flow';
+    state.mode = mqPin.matches || mqPhone.matches ? 'pin' : 'flow';
+    state.phone = state.mode === 'pin' && !mqPin.matches;
     state.reduced = mqReduced.matches;
     html.setAttribute('data-hub-mode', state.mode);
-    vw = window.innerWidth; vh = window.innerHeight;
+    // 舞台高度用量的：手機瀏覽器的網址列收起、展開時 innerHeight 會變，但舞台與球的畫布是 100vh（網址列收起時的高度），不會變
+    vw = window.innerWidth; vh = (state.mode === 'pin' && stage.offsetHeight) || window.innerHeight;
+    // 球的畫布：桌機是 133vh × 100vh，手機縮成看得到高度的 70%（head.html），放大倍率接近 1，合成層小很多；位置一律用量到的大小算
+    hh = (host && host.offsetHeight) || vh; hw = (host && host.offsetWidth) || hh * 4 / 3;
+    scenes.forEach(function (sc) { retime(sc, state.phone ? PHONE_HOLD : 0); });
     if (state.mode !== 'pin') return;
     html.setAttribute('data-hub-measure', '');          // 量位置時先拿掉場景進出場的位移
     var s = stage.getBoundingClientRect();
@@ -421,9 +441,12 @@
   }
   function place(sc, glide) {                    // 球移到這一幕的位置；換幕時用 CSS transition 滑過去
     if (!host || !sc || !sc.o) return;
-    var hostW = vh * 4 / 3, scale = sc.o.d / (2 * BUBBLE.r * vh);
+    var scale = sc.o.d / (2 * BUBBLE.r * hh);
+    var t = 'translate3d(' + (sc.o.x - scale * hw / 2).toFixed(1) + 'px,' + (sc.o.y - scale * hh * BUBBLE.cy).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+    if (!glide && host._t === t) return;           // 手機捲動時網址列收放會觸發 resize：位置沒變就不動，正在滑動的球不會被打斷
+    host._t = t;
     flag(host, 'data-hub-glide', !!glide);
-    host.style.transform = 'translate3d(' + (sc.o.x - scale * hostW / 2).toFixed(1) + 'px,' + (sc.o.y - scale * vh * BUBBLE.cy).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+    host.style.transform = t;
   }
   function progress() {
     var r = film.getBoundingClientRect(), span = r.height - vh;
@@ -527,7 +550,7 @@
       } else place(scenes[state.idx], false);
     } else {
       state.idx = -1; stage.removeAttribute('data-hub-at'); html.removeAttribute('data-hub-film');
-      if (host) { host.style.transform = ''; host.removeAttribute('data-hub-glide'); }
+      if (host) { host.style.transform = ''; host._t = ''; host.removeAttribute('data-hub-glide'); }
       if (state.reduced || !('IntersectionObserver' in window)) scenes.forEach(function (sc) { rest(sc); if (sc.slot) sc.slot.removeAttribute('data-hub-live'); });
       else { scenes.forEach(function (sc) { sc.on = false; sc.el.removeAttribute('data-on'); if (sc.seen) rest(sc); else arm(sc); sc.step = -2; setSteps(sc, -1); }); setupFlow(); }
     }
@@ -651,7 +674,7 @@
   }
   var resizeT = 0;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(layout, 150); });
-  onChange(mqReduced, layout); onChange(mqPin, layout);
+  onChange(mqReduced, layout); onChange(mqPin, layout); onChange(mqPhone, layout);
   doc.addEventListener('visibilitychange', function () { if (!doc.hidden) kick(); });
   function settle() { if (state.mode === 'pin') { measure(); place(scenes[state.idx], false); } }
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(settle);

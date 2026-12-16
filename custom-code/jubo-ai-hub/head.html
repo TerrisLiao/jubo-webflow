@@ -286,6 +286,113 @@
 [data-hub-thinking] .jubo-ai-hub_trace-label>div[data-hub-verb="a"]:last-child{animation:jah-shimmer 1.8s linear infinite,jah-verb-a .5s cubic-bezier(.22,1,.36,1) both}
 [data-hub-thinking] .jubo-ai-hub_trace-label>div[data-hub-verb="b"]:last-child{animation:jah-shimmer 1.8s linear infinite,jah-verb-b .5s cubic-bezier(.22,1,.36,1) both}
 
+/* ---------- 手機、平板直向也釘住（Terris 2026-12-16：手機也要像電腦版那樣只有一顆球）。motion.js 在寬 ≤991、直向、高 ≥480 時也設 data-hub-mode="pin"。
+   時間表與桌機相同，這裡只換版面：每一幕由上往下排，一顆球在中間。
+   --jah-h＝網址列展開時看得到的高度（100svh；不支援時退回 100vh）。舞台仍是 100vh（網址列收起時的高度），內容排在上面 --jah-h 的範圍裡，
+   網址列收放時版面不跳；底下多出來的只是天空。--jah-slot 是這一幕球的大小。
+   場景本身是 size container：比較矮的手機（內容區 <600px）收起次要的說明文字（視覺隱藏，仍留在無障礙樹裡）；不支援 container query 的瀏覽器維持精簡版面。 ---------- */
+@media (max-width:991px){
+ [data-hub-mode="pin"] .jubo-ai-hub_stage{--jah-h:100vh;--jah-px:var(--tablet-spacer--regular)}
+ [data-hub-mode="pin"] .jubo-ai-hub_orb{width:calc(var(--jah-h) * .9333);height:calc(var(--jah-h) * .7)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene{container-type:size;justify-content:center;grid-row-gap:calc(var(--jah-h) * .028);padding:calc(var(--jah-h) * .035) var(--jah-px) calc(100vh - var(--jah-h) + var(--jah-h) * .035)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="hero"]{grid-row-gap:calc(var(--jah-h) * .05);padding-top:calc(var(--jah-nav,0px) + var(--jah-h) * .02)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="hero"] .jubo-ai-hub_scene-head{grid-row-gap:calc(var(--jah-h) * .025)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="statement"]{grid-row-gap:calc(var(--jah-h) * .035)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"]{grid-row-gap:calc(var(--jah-h) * .03)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene-head{grid-row-gap:calc(var(--jah-h) * .016)}
+ [data-hub-mode="pin"] .jubo-ai-hub_title{font-size:clamp(2.25rem,min(10.5vw,calc(var(--jah-h) * .062)),3.75rem)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene-title{font-size:clamp(1.375rem,min(7vw,calc(var(--jah-h) * .044)),2.5rem)}
+ [data-hub-mode="pin"] .jubo-ai-hub_lede{max-width:34rem;font-size:clamp(.875rem,min(3.9vw,calc(var(--jah-h) * .023)),1.0625rem);line-height:1.55}
+ [data-hub-mode="pin"] .jubo-ai-hub_statement{font-size:clamp(1.375rem,min(6.4vw,calc(var(--jah-h) * .04)),2.25rem)}
+ [data-hub-mode="pin"] .jubo-ai-hub_chip.is-large{padding:.4em 1.05em;font-size:clamp(.9375rem,min(4.2vw,calc(var(--jah-h) * .025)),1.25rem)}
+ [data-hub-mode="pin"] .jubo-ai-hub_chips.is-large{grid-column-gap:.5rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene] .jubo-ai-hub_slot,
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="people"] .jubo-ai-hub_slot.is-small{width:var(--jah-slot);height:var(--jah-slot)}
+ [data-hub-mode="pin"] [data-hub-scene="hero"]{--jah-slot:min(68vw,calc(var(--jah-h) * .4))}
+ [data-hub-mode="pin"] [data-hub-scene="statement"]{--jah-slot:min(26vw,calc(var(--jah-h) * .15))}
+ [data-hub-mode="pin"] [data-hub-scene="compare"],[data-hub-mode="pin"] [data-hub-scene="answer"]{--jah-slot:min(30vw,calc(var(--jah-h) * .16))}
+ [data-hub-mode="pin"] [data-hub-scene="data"],[data-hub-mode="pin"] [data-hub-scene="think"]{--jah-slot:min(32vw,calc(var(--jah-h) * .19))}
+ [data-hub-mode="pin"] [data-hub-scene="people"]{--jah-slot:min(18vw,calc(var(--jah-h) * .1))}
+ [data-hub-mode="pin"] .jubo-ai-hub_foot{display:none}
+ [data-hub-mode="pin"] .jubo-ai-hub_foot.is-open{display:flex}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene-mid{--jah-gap:calc(var(--jah-h) * .024);flex:none;grid-column-gap:var(--mobile-spacer--regular);grid-row-gap:var(--jah-gap);width:100%;max-width:30rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_side,[data-hub-mode="pin"] .jubo-ai-hub_side.is-left{align-items:stretch;width:100%;text-align:left}
+ [data-hub-mode="pin"] .jubo-ai-hub_trace{align-items:flex-start;max-width:none;text-align:left}
+ [data-hub-mode="pin"] .jubo-ai-hub_trace-text{font-size:clamp(.875rem,min(3.9vw,calc(var(--jah-h) * .023)),1.0625rem);line-height:1.6}
+ [data-hub-mode="pin"] .jubo-ai-hub_trace-label{font-size:.75rem}
+ /* 玻璃卡：讀取、思考都疊成一張（桌機的 stack），手機縮小字級與內距 */
+ [data-hub-mode="pin"] .jubo-ai-hub_cards{max-width:none}
+ [data-hub-mode="pin"] .jubo-ai-hub_card{grid-row-gap:.25rem;padding:var(--mobile-spacer--regular) 1.125rem;border-radius:1.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_card-top{margin-bottom:0}
+ [data-hub-mode="pin"] .jubo-ai-hub_card-icon{width:2.25rem;height:2.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_card .text-size-large{font-size:1.125rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_card-title{font-size:1.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_card-lead{font-size:.9375rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_card-text{font-size:.875rem;line-height:1.55}
+ /* 讀取：球在左、數字與逐字打出的資料在右，下面一張資料卡 */
+ [data-hub-mode="pin"] [data-hub-scene="data"] .jubo-ai-hub_scene-mid,[data-hub-mode="pin"] [data-hub-scene="think"] .jubo-ai-hub_scene-mid{grid-template-columns:var(--jah-slot) minmax(0,1fr);grid-template-areas:"orb info" "card card";align-items:center;justify-items:stretch}
+ [data-hub-mode="pin"] [data-hub-scene="data"] .jubo-ai-hub_center,[data-hub-mode="pin"] [data-hub-scene="think"] .jubo-ai-hub_center{grid-area:orb}
+ [data-hub-mode="pin"] [data-hub-scene="data"] .jubo-ai-hub_side.is-left,[data-hub-mode="pin"] [data-hub-scene="think"] .jubo-ai-hub_side:not(.is-left){grid-area:info;grid-row-gap:.5rem}
+ [data-hub-mode="pin"] [data-hub-scene="data"] .jubo-ai-hub_side:not(.is-left),[data-hub-mode="pin"] [data-hub-scene="think"] .jubo-ai-hub_side.is-left{grid-area:card}
+ [data-hub-mode="pin"] .jubo-ai-hub_counter{justify-content:flex-start;max-width:none}
+ [data-hub-mode="pin"] .jubo-ai-hub_counter-num{font-size:clamp(2.75rem,min(13vw,calc(var(--jah-h) * .08)),4.5rem)}
+ [data-hub-mode="pin"] .jubo-ai-hub_counter-unit{font-size:1.375rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_counter-label{max-width:none;font-size:.875rem;text-align:left}
+ /* 比較：球在上，兩張卡疊在下面同一個位置；光從畫面左邊射進球、到球心亮起，再往下送進卡片，把「自行使用 AI 工具」換成 Jubo AI */
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_scene-mid{grid-template-columns:minmax(0,1fr);grid-template-areas:"orb" "card";justify-items:center}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_center{grid-area:orb}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_side{grid-area:card;align-self:start}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_side.is-left{transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+ [data-hub-mode="pin"] [data-hub-scene="compare"][data-hub-revealed] .jubo-ai-hub_side.is-left{opacity:0;transform:translate3d(0,.75rem,0) scale(.96)}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] [data-hub-reveal]{transform-origin:50% 0}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] [data-hub-reveal][data-hub-wait]{transform:translate3d(0,-.75rem,0) scale(.94)}
+ [data-hub-mode="pin"] .jubo-ai-hub_versus{max-width:none;padding:.875rem 1.125rem .5rem;border-radius:1.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_versus-title{margin-bottom:.25rem;font-size:.8125rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_logo.is-card{margin-bottom:.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_logo-mark.is-card{width:2.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_logo-word.is-card{font-size:1.125rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_versus-row{display:grid;grid-template-columns:4.25rem minmax(0,1fr);align-items:baseline;grid-column-gap:.625rem;padding-top:.5rem;padding-bottom:.5rem;font-size:clamp(.8125rem,3.6vw,1rem);line-height:1.45}
+ [data-hub-mode="pin"] .jubo-ai-hub_versus-key{margin-bottom:0;font-size:.75rem}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_chips .jubo-ai-hub_chip{padding:4px .75rem;font-size:.8125rem}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_beam{width:calc((100vw - var(--jah-slot)) / 2);--jah-run:calc((100vw - var(--jah-slot)) / 2)}
+ [data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_beam.is-out{top:calc(50% + var(--jah-slot) * .51);left:50%;right:auto;width:calc(var(--jah-gap) + .75rem);--jah-run:calc(var(--jah-gap) + .75rem);transform:rotate(90deg);transform-origin:0 50%}
+ [data-hub-mode="pin"] .jah-pass{--jah-run:calc(var(--jah-slot) * 1.02);--jah-stop:calc(var(--jah-slot) * -.51)}
+ [data-hub-scene="compare"] [data-hub-run="a"]>.jubo-ai-hub_slot::before{animation-name:jah-catch-d-a}
+ [data-hub-scene="compare"] [data-hub-run="b"]>.jubo-ai-hub_slot::before{animation-name:jah-catch-d-b}
+ [data-hub-run="a"] .jah-pass::after{animation-name:jah-pass-c-a}
+ [data-hub-run="b"] .jah-pass::after{animation-name:jah-pass-c-b}
+ /* 產出：左邊兩張卡排成一列在球上面、右邊兩張在球下面；四道光由 motion.js 指向卡片朝球那一邊的中點 */
+ [data-hub-mode="pin"] [data-hub-scene="answer"] .jubo-ai-hub_scene-mid{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ [data-hub-mode="pin"] [data-hub-scene="answer"] .jubo-ai-hub_center{order:0;justify-self:center}
+ [data-hub-mode="pin"] .jubo-ai-hub_hands{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column-gap:var(--mobile-spacer--xsmall);max-width:none}
+ [data-hub-mode="pin"] .jubo-ai-hub_hand{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av label" "av to" "text text";align-content:start;grid-column-gap:.5rem;padding:.625rem .75rem;border-radius:1rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_hand-body{display:contents}
+ [data-hub-mode="pin"] .jubo-ai-hub_hand-avatar{grid-area:av;align-self:center;width:2.25rem;height:2.25rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_hand-label{grid-area:label;font-size:.8125rem;line-height:1.35}
+ [data-hub-mode="pin"] .jubo-ai-hub_hand-to{grid-area:to;font-size:.75rem;line-height:1.35;text-wrap:balance}
+ [data-hub-mode="pin"] .jubo-ai-hub_hand-text{grid-area:text;margin-top:.375rem;font-size:.8125rem;line-height:1.45}
+ [data-hub-mode="pin"] .jubo-ai-hub_side.is-left [data-hub-hand][data-hub-wait]{transform:translate3d(0,1.25rem,0) scale(.9)}
+ [data-hub-mode="pin"] .jubo-ai-hub_side:not(.is-left) [data-hub-hand][data-hub-wait]{transform:translate3d(0,-1.25rem,0) scale(.9)}
+ [data-hub-mode="pin"] .jubo-ai-hub_scene[data-hub-scene="answer"] .jubo-ai-hub_trace-text{font-size:clamp(.8125rem,min(3.6vw,calc(var(--jah-h) * .021)),1rem)}
+ [data-hub-mode="pin"] .jubo-ai-hub_trace.is-center{align-items:center;text-align:center}
+ /* 結尾：三張照片排成一列 */
+ [data-hub-mode="pin"] .jubo-ai-hub_people{grid-template-columns:repeat(3,minmax(0,1fr));grid-column-gap:var(--mobile-spacer--xsmall);max-width:40rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_person{flex-direction:column;align-items:stretch;grid-row-gap:.5rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_person-media{width:auto;border-radius:var(--mobile-spacer--regular)}
+ [data-hub-mode="pin"] .jubo-ai-hub_person-label{font-size:.75rem}
+ [data-hub-mode="pin"] .jubo-ai-hub_person-line{font-size:clamp(.8125rem,min(3.5vw,calc(var(--jah-h) * .021)),1.0625rem);line-height:1.45}
+}
+@supports (height:100svh){@media (max-width:991px){[data-hub-mode="pin"] .jubo-ai-hub_stage{--jah-h:100svh}}}
+/* 比較矮的手機：說明文字視覺隱藏（仍留在無障礙樹裡），版面才放得下 */
+@container (max-height:560px){
+ [data-hub-mode="pin"] .jubo-ai-hub_hand-text,[data-hub-mode="pin"] [data-hub-scene="compare"] .jubo-ai-hub_chips{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* 手機的比較：光到球心就停（--jah-stop），球心亮起後由下緣亮起、往下送出 */
+@keyframes jah-pass-c-a{0%,31%{opacity:0;transform:translate3d(calc(-1 * var(--jah-run)),-50%,0) scaleX(.6);animation-timing-function:cubic-bezier(.45,.05,.4,1)}35%{opacity:.95}46%{opacity:.95;transform:translate3d(var(--jah-stop),-50%,0) scaleX(1)}54%,100%{opacity:0;transform:translate3d(var(--jah-stop),-50%,0) scaleX(.3)}}
+@keyframes jah-pass-c-b{0%,31%{opacity:0;transform:translate3d(calc(-1 * var(--jah-run)),-50%,0) scaleX(.6);animation-timing-function:cubic-bezier(.45,.05,.4,1)}35%{opacity:.95}46%{opacity:.95;transform:translate3d(var(--jah-stop),-50%,0) scaleX(1)}54%,100%{opacity:0;transform:translate3d(var(--jah-stop),-50%,0) scaleX(.3)}}
+@keyframes jah-catch-d-a{0%,52%{opacity:0;transform:rotate(-90deg) scale(.99)}56%{opacity:1;transform:rotate(-90deg) scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}61%{opacity:1;transform:rotate(-90deg) scale(1.05)}84%,100%{opacity:0;transform:rotate(-90deg) scale(1.01)}}
+@keyframes jah-catch-d-b{0%,52%{opacity:0;transform:rotate(-90deg) scale(.99)}56%{opacity:1;transform:rotate(-90deg) scale(1.02);animation-timing-function:cubic-bezier(.2,.7,.3,1)}61%{opacity:1;transform:rotate(-90deg) scale(1.05)}84%,100%{opacity:0;transform:rotate(-90deg) scale(1.01)}}
+
 /* ---------- 產品目錄（目前不在頁面上，等 CMS 內容補齊再放回；規則先留著）。沒有 JS：每個產品的說明直接排在名稱下方。有 JS（data-hub-enhanced）：桌機左側清單＋右側說明；平板以下點一下展開。 ---------- */
 @media (min-width:992px){
  [data-hub-enhanced] .jubo-ai-hub_explorer-body{grid-template-columns:22rem 1fr}
