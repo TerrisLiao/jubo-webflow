@@ -4,6 +4,9 @@
 
 | 優先級 | 工作 | 負責 | 驗收條件 | 狀態／證據 |
 |---|---|---|---|---|
+| P0 | **影片段一次捲動換一幕** | Claude | 滾輪一格、觸控板一滑、手指一滑、方向鍵都只換一幕；慣性不會多換；最後一幕往下到 N.Copilot、從下面回來停在最後一幕；一般捲動版面不受影響；staging 檢查；production 發布 | staging 完成 2026-12-16T07:09:54Z（實測見[部署紀錄](deployment.md)）；**production 等 Terris 決定**（見下一列） |
+| P0 | 決定：staging 上 `/resources/education` 企業帳號段落被拿掉，可以一起上線嗎 | Terris（問負責 `/resources/education` 的人） | production 上的企業帳號段落（04:35 上線）在 staging 不見了；整站發布會讓正式頁也拿掉。確認是有意拿掉，或先放回來 | 待 Terris |
+| P1 | 用真的觸控板與 iPhone 試一次捲動換一幕 | Terris | Mac 觸控板一滑只換一幕、Windows 滑鼠滾輪一格一幕；iPhone Safari 手指一滑一幕、從下面甩回來停在最後一幕（測試用的是 Chromium 模擬，iOS 的慣性捲動無法在這裡驗證） | staging 可先試：`jubo-health.webflow.io/ai/jubo-ai` |
 | P0 | **最後一幕照片跑版：改為一般淡入** | Claude | 照片出現時版面不跳、球不跑到標題後面；三張照片只做淡入；staging 檢查；production 發布 | 完成 2026-12-16：staging 03:49Z 檢查後，Terris「go publish」，04:35:13Z 整站發布（一起上線 `/resources/education` 企業帳號段落）；production 讀回通過 |
 | P1 | hero 的 Jubo AI 標誌放大 | Claude | Terris：「然後hero section的 jubo ai logo放到」→ 補充「logo 放大」。等比例放大、不變形；四個斷點放得下；staging 檢查；production 發布 | 完成 2026-12-16：staging 04:16Z 檢查，04:35:13Z 整站發布 |
 | P0 | 修 Announce Bar 連結（別的 session 的修改，隨這次整站發布上線） | Terris 同意後 Claude／該 session | Announce Bar 元件的連結元素 `20d93577-d073-9a6b-3dd2-f4124623b6e9` 的 link 綁到元件的 Link prop `eb225352-8c8d-92c3-dc2b-c1241175aeb2`（目前寫死舊的客戶見面會網址），再整站發布；讀回首頁跑馬燈連到 `/news/icare-ai-update-webinar-2026-12` | 由另一個 session 處理，2026-12-16T03:16:00Z 整站發布；Claude 03:21 讀回 production 首頁、`/ai/amy` 連到 `/news/icare-ai-update-webinar-2026-12`，`/company`、`/products/day-care`、`/security` 不再輸出 Announce Bar（該 session 的紀錄為準） |
