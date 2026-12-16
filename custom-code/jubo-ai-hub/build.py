@@ -167,7 +167,7 @@ head = head.replace('</style>', '\n/* 帶變數的漸層（由 build.py 從 page
 lead, sep, rest = head.partition('<style id="jubo-ai-hub-head">')
 assert sep, 'head.html: <style id="jubo-ai-hub-head"> missing'
 style, sep2, tail = rest.partition('</style>')
-style = '\n/* 來源與說明：repo custom-code/jubo-ai-hub/head.html（含每條規則的註解）。修改時先改 repo。 */\n' + re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', style, flags=re.S)).strip() + '\n'
+style = '\n/* 來源與說明：repo custom-code/jubo-ai-hub/head.html（含每條規則的註解）。修改時先改 repo。 */\n' + re.sub(r'[ \t]+\n', '\n', re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', style, flags=re.S))).strip() + '\n'
 head = lead + sep + style + sep2 + tail
 assert len(head) < 46000, f'head is {len(head)} characters; Webflow allows 50,000 per page custom code field'
 motion = (HERE / 'motion.js').read_text()

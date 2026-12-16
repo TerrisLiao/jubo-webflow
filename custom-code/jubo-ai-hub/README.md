@@ -274,6 +274,11 @@ node tools/verify-jubo-ai-hub.js <輸出資料夾>/preview.html <截圖資料夾
 - Designer 畫布與 Webflow 的 IX3 還沒有人實際看過；Publish 到 staging 前先在 Designer 預覽走一遍。
 - 影格在真實網路上的載入時間還沒量過；四段循環共約 430 個小檔案，上線前要在 staging 用一般網路與手機實測，並看 Safari 的流暢度。
 - 「Jubo AI」字標是暫代的文字，要換成原稿。
+- 取代正式 `/ai/jubo-ai` 時：不要用 `-v2` 上線。舊頁改名（保持 Draft 或 noindex），新頁 slug 改為 `jubo-ai`，站內連結（首頁、`/ai/amy`、導覽列、頁尾）就會指向新頁。
+- 正式頁有 `SoftwareApplication` JSON-LD，新頁沒有；上線前要帶過來並更新功能名稱與說明，另加 BreadcrumbList。OG 圖目前是空的。
+- 隱藏的舊頁封存區（`aria-hidden`、display:none）仍會輸出到 HTML，含舊 H1 與舊說法；上線前刪掉或在 Designer 設為 Visibility: Hidden。
+- 頁尾的 jsDelivr 網址固定在功能分支的 commit；合併時不要 squash，或合併後改指 master 上的 commit 並重算 SRI。
+- 手機影片段要用實機（iPhone Safari、Android Chrome）看一次：網址列收合時內容不跳、只有一顆球、比較幕的光往下送進卡片。
 - 「自家訓練」在研發與資安確認前不寫上頁面。
 - 要恢復產品目錄與最新進展時：CMS 的 11 筆都是 Draft，要和頁面一起發布；Collection 範本頁是空白的，項目一發布 `/ai-features/<slug>` 就是公開的空白頁，要先設計範本頁或加 noindex。
 - 前幾版留下、已沒有元素使用的 class（約 140 個 `jubo-ai-film_*` 與舊 `jubo-ai-hub_*`，含這一版拿掉的 `_actions`、`_hint`、`_pill`、`_side-text` 等）要在 Style Manager 清掉。

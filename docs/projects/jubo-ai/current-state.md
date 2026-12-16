@@ -1,19 +1,21 @@
 # 現況
 
-- 文件更新：2026-12-16（Asia/Taipei）。
+- 文件更新：2026-12-16（Asia/Taipei），手機釘住影片段與上線前檢查。
 - **最後一幕**：Draft `/ai/jubo-ai-v2` 使用「把更多時間留給照護」，說明 AI 協助整理紀錄、草擬文書，並更新三個照護場景的卡片文案、照片與替代文字。圖片採白底、自然光與簡潔構圖。來源是 [`sections.html`](../../../custom-code/jubo-ai-hub/sections.html)，驗證見[部署紀錄](deployment.md)。
-- **現行：Jubo AI 頁第五輪（比較幕的光從左到右穿過球心、球心亮起、放慢，再交給 Jubo AI 卡片），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。產出幕維持第四輪（閃光→蓄力→迸發→送給四個人）。決策見 [decisions.md](decisions.md)「第五輪」。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
+- **現行：Jubo AI 頁手機版改成跟桌機一樣的釘住影片段（一顆球在七幕間移動），已寫入 Draft `/ai/jubo-ai-v2`；未發布**。Terris 問「手機版本的部分沒有辦法像電腦版有那種體驗嗎 我看都是好幾顆球」：原本手機是一般捲動、每幕一顆靜態球。現在直向手機與平板（寬 991 以下、高 480 以上、直向、未要求減少動態）也釘住舞台，同一顆球滑到每一幕的位置並播放該幕循環；橫向手機與很矮的視窗仍用一般捲動。桌機的比較幕（第五輪）與產出幕（第四輪）不變。決策見 [decisions.md](decisions.md)「手機釘住影片段」。來源 [`custom-code/jubo-ai-hub/`](../../../custom-code/jubo-ai-hub/README.md)。
 - 首頁 hero 測試：Terris 同意「copy a front page and test it there」。日出球已寫入首頁的 Draft 副本 `home-orb-hero-draft`（id `6b2178265aaa149127c2ac96`）的頁面程式碼；正式首頁沒有動，沒有發布。來源 [`custom-code/home-orb-hero/`](../../../custom-code/home-orb-hero/README.md)。
 
 | 層次 | 狀態 |
 |---|---|
-| Git | 分支 `claude/inspiring-cori-j63698`；Jubo AI 頁的 Webflow 頁尾固定於 `0f43560`，首頁副本的頁尾固定於 `880b154`。最後一幕的文案與照片來源在 `sections.html` |
-| 本機預覽 | Jubo AI 頁：`tools/verify-jubo-ai-hub.js` 六個步驟在本機建置通過（循環接縫 0、每格中位數 16.7 毫秒、沒有超過 50 毫秒的格；比較幕的 Jubo AI 卡片在光穿過球之後出現、穿過球心的兩個裝飾元素在、卡片交接；1920×1080、1366×680、1280×720、1024×768 放得下；平板與手機；減少動態與無 JavaScript），代管建置（jsDelivr `0f43560`＋SRI，即 Draft 上的版本）6／6 通過。另以截圖確認比較幕兩輪：左緣接觸 → 穿過球心亮起 → 右緣 → 送出 → 卡片外框亮起。首頁副本：用 Playwright 載入正式首頁、注入同一份 head 與 footer 模擬（Draft 頁未發布，無法直接開），六種尺寸、減少動態、無 JavaScript 都檢查過 |
-| Webflow Designer | Draft `/ai/jubo-ai-v2`：第五輪只改頁面程式碼：head 37,709 字元、footer 665 字元（jsDelivr `0f43560`＋SRI），兩者以寫入回應和建置檔逐字比對一致；元素、樣式、CMS、Assets 第五輪都沒有動。首頁副本 `home-orb-hero-draft`：head 7,201 字元（首頁原本的 head＋球的樣式）、footer 765 字元（jsDelivr `880b154`＋SRI），逐字讀回一致；頁面仍是 Draft。第四輪三張光影 Assets（`6b217f6c006a046c7ed82db5`、`6b217f6ce3ae8620817c7d51`、`6b217f6ce3ae8620817c7d5f`）兩頁共用；第三輪的三張已不使用、沒有刪。**兩頁的畫布都沒有人目視過** |
+| Git | 分支 `claude/inspiring-cori-j63698`；Jubo AI 頁的 Webflow 頁尾固定於 `6a9d3e6`（手機釘住影片段），首頁副本的頁尾固定於 `880b154`。最後一幕的文案與照片來源在 `sections.html` |
+| 本機預覽 | Jubo AI 頁：本機建置 `tools/verify-jubo-ai-hub.js` 六個步驟全部通過（循環接縫 0.1、每格中位數 16.7 毫秒、p95 33.4 毫秒、沒有超過 50 毫秒的格）；11 種尺寸（1920×1080 到 360×640）都是釘住模式、每一幕都放得下；手機 390×664 比較幕卡片交換與產出幕四道光的角度通過；橫向手機（844×390、667×375）與 960×600 用一般捲動；減少動態與無 JavaScript 通過。代管建置（jsDelivr `6a9d3e6`＋SRI，即 Draft 上的版本）結果見[部署紀錄](deployment.md)。另以截圖與錄影確認 390×664、375×548、360×640、430×740、768×1024 七幕都沒有橫向溢出。首頁副本：用 Playwright 載入正式首頁、注入同一份 head 與 footer 模擬（Draft 頁未發布，無法直接開） |
+| Webflow Designer | Draft `/ai/jubo-ai-v2`：手機這一輪只改頁面程式碼：head 45,645 字元（上限 50,000；建置時去掉註解）、footer 665 字元（jsDelivr `6a9d3e6`＋SRI），兩者寫入後讀回與建置檔逐字相同；元素、樣式、CMS、Assets 都沒有動。首頁副本 `home-orb-hero-draft`：head 7,201 字元、footer 765 字元（jsDelivr `880b154`＋SRI）；頁面仍是 Draft。第四輪三張光影 Assets 兩頁共用。**兩頁的畫布與手機實機都沒有人目視過** |
 | Webflow CMS | 「AI 功能」10 筆的卡片標題去掉全形逗號（另一筆本來就沒有），讀回一致；**全部仍是 Draft、未發布** |
 | staging／production | **未發布**；正式 `/ai/jubo-ai` 未動 |
 | 首頁 hero 測試 | Draft 頁 `home-orb-hero-draft`（「首頁（球形 hero 測試草稿）」，id `6b2178265aaa149127c2ac96`，以首頁複製元素；SEO 標題註明「請勿發布」）：頁面 head 是首頁原本的 head（漸層 SVG、FAQ schema）加球的樣式，footer 載入 `orb-frames.js` 與 `home-orb.js`。進頁時球放大停在標題下方（日出）→ 捲動時升起、縮小，停在四張產品畫面卡片中間 → 卡片輪流送光進球、碰到球緣時亮起、球脹縮。照片只在有 JavaScript 時藏起來；元素、class、元件都沒有改。正式首頁（`69ec2b03daa2e79f1da8772e`）與 `home-notes-draft` 沒有動 |
 
+- 手機影片段：舞台高度用 100vh（大視窗高度），內容排在 100svh（工具列展開時的可見高度）以內，所以網址列收合或展開都不會把內容推出畫面；球的圖層約是畫面高的 70%，捲動時只換位置與縮放。比較幕在手機上改成直向：光從畫面左緣射向球、停在球心亮起、從球的下緣往下送進卡片，「自行使用 AI 工具」卡片淡出、Jubo AI 卡片接手；這一幕在手機上多停 1.2 秒。產出幕把左邊兩位放在球的上方、右邊兩位放在下方，四道光斜向送到卡片。很矮的手機（每一幕可用高度 560 以下）會把交接卡的補充說明與比較幕的標籤收起來（仍在無障礙樹裡）。
+- 上線前檢查（2026-12-16，供 Terris 決定是否取代 `/ai/jubo-ai`）：要先處理的有網址（新頁目前是 `-v2`，要把舊頁改名、新頁改用 `jubo-ai`）、JSON-LD（正式頁有 `SoftwareApplication`，新頁沒有）、隱藏的舊頁封存區（還在 HTML 裡，含舊 H1 與「減少幻覺設計」「個資合規」等舊說法）。其他建議與事實核對見[待辦](tasks.md)。
 - 光（第四輪）：Terris 說光「還是有點粗糙」、球要跟著變大變小、「碰到的地方是要視邊緣，現在有超過邊緣才會有 animation」。光頭與尾巴改成用數值直接畫的柔光（[`light_sprites.py --paint`](../../../custom-code/brand/jubo-ai/blender/light_sprites.py)：白色光核、青色光暈、漸淡尾巴與兩條細絲），不再是第三輪那顆扁平的青色膠囊；光頭固定 16rem×6rem，不隨光束長度拉伸。
 - 比較幕（第五輪）：Terris 要光「go through the center and it glows … from left to right … a little bit too fast … transfer into the next UI card」。1.5 秒光從左邊射向球 → 2.5 秒光頭碰到左緣，左緣亮起、球脹大 → 同一道光從左到右穿過球心，經過球心時球心亮起 → 3.36 秒到右緣、右緣亮起 → 細光送出，4.34 秒抵達 Jubo AI 卡片：第一輪卡片彈出，之後每一輪卡片外框亮起。一輪 3.2 秒、每 7.5 秒（原本 2 秒、每 6 秒）。
 - 產出幕（第四輪）：Terris 要「每次 spark 之後再 glow，然後再跑一次 animation，很像是爆炸一樣，然後把他的知識給其他人」。四張交接卡都出來之後，每 5.4 秒一輪：0 秒星芒中心一下白色閃光（沿星芒的方向出現兩道光芒）→ 0.3–0.85 秒球緣亮起、球脹到約 1.08 倍蓄力 → 0.8 秒球接上迸發影格的白色光核、0.92 秒迸開 → 四道光同時從球緣射向四張卡 → 約 1.6 秒四張卡同時亮起、人點頭 → 收回星芒循環。只動 transform 與 opacity。
