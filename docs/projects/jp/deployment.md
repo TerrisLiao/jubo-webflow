@@ -15,3 +15,11 @@
 - master 合併提交：`fcbb26d8d4d190676e71a9542c97221365affeb6`。
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
+
+## 2026-12-21 機構數更新為 2,791
+
+| 層次 | 狀態 | 證據與限制 |
+|---|---|---|
+| Designer／CMS | 已修改並讀回 | `/jp/overview`、`/jp/about-us` 的機構數改為 2,791（數字區單位 `+` → `施設`）；明細見[全站 Schema 檢查](../../audits/schema/全站Schema檢查_2026-10-13.md#官方數字更新機構數-2791-家2026-12-21terris-指示) |
+| staging | 未發布 | 需 Terris 明確授權 |
+| production | 未發布 | 2026-12-21 抓線上頁，仍是 2,800 |
