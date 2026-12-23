@@ -15,3 +15,9 @@
 - master 合併提交：`fcbb26d8d4d190676e71a9542c97221365affeb6`。
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
+
+## 2026-12-23 國家永續發展獎一文
+
+- CMS：Collection `69f82ba2b2602e6d6594d689`，item `6b2b765a34c022e3c55c996c`，Draft；API 建立回應內容與稿件一致。
+- staging／production：未發布，未做頁面視覺驗證。
+- 回退：刪除或封存該草稿 item。

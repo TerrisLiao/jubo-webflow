@@ -7,3 +7,7 @@
 頁面範圍：`/news`。
 
 詳細歷史與數值見 [專案入口](README.md)，發生差異時先即時讀回再更新，不從舊段落復原網站。
+
+## 2026-12-23 新稿
+
+`/news/national-sustainable-development-award-2026`：最新消息分類，CMS Draft，未發布；封面圖未設定。
