@@ -4,3 +4,4 @@
 - 先前歷程保留在 [詳細來源](README.md)，不刪除舊實驗的可追溯證據。
 - 2026-12-23：新增〈國家永續發展獎＋《財報狗》EP583〉一文，寫入 CMS 草稿（item `6b2b765a34c022e3c55c996c`），未發布。稿件見 [articles/2026-12-23_國家永續發展獎與財報狗Podcast_CMS.html](articles/2026-12-23_國家永續發展獎與財報狗Podcast_CMS.html)。
 - 2026-12-23：同一篇依「說人話」（上游 commit `26eba27`）檢查，經使用者同意套用 7 處修改，CMS 草稿同步更新，仍未發布。
+- 2026-12-23：同一篇發布到 staging 供 Terris 審稿，正式站未動；SharePoint、Teams 與 Webflow 素材庫尚未找到可用的頒獎照。

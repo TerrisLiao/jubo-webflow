@@ -10,4 +10,4 @@
 
 ## 2026-12-23 新稿
 
-`/news/national-sustainable-development-award-2026`：最新消息分類，CMS Draft，未發布；封面圖未設定。
+`/news/national-sustainable-development-award-2026`：最新消息分類；staging 已發布供審稿，production 未發布，CMS 為 Draft；封面圖未設定。

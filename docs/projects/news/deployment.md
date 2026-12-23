@@ -21,3 +21,5 @@
 - CMS：Collection `69f82ba2b2602e6d6594d689`，item `6b2b765a34c022e3c55c996c`，Draft；API 建立回應內容與稿件一致。
 - staging／production：未發布，未做頁面視覺驗證。
 - 回退：刪除或封存該草稿 item。
+- 2026-12-23 15:41（台北）：經 Terris 同意，只發布 staging（`customDomains: []`、`publishToWebflowSubdomain: true`，整站發布，task `d4492da7-a5c0-4f8d-9fa9-4931f01c728b`）。staging 該頁 HTTP 200；1440／390px 截圖無水平捲動。正式站該頁仍 404。
+- 發布後 item 已改回 Draft，避免隨下次正式站發布上線；下次 staging 發布會讓該頁從 staging 消失，需再次預覽時先取消 Draft。
