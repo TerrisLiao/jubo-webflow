@@ -10,4 +10,4 @@
 
 ## 2026-12-23 新稿
 
-`/news/national-sustainable-development-award-2026`（得獎）與 `/news/statementdog-podcast-583-long-term-care-ai`（Podcast）：最新消息分類；staging 已發布供審稿，production 未發布，CMS 皆為 Draft；封面圖未設定。
+`/news/national-sustainable-development-award-2026`（得獎）與 `/news/statementdog-podcast-583-long-term-care-ai`（Podcast）：最新消息分類；staging 已發布供審稿，production 未發布，CMS 皆為 Draft；封面為暫用圖，待窗口確認後替換。
