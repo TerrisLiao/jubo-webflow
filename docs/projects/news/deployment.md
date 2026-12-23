@@ -23,3 +23,4 @@
 - 回退：刪除或封存該草稿 item。
 - 2026-12-23 15:41（台北）：經 Terris 同意，只發布 staging（`customDomains: []`、`publishToWebflowSubdomain: true`，整站發布，task `d4492da7-a5c0-4f8d-9fa9-4931f01c728b`）。staging 該頁 HTTP 200；1440／390px 截圖無水平捲動。正式站該頁仍 404。
 - 發布後 item 已改回 Draft，避免隨下次正式站發布上線；下次 staging 發布會讓該頁從 staging 消失，需再次預覽時先取消 Draft。
+- 2026-12-23 15:48（台北）：拆成兩篇後再次只發布 staging（task `509c15a4-58b6-40f9-a755-d8c49f889d13`）；兩頁 200、1440／390px 無水平捲動，正式站皆 404。發布後兩個 item 均改回 Draft。
