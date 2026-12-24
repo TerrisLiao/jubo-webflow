@@ -15,3 +15,14 @@
 - master 合併提交：`fcbb26d8d4d190676e71a9542c97221365affeb6`。
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
+
+## 2026-12-24：AI 治理區塊
+
+| 層次 | 狀態 |
+|---|---|
+| Designer | 已修改，page `6aaa6709b9f4c19aae5a5d4f` |
+| staging | 已發布 `jubo-health.webflow.io/security`；全站發布，會包含當時其他未發布的修改 |
+| production | 未發布 |
+
+驗證：以 1440、900、600、390 寬度在瀏覽器截圖；無水平溢出、無頁面 JS 錯誤、FAQ 可展開、9 題與 JSON-LD 一致。
+回退：刪除 `section_security-ai` 元素與 FAQ 第 2 題（`13b43e78-cea7-c8dc-6943-4857d4a69b85`），並還原 FAQ 第 1 題與 JSON-LD。第 1 題原文：「智齡使用的雲端主機與儲存設備都設置在台灣境內，照護資料不會傳輸到國外。」
