@@ -1,11 +1,11 @@
 # 資安與隱私頁現況
 
-## 2026-12-24：AI 治理區塊（staging，尚未上 production）
+## 2026-12-24：AI 治理區塊（已上 production）
 
 - 區塊順序：hero → infra → certifications → layers → **ai** → pentest → faq。
 - 新增 `section_security-ai`（元素 `e57c72d0-8f85-583c-2cfb-32df4392fcbf`）：Section Tag「AI 治理」、標題「使用 AI 之前／先保護住民隱私」、四張卡片。
 - 新 class：`security-ai_grid`、`security-ai_card`、`security-ai_icon`；`section_security-ai` 為站上既有的空 class。
-- FAQ 共 9 題，與 FAQPage JSON-LD 逐字一致。第 1 題改為說明 AI 分析會傳送至境外；第 2 題新增「使用 AI 功能時，資料會被拿去訓練模型嗎？」。
+- FAQ 共 9 題，與 FAQPage JSON-LD 逐字一致。第 1 題改為說明 AI 分析會傳送至境外；第 2 題新增「使用 AI 功能時，AI 服務商會拿資料去訓練模型嗎？」。
 - 新區塊沒有做進場動畫。
 
 以下為 2026-10-13 的紀錄；`/security` 之後已上線 production。
