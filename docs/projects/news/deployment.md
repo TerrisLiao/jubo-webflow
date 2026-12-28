@@ -16,16 +16,16 @@
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
 
-## 2026-12-28｜輔英科大 Jubo in Education 文章（CMS 草稿）
+## 2026-12-28｜輔英科大實作課文章（CMS 草稿）
 
-> 文字更新：staging 發布後，依 Terris 確認的 17 條潤稿建議改寫標題、摘要、內文、圖說與 FAQ，開頭改成照護情境提問。只更新 CMS 草稿，staging 仍是改寫前的文字；加字封面尚未換上。
+> 依 Terris 指示不再使用 Jubo in Education 名稱，也不提 2021 年 20 所學校的舊數字。文章重點改為智齡為什麼做、合作單位、希望學生帶走什麼，結尾連到 `/internship`。
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | 已建立 Draft，item `6b31bf14ab288733bb88cd74`，slug `jubo-in-education-fooyin-university-2026` | 建立後以 API 讀回：6 張 figure、1 個 `w-embed`、3 題 FAQ、`isDraft: true` |
-| Assets | 新增 7 張 `jubo-in-education-fooyin-2026-*-1200.webp`（1200×675，72–114 KB） | 第一版 1477×831 的 7 張已不使用，尚未刪除；未動既有資產 |
-| Git | [CMS 原稿](articles/2026-12-28_JuboInEducation_輔英科大_CMS.html) | 圖片網址為 Assets 原始網址，CMS 匯入後會改寫成 CMS 網址 |
-| staging | 2026-12-28 01:50 UTC 已發布 `jubo-health.webflow.io`（整站，Terris 授權） | 1440／390 寬度實機檢查：6 張內文圖與封面載入、FAQ 可展開、無水平捲動 |
+| CMS | Draft，item `6b31bf14ab288733bb88cd74`，slug `fooyin-university-smart-care-course-2026` | 發布 staging 後以 API 讀回：6 張 figure、4 題 FAQ、`isDraft: true` |
+| Assets | 封面 `jubo-fooyin-university-course-2026-cover-1200.webp`；內文 6 張沿用 `jubo-in-education-fooyin-2026-*-1200.webp` | 不再使用、尚未刪除：第一版 1477×831 共 7 張、`cover-title-1200`、`group-1200` |
+| Git | [CMS 原稿](articles/2026-12-28_輔英科大實作課_CMS.html) | 圖片網址為 Assets 原始網址，CMS 匯入後會改寫成 CMS 網址 |
+| staging | 2026-12-28 02:08 UTC 發布 `jubo-health.webflow.io`（整站） | 1440／390 寬度檢查：圖片與封面載入、FAQ 可展開、無水平捲動；舊 slug 回 404 |
 | production | 未發布 | 兩個正式網域 lastPublished 仍為 2026-12-24；文章網址回 404 |
 
 FAQ 使用原生 `details`，沿用 12 月 i照護 文章的樣式，不含 JavaScript。站台發布會略過草稿，因此先設 `isDraft: false`，以 `publish_site`（`customDomains: []`、`publishToWebflowSubdomain: true`）發布後立刻改回 `true`。之後重發 staging 時，草稿會不會繼續保留未驗證。回退方式：正式站未上線，封存或刪除該 item 後重發 staging 即可。
