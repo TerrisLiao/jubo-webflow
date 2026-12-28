@@ -15,3 +15,7 @@
 - master 合併提交：`fcbb26d8d4d190676e71a9542c97221365affeb6`。
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
+
+## 2026-12-28 智慧輔具租賃文章試算
+
+CMS 暫存稿已改並讀回；staging、production 均未發布。內容比對與回退文字見 [紀錄](history/智慧輔具租賃文章試算修正.md)。

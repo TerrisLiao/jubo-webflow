@@ -8,6 +8,7 @@
 - [新聞分類整理紀錄.md](history/新聞分類整理紀錄.md)
 - [新聞頁客戶故事入口按鈕.md](history/新聞頁客戶故事入口按鈕.md)
 - [news封面圖改用Image元素_變更紀錄.md](history/news封面圖改用Image元素_變更紀錄.md)
+- [智慧輔具租賃文章試算修正.md](history/智慧輔具租賃文章試算修正.md)
 
 ## 來源分支（固定版本）
 
