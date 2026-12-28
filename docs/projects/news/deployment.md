@@ -18,14 +18,14 @@
 
 ## 2026-12-28｜輔英科大實作課文章（CMS 草稿）
 
-> 依 Terris 指示不再使用 Jubo in Education 名稱，也不提 2021 年 20 所學校的舊數字。文章重點改為智齡為什麼做、合作單位、希望學生帶走什麼，結尾連到 `/internship`。
+> 依 Terris 指示不再使用 Jubo in Education 名稱，也不提 2021 年 20 所學校的舊數字。標題為「長照工作的時間花到哪裡去了？智齡科技到輔英科大談 AI 與照護」，內文依兩份課程簡報重寫為新聞報導：文書耗時的問題、住宿課、日照課、合作單位、智齡走進校園的原因，結尾連到 `/internship`。中心原本就有設備和智齡系統，不可寫成學生第一次接觸系統。
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
 | CMS | Draft，item `6b31bf14ab288733bb88cd74`，slug `fooyin-university-smart-care-course-2026` | 發布 staging 後以 API 讀回：6 張 figure、4 題 FAQ、`isDraft: true` |
-| Assets | 封面 `jubo-fooyin-university-course-2026-cover-1200.webp`；內文 6 張沿用 `jubo-in-education-fooyin-2026-*-1200.webp` | 不再使用、尚未刪除：第一版 1477×831 共 7 張、`cover-title-1200`、`group-1200` |
+| Assets | 封面 `jubo-fooyin-university-course-2026-cover-time-1200.webp`；內文 6 張沿用 `jubo-in-education-fooyin-2026-*-1200.webp` | 不再使用、尚未刪除：第一版 1477×831 共 7 張、`cover-title-1200`、`course-2026-cover-1200`、`group-1200` |
 | Git | [CMS 原稿](articles/2026-12-28_輔英科大實作課_CMS.html) | 圖片網址為 Assets 原始網址，CMS 匯入後會改寫成 CMS 網址 |
-| staging | 2026-12-28 02:12 UTC 重發 `jubo-health.webflow.io`（整站），含 Terris 確認的 8 條潤稿 | 1440／390 寬度檢查：圖片與封面載入、FAQ 可展開、無水平捲動；舊 slug 回 404 |
+| staging | 2026-12-28 02:18 UTC 重發 `jubo-health.webflow.io`（整站），為重寫後版本 | 1440／390 寬度檢查：圖片與封面載入、FAQ 可展開、無水平捲動；舊 slug 回 404 |
 | production | 未發布 | 兩個正式網域 lastPublished 仍為 2026-12-24；文章網址回 404 |
 
 FAQ 使用原生 `details`，沿用 12 月 i照護 文章的樣式，不含 JavaScript。站台發布會略過草稿，因此先設 `isDraft: false`，以 `publish_site`（`customDomains: []`、`publishToWebflowSubdomain: true`）發布後立刻改回 `true`。之後重發 staging 時，草稿會不會繼續保留未驗證。回退方式：正式站未上線，封存或刪除該 item 後重發 staging 即可。
