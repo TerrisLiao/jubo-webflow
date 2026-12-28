@@ -16,6 +16,10 @@
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
 
+## 2026-12-28 輔英科大課程文章
+
+經 Terris 授權，`fooyin-jubo-2026`（item `6b31bf14ab288733bb88cd74`）由草稿改為可發布，並單篇發布到 production；未做全站 Publish。正式頁 200，7 張圖與 4 則 FAQ 在 1280／390px 正常，新聞列表可見，首頁未出現。
+
 ## 2026-12-28 智慧輔具租賃文章試算
 
 已單篇發布到 production 並核對正式頁；同日再次單篇發布更正後的摘要與移除 `[C13]`。未做全站 Publish，staging 未另外發布。內容比對與回退文字見 [紀錄](history/智慧輔具租賃文章試算修正.md)。
