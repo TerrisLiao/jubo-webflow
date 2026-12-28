@@ -20,6 +20,8 @@
 
 經 Terris 授權，`fooyin-jubo-2026`（item `6b31bf14ab288733bb88cd74`）由草稿改為可發布，並單篇發布到 production；未做全站 Publish。正式頁 200，7 張圖與 4 則 FAQ 在 1280／390px 正常，新聞列表可見，首頁未出現。
 
+同日後續：在 Webflow 編輯內文存檔後，FAQ 的 `w-embed` 被拆成純文字（樣式碼外露、4 個問題標題遺失），並已出現在 production。已保留新增的 3 個引用區塊，以緊貼寫法 `<div class="w-embed"><div …>` 重建 FAQ，經 Terris 授權再次單篇發布。原版外框後有換行，可能是被拆的原因，尚未證實；之後改 FAQ 請走 API，勿在 Editor 內改。
+
 ## 2026-12-28 智慧輔具租賃文章試算
 
 已單篇發布到 production 並核對正式頁；同日再次單篇發布更正後的摘要與移除 `[C13]`。未做全站 Publish，staging 未另外發布。內容比對與回退文字見 [紀錄](history/智慧輔具租賃文章試算修正.md)。
