@@ -18,4 +18,4 @@
 
 ## 2026-12-28 智慧輔具租賃文章試算
 
-CMS 暫存稿已改並讀回；staging、production 均未發布。內容比對與回退文字見 [紀錄](history/智慧輔具租賃文章試算修正.md)。
+已單篇發布到 production 並核對正式頁；未做全站 Publish，staging 未另外發布。內容比對與回退文字見 [紀錄](history/智慧輔具租賃文章試算修正.md)。
