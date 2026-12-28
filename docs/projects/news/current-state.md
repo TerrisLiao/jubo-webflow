@@ -8,4 +8,4 @@
 
 詳細歷史與數值見 [專案入口](README.md)，發生差異時先即時讀回再更新，不從舊段落復原網站。
 
-2026-12-28：`ltc3-smart-assistive-device-rental` 已修正試算並發布到 production，見 [紀錄](history/智慧輔具租賃文章試算修正.md)。
+2026-12-28：`ltc3-smart-assistive-device-rental` 已修正試算與摘要、移除 `[C13]` 並發布到 production，見 [紀錄](history/智慧輔具租賃文章試算修正.md)。
