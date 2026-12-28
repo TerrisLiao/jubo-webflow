@@ -23,9 +23,9 @@
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
 | CMS | Draft，item `6b31bf14ab288733bb88cd74`，slug `fooyin-university-smart-care-course-2026` | 發布 staging 後以 API 讀回：7 張 figure、5 題 FAQ、`isDraft: true` |
-| Assets | 封面 `jubo-fooyin-university-course-2026-cover-campus.webp`；內文 `jubo-fooyin-university-course-2026-{measure-1200,venues,nurse,device,teamwork,career,qrtalk}.webp`（career 不加圖說），1200×675，帳密、QR code 與瀏覽器網址列已模糊 | 不再使用、尚未刪除：第一版 1477×831 共 7 張、`cover-title-1200`、`cover-time-1200`、`course-2026-cover-1200`、`group-1200`、`group`、`takeaways`、`qrclass`、舊內文第 1 張、`jubo-in-education-fooyin-2026-*`。未採用：日照課全景與輪椅兩張照片（Terris 表示放錯） |
+| Assets | 封面 `jubo-fooyin-university-course-2026-cover-campus.webp`；內文 `jubo-fooyin-university-course-2026-{measure-1200,venues,nurse,device,teamwork,career,qrtalk}.webp`，1200×675，帳密、QR code 與瀏覽器網址列已模糊 | 不再使用、尚未刪除：第一版 1477×831 共 7 張、`cover-title-1200`、`cover-time-1200`、`course-2026-cover-1200`、`group-1200`、`group`、`takeaways`、`qrclass`、舊內文第 1 張、`jubo-in-education-fooyin-2026-*`。未採用：日照課全景與輪椅兩張照片（Terris 表示放錯） |
 | Git | [CMS 原稿](articles/2026-12-28_輔英科大實作課_CMS.html) | 圖片網址為 Assets 原始網址，CMS 匯入後會改寫成 CMS 網址 |
-| staging | 2026-12-28 02:59 UTC 重發 `jubo-health.webflow.io`（整站），含首圖、刪圖與圖說修改 | 被移除的照片與舊圖說不在頁面上；1440／390 寬度：7 張內文圖與封面載入、FAQ 可展開、無水平捲動。02:54 版曾確認原稿 49 個文字區塊都在頁面上 |
+| staging | 2026-12-28 03:02 UTC 重發 `jubo-health.webflow.io`（整站），含首圖、刪圖，以及 Terris 提供的 7 則圖說、新開場與日照小標 | 被移除的照片與舊圖說不在頁面上；1440／390 寬度：7 張內文圖與封面載入、FAQ 可展開、無水平捲動。原稿 47 個文字區塊都在頁面上。第 6 張照片的螢幕內容是長照職涯，Terris 提供的圖說寫日照服務流程，已提醒待確認 |
 | production | 未發布 | 兩個正式網域 lastPublished 仍為 2026-12-24；文章網址回 404 |
 
 FAQ 使用原生 `details`，沿用 12 月 i照護 文章的樣式，不含 JavaScript。站台發布會略過草稿，因此先設 `isDraft: false`，以 `publish_site`（`customDomains: []`、`publishToWebflowSubdomain: true`）發布後立刻改回 `true`。之後重發 staging 時，草稿會不會繼續保留未驗證。回退方式：正式站未上線，封存或刪除該 item 後重發 staging 即可。
