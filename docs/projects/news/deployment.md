@@ -18,6 +18,8 @@
 
 ## 2026-12-28｜輔英科大 Jubo in Education 文章（CMS 草稿）
 
+> 文字更新：staging 發布後，依 Terris 確認的 17 條潤稿建議改寫標題、摘要、內文、圖說與 FAQ，開頭改成照護情境提問。只更新 CMS 草稿，staging 仍是改寫前的文字；加字封面尚未換上。
+
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
 | CMS | 已建立 Draft，item `6b31bf14ab288733bb88cd74`，slug `jubo-in-education-fooyin-university-2026` | 建立後以 API 讀回：6 張 figure、1 個 `w-embed`、3 題 FAQ、`isDraft: true` |
