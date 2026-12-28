@@ -15,3 +15,13 @@
 - master 合併提交：`fcbb26d8d4d190676e71a9542c97221365affeb6`。
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
+
+## 2026-12-28 「教學與活動」區塊
+
+| 層次 | 狀態 | 證據與限制 |
+|---|---|---|
+| Designer | 已修改 | 元素樹、四斷點樣式、連結與追蹤屬性已讀回；`element_snapshot_tool` 兩次失敗，沒有 Designer 截圖 |
+| 本機預覽 | 已驗證 | 把同一份 HTML／CSS 注入正式站頁面，於 1440／834／640／390 px 無水平捲動；模擬點擊送出兩筆 `content_cta_click` 到 dataLayer（未驗證 GA4 收數） |
+| staging／production | 未發布 | 發布須另行授權 |
+
+回退方式：在 Designer 刪除元素 `01add2f5-2d85-6264-8960-7f9fcafb54c1`，再清掉 `login-hub_resource-*` class。
