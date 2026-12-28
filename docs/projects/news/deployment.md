@@ -21,8 +21,9 @@
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
 | CMS | 已建立 Draft，item `6b31bf14ab288733bb88cd74`，slug `jubo-in-education-fooyin-university-2026` | 建立後以 API 讀回：6 張 figure、1 個 `w-embed`、3 題 FAQ、`isDraft: true` |
-| Assets | 新增 7 張 `jubo-in-education-fooyin-2026-*.webp`（根目錄） | 已設 alt；未動既有資產 |
+| Assets | 新增 7 張 `jubo-in-education-fooyin-2026-*-1200.webp`（1200×675，72–114 KB） | 第一版 1477×831 的 7 張已不使用，尚未刪除；未動既有資產 |
 | Git | [CMS 原稿](articles/2026-12-28_JuboInEducation_輔英科大_CMS.html) | 圖片網址為 Assets 原始網址，CMS 匯入後會改寫成 CMS 網址 |
-| staging／production | 未發布 | 只在本機瀏覽器看過內文與 FAQ 展開，未驗證正式版型 |
+| staging | 2026-12-28 01:50 UTC 已發布 `jubo-health.webflow.io`（整站，Terris 授權） | 1440／390 寬度實機檢查：6 張內文圖與封面載入、FAQ 可展開、無水平捲動 |
+| production | 未發布 | 兩個正式網域 lastPublished 仍為 2026-12-24；文章網址回 404 |
 
-FAQ 使用原生 `details`，沿用 12 月 i照護 文章的樣式，不含 JavaScript。回退方式：草稿未上線，封存或刪除該 item 即可。
+FAQ 使用原生 `details`，沿用 12 月 i照護 文章的樣式，不含 JavaScript。站台發布會略過草稿，因此先設 `isDraft: false`，以 `publish_site`（`customDomains: []`、`publishToWebflowSubdomain: true`）發布後立刻改回 `true`。之後重發 staging 時，草稿會不會繼續保留未驗證。回退方式：正式站未上線，封存或刪除該 item 後重發 staging 即可。
