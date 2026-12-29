@@ -20,11 +20,11 @@
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | 已寫入 Draft | item `6b335f57652c63a3eb6e8b81`，lastUpdated 09:22:59 UTC；讀回與稿件逐字一致 |
+| CMS | 已寫入 Draft | item `6b335f57652c63a3eb6e8b81`，lastUpdated 09:35:59 UTC；讀回與稿件逐字一致 |
 | Designer | 未修改 | 樣式只在文章內的 Embed |
 | staging | 未發布，404 | 08:09 UTC 曾由前一位製作者發布舊版；08:41 UTC 被改回 Draft，操作者不明 |
-| production | 未發布，404 | 09:23 UTC 查證 |
+| production | 未發布，404 | 09:36 UTC 後查證 |
 
-版面以 CMS 讀回內容套入正式模板在本機檢查（1280、390 px）：無左右溢出、無框線、封面可載入、FAQ 可開合、圖表手機改直式。這不等於 staging 驗證。
+版面以 CMS 讀回內容套入正式模板在本機檢查（1280、768、390 px）：無左右溢出、無框線、封面可載入、FAQ 可開合、圖表手機改直式。這不等於 staging 驗證。
 
 回退：依文章說明的版本表，將備份寫回同一 item 的 `content`，標題、摘要、封面與 FAQ schema 要一起改回。

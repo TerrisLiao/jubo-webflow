@@ -1,5 +1,6 @@
 # 變更歷程
 
+- 2026-12-29：`ai-in-care-work` 封面、四張圖與表格依 Figma「一般公版 v55」重做，更新 CMS Draft；內文未改，未發布 staging／production。
 - 2026-12-29：`ai-in-care-work` 換置中版封面、圖表配色對齊簡報公版，更新 CMS Draft；內文未改，未發布 staging／production。
 - 2026-12-29：`ai-in-care-work` 換成〈照護的 AI 時代〉完稿、四張資訊圖與新封面，寫入 CMS Draft；未發布 staging／production。
 - 2026-12-29：改寫 `ai-in-care-work`，新增封面與三張圖卡，寫入 CMS Draft；未發布 staging／production。
