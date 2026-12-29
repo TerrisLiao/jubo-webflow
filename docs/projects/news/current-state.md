@@ -10,4 +10,4 @@
 
 ## 2026-12-29：AI 分工文章
 
-`/news/ai-in-care-work` 已改寫並寫入 CMS，狀態為 Draft；staging 與 production 都是 404。細節見 [文章說明](articles/2026-12-29_長照機構導入AI分工_說明.md)。
+`/news/ai-in-care-work`〈照護的 AI 時代〉已依 Terris 提供的完稿寫入 CMS，狀態為 Draft；staging 與 production 都是 404。細節見 [文章說明](articles/2026-12-29_長照機構導入AI分工_說明.md)。
