@@ -20,12 +20,14 @@
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；內容 09:35:59 UTC 寫入，讀回與稿件一致；staging 發布後 09:39:16 UTC 改回 Draft |
+| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；內容 10:17:32 UTC 更新，讀回與稿件一致；尚未發布到任何站點 |
 | Designer | 未修改 | 樣式只在文章內的 Embed |
-| staging | 已發布，200 | 09:38:53 UTC，`publishToWebflowSubdomain: true`、`customDomains: []`；改回 Draft 後頁面仍在，但下一次發布 staging 時會消失 |
+| staging | 已發布，200 | 09:38:53 UTC，`publishToWebflowSubdomain: true`、`customDomains: []`；內容是修改前的版本；CMS 已改回 Draft，下一次發布 staging 時頁面會消失 |
 | production | 未發布，404 | 發布 staging 後查證；`www` 的發布時間仍是 08:44:49 UTC |
 
-staging 實際頁面檢查（1280、768、390 px）：四張圖、四個表格、三題 FAQ 都在，無左右溢出、無框線、圖片可載入、FAQ 可開合。檢查環境擋了 jQuery 與 GTM，選單等網站共用互動沒有驗到。
+修改版在本機預覽以 1280、768、390 px 檢查：四張圖、四個表格、三題 FAQ，無溢出、無框線，FAQ 可開合。尚未在 staging 驗證。
+
+前一版 staging 實際頁面檢查（1280、768、390 px）：四張圖、四個表格、三題 FAQ 都在，無左右溢出、無框線、圖片可載入、FAQ 可開合。檢查環境擋了 jQuery 與 GTM，選單等網站共用互動沒有驗到。
 
 先前 08:09 UTC 曾發布舊版到 staging，08:41 UTC 被改回 Draft，08:44 UTC 全站發布；操作者不明。
 
