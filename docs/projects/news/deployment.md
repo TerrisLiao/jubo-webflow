@@ -20,11 +20,13 @@
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | 已寫入 Draft | item `6b335f57652c63a3eb6e8b81`，lastUpdated 09:35:59 UTC；讀回與稿件逐字一致 |
+| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；內容 09:35:59 UTC 寫入，讀回與稿件一致；staging 發布後 09:39:16 UTC 改回 Draft |
 | Designer | 未修改 | 樣式只在文章內的 Embed |
-| staging | 未發布，404 | 08:09 UTC 曾由前一位製作者發布舊版；08:41 UTC 被改回 Draft，操作者不明 |
-| production | 未發布，404 | 09:36 UTC 後查證 |
+| staging | 已發布，200 | 09:38:53 UTC，`publishToWebflowSubdomain: true`、`customDomains: []`；改回 Draft 後頁面仍在，但下一次發布 staging 時會消失 |
+| production | 未發布，404 | 發布 staging 後查證；`www` 的發布時間仍是 08:44:49 UTC |
 
-版面以 CMS 讀回內容套入正式模板在本機檢查（1280、768、390 px）：無左右溢出、無框線、封面可載入、FAQ 可開合、圖表手機改直式。這不等於 staging 驗證。
+staging 實際頁面檢查（1280、768、390 px）：四張圖、四個表格、三題 FAQ 都在，無左右溢出、無框線、圖片可載入、FAQ 可開合。檢查環境擋了 jQuery 與 GTM，選單等網站共用互動沒有驗到。
+
+先前 08:09 UTC 曾發布舊版到 staging，08:41 UTC 被改回 Draft，08:44 UTC 全站發布；操作者不明。
 
 回退：依文章說明的版本表，將備份寫回同一 item 的 `content`，標題、摘要、封面與 FAQ schema 要一起改回。
