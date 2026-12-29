@@ -32,3 +32,5 @@ FAQ 使用原生 `details`，沿用 12 月 i照護 文章的樣式，不含 Java
 
 - 2026-12-28 Terris 指定：slug `fooyin-jubo-2026`、摘要、封面 alt、分類「最新消息」，已寫入 CMS。指定的 OG／SEO 標題與描述尚未套用：新聞模板的標籤綁 `name` 與 `short-summary`，collection 沒有每篇獨立的 SEO 欄位。
 - 2026-12-28 Terris 取消 FAQ「智慧長照實務課程包含哪些學習內容？」（內文與 schema 文字皆移除，剩 4 題），其餘確認沒問題。
+- 2026-12-29 發現文章已在正式站（`www.jubo-health.com/news/fooyin-jubo-2026` 回 200，網域整站發布時間仍為 12-24，屬單篇 CMS 發布），且線上版在 Webflow 被刪掉 4 段內文。一次覆寫曾把 4 段放回草稿，已改回刪除版。改內文前先比對線上版與 CMS。
+- 2026-12-29 加入日照照片 3 張（`-daycare-{intro,roleplay,activity}.webp`）與感謝程紋貞主任段落，只發 staging；正式站仍是舊版。CMS 目前非草稿，下次整站或單篇發布會帶上這些修改。
