@@ -9,6 +9,16 @@
 
 下次部署另記時間、提交、Page／Embed ID、內容比對及回退方式。
 
+## 2026-12-29 讀回
+
+| 層次 | 狀態 | 證據 |
+|---|---|---|
+| Designer | 正式頁最後更新 2026-10-19；草稿 2026-12-14，仍為 Draft | Webflow page metadata |
+| staging | 2026-12-29 06:21 UTC 發布；正式頁文字與 production 相同 | HTML 讀回比對 |
+| production | 2026-12-24 08:29 UTC 發布；含 `jd-hero`、`jd-hero-js`、`jdprojectmodals` | HTML 讀回 |
+
+本次沒有寫入或發布。
+
 ## 文件整理合併證據
 
 - PR：[#20](https://github.com/TerrisLiao/jubo-webflow/pull/20)，2026-10-13 已合併。
