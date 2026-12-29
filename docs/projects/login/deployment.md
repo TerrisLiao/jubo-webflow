@@ -26,3 +26,14 @@
 | production | 未發布 | 2026-12-29 讀回仍為 2026-12-24 08:29 UTC 版本；發布須另行授權 |
 
 回退方式：在 Designer 刪除元素 `01add2f5-2d85-6264-8960-7f9fcafb54c1`，再清掉 `login-hub_resource-*` class。
+
+## 2026-12-29 「智齡資源」bento
+
+| 層次 | 狀態 | 證據與限制 |
+|---|---|---|
+| Designer | 已修改 | 元素、連結、追蹤屬性、斷點樣式與兩個 IX3 已讀回；沒有 Designer 截圖 |
+| 本機預覽 | 版面已驗證 | 把同一份 HTML／CSS 注入 staging 頁面，1440／834／390 px 無水平捲動。IX3 實際播放與 hover 未驗證 |
+| staging | 未發布 | 仍為舊版「教學與活動」 |
+| production | 未發布 | 須另行授權 |
+
+回退方式：在 Designer 刪除元素 `4777fd70-9851-896d-bf43-dcf5d54b3b07`、IX3 `i-e3db0d32` 與 `i-a5c9cd14`，再清掉 `login-hub_bento-*` class。上一節的舊元素 id 與 class 已不存在。
