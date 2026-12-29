@@ -15,3 +15,16 @@
 - master 合併提交：`fcbb26d8d4d190676e71a9542c97221365affeb6`。
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
+
+## 2026-12-29：`ai-in-care-work`
+
+| 層次 | 狀態 | 證據與限制 |
+|---|---|---|
+| CMS | 已寫入 Draft | item `6b335f57652c63a3eb6e8b81`，lastUpdated 08:48:26 UTC；讀回與稿件逐字一致 |
+| Designer | 未修改 | 樣式只在文章內的 Embed |
+| staging | 未發布，404 | 08:09 UTC 曾由前一位製作者發布舊版；08:41 UTC 被改回 Draft，操作者不明 |
+| production | 未發布，404 | 08:41 UTC 查證 |
+
+版面以 CMS 讀回內容套入正式模板在本機檢查（1280、390 px）：無左右溢出、無框線、圖片可載入、FAQ 可開合。這不等於 staging 驗證。
+
+回退：將舊版備份寫回同一 item 的 `content`。

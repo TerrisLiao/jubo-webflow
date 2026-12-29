@@ -7,3 +7,7 @@
 頁面範圍：`/news`。
 
 詳細歷史與數值見 [專案入口](README.md)，發生差異時先即時讀回再更新，不從舊段落復原網站。
+
+## 2026-12-29：AI 分工文章
+
+`/news/ai-in-care-work` 已改寫並寫入 CMS，狀態為 Draft；staging 與 production 都是 404。細節見 [文章說明](articles/2026-12-29_長照機構導入AI分工_說明.md)。

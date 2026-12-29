@@ -1,0 +1,6 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#00B2C0;--forest:#08484E;--ink:#102C2E;--mist:#8CD1C8;--tint:#E6F4F2;--citron:#D8D82B;--grey:#4B5A5B}
+body{font-family:'Poppins','Noto Sans TC',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.35;font-feature-settings:"palt" 0}
+.cv{position:relative;overflow:hidden;width:1600px}
+h1{font-size:92px;font-weight:700;letter-spacing:.01em;line-height:1.25}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
