@@ -33,7 +33,7 @@
 |---|---|---|
 | Designer | 已修改 | 元素、連結、追蹤屬性、斷點樣式與兩個 IX3 已讀回；沒有 Designer 截圖 |
 | 本機預覽 | 版面已驗證 | 把同一份 HTML／CSS 注入 staging 頁面，1440／834／390 px 無水平捲動；卡片縮短版另於 1024 px 檢查 |
-| staging | 部分已發布 | 2026-12-29 05:29 UTC 版（非本工作階段發布）含 bento、「觀看影片」與縮短的卡片；03:59 UTC 版時已在 staging 驗證兩個 IX3 循環、reduced motion 停用、hover 與連結。卡片調回原尺寸尚未發布 |
+| staging | 已發布 | 2026-12-29 06:21 UTC 整站發布到 `jubo-health.webflow.io`（Terris 授權；會一併帶上其他頁面未發布的修改）。1440／834／390 px 讀回：無水平捲動、卡片原尺寸、按鈕文字、兩個連結 200、兩個 IX3 循環播放；reduced motion 與 hover 於 03:59 UTC 版驗證 |
 | production | 未發布 | 須另行授權 |
 
 回退方式：在 Designer 刪除元素 `4777fd70-9851-896d-bf43-dcf5d54b3b07`、IX3 `i-e3db0d32` 與 `i-a5c9cd14`，再清掉 `login-hub_bento-*` class。上一節的舊元素 id 與 class 已不存在。
