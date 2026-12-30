@@ -20,7 +20,7 @@
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；研究版於 2026-12-30 06:37:27 UTC 寫入 `content`、`schema-plain-text`、`short-summary`，讀回內容與稿件逐字相同；發布後於 06:40:22 UTC 改回 Draft |
+| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；研究版於 2026-12-30 06:37:27 UTC 寫入 `content`、`schema-plain-text`、`short-summary`，讀回內容與稿件逐字相同；發布後於 06:40:22 UTC 改回 Draft；06:43:37 UTC 只換 `cover-image`，內容與結構化資料讀回未變 |
 | Designer | 未修改 | 樣式只在文章內的 Embed |
 | staging | 已發布，200 | 2026-12-30 06:38:31 UTC，`publishToWebflowSubdomain: true`、`customDomains: []`。CMS 已改回 Draft，下一次發布 staging 時頁面會消失 |
 | production | 未發布，404 | 發布 staging 後查證；`www` 的發布時間仍是 2026-12-29 08:44:49 UTC |
