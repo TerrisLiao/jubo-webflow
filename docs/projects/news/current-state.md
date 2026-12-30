@@ -10,4 +10,4 @@
 
 ## 2026-12-29：AI 分工文章
 
-`/news/ai-in-care-work`〈照護的 AI 時代〉第二輪修改版（七點意見）與大字封面，2026-12-30 04:27 UTC 只發到 staging 供審閱。05:28 UTC 再把表格、圖卡、FAQ 顏色與結構化資料的修正存入 CMS Draft，尚未發布；production 是 404。細節見 [文章說明](articles/2026-12-29_長照機構導入AI分工_說明.md)。
+`/news/ai-in-care-work`〈照護的 AI 時代〉已改為研究版（德國長照與台灣三院兩項研究、四張新圖、五個表格、12 筆參考資料），2026-12-30 06:38 UTC 只發到 staging 供審閱，CMS 是 Draft；production 是 404。細節見 [文章說明](articles/2026-12-29_長照機構導入AI分工_說明.md)。

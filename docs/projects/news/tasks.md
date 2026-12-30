@@ -7,7 +7,7 @@
 - [x] `ai-in-care-work`：依 Terris 第二輪七點意見改寫並更新 CMS Draft（2026-12-30）
 - [x] `ai-in-care-work`：第二輪修改版與大字封面已發到 staging 並檢查實際頁面（2026-12-30）
 - [x] `ai-in-care-work`：表格、圖卡與 FAQ 顏色改回官網規範，修正結構化資料，更新 CMS Draft（2026-12-30）
-- [ ] `ai-in-care-work`：規範修正版待授權發布 staging，再檢查實際頁面
+- [x] `ai-in-care-work`：依文章指南重寫、套用 36 處修改、製作四張圖，已發到 staging 並檢查實際頁面（2026-12-30）
 - [ ] `ai-in-care-work`：Terris 審閱 staging，再決定是否發 production
 - [ ] `ai-in-care-work`：確認 08:41 UTC 改回 Draft 的原因，再決定是否發 production
 - [x] `ai-in-care-work`：已讀四篇英文原文核對引述、作者與日期（2026-12-29）
