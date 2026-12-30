@@ -16,19 +16,17 @@
 - 合併後 Documentation checks：success。
 - 本次合併只影響 Git；未修改／發布 Webflow，來源文件的網站驗證限制仍適用。
 
-## 2026-12-29：`ai-in-care-work`
+## 2026-12-30：`ai-in-care-work`
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；內容 10:17:32 UTC 更新，讀回與稿件一致；尚未發布到任何站點 |
+| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；修改版於 2026-12-29 10:17:32 UTC 寫入，讀回與稿件一致；staging 發布後 2026-12-30 02:17:29 UTC 改回 Draft |
 | Designer | 未修改 | 樣式只在文章內的 Embed |
-| staging | 已發布，200 | 09:38:53 UTC，`publishToWebflowSubdomain: true`、`customDomains: []`；內容是修改前的版本；CMS 已改回 Draft，下一次發布 staging 時頁面會消失 |
-| production | 未發布，404 | 發布 staging 後查證；`www` 的發布時間仍是 08:44:49 UTC |
+| staging | 已發布，200 | 2026-12-30 02:17:16 UTC 發布修改版，`publishToWebflowSubdomain: true`、`customDomains: []`；頁面文字與稿件一致。CMS 已改回 Draft，下一次發布 staging 時頁面會消失 |
+| production | 未發布，404 | 發布 staging 後查證；`www` 的發布時間仍是 2026-12-29 08:44:49 UTC |
 
-修改版在本機預覽以 1280、768、390 px 檢查：四張圖、四個表格、三題 FAQ，無溢出、無框線，FAQ 可開合。尚未在 staging 驗證。
+修改版 staging 實際頁面檢查（1280、768、390 px）：四張圖、四個表格、三題 FAQ 都在，無左右溢出、無框線、圖片可載入、FAQ 可開合。檢查環境擋了 jQuery 與 GTM，選單等網站共用互動沒有驗到。
 
-前一版 staging 實際頁面檢查（1280、768、390 px）：四張圖、四個表格、三題 FAQ 都在，無左右溢出、無框線、圖片可載入、FAQ 可開合。檢查環境擋了 jQuery 與 GTM，選單等網站共用互動沒有驗到。
-
-先前 08:09 UTC 曾發布舊版到 staging，08:41 UTC 被改回 Draft，08:44 UTC 全站發布；操作者不明。
+2026-12-29 的紀錄：08:09 UTC 曾發布舊版到 staging，08:41 UTC 被改回 Draft，08:44 UTC 全站發布，操作者不明；09:38 UTC 發布修改前的完稿到 staging。
 
 回退：依文章說明的版本表，將備份寫回同一 item 的 `content`，標題、摘要、封面與 FAQ schema 要一起改回。

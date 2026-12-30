@@ -1,5 +1,6 @@
 # 變更歷程
 
+- 2026-12-30：`ai-in-care-work` 修改版經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。
 - 2026-12-29：`ai-in-care-work` 依 Terris 八點意見改寫導語、標題、AI 開發觀點、第一線建議表、四張圖文字與結尾，新增參考資料，更新 CMS Draft；未重新發布 staging／production。
 - 2026-12-29：`ai-in-care-work` 經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。
 - 2026-12-29：`ai-in-care-work` 封面、四張圖與表格依 Figma「一般公版 v55」重做，更新 CMS Draft；內文未改，未發布 staging／production。

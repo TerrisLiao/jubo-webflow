@@ -3,7 +3,8 @@
 - [ ] 依逐篇盤點確認著作權、下架、301 與 Pillar 改寫，不批次下架
 - [ ] 讀回封面 Image 與 production 版本，核對 PR #16 的效能結論
 - [ ] 新文章採新聞體，CMS 表格技術依 9/21 修訂；不要沿用舊 AEO 問句模板
-- [ ] `ai-in-care-work`：取得 Terris 授權後，將修改版重新發到 staging 並檢查實際頁面
+- [x] `ai-in-care-work`：修改版已發到 staging 並檢查實際頁面（2026-12-30）
+- [ ] `ai-in-care-work`：Terris 審閱 staging 上的修改版，再決定是否發 production
 - [ ] `ai-in-care-work`：確認 08:41 UTC 改回 Draft 的原因，再決定是否發 production
 - [x] `ai-in-care-work`：已讀四篇英文原文核對引述、作者與日期（2026-12-29）
 - [ ] `ai-in-care-work`：在 staging 用實機檢查圖一到圖四的手機直式排列
