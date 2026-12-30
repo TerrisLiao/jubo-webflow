@@ -9,7 +9,9 @@
 - [x] `ai-in-care-work`：表格、圖卡與 FAQ 顏色改回官網規範，修正結構化資料，更新 CMS Draft（2026-12-30）
 - [x] `ai-in-care-work`：依文章指南重寫、套用 36 處修改、製作四張圖，已發到 staging 並檢查實際頁面（2026-12-30）
 - [x] `ai-in-care-work`：封面字縮小、改細並統一用 Noto Sans TC，更新 CMS Draft（2026-12-30）
-- [ ] `ai-in-care-work`：取得授權後，把新封面發到 staging
+- [x] `ai-in-care-work`：換成 Terris 的完整新稿，更新 CMS Draft（2026-12-30）
+- [ ] `ai-in-care-work`：取得授權後，把新稿與新封面發到 staging，並檢查實際頁面
+- [ ] `ai-in-care-work`：上線前請 Terris 確認《Geriatric Nursing》那句研究限制的出處
 - [ ] `ai-in-care-work`：Terris 審閱 staging，再決定是否發 production
 - [ ] `ai-in-care-work`：確認 08:41 UTC 改回 Draft 的原因，再決定是否發 production
 - [x] `ai-in-care-work`：已讀四篇英文原文核對引述、作者與日期（2026-12-29）
