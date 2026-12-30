@@ -6,10 +6,12 @@
 - [x] `ai-in-care-work`：修改版已發到 staging 並檢查實際頁面（2026-12-30）
 - [x] `ai-in-care-work`：依 Terris 第二輪七點意見改寫並更新 CMS Draft（2026-12-30）
 - [x] `ai-in-care-work`：第二輪修改版與大字封面已發到 staging 並檢查實際頁面（2026-12-30）
+- [x] `ai-in-care-work`：表格、圖卡與 FAQ 顏色改回官網規範，修正結構化資料，更新 CMS Draft（2026-12-30）
+- [ ] `ai-in-care-work`：規範修正版待授權發布 staging，再檢查實際頁面
 - [ ] `ai-in-care-work`：Terris 審閱 staging，再決定是否發 production
 - [ ] `ai-in-care-work`：確認 08:41 UTC 改回 Draft 的原因，再決定是否發 production
 - [x] `ai-in-care-work`：已讀四篇英文原文核對引述、作者與日期（2026-12-29）
 - [ ] `ai-in-care-work`：在 staging 用實機檢查圖一到圖四的手機直式排列
-- [ ] News 模板的 Article JSON-LD 無效：`articleBody` 直接帶入有換行的 Schema Plain Text，production 既有文章也一樣；FAQPage 那段正常
+- [ ] 修正 `ai-transformation-culture`、`icare-ai-update-webinar-2026-12` 的 NewsArticle JSON-LD：Schema Plain Text 有換行，整段無法解析；改成一行、不含半形雙引號即可，不必動模板（`residential-institution-subsidy-2026` 正常，其餘文章未查）
 
 詳細來源內其他待辦仍保留；執行前核對日期與後續結案證據。

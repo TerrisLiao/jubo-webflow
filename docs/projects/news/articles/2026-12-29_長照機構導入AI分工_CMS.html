@@ -11,29 +11,12 @@
 <p>不同角色對 AI 的期待並不相同。醫療機構希望改善工作效率，科技開發者嘗試解決資訊處理的問題，第一線人員則更關心這些工具會如何影響自己的工作與照護品質。</p>
 
 <div class="w-embed"><style>
-/* 本篇專用表格：依簡報公版「待辦表格」，白卡、柔和陰影、無框線；手機改成一列一張卡 */
-.richtext div.aiw-table{margin:1.5rem 0 2rem;border:0!important;border-radius:0!important;background:none!important;overflow:visible!important}
-.richtext .aiw-table table{border-collapse:separate!important;border-spacing:0!important;min-width:0!important;padding:.75rem;border-radius:1.375rem;background:#fff;box-shadow:0 .4375rem 1.375rem rgba(8,72,78,.13)}
-.richtext .aiw-table table th,.richtext .aiw-table table td{border:0!important;padding:.875rem 1rem!important;font-size:1rem!important;line-height:1.65!important;letter-spacing:0!important;font-weight:400!important;background:none!important;color:#545953!important}
-.richtext .aiw-table table thead th{padding-block:.625rem!important;font-size:.9375rem!important;font-weight:700!important;color:#007680!important}
-.richtext .aiw-table table tbody th{font-weight:700!important;color:#08484e!important;width:24%}
-.richtext .aiw-table table td:nth-child(3){width:34%}
-.richtext .aiw-table table tbody th:nth-last-child(2){width:36%}
-.richtext div.aiw-table table tr>:last-child{background:none!important;font-weight:400!important}.richtext div.aiw-table table thead tr>:last-child{font-weight:700!important}
-.richtext div.aiw-table table tbody tr:nth-child(odd)>*{background:#f7faf9!important}
-.richtext .aiw-table table tbody tr>:first-child{border-radius:.875rem 0 0 .875rem}
-.richtext .aiw-table table tbody tr>:last-child{border-radius:0 .875rem .875rem 0}
-.richtext .aiw-table a{font-size:inherit}
-@media screen and (max-width:767px){
-.richtext .aiw-table table{padding:0;background:none;box-shadow:none}
-.richtext .aiw-table table,.richtext .aiw-table tbody,.richtext .aiw-table tbody tr,.richtext .aiw-table tbody th,.richtext .aiw-table tbody td{display:block!important;width:100%!important}
-.richtext .aiw-table thead{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.richtext .aiw-table table tbody tr{margin:0 0 .875rem;padding:.875rem 0;border-radius:1.125rem;background:#fff;box-shadow:0 .375rem 1.125rem rgba(8,72,78,.12)}
-.richtext .aiw-table table tbody tr>*,.richtext div.aiw-table table tbody tr:nth-child(odd)>*{border-radius:0!important;padding:.25rem 1.125rem!important;background:none!important}
-.richtext .aiw-table table tbody th{font-size:1.125rem!important}
-.richtext .aiw-table table tbody td::before{content:attr(data-label);display:block;font-size:.875rem;font-weight:700;line-height:1.5;color:#007680}
-}
-</style><div class="aiw-table"><table role="table" aria-label="三篇美國文章的性質、內容與值得長照機構思考的問題"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">討論議題</th><th scope="col" role="columnheader">國際產業觀察</th><th scope="col" role="columnheader">值得長照機構思考的問題</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">工作效率</th><td role="cell" data-label="國際產業觀察">作者觀點｜<a href="https://medcitynews.com/2026/12/ai-wont-replace-nurses-but-it-could-help-save-rural-healthcare/" target="_blank" rel="noopener">MedCity News</a> 兩位投書作者認為，AI 可以協助轉寫評估內容、彙整交班資訊。</td><td role="cell" data-label="值得長照機構思考的問題">哪些日常工作可以減少重複性的資訊處理？</td></tr><tr role="row"><th scope="row" role="rowheader">專業自主性</th><td role="cell" data-label="國際產業觀察">新聞報導｜<a href="https://www.kqed.org/news/12115443/thousands-of-california-nurses-on-strike-over-ai-concerns-staffing" target="_blank" rel="noopener">KQED</a> 報導，罷工的護理人員要求改善人力配置，也希望在 AI 相關決策中有更多參與；院方 Kaiser 回應，AI 不提供護理，也不取代臨床判斷。</td><td role="cell" data-label="值得長照機構思考的問題">第一線人員是否保有專業判斷的自主性，也能參與相關決策？</td></tr><tr role="row"><th scope="row" role="rowheader">組織適應</th><td role="cell" data-label="國際產業觀察">產業觀察｜<a href="https://homehealthcarenews.com/2026/12/2026s-hidden-gem-stories-ma-partnerships-ai-change-management/" target="_blank" rel="noopener">Home Health Care News</a> 整理居家照護業者的經驗，提到學習時間、初期效率下降與角色改變都會影響導入。</td><td role="cell" data-label="值得長照機構思考的問題">機構如何協助同仁適應新的工作方式？</td></tr></tbody></table></div></div>
+/* 本篇表格沿用 /news 模板樣式；這裡只補欄寬與連結字級，不寫顏色、間距、圓角 */
+.richtext .aiw-t a{font-size:inherit}
+.richtext .aiw-t3 td:first-child,.richtext .aiw-t3 th:first-child{white-space:nowrap}
+.richtext .aiw-t3 th:last-child{width:35%}
+@media screen and (max-width:767px){.richtext .aiw-t2 table{min-width:0!important}.richtext .aiw-t2 td:first-child{width:40%}}
+</style><div class="aiw-t aiw-t3"><table aria-label="三篇美國文章的性質、內容與值得長照機構思考的問題"><thead><tr><th scope="col">討論議題</th><th scope="col">國際產業觀察</th><th scope="col">值得長照機構思考的問題</th></tr></thead><tbody><tr><td>工作效率</td><td>作者觀點｜<a href="https://medcitynews.com/2026/12/ai-wont-replace-nurses-but-it-could-help-save-rural-healthcare/" target="_blank" rel="noopener">MedCity News</a> 兩位投書作者認為，AI 可以協助轉寫評估內容、彙整交班資訊。</td><td>哪些日常工作可以減少重複性的資訊處理？</td></tr><tr><td>專業自主性</td><td>新聞報導｜<a href="https://www.kqed.org/news/12115443/thousands-of-california-nurses-on-strike-over-ai-concerns-staffing" target="_blank" rel="noopener">KQED</a> 報導，罷工的護理人員要求改善人力配置，也希望在 AI 相關決策中有更多參與；院方 Kaiser 回應，AI 不提供護理，也不取代臨床判斷。</td><td>第一線人員是否保有專業判斷的自主性，也能參與相關決策？</td></tr><tr><td>組織適應</td><td>產業觀察｜<a href="https://homehealthcarenews.com/2026/12/2026s-hidden-gem-stories-ma-partnerships-ai-change-management/" target="_blank" rel="noopener">Home Health Care News</a> 整理居家照護業者的經驗，提到學習時間、初期效率下降與角色改變都會影響導入。</td><td>機構如何協助同仁適應新的工作方式？</td></tr></tbody></table></div></div>
 
 <p>這三篇反映的是產業正在討論的議題，不是 AI 成效的研究結果。美國的醫療制度與職務分工也和台灣長照不同，但提出的問題同樣值得機構思考。</p>
 
@@ -46,29 +29,29 @@
 <p>但 AI 能夠取得的資訊有一定範圍，無法完整掌握每一次互動中的細節，也不一定能理解長輩當下的情緒與生活背景。現場觀察、人際互動與專業判斷，還是要由照護人員負責。</p>
 
 <div class="w-embed"><style>
-/* 本篇專用資訊圖：依簡報公版（前後比較、圖示卡片、時程表、步驟流程）。無框線，只用柔和陰影；860px 以下改直式 */
+/* 本篇專用資訊圖：版型依簡報公版，顏色只用官網 Variables：重點 accent＋白粗字，次要 gradient-teal＋黑字。860px 以下改直式 */
 .aiw-g,.aiw-g *{box-sizing:border-box}
-.richtext .aiw-g{margin:2rem 0 .75rem;padding:2rem 1.75rem 2.25rem;border-radius:1.5rem;background:#f7faf9;color:#545953}
+.richtext .aiw-g{margin:2rem 0 .75rem;padding:2rem 1.75rem 2.25rem;border-radius:1.5rem;background:var(--neutral--bg-grey);color:var(--neutral--black)}
 .richtext .aiw-g p{margin:0;padding:0;font-size:1rem;line-height:1.55;letter-spacing:0;color:inherit}
 .richtext .aiw-g img{display:block;margin:0;border-radius:0}
-.richtext .aiw-g .aig-eb{font-size:.8125rem;font-weight:700;letter-spacing:.04em;color:#007680}
-.richtext .aiw-g .aig-tt{margin:.25rem 0 0;font-size:1.625rem;font-weight:700;line-height:1.35;color:#08484e}
+.richtext .aiw-g .aig-eb{font-size:.8125rem;font-weight:700;letter-spacing:.04em;color:var(--primary--tag-text)}
+.richtext .aiw-g .aig-tt{margin:.25rem 0 0;font-size:1.625rem;font-weight:700;line-height:1.35;color:var(--neutral--black)}
 .richtext .aiw-cap{margin:0 0 2rem!important;text-align:center;font-size:.9375rem;line-height:1.6}
 .aiw-g .aig-bd{margin-top:1.5rem;display:grid}
-.richtext .aiw-g .aig-hd{font-size:1.25rem;font-weight:700;line-height:1.4;color:#08484e}
-.aiw-g .aig-c1,.aiw-g .aig-c2,.aiw-g .aig-c3{padding:1.375rem 1.25rem 1.5rem;border-radius:1.375rem;background:#fff;box-shadow:0 .4375rem 1.375rem rgba(8,72,78,.13)}
-.aiw-g .aig-ar{position:relative;z-index:2;align-self:center;justify-self:center;width:2.125rem;height:2.125rem;border-radius:50%;background:#fff;box-shadow:0 .1875rem .75rem rgba(8,72,78,.2)}
-.aiw-g .aig-ar::before{content:"";position:absolute;left:50%;top:50%;width:.5rem;height:.8125rem;transform:translate(-42%,-50%);background:#007680;clip-path:polygon(0 0,32% 0,100% 50%,32% 100%,0 100%,68% 50%)}
+.richtext .aiw-g .aig-hd{font-size:1.25rem;font-weight:700;line-height:1.4;color:var(--neutral--black)}
+.aiw-g .aig-c1,.aiw-g .aig-c2,.aiw-g .aig-c3{padding:1.375rem 1.25rem 1.5rem;border-radius:1.375rem;background:var(--neutral--white);box-shadow:0 6px 30px rgba(21,23,23,.07)}
+.aiw-g .aig-ar{position:relative;z-index:2;align-self:center;justify-self:center;width:2.125rem;height:2.125rem;border-radius:50%;background:var(--neutral--white);box-shadow:0 3px 12px rgba(21,23,23,.12)}
+.aiw-g .aig-ar::before{content:"";position:absolute;left:50%;top:50%;width:.5rem;height:.8125rem;transform:translate(-42%,-50%);background:var(--primary--accent);clip-path:polygon(0 0,32% 0,100% 50%,32% 100%,0 100%,68% 50%)}
 .aiw-g .aig-duo{grid-template-columns:1fr 0 1fr;column-gap:.4375rem}
 .aiw-g .aig-duo>div{padding:1.5rem 1.625rem 1.625rem}
 .richtext .aiw-g .aig-duo .aig-it p{font-size:1.125rem}.aiw-g .aig-duo .aig-it p::before{top:.8125rem}
-.aiw-g .aig-ar.aig-pu::before,.aiw-g .aig-ar.aig-pu::after{content:"";position:absolute;left:50%;top:50%;width:.875rem;height:.1875rem;border-radius:1px;background:#007680;clip-path:none;transform:translate(-50%,-50%)}
+.aiw-g .aig-ar.aig-pu::before,.aiw-g .aig-ar.aig-pu::after{content:"";position:absolute;left:50%;top:50%;width:.875rem;height:.1875rem;border-radius:1px;background:var(--primary--accent);clip-path:none;transform:translate(-50%,-50%)}
 .aiw-g .aig-ar.aig-pu::after{transform:translate(-50%,-50%) rotate(90deg)}
 .aiw-g .aig-ar.aig-dn{grid-column:1/-1;margin:-.5rem 0;transform:rotate(90deg)}
-.richtext .aiw-g .aig-sum{grid-column:1/-1;padding:1.25rem 1rem;border-radius:1.375rem;background:#fff;box-shadow:0 .4375rem 1.375rem rgba(8,72,78,.13);text-align:center;font-size:1.25rem;font-weight:700;color:#08484e}
-.aiw-g .aig-c2{background:linear-gradient(rgba(0,88,96,.3),rgba(0,88,96,.3)),url(https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b337e5dbf73773d001f385a_ai-care-work-card-teal.webp) 0 0/cover #007680}
-.aiw-g .aig-c3{background:#0a5a60 url(https://cdn.prod.website-files.com/69ec2b02daa2e79f1da8772a/6b337e5d0fdbbfceae3022bc_ai-care-work-card-forest.webp) 0 100%/cover}
-.richtext .aiw-g .aig-c2,.richtext .aiw-g .aig-c3,.richtext .aiw-g .aig-c2 .aig-hd,.richtext .aiw-g .aig-c3 .aig-hd{color:#fff}
+.richtext .aiw-g .aig-sum{grid-column:1/-1;padding:1.25rem 1rem;border-radius:1.375rem;background:var(--neutral--white);box-shadow:0 6px 30px rgba(21,23,23,.07);text-align:center;font-size:1.25rem;font-weight:700;color:var(--neutral--black)}
+.aiw-g .aig-c2{background:linear-gradient(var(--gradient--teal),var(--gradient--teal)) var(--neutral--white)}
+.aiw-g .aig-c3{background:var(--primary--accent)}
+.richtext .aiw-g .aig-c3,.richtext .aiw-g .aig-c3 .aig-hd{color:var(--neutral--white)}.richtext .aiw-g .aig-c3 .aig-it p{font-weight:700}
 .aiw-g .aig-it{margin-top:.875rem;display:grid;gap:.5rem}
 .richtext .aiw-g .aig-it p{position:relative;padding-left:1rem}
 .aiw-g .aig-it p::before{content:"";position:absolute;left:.125rem;top:.6875rem;width:.3125rem;height:.3125rem;border-radius:50%;background:currentColor}
@@ -76,28 +59,28 @@
 .aiw-g .aig-fg .aig-c1{display:grid;grid-template-columns:6rem 1fr;column-gap:.75rem;align-items:center;padding:1rem 1.25rem 1rem .75rem}
 .richtext .aiw-g .aig-fg .aig-ic{width:6rem;height:6rem;margin:0}
 .richtext .aiw-g .aig-fg p+p{margin-top:.25rem}
-.aiw-g .aig-sl{grid-template-columns:3rem 148fr 150fr 138fr 148fr;grid-template-rows:auto 1fr 1fr;gap:.625rem;padding:1.125rem 1.25rem 1.25rem;border-radius:1.375rem;background:#fff;box-shadow:0 .4375rem 1.375rem rgba(8,72,78,.13)}
-.richtext .aiw-g .aig-sl .aig-ph{grid-row:1;padding:0 0 .125rem .25rem;font-size:1.0625rem;color:#007680}
-.richtext .aiw-g .aig-lb{grid-column:1;align-self:center;font-weight:700;color:#08484e}
+.aiw-g .aig-sl{grid-template-columns:3rem 148fr 150fr 138fr 148fr;grid-template-rows:auto 1fr 1fr;gap:.625rem;padding:1.125rem 1.25rem 1.25rem;border-radius:1.375rem;background:var(--neutral--white);box-shadow:0 6px 30px rgba(21,23,23,.07)}
+.richtext .aiw-g .aig-sl .aig-ph{grid-row:1;padding:0 0 .125rem .25rem;font-size:1.0625rem;color:var(--neutral--black)}
+.richtext .aiw-g .aig-lb{grid-column:1;align-self:center;font-weight:700;color:var(--neutral--black)}
 .aiw-g .aig-q1{grid-row:2}.aiw-g .aig-q2{grid-row:3}
 .aiw-g .aig-sp{display:grid;grid-template-columns:1.625rem 1fr;gap:.375rem;align-items:center;min-height:5.25rem;padding:.75rem .625rem;border-radius:1.125rem}
-.aiw-g .aig-sp.aig-ai{grid-row:2;background:#8cd1c8;color:#08484e}.aiw-g .aig-sp.aig-pe{grid-row:3;background:#08484e;color:#fff}
-.richtext .aiw-g .aig-sp p{font-size:.9375rem;font-weight:600;line-height:1.5}
+.aiw-g .aig-sp.aig-ai{grid-row:2;background:var(--gradient--teal);color:var(--neutral--black)}.aiw-g .aig-sp.aig-pe{grid-row:3;background:var(--primary--accent);color:var(--neutral--white)}
+.richtext .aiw-g .aig-sp p{font-size:1rem;font-weight:700;line-height:1.45}
 .aiw-g .aig-ib{display:inline-block}
-.richtext .aiw-g .aig-sp .aig-wh{width:1.625rem;height:1.625rem;border-radius:50%;background:#fff;color:#007680;font-size:.9375rem;font-weight:700;line-height:1.625rem;text-align:center}
+.richtext .aiw-g .aig-sp .aig-wh{width:1.625rem;height:1.625rem;border-radius:50%;background:var(--neutral--white);color:var(--neutral--black);font-size:.9375rem;font-weight:700;line-height:1.625rem;text-align:center}
 .aiw-g .aig-rl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .aiw-g .aig-p1{grid-column:2}.aiw-g .aig-p2{grid-column:3}.aiw-g .aig-p3{grid-column:4/6}.aiw-g .aig-p3a{grid-column:4}.aiw-g .aig-p3b{grid-column:5}
 .richtext .aiw-g .aig-no2{grid-row:2;grid-column:3;align-self:center;justify-self:center;font-size:.9375rem}
 .aiw-g .aig-cy{grid-template-columns:1fr 0 1fr 0 1fr 0 1fr;column-gap:.375rem}
 .aiw-g .aig-cy .aig-c1{padding:1rem 1rem 1.375rem}
 .aiw-g .aig-cy .aig-ar{width:1.875rem;height:1.875rem}
-.richtext .aiw-g .aig-pl{display:inline-block;padding:.125rem .75rem;border-radius:2rem;background:#e6f4f2;font-size:.875rem;font-weight:700;color:#007680}
+.richtext .aiw-g .aig-pl{display:inline-block;padding:.125rem .75rem;border-radius:2rem;background:var(--gradient--teal);font-size:.875rem;font-weight:700;color:var(--neutral--black)}
 .richtext .aiw-g .aig-cy .aig-ic{width:6.25rem;height:6.25rem;margin:.375rem 0 .5rem -.5rem}
 .aiw-g .aig-lp{position:relative;margin:1rem 11% 0;height:3.25rem}
-.aiw-g .aig-lp i{position:absolute;background:#8cd1c8}
+.aiw-g .aig-lp i{position:absolute;background:var(--primary--accent)}
 .aiw-g .aig-lp .aig-a{left:0;top:.5rem;width:2px;bottom:1.25rem}.aiw-g .aig-lp .aig-b{right:0;top:0;width:2px;bottom:1.25rem}.aiw-g .aig-lp .aig-c{left:0;right:0;bottom:1.25rem;height:2px}
-.aiw-g .aig-lp .aig-h{left:-.4375rem;top:0;width:1rem;height:.625rem;clip-path:polygon(50% 0,100% 100%,0 100%);background:#007680}
-.richtext .aiw-g .aig-lp p{position:absolute;left:50%;bottom:.1875rem;transform:translateX(-50%);white-space:nowrap;padding:.3125rem 1.25rem;border-radius:2rem;background:#007680;color:#fff;font-weight:600}
+.aiw-g .aig-lp .aig-h{left:-.4375rem;top:0;width:1rem;height:.625rem;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--primary--accent)}
+.richtext .aiw-g .aig-lp p{position:absolute;left:50%;bottom:.1875rem;transform:translateX(-50%);white-space:nowrap;padding:.3125rem 1.25rem;border-radius:2rem;background:var(--primary--accent);color:var(--neutral--white);font-weight:700}
 @media screen and (max-width:860px){
 .richtext .aiw-g{padding:1.5rem 1rem 1.625rem;border-radius:1.25rem}
 .richtext .aiw-g .aig-tt{font-size:1.375rem}
@@ -108,9 +91,8 @@
 .aiw-g .aig-sl .aig-lb,.aiw-g .aig-sl .aig-no2{display:none}
 .richtext .aiw-g .aig-sl .aig-ph+.aig-sp,.aiw-g .aig-sp{min-height:0}
 .richtext .aiw-g .aig-sl .aig-ph{padding:.625rem 0 0 .25rem;font-size:1.125rem}.richtext .aiw-g .aig-sl .aig-p1.aig-ph{padding-top:0}
-.aiw-g .aig-c3{background-position:0 25%}
 .aiw-g .aig-sp{gap:.625rem;padding:.75rem}.richtext .aiw-g .aig-sp p{font-size:1rem}
-.richtext .aiw-g .aig-sp .aig-rl{position:static;width:auto;height:auto;clip-path:none;display:block;font-size:.875rem;font-weight:700}
+.richtext .aiw-g .aig-sp .aig-rl{position:static;width:auto;height:auto;clip-path:none;display:block;font-size:.9375rem;font-weight:700}
 .aiw-g .aig-cy .aig-c1{display:grid;grid-template-columns:5rem 1fr;column-gap:.875rem;padding:1rem 1.125rem}
 .richtext .aiw-g .aig-cy .aig-ic{grid-column:1;grid-row:1/4;width:5.25rem;height:5.25rem;margin:0 0 0 -.25rem;align-self:center}
 .richtext .aiw-g .aig-cy .aig-pl{justify-self:start;margin-bottom:.125rem}
@@ -145,7 +127,7 @@
 
 <p>照護人員不需要成為 AI 專家。以下是使用時常遇到的情況，以及可以採取的做法。</p>
 
-<div class="w-embed"><div class="aiw-table"><table role="table" aria-label="使用 AI 時遇到的情況與建議做法"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">使用 AI 時遇到的情況</th><th scope="col" role="columnheader">建議做法</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">不知道哪些工作適合使用 AI</th><td role="cell" data-label="建議做法">先從紀錄、摘要與資訊查找等熟悉的工作開始。</td></tr><tr role="row"><th scope="row" role="rowheader">AI 整理的資訊不完整</th><td role="cell" data-label="建議做法">確認原始資料及時間範圍，補充缺少的內容。</td></tr><tr role="row"><th scope="row" role="rowheader">AI 產生的文字看起來正確</th><td role="cell" data-label="建議做法">核對個案身分、日期、數字及重要照護事項。</td></tr><tr role="row"><th scope="row" role="rowheader">AI 的結果與現場觀察不同</th><td role="cell" data-label="建議做法">查閱原始紀錄，依實際情況及專業判斷處理。</td></tr><tr role="row"><th scope="row" role="rowheader">使用 AI 反而增加工作時間</th><td role="cell" data-label="建議做法">記錄遇到的操作問題，向主管或系統提供者反映。</td></tr><tr role="row"><th scope="row" role="rowheader">不確定哪些資料可以提供給 AI</th><td role="cell" data-label="建議做法">遵循機構的個資管理與 AI 使用規範。</td></tr></tbody></table></div></div>
+<div class="w-embed"><div class="aiw-t aiw-t2"><table aria-label="使用 AI 時遇到的情況與建議做法"><thead><tr><th scope="col">使用 AI 時遇到的情況</th><th scope="col">建議做法</th></tr></thead><tbody><tr><td>不知道哪些工作適合使用 AI</td><td>先從紀錄、摘要與資訊查找等熟悉的工作開始。</td></tr><tr><td>AI 整理的資訊不完整</td><td>確認原始資料及時間範圍，補充缺少的內容。</td></tr><tr><td>AI 產生的文字看起來正確</td><td>核對個案身分、日期、數字及重要照護事項。</td></tr><tr><td>AI 的結果與現場觀察不同</td><td>查閱原始紀錄，依實際情況及專業判斷處理。</td></tr><tr><td>使用 AI 反而增加工作時間</td><td>記錄遇到的操作問題，向主管或系統提供者反映。</td></tr><tr><td>不確定哪些資料可以提供給 AI</td><td>遵循機構的個資管理與 AI 使用規範。</td></tr></tbody></table></div></div>
 
 <p>AI 整理出來的內容可能很完整、文字也很流暢，但不代表每一項資訊都正確。熟悉個案的照護人員，往往也是最能辨識這些差異的人。</p>
 
@@ -157,7 +139,7 @@
 
 <p>因此，Jubo 發展照護 AI 時，關注的是如何將 AI 能力整合至既有的照護系統與工作流程，讓使用者在需要的時間點取得相關資訊，並保有確認與修正內容的空間。</p>
 
-<div class="w-embed"><div class="aiw-g" role="group" aria-label="從照護需求出發的 AI 設計，包含四個面向：工作情境、照護資料、流程整合、人工確認"><p class="aig-eb">DESIGNING AI FOR CARE</p><p class="aig-tt">從照護需求出發的 AI 設計</p><div class="aig-bd aig-fg"><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c1d_6b3485f3ebb400401bbc942b_ai-care-work-facet-context.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">工作情境</p><p><span class="aig-ib">了解使用者</span><span class="aig-ib">正在進行的工作</span></p></div></div><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c0e_6b3485f378cb18c1e66087b4_ai-care-work-facet-data.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">照護資料</p><p><span class="aig-ib">運用個案資料</span><span class="aig-ib">與既有紀錄</span></p></div></div><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c16_6b3485f4e28a1adeeae7a89b_ai-care-work-facet-workflow.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">流程整合</p><p><span class="aig-ib">在既有系統與</span><span class="aig-ib">流程中提供協助</span></p></div></div><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c0b_6b3485f45e81a937caac3c5e_ai-care-work-facet-review.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">人工確認</p><p><span class="aig-ib">保留檢查、補充</span><span class="aig-ib">與修正的空間</span></p></div></div></div></div><p class="aiw-cap">圖三｜Jubo 照護 AI 的設計方向</p></div>
+<div class="w-embed"><div class="aiw-g" role="group" aria-label="從照護需求出發的 AI 設計，包含四個面向：工作情境、照護資料、流程整合、人工確認"><p class="aig-eb">DESIGNING AI FOR CARE</p><p class="aig-tt">從照護需求出發的 AI 設計</p><div class="aig-bd aig-fg"><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c1d_6b3485f3ebb400401bbc942b_ai-care-work-facet-context.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">工作情境</p><p><span class="aig-ib">了解使用者</span><span class="aig-ib">正在進行的工作</span></p></div></div><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c0e_6b3485f378cb18c1e66087b4_ai-care-work-facet-data.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">照護資料</p><p><span class="aig-ib">運用個案資料</span><span class="aig-ib">與既有紀錄</span></p></div></div><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b3496749482c45ee6e9d86f_6b3495cea3bddc014757e13f_ai-care-work-facet-system.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">流程整合</p><p><span class="aig-ib">在既有系統與</span><span class="aig-ib">流程中提供協助</span></p></div></div><div class="aig-c1"><img class="aig-ic" src="https://cdn.prod.website-files.com/69f82ba1d504290f910e8826/6b348686127acde4b21b8c0b_6b3485f45e81a937caac3c5e_ai-care-work-facet-review.webp" width="96" height="96" loading="lazy" alt=""><div><p class="aig-hd">人工確認</p><p><span class="aig-ib">保留檢查、補充</span><span class="aig-ib">與修正的空間</span></p></div></div></div></div><p class="aiw-cap">圖三｜Jubo 照護 AI 的設計方向</p></div>
 
 <p>使用 AI 的門檻，不應取決於是否擅長撰寫指令。科技開發者需要思考，如何透過產品設計，降低第一線人員的學習與操作負擔。</p>
 
@@ -179,7 +161,7 @@
 
 <p>評估成效時，除了功能使用率，也可以觀察以下幾項評估指標。</p>
 
-<div class="w-embed"><div class="aiw-table"><table role="table" aria-label="評估 AI 成效可以觀察的指標"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">評估面向</th><th scope="col" role="columnheader">可以觀察的內容</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">實際工作時間</th><td role="cell" data-label="可以觀察的內容">完成同一項工作所需的總時間是否改變？</td></tr><tr role="row"><th scope="row" role="rowheader">紀錄正確性</th><td role="cell" data-label="可以觀察的內容">是否出現資訊遺漏或需要大量修正的情況？</td></tr><tr role="row"><th scope="row" role="rowheader">使用體驗</th><td role="cell" data-label="可以觀察的內容">同仁是否理解工具的用途，操作是否順暢？</td></tr><tr role="row"><th scope="row" role="rowheader">工作流程</th><td role="cell" data-label="可以觀察的內容">是否增加額外的操作、確認或重複輸入？</td></tr><tr role="row"><th scope="row" role="rowheader">使用者回饋</th><td role="cell" data-label="可以觀察的內容">第一線人員提出了哪些改善建議？</td></tr></tbody></table></div></div>
+<div class="w-embed"><div class="aiw-t aiw-t2"><table aria-label="評估 AI 成效可以觀察的指標"><thead><tr><th scope="col">評估面向</th><th scope="col">可以觀察的內容</th></tr></thead><tbody><tr><td>實際工作時間</td><td>完成同一項工作所需的總時間是否改變？</td></tr><tr><td>紀錄正確性</td><td>是否出現資訊遺漏或需要大量修正的情況？</td></tr><tr><td>使用體驗</td><td>同仁是否理解工具的用途，操作是否順暢？</td></tr><tr><td>工作流程</td><td>是否增加額外的操作、確認或重複輸入？</td></tr><tr><td>使用者回饋</td><td>第一線人員提出了哪些改善建議？</td></tr></tbody></table></div></div>
 
 <h2>AI Governance：照護資料的安全與使用責任</h2>
 
@@ -187,7 +169,7 @@
 
 <p>長照機構在評估 AI 工具時，可以先確認以下事項。</p>
 
-<div class="w-embed"><div class="aiw-table"><table role="table" aria-label="評估 AI 工具的治理面向"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">治理面向</th><th scope="col" role="columnheader">應確認的問題</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">資料保護</th><td role="cell" data-label="應確認的問題">個人資料在進行 AI 分析前如何處理？</td></tr><tr role="row"><th scope="row" role="rowheader">模型訓練</th><td role="cell" data-label="應確認的問題">提供給 AI 的資料是否會被用於模型訓練？</td></tr><tr role="row"><th scope="row" role="rowheader">資料權限</th><td role="cell" data-label="應確認的問題">哪些人員可以存取及使用相關資訊？</td></tr><tr role="row"><th scope="row" role="rowheader">人工監督</th><td role="cell" data-label="應確認的問題">AI 產生的內容由誰確認與修正？</td></tr><tr role="row"><th scope="row" role="rowheader">使用規範</th><td role="cell" data-label="應確認的問題">機構是否有明確的 AI 工具使用原則？</td></tr></tbody></table></div></div>
+<div class="w-embed"><div class="aiw-t aiw-t2"><table aria-label="評估 AI 工具的治理面向"><thead><tr><th scope="col">治理面向</th><th scope="col">應確認的問題</th></tr></thead><tbody><tr><td>資料保護</td><td>個人資料在進行 AI 分析前如何處理？</td></tr><tr><td>模型訓練</td><td>提供給 AI 的資料是否會被用於模型訓練？</td></tr><tr><td>資料權限</td><td>哪些人員可以存取及使用相關資訊？</td></tr><tr><td>人工監督</td><td>AI 產生的內容由誰確認與修正？</td></tr><tr><td>使用規範</td><td>機構是否有明確的 AI 工具使用原則？</td></tr></tbody></table></div></div>
 
 <p>第一線人員也應避免將可識別個案身分的照護資料，輸入未經機構評估的外部 AI 工具。</p>
 
@@ -225,11 +207,10 @@
 .aiw-faq summary:focus-visible{outline:2px solid var(--primary--accent);outline-offset:-.25rem}
 @media(max-width:767px){.aiw-faq summary{gap:1rem;padding:1.25rem;font-size:1rem}.aiw-faq .aeo-faq__answer-inner{padding:0 1.25rem 1.25rem}}
 @media(prefers-reduced-motion:reduce){.aiw-faq .aeo-faq__icon{transition:none}}
-.richtext .aiw-faq details{border:0!important;background:rgba(0,178,192,.06)!important}
 </style>
-<details><summary><span>AI 會取代長照人員的工作嗎？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner"><p>AI 可以協助查找資訊、撰寫紀錄與整理部分資料，但照護服務少不了現場觀察、人際互動、專業判斷及實際照護能力。不同職務的工作內容，可能會因技術發展而有所調整。</p></div></div></details>
-<details><summary><span>第一線照護人員需要學習如何撰寫 AI 指令嗎？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner"><p>不一定。部分整合於照護系統中的 AI 功能，已依照特定工作情境設計操作流程。使用者可以先熟悉功能用途、資訊來源及內容確認方式，再依工作需求學習其他 AI 工具。</p></div></div></details>
-<details><summary><span>長照機構應該如何開始導入 AI？</span><span class="aeo-faq__icon" aria-hidden="true">+</span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner"><p>建議先盤點團隊經常遇到的工作問題，選擇具體情境進行試用，並同步建立資料安全規範、人工確認流程與教育訓練機制，再根據實際使用情形評估是否擴大應用。</p></div></div></details>
+<details><summary><span>AI 會取代長照人員的工作嗎？</span><span class="aeo-faq__icon" aria-hidden="true"></span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner"><p>AI 可以協助查找資訊、撰寫紀錄與整理部分資料，但照護服務少不了現場觀察、人際互動、專業判斷及實際照護能力。不同職務的工作內容，可能會因技術發展而有所調整。</p></div></div></details>
+<details><summary><span>第一線照護人員需要學習如何撰寫 AI 指令嗎？</span><span class="aeo-faq__icon" aria-hidden="true"></span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner"><p>不一定。部分整合於照護系統中的 AI 功能，已依照特定工作情境設計操作流程。使用者可以先熟悉功能用途、資訊來源及內容確認方式，再依工作需求學習其他 AI 工具。</p></div></div></details>
+<details><summary><span>長照機構應該如何開始導入 AI？</span><span class="aeo-faq__icon" aria-hidden="true"></span></summary><div class="aeo-faq__answer"><div class="aeo-faq__answer-inner"><p>建議先盤點團隊經常遇到的工作問題，選擇具體情境進行試用，並同步建立資料安全規範、人工確認流程與教育訓練機制，再根據實際使用情形評估是否擴大應用。</p></div></div></details>
 </div></div>
 
 <h2>參考資料</h2>

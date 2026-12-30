@@ -1,5 +1,6 @@
 # 變更歷程
 
+- 2026-12-30：`ai-in-care-work` 表格、圖卡與 FAQ 顏色改回官網規範，修正 NewsArticle 與 FAQPage 結構化資料，更新 CMS Draft；內文未改，未發布 staging／production。
 - 2026-12-30：`ai-in-care-work` 封面字級放大，連同第二輪修改版經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。
 - 2026-12-30：`ai-in-care-work` 依 Terris 第二輪七點意見調整章節順序、導語、用語、四張圖與結尾，補上第一線參與權，更新 CMS Draft；未重新發布 staging／production。
 - 2026-12-30：`ai-in-care-work` 修改版經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。

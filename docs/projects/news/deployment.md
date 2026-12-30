@@ -20,12 +20,14 @@
 
 | 層次 | 狀態 | 證據與限制 |
 |---|---|---|
-| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；第二輪修改版於 2026-12-30 04:20:22 UTC 寫入，讀回與稿件一致；04:27:24 UTC 換大字封面，staging 發布後 04:27:56 UTC 改回 Draft |
+| CMS | Draft | item `6b335f57652c63a3eb6e8b81`；規範修正版於 2026-12-30 05:28:20 UTC 寫入 `content` 與 `schema-plain-text`，Webflow 回傳內容與稿件一致，尚未發布 |
 | Designer | 未修改 | 樣式只在文章內的 Embed |
-| staging | 已發布，200 | 2026-12-30 04:27:42 UTC 發布第二輪修改版與大字封面，`publishToWebflowSubdomain: true`、`customDomains: []`；頁面文字與稿件一致。CMS 已改回 Draft，下一次發布 staging 時頁面會消失 |
+| staging | 已發布，200 | 2026-12-30 04:27:42 UTC 發布第二輪修改版與大字封面，`publishToWebflowSubdomain: true`、`customDomains: []`；頁面文字與稿件一致。CMS 已改回 Draft，下一次發布 staging 時頁面會消失。還不含 05:28 UTC 的規範修正 |
 | production | 未發布，404 | 發布 staging 後查證；`www` 的發布時間仍是 2026-12-29 08:44:49 UTC |
 
 第二輪修改版 staging 實際頁面檢查（1280、768、390 px）：四張圖、四個表格、三題 FAQ 都在，無左右溢出、無框線、圖片可載入、FAQ 可開合。檢查環境擋了 jQuery 與 GTM，選單等網站共用互動沒有驗到。
+
+規範修正版只做過本機預覽（1280、768、390 px）：無左右溢出，四個表格與 FAQ 的樣式等於官網規範，圖卡只出現 Variables 的顏色，FAQPage 題目不再帶「+」，`schema-plain-text` 放進 JSON-LD 可解析。
 
 先前的紀錄：2026-12-30 02:17 UTC 發布第一輪修改版到 staging。2026-12-29 08:09 UTC 曾發布舊版到 staging，08:41 UTC 被改回 Draft，08:44 UTC 全站發布，操作者不明；09:38 UTC 發布修改前的完稿到 staging。
 
