@@ -1,5 +1,6 @@
 # 變更歷程
 
+- 2026-12-31：`ai-in-care-work` 新稿與新封面經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。
 - 2026-12-30：`ai-in-care-work` 內文換成 Terris 提供的完整新稿，加入三則引言，四張圖沿用，更新 CMS Draft 的內文與結構化資料；未發布 staging／production。
 - 2026-12-30：`ai-in-care-work` 封面字縮小、改細，全部用 Noto Sans TC，更新 CMS Draft；內文未改，staging 仍是前一版封面，production 未發布。
 - 2026-12-30：`ai-in-care-work` 依 Terris 的文章指南重寫：加入德國長照與台灣三院研究、四張新圖、五個表格與 12 筆參考資料，更新摘要與結構化資料；只發布到 staging，發布後改回 Draft，production 未發布。
