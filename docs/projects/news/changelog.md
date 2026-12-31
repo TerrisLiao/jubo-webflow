@@ -1,5 +1,6 @@
 # 變更歷程
 
+- 2026-12-31：`ai-in-care-work` 更正 Kaiser 罷工一句：原句「希望能更多參與科技應用相關的決策」找不到來源，改依工會聲明說明訴求，第 3 筆參考資料加上工會聲明；經 Terris 授權再次單篇發布到 production。
 - 2026-12-31：`ai-in-care-work` 經 Terris 授權正式上線。發布日期改為 2026-12-31，只發布這一篇，沒有全站發布。
 - 2026-12-31：`ai-in-care-work` 依 Terris 決定刪去《Geriatric Nursing》研究限制一句，Tribute Home Care 一句改為「讓他們在過程中有發言權」，更新 CMS Draft 的內文與結構化資料；staging 仍是前一版，production 未發布。
 - 2026-12-31：`ai-in-care-work` 新稿與新封面經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。

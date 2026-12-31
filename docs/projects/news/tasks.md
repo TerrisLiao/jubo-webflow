@@ -13,6 +13,7 @@
 - [x] `ai-in-care-work`：新稿與新封面已發到 staging 並檢查實際頁面（2026-12-31）
 - [x] `ai-in-care-work`：《Geriatric Nursing》研究限制一句已刪除，Tribute Home Care 一句已改寫，更新 CMS Draft（2026-12-31）
 - [x] `ai-in-care-work`：經 Terris 授權單篇發布到 production，並檢查實際頁面（2026-12-31）
+- [x] `ai-in-care-work`：更正 Kaiser 罷工一句並補上工會聲明，再次單篇發布到 production（2026-12-31）
 - [ ] `ai-in-care-work`：下次全站發布後，確認 `sitemap.xml` 已列入這篇
 - [x] `ai-in-care-work`：已讀四篇英文原文核對引述、作者與日期（2026-12-29）
 - [ ] `ai-in-care-work`：在正式站用實機檢查圖一到圖四的手機直式排列
