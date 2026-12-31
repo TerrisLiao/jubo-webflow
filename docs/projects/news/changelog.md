@@ -1,5 +1,6 @@
 # 變更歷程
 
+- 2026-12-31：`ai-in-care-work` 經 Terris 授權正式上線。發布日期改為 2026-12-31，只發布這一篇，沒有全站發布。
 - 2026-12-31：`ai-in-care-work` 依 Terris 決定刪去《Geriatric Nursing》研究限制一句，Tribute Home Care 一句改為「讓他們在過程中有發言權」，更新 CMS Draft 的內文與結構化資料；staging 仍是前一版，production 未發布。
 - 2026-12-31：`ai-in-care-work` 新稿與新封面經 Terris 授權只發布到 staging，發布後改回 Draft；production 未發布。
 - 2026-12-30：`ai-in-care-work` 內文換成 Terris 提供的完整新稿，加入三則引言，四張圖沿用，更新 CMS Draft 的內文與結構化資料；未發布 staging／production。
