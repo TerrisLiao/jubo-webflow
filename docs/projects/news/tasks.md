@@ -12,7 +12,8 @@
 - [x] `ai-in-care-work`：換成 Terris 的完整新稿，更新 CMS Draft（2026-12-30）
 - [x] `ai-in-care-work`：新稿與新封面已發到 staging 並檢查實際頁面（2026-12-31）
 - [ ] `ai-in-care-work`：任何人全站發布 production 前，先確認這篇要不要一起上線（Draft 不保證擋得住）
-- [ ] `ai-in-care-work`：上線前請 Terris 確認《Geriatric Nursing》那句研究限制的出處
+- [x] `ai-in-care-work`：《Geriatric Nursing》研究限制一句已刪除，Tribute Home Care 一句已改寫，更新 CMS Draft（2026-12-31）
+- [ ] `ai-in-care-work`：取得授權後，把這兩句修改發到 staging
 - [ ] `ai-in-care-work`：Terris 審閱 staging，再決定是否發 production
 - [ ] `ai-in-care-work`：確認 08:41 UTC 改回 Draft 的原因，再決定是否發 production
 - [x] `ai-in-care-work`：已讀四篇英文原文核對引述、作者與日期（2026-12-29）
